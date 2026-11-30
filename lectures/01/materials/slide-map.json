@@ -1,0 +1,107 @@
+[
+  {
+    "number": 1,
+    "id": "cover",
+    "kind": "cover",
+    "title": "로블록스 게임 제작 – 1일차",
+    "subtitle": "Studio 기초·3D 월드 빌딩",
+    "status": "curriculum",
+    "sources": []
+  },
+  {
+    "number": 2,
+    "id": "session-plan",
+    "kind": "content",
+    "title": "오늘의 제작 목표",
+    "subtitle": "마을과 장애물 코스가 있는 탐험 공간 제작",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 3,
+    "id": "chapter-01",
+    "kind": "chapter",
+    "title": "Studio 화면과 Part 조작",
+    "subtitle": "15:00–16:00 · 이동·크기·회전·고정·충돌",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 4,
+    "id": "part-properties",
+    "kind": "content",
+    "title": "Part 속성",
+    "subtitle": "본문 작성 예정",
+    "status": "draft",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 5,
+    "id": "chapter-02",
+    "kind": "chapter",
+    "title": "짧은 Obby 제작과 테스트",
+    "subtitle": "16:00–17:00 · 출발 지점과 발판 배치",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 6,
+    "id": "obby-practice",
+    "kind": "content",
+    "title": "실습: 짧은 장애물 코스",
+    "subtitle": "본문 작성 예정",
+    "status": "draft",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 7,
+    "id": "chapter-03",
+    "kind": "chapter",
+    "title": "마을 에셋·재질·조명",
+    "subtitle": "17:00–18:00 · 제공 에셋으로 마을 구성",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 8,
+    "id": "stud-surfaces",
+    "kind": "content",
+    "title": "로블록스 스터드 표면",
+    "subtitle": "Part의 면에 표시하는 사각 스터드 무늬",
+    "status": "verified",
+    "source_ids": [
+      "R-STUDS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md"
+    ],
+    "review_note": "SurfaceType Items의 Studs·Smooth·Inlet 설명과 한영 본문 및 표를 대조했다. LEGO 원통 돌기를 추가하는 방식으로 설명하지 않는다."
+  },
+  {
+    "number": 9,
+    "id": "meshpart",
+    "kind": "content",
+    "title": "MeshPart",
+    "subtitle": "사용자 정의 메시를 포함하는 3D 파트",
+    "status": "verified",
+    "source_ids": [
+      "R-MESH"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/MeshPart.md"
+    ],
+    "review_note": "공식 MeshPart Description의 형상·텍스처 역할을 대조했다. 고급 생성 API와 런타임 MeshId 수정은 수업 범위에 넣지 않았다."
+  }
+]

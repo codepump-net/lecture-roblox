@@ -1,0 +1,12 @@
+{
+  "name": "lecture-roblox",
+  "private": true,
+  "scripts": {
+    "build": "python3 lectures/authoring/build.py",
+    "check": "python3 lectures/authoring/build.py --check",
+    "test": "npm run check && node scripts/validate-slides.cjs",
+    "test:layout": "node scripts/check-layout.cjs",
+    "serve": "python3 -m http.server 4317 --bind 127.0.0.1"
+  },
+  "devDependencies": {"playwright": "1.65.0"}
+}

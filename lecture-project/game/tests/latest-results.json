@@ -1,0 +1,137 @@
+{
+  "Passed": true,
+  "Checks": [
+    {
+      "Name": "Two real clients connected",
+      "Passed": true
+    },
+    {
+      "Name": "P01 fresh sessions",
+      "Passed": true
+    },
+    {
+      "Name": "P02 B locked",
+      "Passed": true
+    },
+    {
+      "Name": "P04 insufficient balance",
+      "Passed": true
+    },
+    {
+      "Name": "P03 train 1",
+      "Passed": true
+    },
+    {
+      "Name": "Training cooldown 1",
+      "Passed": true
+    },
+    {
+      "Name": "P03 train 2",
+      "Passed": true
+    },
+    {
+      "Name": "Training cooldown 2",
+      "Passed": true
+    },
+    {
+      "Name": "P03 train 3",
+      "Passed": true
+    },
+    {
+      "Name": "Training cooldown 3",
+      "Passed": true
+    },
+    {
+      "Name": "P03 train 4",
+      "Passed": true
+    },
+    {
+      "Name": "Training cooldown 4",
+      "Passed": true
+    },
+    {
+      "Name": "P03 independent coins",
+      "Passed": true
+    },
+    {
+      "Name": "P04 purchase",
+      "Passed": true
+    },
+    {
+      "Name": "Purchase debounce",
+      "Passed": true
+    },
+    {
+      "Name": "P07 no start",
+      "Passed": true
+    },
+    {
+      "Name": "P08 duplicate start",
+      "Passed": true
+    },
+    {
+      "Name": "P08 other start",
+      "Passed": true
+    },
+    {
+      "Name": "P08 train blocked",
+      "Passed": true
+    },
+    {
+      "Name": "P08 buy blocked",
+      "Passed": true
+    },
+    {
+      "Name": "P07 no checkpoint",
+      "Passed": true
+    },
+    {
+      "Name": "P09 cancel",
+      "Passed": true
+    },
+    {
+      "Name": "P11 simultaneous independent rewards",
+      "Passed": true
+    },
+    {
+      "Name": "P06 finish is idempotent",
+      "Passed": true
+    },
+    {
+      "Name": "P05 B reward and record",
+      "Passed": true
+    },
+    {
+      "Name": "P09 death clears run",
+      "Passed": true
+    },
+    {
+      "Name": "P09 respawn reapplies jump",
+      "Passed": true
+    },
+    {
+      "Name": "P10 maximum level",
+      "Passed": true
+    },
+    {
+      "Name": "P12 unfinished excluded",
+      "Passed": true
+    },
+    {
+      "Name": "P12 shared rank",
+      "Passed": true
+    },
+    {
+      "Name": "P12 equal retains level",
+      "Passed": true
+    },
+    {
+      "Name": "P12 improvement",
+      "Passed": true
+    },
+    {
+      "Name": "P12 departed removed",
+      "Passed": true
+    }
+  ]
+}

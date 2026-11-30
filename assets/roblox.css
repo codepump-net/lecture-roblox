@@ -1,0 +1,12 @@
+/* Course-specific archive typography; the source archive grid is reused. */
+body { font-family: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif; }
+h1 { font-size: clamp(2.4rem, 6vw, 5.1rem); line-height: 1.16; word-break: keep-all; letter-spacing: -.055em; }
+.lecture-grid strong { line-height: 1.6; word-break: keep-all; }
+.lecture-grid a { min-height: 185px; gap: .6rem; }
+.resource-list { padding-left: 1.2rem; line-height: 2; }
+.notice { line-height: 1.8; }
+@media (max-width: 450px) {
+  .site-header, footer { flex-direction: column; }
+  .lecture-grid { grid-template-columns: 1fr; }
+  .lecture-grid a { min-height: 140px; }
+}

@@ -1,0 +1,4 @@
+/* Additions for editable drafts; the imported presentation theme is unchanged. */
+.wd-lesson-placeholder {
+  white-space: pre-line;
+}

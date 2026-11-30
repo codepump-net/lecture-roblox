@@ -1,0 +1,101 @@
+{
+  "Date": "2026-11-13",
+  "PlaceId": "100982281402489",
+  "SavedVersion": 10,
+  "Style": "RobloxSquareStudVillage_v3",
+  "NativeStudFaces": 85,
+  "SeparateStudParts": 0,
+  "MeshAndTextureLoadStatus": "4/4 Success",
+  "A": {
+    "attrs": {
+      "Course": "",
+      "Clears": 3,
+      "Started": 0,
+      "Progress": 0,
+      "BestB": 62,
+      "Coins": 50,
+      "BestA": 68,
+      "Level": 0,
+      "BestLevelB": 1,
+      "BestLevelA": 0
+    },
+    "jumps": {
+      "1": {
+        "Health": 100,
+        "Step": 1,
+        "Passed": true,
+        "Position": "-28.994184494018555, 9.437429428100586, 2.8237249851226807"
+      },
+      "2": {
+        "Health": 100,
+        "Step": 2,
+        "Passed": true,
+        "Position": "-37.87697982788086, 12.508991241455078, -9.877120971679688"
+      },
+      "3": {
+        "Health": 100,
+        "Step": 3,
+        "Passed": true,
+        "Position": "-31.315689086914062, 16.00895881652832, -20.7265682220459"
+      },
+      "4": {
+        "Health": 100,
+        "Step": 4,
+        "Passed": true,
+        "Position": "-37.6047477722168, 19.508962631225586, -31.664085388183594"
+      },
+      "5": {
+        "Health": 100,
+        "Step": 5,
+        "Passed": true,
+        "Position": "-30.901121139526367, 23.009008407592773, -43.05910873413086"
+      }
+    }
+  },
+  "B": {
+    "attrs": {
+      "Course": "",
+      "Clears": 2,
+      "Started": 0,
+      "Progress": 0,
+      "BestB": 62,
+      "Coins": 40,
+      "BestA": 0,
+      "Level": 1,
+      "BestLevelB": 1,
+      "BestLevelA": 0
+    },
+    "jumps": {
+      "1": {
+        "Health": 100,
+        "Step": 1,
+        "Passed": true,
+        "Position": "28.998672485351562, 11.509016990661621, 2.0434911251068115"
+      },
+      "2": {
+        "Health": 100,
+        "Step": 2,
+        "Passed": true,
+        "Position": "37.887847900390625, 17.508899688720703, -9.887118339538574"
+      },
+      "3": {
+        "Health": 100,
+        "Step": 3,
+        "Passed": true,
+        "Position": "31.22024154663086, 23.5087890625, -20.801515579223633"
+      },
+      "4": {
+        "Health": 100,
+        "Step": 4,
+        "Passed": true,
+        "Position": "37.66347885131836, 29.508930206298828, -31.711668014526367"
+      },
+      "5": {
+        "Health": 100,
+        "Step": 5,
+        "Passed": true,
+        "Position": "31.056547164916992, 35.5089111328125, -42.93000793457031"
+      }
+    }
+  }
+}

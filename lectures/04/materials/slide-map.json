@@ -1,0 +1,92 @@
+[
+  {
+    "number": 1,
+    "id": "cover",
+    "kind": "cover",
+    "title": "로블록스 게임 제작 – 4일차",
+    "subtitle": "멀티플레이·경쟁 기능·게시",
+    "status": "curriculum",
+    "sources": []
+  },
+  {
+    "number": 2,
+    "id": "session-plan",
+    "kind": "content",
+    "title": "오늘의 제작 목표",
+    "subtitle": "함께 플레이할 게임의 기록과 접속 상태 확인",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 3,
+    "id": "chapter-01",
+    "kind": "chapter",
+    "title": "서버와 클라이언트",
+    "subtitle": "15:00–16:00 · 상태 관리와 화면 표시",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 4,
+    "id": "client-server",
+    "kind": "content",
+    "title": "서버와 클라이언트의 역할",
+    "subtitle": "게임 상태를 관리하는 서버와 각 플레이어의 실행 환경",
+    "status": "verified",
+    "source_ids": [
+      "R-RUNTIME"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/projects/client-server.md"
+    ],
+    "review_note": "Server·Client·Replication 절과 한영 표를 대조했다. 모든 객체가 모든 클라이언트에 항상 복제된다는 주장은 포함하지 않았다."
+  },
+  {
+    "number": 5,
+    "id": "chapter-02",
+    "kind": "chapter",
+    "title": "개인 기록과 2인 테스트",
+    "subtitle": "16:00–17:00 · 기록·보상의 개별 반영",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 6,
+    "id": "multiplayer-practice",
+    "kind": "content",
+    "title": "실습: 두 플레이어 테스트",
+    "subtitle": "본문 작성 예정",
+    "status": "draft",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 7,
+    "id": "chapter-03",
+    "kind": "chapter",
+    "title": "게시·접속 확인·결과 공유",
+    "subtitle": "17:00–18:00 · 이름·설명·접근 설정",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 8,
+    "id": "publishing",
+    "kind": "content",
+    "title": "게임 게시와 접근 설정",
+    "subtitle": "본문 작성 예정",
+    "status": "draft",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  }
+]

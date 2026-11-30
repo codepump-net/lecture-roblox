@@ -1,0 +1,141 @@
+<!doctype html>
+<html class="wd-page" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title data-wd-i18n="page_title">02 | Luau 기초·증분 시뮬레이터</title>
+<link rel="stylesheet" href="../../packages/web-deck/web-deck.css">
+<link rel="stylesheet" href="../../packages/web-deck/authoring.css">
+<link rel="stylesheet" href="../shared/lecture.css">
+</head>
+<body class="wd-page-body" data-lecture="02">
+<main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
+<div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
+<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">
+<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 게임 제작 – 2일차</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">Luau 기초·증분 시뮬레이터</p></div><p class="wd-lesson-source">LECTURE 02</p></section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="session-plan" data-wd-status="curriculum" data-wd-concept="session-plan" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="session_plan_title">오늘의 제작 목표</h2>
+<p class="wd-slide-lead" data-wd-i18n="session_plan_lead">자원 획득과 업그레이드가 가능한 게임 제작</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="session_plan_b0_0_h0">시간</th><th scope="col" data-wd-i18n="session_plan_b0_0_h1">학습 주제</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r0_0">15:00–16:00</th><td data-wd-i18n="session_plan_b0_0_r0_1">변수·연산·조건문</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r1_0">16:00–17:00</th><td data-wd-i18n="session_plan_b0_0_r1_1">훈련 행동과 자원 획득</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r2_0">17:00–18:00</th><td data-wd-i18n="session_plan_b0_0_r2_1">업그레이드와 성장 속도</td></tr></tbody></table>
+<dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="session_plan_b0_1_0_term">페어 실습 - 두 사람 모두 직접 수행</strong></dt>
+<dd><ul><li data-wd-i18n="session_plan_b0_1_0_detail0">조작과 확인 역할 교대, 각자 바꾼 내용과 결과 설명</li></ul></dd>
+</div>
+</dl></div>
+</div>
+<aside hidden class="wd-lesson-notes">2026-12-09 15:00–18:00. 프로젝트 운영 일정과 교수 설계이며 Roblox 공식 권장 시간표가 아님.
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-01" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_01_number">01</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">변수·연산·조건문</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_lead">15:00–16:00 · 숫자 변경과 실행 결과</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="variables" data-wd-status="verified" data-wd-concept="variables" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="variables_title">변수의 값 변경</h2>
+<p class="wd-slide-lead" data-wd-i18n="variables_lead">계산 결과를 이름이 붙은 값에 다시 저장</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="variables_b0_0_0_term">변수 - 값을 보관하는 이름</strong></dt>
+<dd><ul><li data-wd-i18n="variables_b0_0_0_detail0">local로 지역 변수 선언, =로 값 지정</li><li data-wd-i18n="variables_b0_0_0_detail1">계산한 값을 다시 대입하면 기존 값 갱신</li></ul></dd>
+</div>
+</dl></div>
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="variables_b1_0_label">독립 Luau 예제 · 출력 5</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="48" data-wd-i18n="variables_b1_0_code">local coins = 0
+local reward = 5
+
+coins = coins + reward
+print(coins) -- 5</pre></div>
+</div>
+<aside hidden class="wd-lesson-notes">
+Status: verified
+공식 변수의 생성·재대입 및 덧셈 연산 규칙과 대조했다. 0과 5는 강의용 수치다. 2026-11-13 Studio Edit 환경에서 독립 예제를 실행해 결과 5와 assert 통과를 확인했다. 전체 게임의 자원 저장 기능이 아니다.
+R-VARIABLES · 2026-11-13 · Assign values / Change values
+변수는 값을 보관하는 이름이다. local로 지역 변수를 만들고 =로 값을 지정한다. 기존 변수에 다른 값을 대입할 수 있다. print로 변수 값을 출력하는 예제를 확인했다.
+R-OPERATORS · 2026-11-13 · Arithmetic
++는 두 숫자를 더하는 연산자다. 예시의 0 + 5는 5다. 보상 5라는 수치 자체는 수업의 예시 설정이다.
+[Sources]
+https://create.roblox.com/docs/luau/variables
+https://create.roblox.com/docs/luau/operators.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-02" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_02_number">02</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">훈련 행동과 자원 획득</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_lead">16:00–17:00 · 함수·이벤트·훈련 입력</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="training-event" data-wd-status="draft" data-wd-concept="training-event" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="training_event_title">훈련 이벤트</h2>
+<p class="wd-slide-lead" data-wd-i18n="training_event_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="training_event_b0_0_0_term">[개념] - [짧은 정의]</strong></dt>
+<dd><ul><li data-wd-i18n="training_event_b0_0_0_detail0">[구성 요소의 역할과 관계]</li><li data-wd-i18n="training_event_b0_0_0_detail1">[사용 조건과 확인할 결과]</li></ul></dd>
+</div>
+</dl></div>
+<div class="wd-lesson-block"><div class="wd-lesson-placeholder" data-wd-i18n="training_event_b1_0">[사례 영역]
+코드 · 비교 표 · 공식 화면</div></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-03" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_03_number">03</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">업그레이드와 성장 속도</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_lead">17:00–18:00 · 구매 조건과 점프 성장</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="upgrade-practice" data-wd-status="draft" data-wd-concept="upgrade-practice" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="upgrade_practice_title">실습: 업그레이드 규칙</h2>
+<p class="wd-slide-lead" data-wd-i18n="upgrade_practice_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="upgrade_practice_b0_0_0_title">[실습 준비]</strong><p data-wd-i18n="upgrade_practice_b0_0_0_body">[시작 파일과 준비 상태]</p></li><li><strong data-wd-i18n="upgrade_practice_b0_0_1_title">[직접 수행할 작업]</strong><p data-wd-i18n="upgrade_practice_b0_0_1_body">[변경할 대상과 조건]</p></li><li><strong data-wd-i18n="upgrade_practice_b0_0_2_title">[결과 확인]</strong><p data-wd-i18n="upgrade_practice_b0_0_2_body">[예상 결과, 실제 결과, 수정 기록]</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+</div></div></main>
+<script src="lecture-content.js"></script>
+<script src="../shared/lecture-deck.js"></script>
+<script>window.WEB_DECK_CONFIG.homeHref = '../../';</script>
+<script src="../../packages/web-deck/vendor/prism/prism.js" data-manual></script>
+<script src="../../packages/web-deck/web-deck.js"></script>
+</body>
+</html>

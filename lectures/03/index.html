@@ -1,0 +1,134 @@
+<!doctype html>
+<html class="wd-page" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title data-wd-i18n="page_title">03 | 장애물·보상·성장 로직</title>
+<link rel="stylesheet" href="../../packages/web-deck/web-deck.css">
+<link rel="stylesheet" href="../../packages/web-deck/authoring.css">
+<link rel="stylesheet" href="../shared/lecture.css">
+</head>
+<body class="wd-page-body" data-lecture="03">
+<main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
+<div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
+<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">
+<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 게임 제작 – 3일차</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">장애물·보상·성장 로직</p></div><p class="wd-lesson-source">LECTURE 03</p></section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="session-plan" data-wd-status="curriculum" data-wd-concept="session-plan" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="session_plan_title">오늘의 제작 목표</h2>
+<p class="wd-slide-lead" data-wd-i18n="session_plan_lead">완주·보상·성장이 연결된 플레이 흐름 제작</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="session_plan_b0_0_h0">시간</th><th scope="col" data-wd-i18n="session_plan_b0_0_h1">학습 주제</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r0_0">15:00–16:00</th><td data-wd-i18n="session_plan_b0_0_r0_1">출발·완주와 도전 상태</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r1_0">16:00–17:00</th><td data-wd-i18n="session_plan_b0_0_r1_1">완주 보상과 성장 연결</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r2_0">17:00–18:00</th><td data-wd-i18n="session_plan_b0_0_r2_1">난이도 조정과 재도전</td></tr></tbody></table>
+<dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="session_plan_b0_1_0_term">페어 실습 - 두 사람 모두 직접 수행</strong></dt>
+<dd><ul><li data-wd-i18n="session_plan_b0_1_0_detail0">조작과 확인 역할 교대, 각자 바꾼 내용과 결과 설명</li></ul></dd>
+</div>
+</dl></div>
+</div>
+<aside hidden class="wd-lesson-notes">2026-12-10 15:00–18:00. 프로젝트 운영 일정과 교수 설계이며 Roblox 공식 권장 시간표가 아님.
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-01" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_01_number">01</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">출발·완주와 도전 상태</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_lead">15:00–16:00 · 접촉 판정과 중복 실행</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="debounce" data-wd-status="verified" data-wd-concept="debounce" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="debounce_title">접촉 이벤트의 중복 실행</h2>
+<p class="wd-slide-lead" data-wd-i18n="debounce_lead">짧은 시간에 반복되는 실행을 제한하는 debounce</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="debounce_b0_0_0_term">Debounce - 과도한 반복 실행을 제한하는 기법</strong></dt>
+<dd><ul><li data-wd-i18n="debounce_b0_0_0_detail0">Touched는 물리 접촉에 따라 짧은 시간에 여러 번 발생 가능</li><li data-wd-i18n="debounce_b0_0_0_detail1">공식 충돌 예시에서는 대기 시간 동안 추가 처리 제한</li></ul></dd>
+</div>
+</dl></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="debounce_b1_0_0_title">처리 가능 여부 확인</strong><p data-wd-i18n="debounce_b1_0_0_body">제한 중이면 추가 실행 생략</p></li><li><strong data-wd-i18n="debounce_b1_0_1_title">실행과 잠금</strong><p data-wd-i18n="debounce_b1_0_1_body">처리 후 일정 시간 재실행 제한</p></li><li><strong data-wd-i18n="debounce_b1_0_2_title">재실행 허용</strong><p data-wd-i18n="debounce_b1_0_2_body">대기 시간 뒤 잠금 해제</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">
+Status: verified
+공식 Detect collisions의 반복 Touched 및 cooldown 예시를 대조했다. 단계는 해당 예시의 요약이다. 이 제한만으로 도전당 보상 1회가 보장된다고 설명하지 않는다.
+R-DEBOUNCE · 2026-11-13 · Detect collisions
+물리 충돌에서 Touched 이벤트가 짧은 시간에 여러 번 발생할 수 있다. debounce는 함수나 입력의 과도한 반복 실행을 제한하는 기법이다. 대기 시간 후 다시 허용하는 공식 예시를 확인했다. 도전당 보상 1회 규칙은 별도 게임 상태 설계다.
+[Sources]
+https://create.roblox.com/docs/scripting/debounce
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-02" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_02_number">02</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">완주 보상과 성장 연결</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_lead">16:00–17:00 · 보상과 다음 코스</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="completion-reward" data-wd-status="draft" data-wd-concept="completion-reward" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="completion_reward_title">완주 보상</h2>
+<p class="wd-slide-lead" data-wd-i18n="completion_reward_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="completion_reward_b0_0_0_term">[개념] - [짧은 정의]</strong></dt>
+<dd><ul><li data-wd-i18n="completion_reward_b0_0_0_detail0">[구성 요소의 역할과 관계]</li><li data-wd-i18n="completion_reward_b0_0_0_detail1">[사용 조건과 확인할 결과]</li></ul></dd>
+</div>
+</dl></div>
+<div class="wd-lesson-block"><div class="wd-lesson-placeholder" data-wd-i18n="completion_reward_b1_0">[사례 영역]
+코드 · 비교 표 · 공식 화면</div></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-03" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_03_number">03</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">난이도 조정과 재도전</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_lead">17:00–18:00 · 실패·재시작·균형 조정</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="retry-practice" data-wd-status="draft" data-wd-concept="retry-practice" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="retry_practice_title">실습: 재도전 검증</h2>
+<p class="wd-slide-lead" data-wd-i18n="retry_practice_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="retry_practice_b0_0_0_title">[실습 준비]</strong><p data-wd-i18n="retry_practice_b0_0_0_body">[시작 파일과 준비 상태]</p></li><li><strong data-wd-i18n="retry_practice_b0_0_1_title">[직접 수행할 작업]</strong><p data-wd-i18n="retry_practice_b0_0_1_body">[변경할 대상과 조건]</p></li><li><strong data-wd-i18n="retry_practice_b0_0_2_title">[결과 확인]</strong><p data-wd-i18n="retry_practice_b0_0_2_body">[예상 결과, 실제 결과, 수정 기록]</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+</div></div></main>
+<script src="lecture-content.js"></script>
+<script src="../shared/lecture-deck.js"></script>
+<script>window.WEB_DECK_CONFIG.homeHref = '../../';</script>
+<script src="../../packages/web-deck/vendor/prism/prism.js" data-manual></script>
+<script src="../../packages/web-deck/web-deck.js"></script>
+</body>
+</html>

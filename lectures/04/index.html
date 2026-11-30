@@ -1,0 +1,134 @@
+<!doctype html>
+<html class="wd-page" lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title data-wd-i18n="page_title">04 | 멀티플레이·경쟁 기능·게시</title>
+<link rel="stylesheet" href="../../packages/web-deck/web-deck.css">
+<link rel="stylesheet" href="../../packages/web-deck/authoring.css">
+<link rel="stylesheet" href="../shared/lecture.css">
+</head>
+<body class="wd-page-body" data-lecture="04">
+<main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
+<div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
+<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">
+<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 게임 제작 – 4일차</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">멀티플레이·경쟁 기능·게시</p></div><p class="wd-lesson-source">LECTURE 04</p></section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="session-plan" data-wd-status="curriculum" data-wd-concept="session-plan" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="session_plan_title">오늘의 제작 목표</h2>
+<p class="wd-slide-lead" data-wd-i18n="session_plan_lead">함께 플레이할 게임의 기록과 접속 상태 확인</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="session_plan_b0_0_h0">시간</th><th scope="col" data-wd-i18n="session_plan_b0_0_h1">학습 주제</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r0_0">15:00–16:00</th><td data-wd-i18n="session_plan_b0_0_r0_1">서버와 클라이언트</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r1_0">16:00–17:00</th><td data-wd-i18n="session_plan_b0_0_r1_1">개인 기록과 2인 테스트</td></tr><tr><th scope="row" data-wd-i18n="session_plan_b0_0_r2_0">17:00–18:00</th><td data-wd-i18n="session_plan_b0_0_r2_1">게시·접속 확인·결과 공유</td></tr></tbody></table>
+<dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="session_plan_b0_1_0_term">페어 실습 - 두 사람 모두 직접 수행</strong></dt>
+<dd><ul><li data-wd-i18n="session_plan_b0_1_0_detail0">조작과 확인 역할 교대, 각자 바꾼 내용과 결과 설명</li></ul></dd>
+</div>
+</dl></div>
+</div>
+<aside hidden class="wd-lesson-notes">2026-12-11 15:00–18:00. 프로젝트 운영 일정과 교수 설계이며 Roblox 공식 권장 시간표가 아님.
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-01" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_01_number">01</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">서버와 클라이언트</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_lead">15:00–16:00 · 상태 관리와 화면 표시</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="client-server" data-wd-status="verified" data-wd-concept="client-server" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="client_server_title">서버와 클라이언트의 역할</h2>
+<p class="wd-slide-lead" data-wd-i18n="client_server_lead">게임 상태를 관리하는 서버와 각 플레이어의 실행 환경</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="client_server_b0_0_0_term">클라이언트–서버 모델 - 서버와 연결된 클라이언트의 역할 분담</strong></dt>
+<dd><ul><li data-wd-i18n="client_server_b0_0_0_detail0">서버가 게임 상태의 최종 권한을 가지고 클라이언트와 동기화</li></ul></dd>
+</div>
+</dl>
+<table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="client_server_b0_1_h0">구분</th><th scope="col" data-wd-i18n="client_server_b0_1_h1">역할</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="client_server_b0_1_r0_0">서버</th><td data-wd-i18n="client_server_b0_1_r0_1">게임 상태 유지와 연결된 클라이언트 동기화</td></tr><tr><th scope="row" data-wd-i18n="client_server_b0_1_r1_0">클라이언트</th><td data-wd-i18n="client_server_b0_1_r1_1">받은 데이터로 3D 화면과 클라이언트 스크립트 실행</td></tr></tbody></table></div>
+</div>
+<aside hidden class="wd-lesson-notes">
+Status: verified
+Server·Client·Replication 절과 한영 표를 대조했다. 모든 객체가 모든 클라이언트에 항상 복제된다는 주장은 포함하지 않았다.
+R-RUNTIME · 2026-11-13 · Server / Client / Replication
+서버는 게임 상태 유지의 최종 권한을 가지며 클라이언트를 동기화한다. 클라이언트는 런타임 데이터 모델의 사본을 받고 3D 화면과 해당 스크립트를 실행한다. 스트리밍 시 Workspace 일부만 먼저 수신할 수 있으므로 모든 내용을 항상 동일하게 복제한다고 단정하지 않는다.
+[Sources]
+https://create.roblox.com/docs/projects/client-server.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-02" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_02_number">02</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">개인 기록과 2인 테스트</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_lead">16:00–17:00 · 기록·보상의 개별 반영</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="multiplayer-practice" data-wd-status="draft" data-wd-concept="multiplayer-practice" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="multiplayer_practice_title">실습: 두 플레이어 테스트</h2>
+<p class="wd-slide-lead" data-wd-i18n="multiplayer_practice_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="multiplayer_practice_b0_0_0_title">[실습 준비]</strong><p data-wd-i18n="multiplayer_practice_b0_0_0_body">[시작 파일과 준비 상태]</p></li><li><strong data-wd-i18n="multiplayer_practice_b0_0_1_title">[직접 수행할 작업]</strong><p data-wd-i18n="multiplayer_practice_b0_0_1_body">[변경할 대상과 조건]</p></li><li><strong data-wd-i18n="multiplayer_practice_b0_0_2_title">[결과 확인]</strong><p data-wd-i18n="multiplayer_practice_b0_0_2_body">[예상 결과, 실제 결과, 수정 기록]</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-03" data-wd-status="curriculum" role="region">
+<p class="wd-lesson-eyebrow" data-wd-i18n="chapter_03_number">03</p>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">게시·접속 확인·결과 공유</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_lead">17:00–18:00 · 이름·설명·접근 설정</p>
+<aside hidden class="wd-lesson-notes">
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="publishing" data-wd-status="draft" data-wd-concept="publishing" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="publishing_title">게임 게시와 접근 설정</h2>
+<p class="wd-slide-lead" data-wd-i18n="publishing_lead">본문 작성 예정</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><dl class="wd-lesson-concepts wd-lesson-concepts--bulleted">
+<div><dt><strong data-wd-i18n="publishing_b0_0_0_term">[개념] - [짧은 정의]</strong></dt>
+<dd><ul><li data-wd-i18n="publishing_b0_0_0_detail0">[구성 요소의 역할과 관계]</li><li data-wd-i18n="publishing_b0_0_0_detail1">[사용 조건과 확인할 결과]</li></ul></dd>
+</div>
+</dl></div>
+<div class="wd-lesson-block"><div class="wd-lesson-placeholder" data-wd-i18n="publishing_b1_0">[사례 영역]
+코드 · 비교 표 · 공식 화면</div></div>
+</div>
+<aside hidden class="wd-lesson-notes">작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.
+Status: draft
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+</div></div></main>
+<script src="lecture-content.js"></script>
+<script src="../shared/lecture-deck.js"></script>
+<script>window.WEB_DECK_CONFIG.homeHref = '../../';</script>
+<script src="../../packages/web-deck/vendor/prism/prism.js" data-manual></script>
+<script src="../../packages/web-deck/web-deck.js"></script>
+</body>
+</html>

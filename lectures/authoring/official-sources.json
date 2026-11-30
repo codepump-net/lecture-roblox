@@ -1,0 +1,44 @@
+{
+  "R-STUDS": {
+    "title": "SurfaceType",
+    "url": "https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md",
+    "checked_on": "2026-11-13",
+    "section": "Items: Smooth / Studs / Inlet",
+    "finding": "Studs는 표면에 사각 스터드를 표시한다. Smooth는 표면 세부 무늬를 추가하지 않는다. Inlet은 스터드 위치에 대응하는 사각 홈을 표시한다."
+  },
+  "R-MESH": {
+    "title": "MeshPart",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart.md",
+    "checked_on": "2026-11-13",
+    "section": "Description",
+    "finding": "MeshPart는 사용자 정의 메시를 포함하는 BasePart다. 메시와 텍스처는 MeshId와 TextureID로 지정된다. MeshId를 일반 Script에서 직접 대입할 수 있다고 설명하지 않는다."
+  },
+  "R-VARIABLES": {
+    "title": "Variables",
+    "url": "https://create.roblox.com/docs/luau/variables",
+    "checked_on": "2026-11-13",
+    "section": "Assign values / Change values",
+    "finding": "변수는 값을 보관하는 이름이다. local로 지역 변수를 만들고 =로 값을 지정한다. 기존 변수에 다른 값을 대입할 수 있다. print로 변수 값을 출력하는 예제를 확인했다."
+  },
+  "R-OPERATORS": {
+    "title": "Operators",
+    "url": "https://create.roblox.com/docs/luau/operators.md",
+    "checked_on": "2026-11-13",
+    "section": "Arithmetic",
+    "finding": "+는 두 숫자를 더하는 연산자다. 예시의 0 + 5는 5다. 보상 5라는 수치 자체는 수업의 예시 설정이다."
+  },
+  "R-DEBOUNCE": {
+    "title": "Debounce patterns",
+    "url": "https://create.roblox.com/docs/scripting/debounce",
+    "checked_on": "2026-11-13",
+    "section": "Detect collisions",
+    "finding": "물리 충돌에서 Touched 이벤트가 짧은 시간에 여러 번 발생할 수 있다. debounce는 함수나 입력의 과도한 반복 실행을 제한하는 기법이다. 대기 시간 후 다시 허용하는 공식 예시를 확인했다. 도전당 보상 1회 규칙은 별도 게임 상태 설계다."
+  },
+  "R-RUNTIME": {
+    "title": "Client-server runtime",
+    "url": "https://create.roblox.com/docs/projects/client-server.md",
+    "checked_on": "2026-11-13",
+    "section": "Server / Client / Replication",
+    "finding": "서버는 게임 상태 유지의 최종 권한을 가지며 클라이언트를 동기화한다. 클라이언트는 런타임 데이터 모델의 사본을 받고 3D 화면과 해당 스크립트를 실행한다. 스트리밍 시 Workspace 일부만 먼저 수신할 수 있으므로 모든 내용을 항상 동일하게 복제한다고 단정하지 않는다."
+  }
+}
