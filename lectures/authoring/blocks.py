@@ -1,42 +1,87 @@
-"""Small authoring helpers. Every displayed string is a (Korean, English) pair."""
+"""Shared authoring templates. Displayed text uses (Korean, English) pairs."""
+
+HOURS = ('15:00–16:00', '16:00–17:00', '17:00–18:00')
 
 
-def chapter(number, title, lead):
-    return dict(id=f'chapter-{number:02}', kind='chapter', title=title,
-                lead=lead, status='curriculum')
+def points(*pairs):
+    """An ordered explanation with a bilingual heading and body for each point."""
+    return dict(kind='steps', items=[dict(title=heading, body=body) for heading, body in pairs])
 
 
-def agenda(date, rows, outcome):
-    return dict(id='session-plan', title=('오늘의 제작 목표', 'Today’s Development Goal'),
-                lead=outcome, status='curriculum', columns=[[
-                    dict(kind='table', head=[('시간', 'Time'), ('학습 주제', 'Topic')],
-                         rows=[[(time, time), topic] for time, topic in zip(
-                             ['15:00–16:00', '16:00–17:00', '17:00–18:00'], rows)]),
-                    dict(kind='concepts', items=[dict(
-                        term=('페어 실습 - 두 사람 모두 직접 수행', 'Pair Practice - Hands-on Work for Both Learners'),
-                        details=[('조작과 확인 역할 교대, 각자 바꾼 내용과 결과 설명',
-                                  'Switch editing and checking roles; explain each person’s changes and results.')])])]],
-                note=f'{date} 15:00–18:00. 프로젝트 운영 일정과 교수 설계이며 Roblox 공식 권장 시간표가 아님.')
+def comparison(head, *rows):
+    return dict(kind='table', head=head, rows=rows)
 
 
-def draft(ident, title, practice=False):
-    if practice:
-        columns = [[dict(kind='steps', items=[
-            dict(title=('[실습 준비]', '[Setup]'), body=('[시작 파일과 준비 상태]', '[Starting file and required state]')),
-            dict(title=('[직접 수행할 작업]', '[Hands-on Task]'), body=('[변경할 대상과 조건]', '[Object and conditions to change]')),
-            dict(title=('[결과 확인]', '[Check Results]'), body=('[예상 결과, 실제 결과, 수정 기록]', '[Expected result, actual result, and revisions]')),
-        ])]]
-        layout = 'single'
+def artwork(filename, alt, caption=None):
+    return dict(kind='figure', src=f'materials/images/{filename}', alt=alt, caption=caption)
+
+
+def lecture_slide(ident, title, lead, body, note, *, sources=(), review='', image=None, code=None):
+    assert image is None or code is None
+    if code is not None:
+        columns, layout = [[code], [body]], 'code'
+    elif image is not None and body is None:
+        columns, layout = [[image]], 'single'
+    elif image is not None:
+        columns, layout = [[image], [body]], 'split'
     else:
-        columns = [
+        columns, layout = [[body]], 'single'
+    return dict(id=ident, title=title, lead=lead, columns=columns, layout=layout, note=note,
+                status='verified' if sources else 'curriculum', source_ids=sources, review_note=review)
+
+
+def chapter(number, title, summary=()):
+    hour = HOURS[number - 1]
+    slide = dict(
+        id=f'chapter-{number:02}', kind='chapter', title=title,
+        lead=(hour, hour), status='curriculum',
+    )
+    if summary:
+        slide['summary'] = list(summary)
+    return slide
+
+
+def draft(ident, title, lead, *columns):
+    return dict(
+        id=ident, title=title, lead=lead, status='draft',
+        layout='single' if len(columns) == 1 else 'split',
+        columns=columns,
+        note='작성 자리. 기술 본문을 작성한 뒤 공식 원문과 대조하고 출처를 기록한다.',
+    )
+
+
+def section_template(number, title, summary=()):
+    prefix = f'chapter-{number:02}'
+    return [
+        chapter(number, title, summary),
+        draft(
+            f'{prefix}-goals', ('학습 목표', 'Learning Goals'),
+            ('[이 시간에 할 수 있게 될 일]', '[What learners will be able to do]'),
+            [dict(kind='table', head=[('작성 항목', 'Field'), ('채울 내용', 'Details')], rows=[
+                [('개인 수행', 'Individual Task'), ('[각자 직접 조작하거나 수정할 대상]', '[What each learner edits or operates]')],
+                [('완료 증거', 'Evidence'), ('[관찰할 결과와 확인 기준]', '[Observable result and success criterion]')],
+                [('팀 프로젝트 연결', 'Team Project'), ('[팀 제작에서 적용할 작업]', '[A task that transfers to team production]')],
+            ])],
+        ),
+        draft(
+            f'{prefix}-concept', ('핵심 개념과 시연', 'Core Concept and Demo'),
+            ('[이번 챕터에서 다룰 질문]', '[Question for this chapter]'),
             [dict(kind='concepts', items=[dict(
-                term=('[개념] - [짧은 정의]', '[Concept] - [Short Definition]'),
-                details=[('[구성 요소의 역할과 관계]', '[Roles and relationships]'),
-                         ('[사용 조건과 확인할 결과]', '[Conditions and observable results]')])])],
-            [dict(kind='placeholder', label=('[사례 영역]\n코드 · 비교 표 · 공식 화면',
-                                             '[Example Area]\nCode · Comparison · Official Screenshot'))]
-        ]
-        layout = 'split'
-    return dict(id=ident, title=title, lead=('본문 작성 예정', 'Content to Be Authored'),
-                status='draft', layout=layout, columns=columns,
-                note='작성 틀. 기술 설명과 실습 절차를 입력한 뒤 공식 문서의 해당 절과 대조하고 검증 기록을 추가할 것.')
+                term=('[핵심 개념] - [한 문장 정의]', '[Core concept] - [One-sentence definition]'),
+                details=[
+                    ('[구성 요소의 역할과 관계]', '[Roles and relationships]'),
+                    ('[시연에서 관찰할 변화]', '[What to watch for in the demo]'),
+                ],
+            )])],
+            [dict(kind='placeholder', label=('[시연 화면 또는 예시]', '[Demo image or example]'))],
+        ),
+        draft(
+            f'{prefix}-practice', ('실습과 확인', 'Practice and Check'),
+            ('[실습의 최종 결과물]', '[Practice deliverable]'),
+            [dict(kind='steps', items=[
+                dict(title=('준비', 'Setup'), body=('[시작 파일과 준비 상태]', '[Starter file and initial state]')),
+                dict(title=('직접 수행', 'Hands-on Task'), body=('[각자 바꿀 대상과 변형 조건]', '[What each learner changes and how]')),
+                dict(title=('결과 확인', 'Check Results'), body=('[예상과 실제를 비교하고 결과를 공유하는 방법]', '[How to compare and share expected and actual results]')),
+            ])],
+        ),
+    ]

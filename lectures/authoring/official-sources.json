@@ -2,37 +2,37 @@
   "R-STUDS": {
     "title": "SurfaceType",
     "url": "https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md",
-    "checked_on": "2026-11-13",
+    "checked_on": "2026-12-02",
     "section": "Items: Smooth / Studs / Inlet",
     "finding": "Studs는 표면에 사각 스터드를 표시한다. Smooth는 표면 세부 무늬를 추가하지 않는다. Inlet은 스터드 위치에 대응하는 사각 홈을 표시한다."
   },
   "R-MESH": {
     "title": "MeshPart",
     "url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart.md",
-    "checked_on": "2026-11-13",
-    "section": "Description",
-    "finding": "MeshPart는 사용자 정의 메시를 포함하는 BasePart다. 메시와 텍스처는 MeshId와 TextureID로 지정된다. MeshId를 일반 Script에서 직접 대입할 수 있다고 설명하지 않는다."
+    "checked_on": "2026-12-02",
+    "section": "Description / MeshId / TextureID",
+    "finding": "MeshPart는 사용자 정의 형태의 BasePart다. MeshId는 메시 형상을 가리키고 TextureID는 메시 표면 이미지의 참조다. TextureID를 비우면 해당 텍스처가 적용되지 않는다. 이 예제는 제공된 MeshPart를 사용하며 MeshId는 읽어서 비교한다."
   },
   "R-VARIABLES": {
     "title": "Variables",
-    "url": "https://create.roblox.com/docs/luau/variables",
-    "checked_on": "2026-11-13",
+    "url": "https://create.roblox.com/docs/luau/variables.md",
+    "checked_on": "2026-12-02",
     "section": "Assign values / Change values",
-    "finding": "변수는 값을 보관하는 이름이다. local로 지역 변수를 만들고 =로 값을 지정한다. 기존 변수에 다른 값을 대입할 수 있다. print로 변수 값을 출력하는 예제를 확인했다."
+    "finding": "local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다."
   },
   "R-OPERATORS": {
     "title": "Operators",
     "url": "https://create.roblox.com/docs/luau/operators.md",
-    "checked_on": "2026-11-13",
-    "section": "Arithmetic",
-    "finding": "+는 두 숫자를 더하는 연산자다. 예시의 0 + 5는 5다. 보상 5라는 수치 자체는 수업의 예시 설정이다."
+    "checked_on": "2026-12-02",
+    "section": "Relational / Arithmetic / Compound assignment",
+    "finding": "+와 -는 수의 덧셈과 뺄셈이다. <와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다."
   },
   "R-DEBOUNCE": {
     "title": "Debounce patterns",
     "url": "https://create.roblox.com/docs/scripting/debounce",
-    "checked_on": "2026-11-13",
+    "checked_on": "2026-12-02",
     "section": "Detect collisions",
-    "finding": "물리 충돌에서 Touched 이벤트가 짧은 시간에 여러 번 발생할 수 있다. debounce는 함수나 입력의 과도한 반복 실행을 제한하는 기법이다. 대기 시간 후 다시 허용하는 공식 예시를 확인했다. 도전당 보상 1회 규칙은 별도 게임 상태 설계다."
+    "finding": "물리 접촉에서 Touched가 짧은 시간에 여러 번 발생할 수 있다. 공식 예시는 일정 시간 동안 처리 빈도를 제한한다. 코스의 중간 확인 및 도전당 한 번 지급은 별도 게임 상태 규칙이다."
   },
   "R-RUNTIME": {
     "title": "Client-server runtime",
@@ -40,5 +40,635 @@
     "checked_on": "2026-11-13",
     "section": "Server / Client / Replication",
     "finding": "서버는 게임 상태 유지의 최종 권한을 가지며 클라이언트를 동기화한다. 클라이언트는 런타임 데이터 모델의 사본을 받고 3D 화면과 해당 스크립트를 실행한다. 스트리밍 시 Workspace 일부만 먼저 수신할 수 있으므로 모든 내용을 항상 동일하게 복제한다고 단정하지 않는다."
+  },
+  "R-STUDIO-START": {
+    "title": "Learn about Studio",
+    "url": "https://create.roblox.com/docs/tutorials/curriculums/studio.md",
+    "checked_on": "2026-12-01",
+    "section": "Course contents: Create Roblox account / Install Roblox Studio",
+    "finding": "Roblox 계정으로 Studio에 로그인한다. 수업은 설치된 Studio에서 시작한다."
+  },
+  "R-BASEPLATE": {
+    "title": "Templates",
+    "url": "https://create.roblox.com/docs/resources/templates.md",
+    "checked_on": "2026-12-01",
+    "section": "Templates 소개 / Baseplate",
+    "finding": "Studio 시작 화면에서 템플릿을 선택한다. Baseplate에는 격자 바닥과 캐릭터가 등장하는 SpawnLocation이 있다."
+  },
+  "R-TEST-MODE": {
+    "title": "Studio testing modes",
+    "url": "https://create.roblox.com/docs/studio/testing-modes.md",
+    "checked_on": "2026-12-01",
+    "section": "Playtesting: Test, Play, Stop / Toggle client/server: Client Mode",
+    "finding": "Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다."
+  },
+  "R-STUDIO-WINDOWS": {
+    "title": "Explore Studio UI",
+    "url": "https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md",
+    "checked_on": "2026-12-01",
+    "section": "Toolbar / 3D viewport / Explorer / Properties",
+    "finding": "Home의 Part 도구, F로 선택 대상에 초점 맞추기, 카메라 회전, Explorer 계층과 선택 대상에 따라 바뀌는 Properties의 역할을 확인했다. 공식 예시 이미지 assets/tutorials/studio-lesson/Explorer.jpg에서 격자 바닥의 출발 패드와 오른쪽 Explorer 위치를 보여준다."
+  },
+  "R-STUDIO-EXPLORER": {
+    "title": "Explorer window",
+    "url": "https://create.roblox.com/docs/studio/explorer.md",
+    "checked_on": "2026-12-01",
+    "section": "소개 / Parent-child hierarchy / Object insertion",
+    "finding": "Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다."
+  },
+  "R-STUDIO-PROPERTIES": {
+    "title": "Properties window",
+    "url": "https://create.roblox.com/docs/studio/properties.md",
+    "checked_on": "2026-12-01",
+    "section": "선택 대상과 창 제목 / 좌표 입력 / Property filter",
+    "finding": "Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다."
+  },
+  "R-INSTANCE-NAME": {
+    "title": "Instance",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
+    "checked_on": "2026-12-01",
+    "section": "Property: Instance.Name",
+    "finding": "Name은 객체를 가리키는 읽기·쓰기 가능한 이름이며 고유할 필요가 없다. 수업에서는 삽입한 블록 하나를 다시 찾기 위한 이름으로 사용한다."
+  },
+  "R-PART-TOOLS": {
+    "title": "Work with parts",
+    "url": "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+    "checked_on": "2026-12-01",
+    "section": "Insert parts / Customize course / Anchor platforms",
+    "finding": "Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다."
+  },
+  "R-PART-PHYSICS": {
+    "title": "BasePart",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+    "checked_on": "2026-12-01",
+    "section": "Properties: Anchored / CanCollide",
+    "finding": "Anchored는 중력과 물리적 힘에 의한 이동을 막고 CanCollide는 다른 물체와의 물리 충돌을 정한다. 고정·충돌을 독립적으로 바꾸는 실험은 기본 충돌 그룹·단일 블록·충돌 가능한 바닥에서 설명한다."
+  },
+  "R-PLAYER-CONTROLS": {
+    "title": "Input",
+    "url": "https://create.roblox.com/docs/input.md",
+    "checked_on": "2026-12-01",
+    "section": "Default bindings / Character",
+    "finding": "기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다."
+  },
+  "R-PLACE-FILE": {
+    "title": "Place files",
+    "url": "https://create.roblox.com/docs/projects/place-files.md",
+    "checked_on": "2026-12-01",
+    "section": "로컬 사본 내보내기 / .rbxl 형식",
+    "finding": "File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다."
+  },
+  "R-OBBY-DUPLICATE": {
+    "title": "Explorer window",
+    "url": "https://create.roblox.com/docs/studio/explorer.md",
+    "checked_on": "2026-12-01",
+    "section": "Duplicate and paste / Contextual options",
+    "finding": "Duplicate는 Explorer에서 선택한 대상을 같은 부모 아래 복제한다. Windows는 Ctrl+D, Mac은 ⌘D이며 대상의 우클릭 메뉴에서도 Duplicate를 선택할 수 있다. 복제 직후 Move로 착지 위치를 벌리고 이름을 확인하는 것은 수업 절차다."
+  },
+  "R-PART-COLOR": {
+    "title": "Parts",
+    "url": "https://create.roblox.com/docs/parts.md",
+    "checked_on": "2026-12-01",
+    "section": "Color / Color Popup / Scale",
+    "finding": "Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다."
+  },
+  "R-LOCAL-OPEN": {
+    "title": "MicroProfiler walkthrough",
+    "url": "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md",
+    "checked_on": "2026-12-01",
+    "section": "도입의 Open from File / Identify the issue 첫 단계",
+    "finding": "Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다."
+  },
+  "R-MODEL-TOOLS": {
+    "title": "Models",
+    "url": "https://create.roblox.com/docs/parts/models.md",
+    "checked_on": "2026-12-02",
+    "section": "Create models / Select models / Transform models",
+    "finding": "Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다."
+  },
+  "R-VILLAGE-MATERIALS": {
+    "title": "Materials",
+    "url": "https://create.roblox.com/docs/parts/materials.md",
+    "checked_on": "2026-12-02",
+    "section": "소개 / Apply materials / Material widget / Base materials",
+    "finding": "Part에 기본 재질을 적용하면 표면 외형과 재질에 따른 물리적 성질이 정해진다. 길의 Cobblestone과 입구의 WoodPlanks는 수업에서 비교할 선택이다."
+  },
+  "R-GLOBAL-LIGHT": {
+    "title": "Global lighting",
+    "url": "https://create.roblox.com/docs/environment/lighting.md",
+    "checked_on": "2026-12-02",
+    "section": "Intensity / Brightness, Environment / ClockTime and TimeOfDay",
+    "finding": "Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다."
+  },
+  "R-STUDIO-OUTPUT": {
+    "title": "Output window",
+    "url": "https://create.roblox.com/docs/studio/output.md",
+    "checked_on": "2026-12-02",
+    "section": "소개 / Toolbar",
+    "finding": "Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다."
+  },
+  "R-SCRIPT-INTRO": {
+    "title": "Create a script",
+    "url": "https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md",
+    "checked_on": "2026-12-02",
+    "section": "Create a script / Test output / Create variables",
+    "finding": "ServerScriptService의 Script를 편집하고 테스트하여 Output에서 print 결과를 확인한 뒤 Stop으로 돌아온다."
+  },
+  "R-SCRIPT-ENABLED": {
+    "title": "BaseScript",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BaseScript.md",
+    "checked_on": "2026-12-02",
+    "section": "Property: Enabled",
+    "finding": "Enabled로 해당 Script의 실행 여부를 정한다. 연습 Script만 켜고 끄는 절차에 적용한다."
+  },
+  "R-PROMPT-TRAINING": {
+    "title": "ProximityPrompt",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md",
+    "checked_on": "2026-12-02",
+    "section": "ActionText / KeyboardKeyCode / HoldDuration / Triggered",
+    "finding": "ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다."
+  },
+  "R-EVENT-CONNECT": {
+    "title": "Use parameters and events",
+    "url": "https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md",
+    "checked_on": "2026-12-02",
+    "section": "Connect to an event / 이벤트 예제",
+    "finding": "Connect로 이벤트에 실행할 함수를 연결한다. 이벤트에서 전달하는 인수를 함수 매개변수에서 사용할 수 있다."
+  },
+  "R-TRAINING-SIGN": {
+    "title": "TextLabel",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
+    "checked_on": "2026-12-02",
+    "section": "Property: Text",
+    "finding": "Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다."
+  },
+  "R-LUAU-IF": {
+    "title": "Control structures",
+    "url": "https://create.roblox.com/docs/luau/control-structures.md",
+    "checked_on": "2026-12-02",
+    "section": "If statements",
+    "finding": "if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다."
+  },
+  "R-JUMP-HEIGHT": {
+    "title": "Humanoid",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "checked_on": "2026-12-02",
+    "section": "Properties: JumpHeight / UseJumpPower",
+    "finding": "JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다."
+  },
+  "R-STUDIO-COMMAND": {
+    "title": "Studio interface",
+    "url": "https://create.roblox.com/docs/studio/overview.md",
+    "checked_on": "2026-12-02",
+    "section": "Command Bar",
+    "finding": "Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다."
+  },
+  "R-LUAU-FUNCTIONS": {
+    "title": "Functions",
+    "url": "https://create.roblox.com/docs/luau/functions.md",
+    "checked_on": "2026-12-02",
+    "section": "Basic functions / Return",
+    "finding": "함수 본문에서 return은 결과를 반환하고 그 함수의 실행을 끝낸다. Economy.Buy는 잔액이 부족하면 false를 반환하여 차감 줄에 도달하지 않는다."
+  },
+  "R-PART-TOUCHED": {
+    "title": "BasePart",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+    "checked_on": "2026-12-02",
+    "section": "Event: Touched / Property: CanTouch",
+    "finding": "물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다."
+  },
+  "R-PLAYER-FROM-CHARACTER": {
+    "title": "Players",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Players.md",
+    "checked_on": "2026-12-02",
+    "section": "Method: GetPlayerFromCharacter",
+    "finding": "캐릭터 Model에 연결된 Player를 찾고 대응하는 Player가 없으면 nil을 반환한다. 수업의 playerFromHit은 상대 Part의 조상 Model을 이 메서드에 전달한다."
+  },
+  "R-LUAU-COMMENTS": {
+    "title": "Comments",
+    "url": "https://create.roblox.com/docs/luau/comments.md",
+    "checked_on": "2026-12-02",
+    "section": "Single-line comments",
+    "finding": "문자열 밖에서 --로 시작한 부분은 줄 끝까지 주석이다. 준비된 도착 이벤트 연결 줄에서 --를 제거하면 실행 코드로 바뀐다."
+  },
+  "R-SERVER-TIME": {
+    "title": "Workspace",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Workspace.md",
+    "checked_on": "2026-12-02",
+    "section": "Method: GetServerTimeNow",
+    "finding": "서버 기준 시각을 얻을 수 있다. 수업의 도전 로직은 출발·중간 확인 때의 시각으로 경과 시간을 비교한다. 최소 시간은 수업 게임 설정이다."
+  },
+  "R-STUDIO-ONLY": {
+    "title": "RunService",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/RunService.md",
+    "checked_on": "2026-12-02",
+    "section": "Method: IsStudio",
+    "finding": "IsStudio는 실행 환경이 Studio인지 반환한다. 배포한 수업용 파일에서 검증 이동 지점의 생성과 입력 처리를 Studio에서만 실행하도록 감쌌다."
+  },
+  "R-SESSION-STATS": {
+    "title": "Leaderboards",
+    "url": "https://create.roblox.com/docs/players/leaderboards.md",
+    "checked_on": "2026-12-02",
+    "section": "Manage session leaderboards with leaderstats / Set up leaderstats / Add stats",
+    "finding": "Player 아래 소문자 leaderstats 폴더에 정수 값 등을 두어 세션 통계를 표시한다. 수업에서는 State.Sync가 완주 IntValue를 업데이트한다."
+  },
+  "R-LUAU-TABLES": {
+    "title": "Tables",
+    "url": "https://create.roblox.com/docs/luau/tables.md",
+    "checked_on": "2026-12-02",
+    "section": "Dictionaries",
+    "finding": "딕셔너리는 이름으로 값을 찾는 테이블이다. 문자열 키는 .key 또는 [\"key\"]로 읽을 수 있다. 수업 게임은 코스 이름 A·B로 보상과 입장 요구 단계를 찾는다."
+  },
+  "R-PART-POSITION": {
+    "title": "BasePart",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+    "checked_on": "2026-12-02",
+    "section": "Property: Position",
+    "finding": "Position은 Part의 X·Y·Z 위치를 나타낸다. 수업에서는 B의 Pad1과 흰 가장자리 Edge1의 Y를 같은 양만큼 높인다."
+  },
+  "R-B-LAYOUT-TOOLS": {
+    "title": "RunService",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/RunService.md",
+    "checked_on": "2026-12-02",
+    "section": "Methods: IsEdit / IsRunning",
+    "finding": "IsEdit는 Studio 편집 상태인지 알려 준다. 제공 배치 보조 파일은 편집 상태에서 복제한 B 오브젝트를 정렬한다."
+  },
+  "R-INSTANCE-CLONE": {
+    "title": "Instance",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
+    "checked_on": "2026-12-02",
+    "section": "Method: Clone",
+    "finding": "Clone은 Archivable인 객체와 자손을 복제하고 복제본의 Parent는 처음에 nil이다. 제공 코드는 ApproachA를 복제한 뒤 ApproachB를 Village 아래에 둔다."
+  },
+  "R-LAVA-TOUCH": {
+    "title": "Deadly lava",
+    "url": "https://create.roblox.com/docs/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md",
+    "checked_on": "2026-12-02",
+    "section": "Connect to an event / Check the humanoid / Set character health",
+    "finding": "공식 예제는 용암 Part에 Touched를 연결해 닿은 캐릭터의 Humanoid를 찾고 Health를 0으로 설정한다. 수업 템플릿은 Hazards 아래의 부품에 미리 같은 이벤트 처리 흐름을 연결한다."
+  },
+  "R-HUMANOID-DEATH": {
+    "title": "Humanoid",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "checked_on": "2026-12-02",
+    "section": "Property: Health / Event: Died",
+    "finding": "Health는 현재 체력이다. Died는 Humanoid가 사망했을 때 발생한다. 수업의 Bootstrap은 진행 중 사망을 받아 도전 상태를 초기화한다."
+  },
+  "R-CHARACTER-RESPAWN": {
+    "title": "Player",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Player.md",
+    "checked_on": "2026-12-02",
+    "section": "Event: CharacterAdded / Property: RespawnLocation",
+    "finding": "CharacterAdded는 캐릭터가 처음 생성되거나 부활할 때 발생한다. 수업은 마을의 SpawnLocation을 RespawnLocation으로 지정하고 캐릭터가 생길 때 현재 점프 단계를 적용한다."
+  },
+  "R-GUI-ACTIVATED": {
+    "title": "GuiButton",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/GuiButton.md",
+    "checked_on": "2026-12-02",
+    "section": "Event: Activated",
+    "finding": "클라이언트의 GuiButton.Activated는 버튼 클릭이나 해당 입력으로 활성화될 때 호출된다. 수업의 취소 버튼은 이 시점에 서버에 취소 요청을 보낸다."
+  },
+  "R-REMOTE-FIRE-SERVER": {
+    "title": "RemoteEvent",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
+    "checked_on": "2026-12-02",
+    "section": "Method: FireServer / Event: OnServerEvent",
+    "finding": "FireServer는 클라이언트에서 서버의 OnServerEvent를 일으키고 서버에서는 호출한 Player를 함께 받는다. 수업의 취소 요청에서 서버가 해당 플레이어의 도전 상태를 초기화한다."
+  },
+  "R-CLIENT-SERVER": {
+    "title": "Client-server runtime",
+    "url": "https://create.roblox.com/docs/projects/client-server.md",
+    "checked_on": "2026-12-02",
+    "section": "Server / Client / Replication",
+    "finding": "서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다."
+  },
+  "R-SCRIPT-LOCATIONS": {
+    "title": "Script types and locations",
+    "url": "https://create.roblox.com/docs/scripting/locations.md",
+    "checked_on": "2026-12-02",
+    "section": "Script locations",
+    "finding": "ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다."
+  },
+  "R-CLIENT-SERVER-VALIDATION": {
+    "title": "Securing the client-server boundary",
+    "url": "https://create.roblox.com/docs/scripting/security/client-server-boundary.md",
+    "checked_on": "2026-12-02",
+    "section": "Validating remote inputs / Context/permission validation",
+    "finding": "서버는 클라이언트 입력을 사용하기 전에 검증한다. 보상이나 진행 상태에 영향을 주는 요청의 검증이 필요한 이유를 설명하는 데 사용하며, 시간·보상 규칙은 수업 구현을 따른다."
+  },
+  "R-REMOTE-FINISH": {
+    "title": "Remote events and callbacks",
+    "url": "https://create.roblox.com/docs/scripting/events/remote.md",
+    "checked_on": "2026-12-02",
+    "section": "Remote events / Server → client",
+    "finding": "RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다."
+  },
+  "R-HUD-TEXT": {
+    "title": "TextLabel",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
+    "checked_on": "2026-12-02",
+    "section": "Property: TextLabel.Text",
+    "finding": "Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다."
+  },
+  "R-RECORDS-ROUNDING": {
+    "title": "math",
+    "url": "https://create.roblox.com/docs/reference/engine/libraries/math.md",
+    "checked_on": "2026-12-02",
+    "section": "math.floor",
+    "finding": "math.floor(x)는 x 이하 중 가장 큰 정수를 돌려준다. 수업의 양수 완주 시간을 정수 0.1초 단위로 비교하는 식과 빠른 값만 채택하는 규칙은 Records에 정의되어 있다."
+  },
+  "R-STUDIO-SOLO-SIDES": {
+    "title": "Studio testing modes",
+    "url": "https://create.roblox.com/docs/studio/testing-modes.md",
+    "checked_on": "2026-12-02",
+    "section": "Playtesting / Toggle client/server / Client Mode / Server Mode",
+    "finding": "Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다."
+  },
+  "R-RECORDS-ATTRIBUTES": {
+    "title": "Instance",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
+    "checked_on": "2026-12-02",
+    "section": "Methods: Instance:GetAttribute / Instance:SetAttribute",
+    "finding": "GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다."
+  },
+  "R-STUDIO-ATTRIBUTES": {
+    "title": "Properties window",
+    "url": "https://create.roblox.com/docs/studio/properties.md",
+    "checked_on": "2026-12-02",
+    "section": "Property filter / Instance attributes",
+    "finding": "Studio Properties에 선택한 객체의 Attributes가 별도 영역으로 표시된다. Server 보기에서는 Players 아래 현재 플레이어의 런타임 속성을 관찰한다."
+  },
+  "R-STUDIO-DOCKS": {
+    "title": "Studio interface",
+    "url": "https://create.roblox.com/docs/studio/overview.md",
+    "checked_on": "2026-12-02",
+    "section": "Layout customization / Pin windows",
+    "finding": "패널 또는 패널 묶음의 접기 버튼으로 패널을 가장자리에 고정해 3D 뷰포트를 넓힌다. 수업에서는 기록 창이 화면보다 넓을 때 쓴다."
+  },
+  "R-STUDIO-MULTICLIENT": {
+    "title": "Studio testing modes",
+    "url": "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
+    "checked_on": "2026-12-02",
+    "section": "Multi-client simulation",
+    "finding": "Server & Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다."
+  },
+  "R-MULTICLIENT-PLAYERLIST": {
+    "title": "Leaderboards",
+    "url": "https://create.roblox.com/docs/players/leaderboards.md",
+    "checked_on": "2026-12-02",
+    "section": "Leaderboard views / Manage session leaderboards with leaderstats / Update stats",
+    "finding": "기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다."
+  },
+  "R-RECORDS-SORT": {
+    "title": "table",
+    "url": "https://create.roblox.com/docs/reference/engine/libraries/table.md",
+    "checked_on": "2026-12-02",
+    "section": "table.sort",
+    "finding": "비교 함수가 true를 돌려주는 첫 원소를 두 번째 원소보다 앞에 둔다. 수업의 Records는 시간 단위가 작은 기록을 앞에 두며, 같은 시간에는 UserId로 목록 순서를 정하고 같은 순위 숫자를 부여한다."
+  },
+  "R-RECORDS-DEPARTURE": {
+    "title": "Players",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Players.md",
+    "checked_on": "2026-12-02",
+    "section": "Event: Players.PlayerRemoving",
+    "finding": "PlayerRemoving은 플레이어가 게임을 떠나기 직전에 발생한다. 수업의 Bootstrap은 이때 State에서 해당 플레이어를 제거하며 이후 계산되는 A·B 순위에도 포함하지 않는다."
+  },
+  "R-PUBLISH-CREATE": {
+    "title": "Create and publish games and places",
+    "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
+    "checked_on": "2026-12-02",
+    "section": "Publish games / Game name / Game description",
+    "finding": "첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다."
+  },
+  "R-PUBLISH-AUDIENCE": {
+    "title": "Create and publish games and places",
+    "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
+    "checked_on": "2026-12-02",
+    "section": "Release games / Target audience",
+    "finding": "Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다."
+  },
+  "R-PUBLISH-REQUIREMENTS": {
+    "title": "Create and publish games and places",
+    "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements",
+    "checked_on": "2026-12-02",
+    "section": "Release requirements",
+    "finding": "16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인과 콘텐츠 관련 응답이 필요하다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 적용된다. 첫 공개, 공개된 게임의 업데이트 및 대상 변경에 적용되는 공개 요건만 설명에 쓴다."
+  },
+  "R-PUBLISH-RATINGS": {
+    "title": "Content ratings",
+    "url": "https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings",
+    "checked_on": "2026-12-02",
+    "section": "Generate ratings",
+    "finding": "Creator Dashboard의 Publish settings → Content ratings에서 콘텐츠 설문과 등급을 확인한다. 답변은 플레이어가 실제로 볼 수 있는 가장 높은 수준의 콘텐츠를 기준으로 작성한다. 전체 문답 소요 시간은 게임에 따라 15분에서 1시간으로 안내된다."
+  },
+  "R-PUBLISH-PLAYTEST": {
+    "title": "Create and publish games and places",
+    "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers",
+    "checked_on": "2026-12-02",
+    "section": "Invite early testers / Target audience의 Playtest",
+    "finding": "Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다."
+  },
+  "R-PUBLISH-DETAIL-LINK": {
+    "title": "Configure games and places",
+    "url": "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
+    "checked_on": "2026-12-02",
+    "section": "Copy landing page link: Creator Dashboard",
+    "finding": "게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다."
+  },
+  "R-PUBLISH-VERSION": {
+    "title": "Version History",
+    "url": "https://create.roblox.com/docs/projects/version-history",
+    "checked_on": "2026-12-02",
+    "section": "Create a save with version notes / Publish with version notes",
+    "finding": "클라우드 저장은 Save to Roblox with Notes에서 이름을 붙여 저장할 수 있다. 업데이트 게시에서는 File → Publish 뒤 Publish를 선택해 버전 이름을 입력한다. Version History는 저장 버전과 게시 버전을 표시한다."
+  },
+  "R-PUBLISH-UPDATES": {
+    "title": "Update games",
+    "url": "https://create.roblox.com/docs/projects/update-games",
+    "checked_on": "2026-12-02",
+    "section": "소개 / Restart servers",
+    "finding": "새 버전을 게시해도 이전 버전의 서버와 접속자가 즉시 교체되지 않는다. 수업에서는 버전 내역을 먼저 확인하고 접근 가능한 새 버전의 세션에서 변경점을 점검한다."
+  },
+  "R-IR-OVERVIEW": {
+    "title": "Roblox Investor Relations Overview",
+    "url": "https://ir.roblox.com/overview/default.aspx",
+    "checked_on": "2026-12-02",
+    "section": "Company Overview",
+    "finding": "수백만 글로벌 크리에이터가 Roblox Studio로 몰입형 멀티플레이 경험을 직접 만들고 이용자가 함께 즐기는 공동 경험 플랫폼으로 소개한다."
+  },
+  "R-ABOUT-HOME": {
+    "title": "About Roblox",
+    "url": "https://about.roblox.com/",
+    "checked_on": "2026-12-02",
+    "section": "메인 소개 및 공식 대표 이미지(og:image)",
+    "finding": "Roblox를 게임이 발견·제작·경험되는 글로벌 플랫폼으로 소개하며 Play, create, have fun 슬로건과 다양한 경험 타일이 담긴 공식 대표 이미지를 제공한다."
+  },
+  "R-HOW-DIFFERENT": {
+    "title": "How is Roblox different from other platforms?",
+    "url": "https://create.roblox.com/docs/get-started/how-is-roblox-different",
+    "checked_on": "2026-12-02",
+    "section": "Frictionless play / Collaborate with your players",
+    "finding": "클라우드 기반으로 대용량 다운로드 없이 즉시 접속하며 자동 매치메이킹과 크로스플랫폼 배포, 이용자 참여 기반 UGC 협업과 빠른 업데이트를 지원한다."
+  },
+  "R-BLOXY-2026": {
+    "title": "David Baszucki Sits Down with Bloxy News",
+    "url": "https://about.roblox.com/newsroom/2026/11/david-baszucki-sits-down-with-bloxy-news",
+    "checked_on": "2026-12-02",
+    "section": "Interactive Physics 회고 / 2006 초기 출시와 Roblox Studio 공개",
+    "finding": "창업자 데이비드 바주키와 에릭 캐슬이 물리 실험 소프트웨어 경험에서 출발해 3D·클라우드·멀티플레이 아바타 세계를 구상하고 2006년 공개 및 Roblox Studio를 선보인 배경을 회고한다."
+  },
+  "R-ROBLOX-20TH": {
+    "title": "Play 20 Years of Roblox History (The Hunt: Roblox 20)",
+    "url": "https://about.roblox.com/newsroom/2026/09/join-the-hunt-roblox-20",
+    "checked_on": "2026-12-02",
+    "section": "Roblox 20th Anniversary",
+    "finding": "2026년 9월 로블록스 공식 출시 20주년을 기념해 20년의 게임 역사를 돌아보는 플랫폼 이벤트(The Hunt: Roblox 20)를 진행했다."
+  },
+  "R-Q3-2026": {
+    "title": "Roblox Q3 2026 Shareholder Letter",
+    "url": "https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf",
+    "checked_on": "2026-12-02",
+    "section": "3Q26 Highlights (p.2), Scaled Distribution & O18 (p.4~5), Discovery (p.7), Data Set (p.8), Key Metrics & DevEx (p.11~12, 16)",
+    "finding": "2026년 10월 29일 발표. 2026년 3분기 DAU 1억 3,800만(2년 전 대비 +55%), 총 이용 시간 약 340억 시간(2년 전 대비 +63%), MUP 3,000만, 분기 매출 15.72억 달러(+16% YoY). 연령 확인 DAU 중 13세 미만 34%·13~17세 37%·18세 이상 29%(미국 37%). 주간 홈 추천 상위 100개 중 약 40%가 최근 3개월 신작이며 2026년 1~3분기 DevEx 지급액은 11.89억 달러다."
+  },
+  "R-INFRA-2025": {
+    "title": "The Infrastructure Supporting Record-Breaking Experiences",
+    "url": "https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games",
+    "checked_on": "2026-12-02",
+    "section": "Record-Breaking Scale / Edge & Core Data Centers",
+    "finding": "Grow a Garden이 2,160만 동시접속 기네스 세계 기록을 달성하고 플랫폼 전체 동시접속이 3,000만 명을 돌파했다. 전 세계 24개 엣지 데이터센터와 2개 코어 데이터센터로 크리에이터가 서버 용량을 신경 쓰지 않도록 자동 호스팅·확장을 지원한다."
+  },
+  "R-GENRES": {
+    "title": "Genres (Creator Hub)",
+    "url": "https://create.roblox.com/docs/production/publishing/experience-genres",
+    "checked_on": "2026-12-02",
+    "section": "Genre and subgenre descriptions",
+    "finding": "Obby & Platformer, Roleplay & Avatar Sim, Simulation, Survival, RPG, Shooter, Strategy 등 15개 공식 대분류 장르와 하위 장르 체계를 정의한다."
+  },
+  "R-GAME-ADOPT-ME": {
+    "title": "Adopt Me! (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/920587237/Adopt-Me",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "Uplift Games 제작, 2017-07-14 출시, Roleplay & Avatar Sim / Pet Care. 2026-12-02 기준 누적 방문 약 455.7억 회, 실시간 동시접속 약 61.5만 명(Top Playing Now 1위)."
+  },
+  "R-GAME-BLOX-FRUITS": {
+    "title": "Blox Fruits (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/2753915549/Blox-Fruits",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "Gamer Robot Inc 제작, 2019-01-16 출시, RPG / Action RPG. 2026-12-02 기준 누적 방문 약 657.6억 회, 실시간 동시접속 약 25.8만 명(Top Playing Now 3위)."
+  },
+  "R-GAME-RIVALS": {
+    "title": "RIVALS (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/17625359962/RIVALS",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "Nosniy Games 제작, 2024-05-26 출시, Shooter / Deathmatch Shooter. 2026-12-02 기준 누적 방문 약 195.8억 회, 실시간 동시접속 약 10.0만 명(Top Playing Now 8위)."
+  },
+  "R-GAME-99-NIGHTS": {
+    "title": "99 Nights in the Forest (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "Grandma's Favourite Games 제작, 2025-03-04 출시, Survival(협동 공포·생존). 2026-12-02 기준 누적 방문 약 307.7억 회, 실시간 동시접속 약 13.2만 명(Top Playing Now 5위)."
+  },
+  "R-GAME-STEAL-EGG": {
+    "title": "Steal An Egg (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/107778070777162/Steal-An-Egg",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "and Collect Rare Pets 제작, 2026-07-25 출시, Simulation / Tycoon. 2026-12-02 기준 출시 4개월 만에 누적 방문 약 123.5억 회, 실시간 동시접속 약 40.3만 명(Top Playing Now 2위)."
+  },
+  "R-GAME-GROW-GARDEN": {
+    "title": "Grow a Garden (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/126884695634066/Grow-a-Garden",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "The Garden Game 제작, 2025-03-25 출시, Simulation / Tycoon. 2026-12-02 기준 누적 방문 약 360.4억 회. 2025년 단일 게임 최고 동시접속 2,160만 명 기록."
+  },
+  "R-GAME-SPEED-KB": {
+    "title": "+1 Speed Keyboard Escape (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/95082159892680/1-Speed-Keyboard-Escape-Candy-Chocolate",
+    "checked_on": "2026-12-02",
+    "section": "공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회",
+    "finding": "SecretVerse Studio 제작, 2026-01-18 출시, Simulation / Incremental Simulator. 2026-12-02 기준 누적 방문 약 67.6억 회, 좋아요 96.7%, 실시간 동시접속 약 1.3만 명."
+  },
+  "R-INNOVATION-2026": {
+    "title": "2026 Roblox Innovation Awards",
+    "url": "https://about.roblox.com/newsroom/2026/09/2026-roblox-innovation-awards",
+    "checked_on": "2026-12-02",
+    "section": "2026 Winners",
+    "finding": "2026년 9월 발표. RIVALS(Best Shooter)·Nosniy Games(Best Studio)·99 Nights in the Forest 등 다양한 장르의 커뮤니티 선정 수상작을 소개한다."
+  },
+  "R-GLOBAL-IMPACT-2026": {
+    "title": "The Global Impact of Creation on Roblox",
+    "url": "https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox",
+    "checked_on": "2026-12-02",
+    "section": "Global Creator Earnings / Economic Impact Across the U.S.",
+    "finding": "2026년 9월 발표. 2025년 글로벌 크리에이터 수익 15억 달러 돌파(2024년 9.23억 달러). 설문 참여 미국 크리에이터의 83%가 개인 크리에이터이며 지급액의 66%(약 4.44억 달러)가 비-IT 밀집 지역으로 분산됐다. 2025년 조사국 기준 약 12,000명 규모 풀타임 일자리(FTE)를 지원했다."
+  },
+  "R-GDC-2026": {
+    "title": "Roblox at GDC 2026",
+    "url": "https://about.roblox.com/newsroom/2026/03/roblox-gdc-2026",
+    "checked_on": "2026-12-02",
+    "section": "The Next Wave of Game Development Is Small, Agile, Social, and Live",
+    "finding": "2026년 3월 발표. Small Team, Big Impact 기조로 소규모·민첩한 팀 중심 제작 흐름과 99 Nights in the Forest 개발팀(Grandma's Favourite Games) 등 대표 크리에이터 세션을 소개한다."
+  },
+  "R-STANDOUT-NOV-2026": {
+    "title": "New Standout Games to Check Out on Roblox This Month",
+    "url": "https://about.roblox.com/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month",
+    "checked_on": "2026-12-02",
+    "section": "Cat Battles / Evermore",
+    "finding": "2026년 11월 발표. Roblox Studio와 AI 보조 도구로 3일 만에 프로토타입을 출시해 플레이어 피드백으로 발전시킨 Cat Battles 등 소규모 팀의 민첩한 제작 사례를 소개한다."
+  },
+  "R-STUDIO-SETUP": {
+    "title": "Roblox Studio setup",
+    "url": "https://create.roblox.com/docs/studio/setup",
+    "checked_on": "2026-12-02",
+    "section": "개요 / Updates",
+    "finding": "Roblox Studio는 Windows와 Mac에서 무료로 제공되는 3D 게임 제작 앱이며 모든 게임이 최신 엔진 버전에서 실행되도록 자동 업데이트를 지원한다."
+  },
+  "R-STUDIO-OVERVIEW": {
+    "title": "Studio interface",
+    "url": "https://create.roblox.com/docs/studio/overview",
+    "checked_on": "2026-12-02",
+    "section": "Toolbar and mezzanine / 3D viewport & Camera controls / Frequently-used tools",
+    "finding": "상단 메자닌·툴바(Home·Model·Avatar·UI·Script·Plugins 탭과 왼쪽 테스트 컨트롤), 중앙 3D 뷰포트(WASD·Q/E·Shift·F·우클릭 드래그·휠 카메라 조작), Explorer·Properties 창을 하나의 작업 환경에 통합해 제공한다. 공식 UI 이미지(Editor-Window.jpg, Editor-Window-Object-Selection.jpg, Toolbar-Mezzanine.png, Mezzanine-Default-Tabs.png, Mezzanine-Testing-Controls.png, Parent-Child-Hierarchy.png)를 확인했다."
+  },
+  "R-DATA-MODEL": {
+    "title": "Data model",
+    "url": "https://create.roblox.com/docs/projects/data-model",
+    "checked_on": "2026-12-02",
+    "section": "Objects / Object organization: Workspace, Environment, Replication, Server, Client / Folders and models",
+    "finding": "모든 장소는 Instance 계층인 데이터 모델로 구성되며 역할별 컨테이너 서비스로 나뉜다. 3D 월드는 Workspace, 전역 조명·하늘은 Lighting, 공유 리소스는 ReplicatedStorage, 서버 전용 스크립트는 ServerScriptService, 클라이언트 화면 UI는 StarterGui, 플레이어 스크립트는 StarterPlayer에 둔다. Folder와 Model로 객체를 묶어 정리한다."
+  },
+  "R-CROSS-PLATFORM": {
+    "title": "Cross-platform development",
+    "url": "https://create.roblox.com/docs/projects/cross-platform",
+    "checked_on": "2026-12-02",
+    "section": "개요 / Input",
+    "finding": "Roblox는 본질적으로 크로스플랫폼을 지원해 모바일·태블릿·PC·콘솔에서 이어서 플레이할 수 있으며 터치·키보드·게임패드 입력 대응을 제공한다."
+  },
+  "R-RDC-2026": {
+    "title": "RDC 2026: The World Needs More Play",
+    "url": "https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play",
+    "checked_on": "2026-12-02",
+    "section": "Roblox at 20 / Transforming creator earnings",
+    "finding": "2026년 9월 발표. 20주년 기념과 함께 2013년 DevEx 도입 이후 누적 크리에이터 수익 50억 달러 돌파, 최근 12개월간 약 17억 달러 지급 사실을 공개했다."
+  },
+  "R-MONETIZATION": {
+    "title": "Monetization (Creator Hub)",
+    "url": "https://create.roblox.com/docs/production/monetization",
+    "checked_on": "2026-12-02",
+    "section": "개요 / Products",
+    "finding": "게임 패스, 개발자 상품, 구독, 몰입형 광고, Roblox Plus, 비공개 서버, 크리에이터 스토어 에셋 판매 등 다양한 수익 채널을 설명하며 수익이 자동 보장되지 않음을 함께 명시한다."
+  },
+  "R-DEVEX-HELP": {
+    "title": "Developer Exchange (DevEx) Overview, How to Submit, Requirements",
+    "url": "https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements",
+    "checked_on": "2026-12-02",
+    "section": "Overview / Requirements",
+    "finding": "크리에이터가 정당하게 획득한 Earned Robux를 실제 화폐로 교환하는 DevEx 프로그램 개요와 최소 30,000 Earned Robux 보유 등 기본 자격 요건을 설명한다."
   }
 }

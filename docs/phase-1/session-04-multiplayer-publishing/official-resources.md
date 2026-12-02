@@ -1,6 +1,6 @@
 # 4회차 공식 학습자료
 
-확인일: 2026-11-12. 현재 공개 문서를 기준으로 하며, Studio 화면과 게시 요건은 수업 직전 다시 확인한다.
+첫 확인일은 2026-11-12이며 3교시 게시·접속 근거는 2026-12-02에 재확인했다. Studio 화면과 게시 요건은 수업 직전 다시 확인한다.
 
 | ID | 공식 문서와 읽을 범위 | 핵심 내용 | 수업 적용과 우선순위 |
 |---|---|---|---|
@@ -10,6 +10,8 @@
 | S4-04 | [Leaderboards](https://create.roblox.com/docs/players/leaderboards) — Session leaderboards | leaderstats는 현재 서버의 수치 표시에 사용 | 16시 완주 횟수 비교, 기초 응용 |
 | S4-05 | [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes) — Toggle client/server, Multi-client simulation | Client/Server 전환과 Server & Clients에서 여러 접속 실행 | 15시 관찰, 16시 2인 테스트, 필수 실습 |
 | S4-06 | [Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places) — Publish games, Release games, Target audience, Release requirements | 게시·공개·대상 설정과 계정 조건 | 17시 배포, 수업 전 강사 필수 확인 |
+| S4-07 | [Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings), [Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) | 실제 게임 콘텐츠에 맞춘 등급 설문, 상세 페이지 URL | 17시 등급 상태와 별도 계정 접속 확인 |
+| S4-08 | [Version History](https://create.roblox.com/docs/projects/version-history), [Update games](https://create.roblox.com/docs/projects/update-games) | 게시 버전과 버전 이름, 이전 서버가 유지될 수 있는 범위 | 17시 수정 사항 재게시 및 최신 세션 확인 |
 
 ## 최신 문서에서 반영할 사항
 
@@ -19,7 +21,9 @@
 
 현재 리더보드 문서에는 세션용 Here와 영구 기록용 Friends·Global이 구분되어 있으며, 영구 순위 기능에는 베타 안내가 있다. 강의는 세션 기록으로 한정한다. `IsPrimary`·`Priority`는 통계 항목의 표시 순서를 다루므로, 이를 최단 시간 플레이어 정렬 기능으로 설명하지 않는다. 시간 순위 UI는 수업 템플릿에서 별도로 제공할 설계다.
 
-## 2인 테스트 항목
+## 멀티플레이 및 게시 확인 항목
+
+교시 실습은 두 창에서 잔액과 기록을 비교한다. 아래 항목은 강사가 참고할 제품 검증 범위다.
 
 1. A의 훈련·구매가 B의 자원을 바꾸지 않는다.
 2. A와 B가 각각 완주했을 때 기록과 보상이 개별 반영된다.

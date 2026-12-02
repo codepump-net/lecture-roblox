@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const sources = JSON.parse(fs.readFileSync(path.join(root, 'lectures/authoring/official-sources.json'), 'utf8'));
 let slides = 0, verified = 0, drafts = 0;
 for (const number of ['01', '02', '03', '04']) {
   const dir = path.join(root, 'lectures', number);
@@ -28,7 +29,7 @@ for (const number of ['01', '02', '03', '04']) {
     assert.ok(['curriculum', 'draft', 'verified'].includes(slide.status));
     if (slide.status === 'verified') {
       assert.ok(slide.sources.length && slide.review_note, slide.id);
-      for (const url of slide.sources) assert.equal(new URL(url).hostname, 'create.roblox.com');
+      assert.deepEqual(slide.sources, slide.source_ids.map(id => sources[id].url), slide.id);
       verified++;
     }
     if (slide.status === 'draft') drafts++;

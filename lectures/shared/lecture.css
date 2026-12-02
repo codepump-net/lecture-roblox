@@ -2,3 +2,104 @@
 .wd-lesson-placeholder {
   white-space: pre-line;
 }
+
+.wd-lesson-body--single .wd-lesson-figure img {
+  max-height: 25.5rem;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.wd-chapter-summary {
+  margin: 1.8rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--wd-line);
+  max-width: 48em;
+  list-style: none;
+  display: grid;
+  gap: .55rem;
+  color: #35433b;
+  font-size: 1rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.wd-chapter-summary li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.wd-chapter-summary li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: var(--wd-accent);
+}
+
+@media screen and (max-width: 767px) {
+  .wd-chapter-summary {
+    margin-top: 1.35rem;
+    padding-top: 1rem;
+    font-size: .95rem;
+    line-height: 1.5;
+  }
+}
+
+.wd-lesson-cover .wd-lesson-cover__content {
+  margin-block: auto;
+}
+
+.cover-schedule {
+  border-top: 1px solid var(--wd-line);
+  padding-top: .8rem;
+  margin-bottom: 1.4rem;
+  color: var(--wd-muted);
+}
+
+.cover-schedule h2 {
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.cover-schedule ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  list-style: none;
+  margin: .65rem 0 0;
+  padding: 0;
+}
+
+.cover-schedule li {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  font-size: .9rem;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.cover-schedule b {
+  font-size: .8rem;
+  color: var(--wd-accent);
+}
+
+@media screen and (max-width: 767px) {
+  .cover-schedule {
+    margin: 1.5rem 0 0;
+  }
+
+  .cover-schedule ol {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+
+  .cover-schedule li {
+    grid-template-columns: 6rem 1fr;
+    gap: .7rem;
+  }
+}

@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>1단계 4일 강의 계획 · 경희대 로블록스 크리에이터 양성 기술교육</title>
+<link rel="stylesheet" href="packages/web-deck/fonts/noto-sans-kr.css">
+<style>
+  :root {
+    --bg: #f6f8f6;
+    --surface: #ffffff;
+    --surface-soft: #f0f4f1;
+    --ink: #16211d;
+    --muted: #52615a;
+    --line: #d6dfd9;
+    --accent: #256747;
+    --accent-dark: #1b4d35;
+    --accent-soft: #e9f4ee;
+    --blue: #235d9e;
+    --blue-soft: #eef5fc;
+    --amber: #a86408;
+    --amber-soft: #fef5e5;
+    --purple: #643da1;
+    --purple-soft: #f4eefb;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(22, 33, 29, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans KR Variable', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.58;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.08rem 0.34rem;
+    border-radius: 5px;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 248, 246, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar__inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.72rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent-dark);
+  }
+  .topbar__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: rotate(14deg);
+  }
+  .topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .nav-pill:hover, .nav-pill:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-color: #c2dfd0;
+  }
+  .nav-btn {
+    padding: 0.36rem 0.82rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { background: var(--surface-soft); border-color: #b7c8be; }
+  .nav-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn--primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+  /* Main Container */
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    display: grid;
+    gap: 2.2rem;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 2rem 2.2rem 1.8rem;
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    display: inline-block;
+    padding: 0.22rem 0.68rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.74rem;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.75rem;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .hero__sub {
+    margin: 0.75rem 0 0;
+    max-width: 58rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .meta-strip {
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .meta-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.72rem 0.9rem;
+  }
+  .meta-item dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+  .meta-item dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Section Headings */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .section-head p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* Goals Section */
+  .goals-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+  .goal-core {
+    background: linear-gradient(155deg, #1f5a3e 0%, #256747 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1.55rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+    box-shadow: var(--shadow);
+  }
+  .goal-core__tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .goal-core h3 {
+    margin: 0.45rem 0 0.5rem;
+    font-size: 1.18rem;
+    line-height: 1.42;
+    font-weight: 750;
+  }
+  .goal-core p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.62;
+  }
+  .goal-core__project {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.84rem;
+  }
+  .goal-core__project strong {
+    display: block;
+    font-size: 0.88rem;
+    margin-bottom: 0.25rem;
+    color: #fff;
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .outcome-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    box-shadow: var(--shadow);
+  }
+  .outcome-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .outcome-card strong {
+    display: block;
+    font-size: 0.89rem;
+    margin-bottom: 0.18rem;
+    color: var(--ink);
+  }
+  .outcome-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* 4-Day Cumulative Flow Banner */
+  .journey-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    gap: 1.35rem;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .journey-card img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .journey-steps {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .journey-step {
+    display: grid;
+    grid-template-columns: 6.8rem 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.62rem 0.85rem;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .journey-step__badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 7px;
+    padding: 0.25rem 0.45rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .journey-step strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .journey-step span {
+    display: block;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+
+  /* Day Cards */
+  .days-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-card__head {
+    padding: 1.15rem 1.45rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .day-card__title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .day-badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .day-card[data-day="2"] .day-badge { background: var(--blue); }
+  .day-card[data-day="3"] .day-badge { background: var(--amber); }
+  .day-card[data-day="4"] .day-badge { background: var(--purple); }
+
+  .day-card__title-group h3 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .day-date {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .level-tag {
+    padding: 0.18rem 0.56rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .slide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 750;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border: 1px solid #c2dfd0;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .slide-link:hover { background: #d8ecdf; transform: translateY(-1px); }
+
+  .day-card__goal {
+    padding: 0.9rem 1.45rem;
+    border-bottom: 1px solid var(--line);
+    background: #fbfdfb;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .day-card__goal strong {
+    color: var(--accent-dark);
+    margin-right: 0.45rem;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hour-col {
+    padding: 1.1rem 1.3rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .hour-col + .hour-col {
+    border-left: 1px solid var(--line);
+  }
+  .hour-col__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .hour-time {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .hour-jump {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-soft);
+  }
+  .hour-jump:hover { background: var(--accent-soft); color: var(--accent-dark); }
+  .hour-col h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .hour-col ul {
+    margin: 0.15rem 0 0;
+    padding-left: 1.05rem;
+    display: grid;
+    gap: 0.34rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .hour-col li strong { color: var(--ink); font-weight: 700; }
+
+  .day-card__foot {
+    padding: 0.82rem 1.45rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface-soft);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 1rem;
+    font-size: 0.81rem;
+  }
+  .day-card__foot div strong {
+    display: inline-block;
+    margin-right: 0.4rem;
+    color: var(--accent-dark);
+  }
+  .day-card__foot div { color: var(--muted); }
+
+  /* Operation & Phase 2 Strip */
+  .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ops-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .ops-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+  }
+  .ops-card p, .ops-card li {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .ops-card ul {
+    margin: 0;
+    padding-left: 1.05rem;
+    display: grid;
+    gap: 0.32rem;
+  }
+
+  .footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 2.4rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer a { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .goals-layout, .journey-card, .ops-grid { grid-template-columns: 1fr; }
+    .hours-grid { grid-template-columns: 1fr; }
+    .hour-col + .hour-col { border-left: 0; border-top: 1px solid var(--line); }
+    .day-card__foot { grid-template-columns: 1fr; gap: 0.45rem; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 1.4rem 1.2rem; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .meta-strip { grid-template-columns: 1fr; }
+    .day-card__head, .day-card__goal, .day-card__foot { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .hour-col { padding: 1rem 1.1rem; }
+  }
+
+  /* Print / PDF */
+  @media print {
+    body { background: #fff; font-size: 11px; }
+    .topbar { display: none; }
+    .page { max-width: none; padding: 0; gap: 1.1rem; }
+    .hero, .day-card, .outcome-card, .journey-card, .ops-card {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    .goal-core {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--accent);
+    }
+    .goal-core p, .goal-core__project, .goal-core__project strong { color: var(--ink); }
+    .goal-core__tag { background: var(--accent-soft); color: var(--accent-dark); }
+    .goal-core__project { background: var(--bg); border-color: var(--line); }
+    .slide-link, .hour-jump { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="index.html">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span>ROBLOX CREATOR TRAINING · 1단계 4일 강의 계획</span>
+    </a>
+    <nav class="topbar__nav" aria-label="페이지 바로가기">
+      <a class="nav-pill" href="#goals">교육 목표</a>
+      <a class="nav-pill" href="#day-1">1일차</a>
+      <a class="nav-pill" href="#day-2">2일차</a>
+      <a class="nav-pill" href="#day-3">3일차</a>
+      <a class="nav-pill" href="#day-4">4일차</a>
+      <a class="nav-btn" href="index.html">← 강의 목록</a>
+      <button class="nav-btn nav-btn--primary" type="button" onclick="window.print()">인쇄 · PDF 저장</button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p>
+    <h1>1~4일차 강의 계획 · 교육 목표 및 커리큘럼</h1>
+    <p class="hero__sub">
+      코딩과 3D 제작 경험이 없는 비전공자 입문자도 4일(12시간) 동안 이론과 실습을 병행해 하나의 멀티플레이 게임
+      <strong>「점프업 타워 마을」</strong>을 단계별로 완성하고, 2단계 팀 프로젝트·해커톤으로 자연스럽게 진입하도록 설계한 기술교육 과정입니다.
+    </p>
+    <dl class="meta-strip">
+      <div class="meta-item">
+        <dt>교육 기간</dt>
+        <dd>2026.12.08(화) ~ 12.11(금) · 4회</dd>
+      </div>
+      <div class="meta-item">
+        <dt>진행 시간</dt>
+        <dd>매일 15:00 ~ 18:00 (총 12시간)</dd>
+      </div>
+      <div class="meta-item">
+        <dt>대상 · 난이도</dt>
+        <dd>20명 내외 · 비전공자 입문~응용</dd>
+      </div>
+      <div class="meta-item">
+        <dt>장소 · 운영</dt>
+        <dd>경희대 국제캠퍼스 XR 스튜디오</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Section 1: Goals -->
+  <section id="goals" aria-labelledby="goals-title">
+    <div class="section-head">
+      <h2 id="goals-title">교육 목표</h2>
+      <p>팀 프로젝트 수행 소양 확보와 4일 누적 게임 완성 경험에 초점</p>
+    </div>
+
+    <div class="goals-layout">
+      <article class="goal-core">
+        <div>
+          <span class="goal-core__tag">최우선 교육 목표</span>
+          <h3>팀 프로젝트에서 맡은 기능을 직접 수정·연결·검증하고 팀원과 공유할 수 있는 기본 소양 확보</h3>
+          <p>
+            문법 암기나 빈 화면 코딩 대신, Studio 조작과 제공 예제의 핵심 수치·규칙을 직접 바꾸고 플레이 테스트로 검증하는 흐름을 반복해 비전공자도 완성 경험을 쌓습니다.
+          </p>
+        </div>
+        <div class="goal-core__project">
+          <strong>4일 누적 완성작 · 「점프업 타워 마을」</strong>
+          마을 탐험 → 장애물 코스 도전 → 코인 보상 → 점프 강화 성장 → 심화 코스 재도전 → 2인 기록 경쟁과 클라우드 게시까지 한 흐름으로 완성합니다.
+        </div>
+      </article>
+
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <span class="outcome-num">01</span>
+          <div>
+            <strong>Studio 조작과 3D 공간 제작</strong>
+            <p>오브젝트 배치·크기·회전·고정·충돌을 다뤄 짧은 Obby 코스와 마을 공간을 직접 구성</p>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-num">02</span>
+          <div>
+            <strong>Luau 기초 읽기 및 규칙 수정</strong>
+            <p>변수·연산·조건문(<code>if</code>)·이벤트 흐름을 읽고 보상량·가격·점프 수치와 안내 문구를 수정</p>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-num">03</span>
+          <div>
+            <strong>도전·보상·성장 게임 루프 통합</strong>
+            <p>출발·중간 확인·도착 판정, 업그레이드, 심화 코스, 용암·취소 예외를 하나의 루프로 연결</p>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-num">04</span>
+          <div>
+            <strong>서버·클라이언트 이해와 2인 검증</strong>
+            <p>규칙 권한(서버)과 화면 표시(클라이언트)를 구분하고 2인 테스트로 자원·기록 분리를 확인</p>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-num">05</span>
+          <div>
+            <strong>클라우드 게시와 접근·업데이트 확인</strong>
+            <p>게임 이름·설명·콘텐츠 등급·접근 대상을 설정해 게시하고 수정 후 버전 업데이트를 경험</p>
+          </div>
+        </div>
+        <div class="outcome-card">
+          <span class="outcome-num">06</span>
+          <div>
+            <strong>플레이 피드백 개선과 2단계 역할 준비</strong>
+            <p>테스트 결과로 난이도·오류를 개선하고 희망 역할(월드·아트 / 스크립팅 / UI·테스트)을 정리</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 4-Day Visual Flow -->
+  <section aria-labelledby="journey-title">
+    <div class="section-head">
+      <h2 id="journey-title">4일 누적 완성 흐름</h2>
+      <p>1일차 기본기 연습 후, 2~4일차 공통 마을 프로젝트에 기능을 순서대로 누적</p>
+    </div>
+    <div class="journey-card">
+      <img src="lectures/01/materials/images/four-day-game-preview.jpg" alt="1일차 첫 Obby, 2일차 마을 광장, 3일차 심화 코스 B 용암 구간, 4일차 코스별 순위 UI 4일 제작 화면">
+      <div class="journey-steps">
+        <div class="journey-step">
+          <span class="journey-step__badge">1일차 · 12/8</span>
+          <div>
+            <strong>공간과 기본 조작 · 첫 5발판 Obby</strong>
+            <span>로블록스 생태계 이해 + Studio 화면·변형·물리 속성 익히기 + 직접 뛰는 짧은 Obby 완성</span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="journey-step__badge">2일차 · 12/9</span>
+          <div>
+            <strong>마을 아트와 성장 · 코인·점프 업그레이드</strong>
+            <span>공통 마을 배치·재질·조명 연출 + Luau 변수·이벤트·조건문으로 훈련 코인과 점프 강화 연결</span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="journey-step__badge">3일차 · 12/10</span>
+          <div>
+            <strong>완전한 게임 루프 · A/B 코스·용암·예외 검증</strong>
+            <span>순서·중복 방지 완주 판정 + 심화 코스 B 제작·입장 조건 + 용암 사망·취소 재도전 검증</span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <span class="journey-step__badge">4일차 · 12/11</span>
+          <div>
+            <strong>멀티플레이 출시 · 2인 기록 검증·게시·회고</strong>
+            <span>서버·클라이언트 구조와 HUD 수정 + 2인 동시 기록 비교 + 게시·업데이트와 2단계 역할 정리</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Detailed 4-Day Curriculum -->
+  <section aria-labelledby="plan-title">
+    <div class="section-head">
+      <h2 id="plan-title">일차별 상세 강의 계획 (1~4일차)</h2>
+      <p>각 회차·교시 링크를 누르면 해당 웹 슬라이드로 바로 이동합니다</p>
+    </div>
+
+    <div class="days-stack">
+      <!-- DAY 1 -->
+      <article class="day-card" id="day-1" data-day="1">
+        <header class="day-card__head">
+          <div class="day-card__title-group">
+            <span class="day-badge">DAY 01</span>
+            <h3>로블록스 개발의 시작</h3>
+            <span class="day-date">2026.12.08(화) · 15:00~18:00</span>
+            <span class="level-tag">입문</span>
+          </div>
+          <a class="slide-link" href="lectures/01/index.html">1회차 슬라이드 (35장) →</a>
+        </header>
+        <div class="day-card__goal">
+          <strong>일차 목표</strong>로블록스 플랫폼과 크리에이터 생태계, 게임 엔진으로서의 Roblox Studio 구조를 이해하고, 기본 조작과 물리 속성을 익혀 내 캐릭터가 완주하는 첫 번째 장애물 코스(Obby)를 완성합니다.
+        </div>
+        <div class="hours-grid">
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">1교시 · 15:00~16:00</span>
+              <a class="hour-jump" href="lectures/01/index.html#/2">2~13장 ↗</a>
+            </div>
+            <h4>로블록스란? (50분 강의)</h4>
+            <ul>
+              <li>단일 게임이 아닌 3D UGC 플랫폼의 정체와 20년 성장사</li>
+              <li>최신 글로벌 규모(Q3 2026 DAU·연령대)와 인기·아이디어 흥행작</li>
+              <li>개인·소규모 크리에이터 생태계, 무료 Studio·클라우드 인프라·DevEx</li>
+              <li>1·2단계 27시간 교육 여정과 4일간 만들 「점프업 타워 마을」 예고</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">2교시 · 16:00~17:00</span>
+              <a class="hour-jump" href="lectures/01/index.html#/14">14~26장 ↗</a>
+            </div>
+            <h4>로블록스 스튜디오 다루기</h4>
+            <ul>
+              <li>게임 엔진 4대 기능과 Roblox Studio의 올인원 특징(아바타·서버·배포)</li>
+              <li>실제 Studio 4대 화면 영역, 3D 뷰포트 카메라, Explorer·Properties·핵심 폴더·상단 툴바</li>
+              <li><strong>실습:</strong> Baseplate 열기, Part 추가·Move/Scale/Rotate 변형</li>
+              <li><strong>실습:</strong> <code>Anchored</code>·<code>CanCollide</code> 검증, Play/Stop 테스트 및 <code>PracticeObby.rbxl</code> 저장</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">3교시 · 17:00~18:00</span>
+              <a class="hour-jump" href="lectures/01/index.html#/27">27~35장 ↗</a>
+            </div>
+            <h4>로블록스 나의 첫 번째 게임</h4>
+            <ul>
+              <li>첫 발판 복제(<code>Duplicate</code>)로 5개 발판 + 넓은 노란 도착판 코스 제작</li>
+              <li>위·옆 시점으로 발판 빈틈과 높이 차 점검, 첫 플레이 테스트 주행</li>
+              <li>막히거나 아슬아슬한 점프 1곳의 간격·높이를 수정해 재시험</li>
+              <li><code>FirstObby.rbxl</code> 저장·재열기 최종 완주 및 2일차 공통 마을 전환 안내</li>
+            </ul>
+          </div>
+        </div>
+        <footer class="day-card__foot">
+          <div><strong>회차 결과물</strong>기본 조작으로 완주 가능한 5발판 + 도착판 첫 Obby (<code>FirstObby.rbxl</code>)</div>
+          <div><strong>완료 기준</strong><code>Anchored</code>·<code>CanCollide</code>가 설정된 코스를 Play로 끝까지 완주하고, 수정한 점프 1곳의 개선 결과를 확인</div>
+        </footer>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day-card" id="day-2" data-day="2">
+        <header class="day-card__head">
+          <div class="day-card__title-group">
+            <span class="day-badge">DAY 02</span>
+            <h3>월드 아트 연출과 Luau 성장 기능 입문</h3>
+            <span class="day-date">2026.12.09(수) · 15:00~18:00</span>
+            <span class="level-tag">입문</span>
+          </div>
+          <a class="slide-link" href="lectures/02/index.html">2회차 슬라이드 (31장) →</a>
+        </header>
+        <div class="day-card__goal">
+          <strong>일차 목표</strong>공통 마을 프로젝트에 시야·동선·재질·조명과 블록/메시 아트를 적용해 머물고 싶은 공간을 만들고, Luau 변수·연산·이벤트·조건문을 연결해 코인 획득과 점프 강화를 구현합니다.
+        </div>
+        <div class="hours-grid">
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">1교시 · 15:00~16:00</span>
+              <a class="hour-jump" href="lectures/02/index.html#/2">2~11장 ↗</a>
+            </div>
+            <h4>마을·조명과 블록·메시 아트</h4>
+            <ul>
+              <li>공통 마을(<code>Village-Start</code>)에서 집 Model 배치 조정으로 광장~A 입구 동선 확보</li>
+              <li>돌길·입구 발판의 기본 재질(<code>Material</code>) 적용과 낮/저녁 조명(<code>ClockTime</code>·<code>Brightness</code>) 비교</li>
+              <li>비교 코너에서 스터드 블록(<code>Part</code>)과 <code>MeshPart</code>(<code>MeshId</code>·<code>TextureID</code>) 차이 이해</li>
+              <li>직접 걸어 시야·동선 수정 후 <code>Village-Art.rbxl</code> 저장</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">2교시 · 16:00~17:00</span>
+              <a class="hour-jump" href="lectures/02/index.html#/12">12~21장 ↗</a>
+            </div>
+            <h4>변수·연산과 훈련 이벤트</h4>
+            <ul>
+              <li><code>local</code> 변수·산술/복합 대입 연산과 <code>Output</code> 창 출력 검증</li>
+              <li><code>ProximityPrompt.Triggered</code> 이벤트로 훈련 보상 함수가 실행되는 흐름 이해</li>
+              <li><code>Config.TrainingReward</code>와 프롬프트·표지 문구를 5→10으로 변경해 3회 잔액(+15 vs +30) 비교</li>
+              <li>기본 보상(5) 복원 후 <code>Village-Training.rbxl</code> 저장</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">3교시 · 17:00~18:00</span>
+              <a class="hour-jump" href="lectures/02/index.html#/22">22~31장 ↗</a>
+            </div>
+            <h4>조건문과 점프 업그레이드</h4>
+            <ul>
+              <li>대입(<code>=</code>)과 비교(<code>==</code>, <code>&lt;</code>) 구분, <code>if</code> 조건문 기반 잔액 확인 → 차감 → 점프 적용 읽기</li>
+              <li>첫 강화 가격(20→15)·점프 높이(9→10)와 공방 표지를 수정해 거절/성공 조건 검증</li>
+              <li>성장 체험대(<code>Practice8</code>)에서 강화 전(0단계)과 후(1단계) 착지 높이 직접 비교</li>
+              <li><code>Village-Upgrade.rbxl</code> 저장 및 3일차 공통 기준(가격 20·높이 9) 안내</li>
+            </ul>
+          </div>
+        </div>
+        <footer class="day-card__foot">
+          <div><strong>회차 결과물</strong>마을 아트·조명과 훈련 코인·점프 업그레이드가 동작하는 게임 (<code>Village-Upgrade.rbxl</code>)</div>
+          <div><strong>완료 기준</strong>광장~입구 동선 확보, 훈련 3회 보상량 일치, 잔액 부족 거절 및 강화 후 체험대 착지 변화 확인</div>
+        </footer>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day-card" id="day-3" data-day="3">
+        <header class="day-card__head">
+          <div class="day-card__title-group">
+            <span class="day-badge">DAY 03</span>
+            <h3>장애물·보상·성장의 게임 루프 통합</h3>
+            <span class="day-date">2026.12.10(목) · 15:00~18:00</span>
+            <span class="level-tag">기초 응용</span>
+          </div>
+          <a class="slide-link" href="lectures/03/index.html">3회차 슬라이드 (32장) →</a>
+        </header>
+        <div class="day-card__goal">
+          <strong>일차 목표</strong>코스 완주 판정과 보상, 점프 강화, 심화 코스 B 진입을 하나의 반복 루프로 연결하고, 순서 생략·중복 접촉·용암 사망·도전 취소 등 실전 예외 상황과 난이도를 검증합니다.
+        </div>
+        <div class="hours-grid">
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">1교시 · 15:00~16:00</span>
+              <a class="hour-jump" href="lectures/03/index.html#/2">2~11장 ↗</a>
+            </div>
+            <h4>접촉 이벤트와 도전 상태 판정</h4>
+            <ul>
+              <li>코스 A의 출발(Start)·중간 확인(③ Pad3)·도착(Finish) 3단계 판정 구조 이해</li>
+              <li><code>BasePart.Touched</code>에서 캐릭터·Player 판별 및 debounce vs 도전당 1회 지급 비교</li>
+              <li>도착 이벤트 연결 후 출발 생략·③ 생략·정상 완주·별 재접촉 4가지 케이스 검증</li>
+              <li><code>Village-Course-A.rbxl</code> 저장</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">2교시 · 16:00~17:00</span>
+              <a class="hour-jump" href="lectures/03/index.html#/12">12~21장 ↗</a>
+            </div>
+            <h4>완주 보상과 심화 코스 B</h4>
+            <ul>
+              <li>코스 A 완주 보상(+10)과 훈련 보상이 같은 코인 잔액에 누적되는 구조 확인</li>
+              <li>코스 A를 복제해 심화 코스 B 배치, 첫 발판 높이 조정 및 입장 조건(1단계)·보상(+20) 확인</li>
+              <li>B 입장 거절(0단계) → A 완주+훈련 → 강화 → B 입장·완주(+20) 전체 성장 루프 테스트</li>
+              <li><code>Village-Course-AB.rbxl</code> 저장</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">3교시 · 17:00~18:00</span>
+              <a class="hour-jump" href="lectures/03/index.html#/22">22~32장 ↗</a>
+            </div>
+            <h4>장애물·예외 검증과 난이도 조정</h4>
+            <ul>
+              <li>용암 접촉(<code>Humanoid.Health = 0</code>)과 사망·도전 취소 시 유지/초기화되는 상태 구분</li>
+              <li>심화 코스 B 아래 용암(<code>Hazards</code>)과 경고 표지·기둥 직접 배치</li>
+              <li>용암 낙하 부활·도전 취소 후 타이머/진행 초기화 및 코인·강화 유지 검증</li>
+              <li>선택 난이도 간격 비교 후 <code>Village-Retry.rbxl</code> 저장</li>
+            </ul>
+          </div>
+        </div>
+        <footer class="day-card__foot">
+          <div><strong>회차 결과물</strong>A·B 코스 완주·보상·성장·용암 예외 처리가 통합된 게임 (<code>Village-Retry.rbxl</code>)</div>
+          <div><strong>완료 기준</strong>정상 경로에서만 1회 보상 지급, 1단계 강화 후 B 입장·완주, 사망·취소 후 성장 유지 및 새 타이머 시작 확인</div>
+        </footer>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day-card" id="day-4" data-day="4">
+        <header class="day-card__head">
+          <div class="day-card__title-group">
+            <span class="day-badge">DAY 04</span>
+            <h3>멀티플레이 검증·게시와 2단계 연결</h3>
+            <span class="day-date">2026.12.11(금) · 15:00~18:00</span>
+            <span class="level-tag">기초 응용</span>
+          </div>
+          <a class="slide-link" href="lectures/04/index.html">4회차 슬라이드 (34장) →</a>
+        </header>
+        <div class="day-card__goal">
+          <strong>일차 목표</strong>서버 중심 멀티플레이 구조를 이해하고 두 클라이언트 동시 테스트로 보상·순위 분리를 검증한 뒤, 클라우드 게시·접근 설정·업데이트와 2단계 팀 프로젝트 역할 정리를 마칩니다.
+        </div>
+        <div class="hours-grid">
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">1교시 · 15:00~16:00</span>
+              <a class="hour-jump" href="lectures/04/index.html#/2">2~12장 ↗</a>
+            </div>
+            <h4>서버·클라이언트와 코스별 기록</h4>
+            <ul>
+              <li>최종 권한을 가진 서버(규칙·보상·기록)와 클라이언트(3D 화면·입력·UI)의 역할 구분</li>
+              <li><code>RemoteEvent</code>로 서버가 플레이어 화면에 완주 알림을 보내는 흐름 이해</li>
+              <li><code>JumpUpClient</code> HUD 문구 수정 후 A 완주·B 미완주 및 Server 보기 <code>BestA</code>·<code>BestB</code> 대조</li>
+              <li>2·3일차 보상을 서버에서 처리해 온 이유 구조적 정리</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">2교시 · 16:00~17:00</span>
+              <a class="hour-jump" href="lectures/04/index.html#/13">13~23장 ↗</a>
+            </div>
+            <h4>두 클라이언트의 기록 비교</h4>
+            <ul>
+              <li>현재 세션 완주 횟수(<code>leaderstats</code>)와 코스별 최단 시간 순위 UI 규칙(공동 순위·미완주 제외) 비교</li>
+              <li><code>Server &amp; Clients</code> 2인 동시 실행으로 P1·P2 훈련 및 A 코스 순차 완주 테스트</li>
+              <li>플레이어별 코인·완주 수·최단 시간 기록이 섞이지 않고 중복 지급되지 않는지 검증</li>
+              <li>동시 완주·동점·퇴장 처리 규칙 해설 확인</li>
+            </ul>
+          </div>
+          <div class="hour-col">
+            <div class="hour-col__top">
+              <span class="hour-time">3교시 · 17:00~18:00</span>
+              <a class="hour-jump" href="lectures/04/index.html#/24">24~34장 ↗</a>
+            </div>
+            <h4>게시·접속 확인과 회고</h4>
+            <ul>
+              <li>클라우드 게시(Publish)와 이용자 공개·접근 설정·콘텐츠 등급의 차이 이해</li>
+              <li>게임 이름·장르·설명 입력 후 게시, 허용 범위 내 접속 확인 및 문구 수정 후 업데이트</li>
+              <li>개인별 수정 기능 설명·검증 회고 작성</li>
+              <li>2단계 팀 프로젝트 희망 역할(월드·아트 / 스크립팅 / UI·테스트) 공유 및 4팀 연결</li>
+            </ul>
+          </div>
+        </div>
+        <footer class="day-card__foot">
+          <div><strong>회차 결과물</strong>2인 기록 검증과 게시 상태를 확인한 멀티플레이 게임 + 2단계 희망 역할 기록</div>
+          <div><strong>완료 기준</strong>2인 환경에서 자원·기록 분리 확인, 게시·접근 설정 구분 및 업데이트 경험, 개인 수정 기능 설명·희망 역할 제출</div>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: Operating Principles & Phase 2 Link -->
+  <section aria-labelledby="ops-title">
+    <div class="section-head">
+      <h2 id="ops-title">실습 운영 원칙 및 2단계 연계</h2>
+      <p>초심자 낙오 방지와 2단계 팀 프로젝트·해커톤(12/15~12/18) 연결 장치</p>
+    </div>
+    <div class="ops-grid">
+      <article class="ops-card">
+        <h3>실습 교시 기본 리듬</h3>
+        <ul>
+          <li>00~05분: 이전 결과 확인 및 완성 모습 제시</li>
+          <li>05~20분: 핵심 이론 설명 및 강사 시연</li>
+          <li>20~40분: 제공 예제의 기능·수치 직접 수정·실행</li>
+          <li>40~55분: 결과 검증·오류 수정·선택 확장·저장</li>
+        </ul>
+      </article>
+      <article class="ops-card">
+        <h3>단계별 합류 및 격차 대응</h3>
+        <ul>
+          <li>회차별 누적 시작 파일(<code>day-1</code>~<code>day-4</code>) 제공으로 이전 단계 미완료 시에도 즉시 합류</li>
+          <li>기본 필수 과제 + 빠른 수강생을 위한 선택 확장 과제 병행</li>
+          <li>고급 네트워크·영구 DB·결제 구현은 제외해 핵심 완성에 집중</li>
+        </ul>
+      </article>
+      <article class="ops-card">
+        <h3>2단계 팀 프로젝트 · 해커톤 연결</h3>
+        <ul>
+          <li>12/15(화)~12/17(목): 4팀 편성, 팀 기획·프로토타입·기능 통합·교차 테스트(일 3+1시간)</li>
+          <li>12/18(금) 15:00~18:00: 해커톤 멘토링 및 최종 시연·배포 지원</li>
+          <li>총 교육 시간: 1단계 12h + 2단계 12h + 멘토링 3h = <strong>27시간</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>경희대학교 미래기술학교 · 사자가온다(주) · 오현석 대표 · 2026.12.08–12.11</span>
+  <span><a href="index.html">4일 강의 목록</a> · <a href="docs/project-overview.md">프로젝트 개요</a> · <a href="docs/phase-1/README.md">1단계 상세 설계</a></span>
+</footer>
+
+</body>
+</html>

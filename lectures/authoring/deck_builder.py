@@ -10,8 +10,10 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
+from blocks import HOURS
 
-def build(root, week, subtitle, slides, *, check=False, ready=False, render_extra=None, stylesheets=()):
+
+def build(root, week, title, subtitle, slides, *, date, topics, check=False, ready=False, render_extra=None, stylesheets=()):
     repository = Path(__file__).resolve().parents[2]
     messages = {'ko': {}, 'en': {}}
     registry = json.loads((Path(__file__).parent / 'official-sources.json').read_text())
@@ -59,20 +61,32 @@ def build(root, week, subtitle, slides, *, check=False, ready=False, render_extr
             assert (root / item['src']).is_file(), item['src']
             alt_key = key + '_alt'
             messages['ko'][alt_key], messages['en'][alt_key] = item['alt']
+            caption = tr(key + '_caption', item['caption'], 'figcaption') if item.get('caption') else ''
             return ('<figure class="wd-lesson-figure"><img src="' + src + '" alt="' + html.escape(item['alt'][0], quote=True) + '" data-wd-i18n-alt="' + alt_key + '">' +
-                    tr(key + '_caption', item['caption'], 'figcaption') + '</figure>')
+                    caption + '</figure>')
         if render_extra is not None:
             rendered = render_extra(item, key, tr)
             if rendered is not None:
                 return rendered
         raise ValueError(f'Unknown block kind: {kind}')
 
-    title = (f'로블록스 게임 제작 – {week}일차', f'Roblox Game Development – Day {week}')
+    assert len(topics) == len(HOURS), 'Each teaching hour needs a cover topic'
+    cover_schedule = [
+        '<div class="cover-schedule">',
+        tr('cover_schedule_heading', (f'{date} · 오늘의 시간표', f'{date} · Today’s schedule'), 'h2'),
+        '<ol>',
+    ]
+    for index, (hour, topic) in enumerate(zip(HOURS, topics)):
+        label = tr(f'cover_topic_{index}', topic, 'span')
+        cover_schedule.append(f'<li><b>{hour}</b>{label}</li>')
+    cover_schedule.append('</ol></div>')
+
     sections = ['<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">\n<div class="wd-lesson-cover__content">' +
                 tr('cover_eyebrow', ('경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육', 'Kyung Hee Future Technology School · Roblox Creator Training'), cls='wd-lesson-cover__eyebrow') +
                 tr('cover_title', title, 'h1', 'wd-lesson-title') +
                 tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
-                f'</div><p class="wd-lesson-source">LECTURE {week:02}</p></section>']
+                '</div>' + ''.join(cover_schedule) +
+                f'<p class="wd-lesson-source">LECTURE {week:02}</p></section>']
     slide_map = [dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0], status='curriculum', sources=[])]
     ids = {'cover'}
     chapter = 0
@@ -93,7 +107,11 @@ def build(root, week, subtitle, slides, *, check=False, ready=False, render_extr
             assert source_ids and slide.get('review_note'), f'{ident}: missing verification evidence'
         for source_id in source_ids:
             evidence = registry[source_id]
-            assert urlparse(evidence['url']).hostname in ('create.roblox.com', 'www.roblox.com', 'en.help.roblox.com'), source_id
+            url = urlparse(evidence['url'])
+            roblox_site = url.hostname in ('create.roblox.com', 'www.roblox.com', 'en.help.roblox.com',
+                                           'about.roblox.com', 'ir.roblox.com')
+            ir_document = url.hostname == 's27.q4cdn.com' and url.path.startswith('/984876518/')
+            assert url.scheme == 'https' and (roblox_site or ir_document), source_id
             assert evidence['checked_on'] and evidence['section'] and evidence['finding'], source_id
             sources.append(evidence['url'])
         cls = 'wd-lesson-chapter' if kind == 'chapter' else 'wd-slide--content'
@@ -106,6 +124,9 @@ def build(root, week, subtitle, slides, *, check=False, ready=False, render_extr
         parts.append(tr(key + '_title', slide['title'], 'h2', 'wd-slide-heading'))
         if slide.get('lead'):
             parts.append(tr(key + '_lead', slide['lead'], cls='wd-slide-lead'))
+        if kind == 'chapter' and slide.get('summary'):
+            items = ''.join(tr(f'{key}_summary_{i}', line, 'li') for i, line in enumerate(slide['summary']))
+            parts.append(f'<ul class="wd-chapter-summary">{items}</ul>')
         if kind == 'content':
             layout = slide.get('layout', 'single')
             assert layout in ('single', 'split', 'code', 'visual')
@@ -123,7 +144,7 @@ def build(root, week, subtitle, slides, *, check=False, ready=False, render_extr
         sections.append('\n'.join(parts + ['</section>']))
         slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=slide.get('lead', ('', ''))[0], status=status, source_ids=source_ids, sources=sources, review_note=slide.get('review_note', '')))
 
-    page_title = (f'{week:02} | {subtitle[0]}', f'{week:02} | {subtitle[1]}')
+    page_title = (f'{week:02} | {title[0]}', f'{week:02} | {title[1]}')
     for key in ('page_title', 'ui_deck_label', 'lecture_title'):
         messages['ko'][key], messages['en'][key] = page_title
     package = relative(repository / 'packages/web-deck')
@@ -155,7 +176,7 @@ def build(root, week, subtitle, slides, *, check=False, ready=False, render_extr
 </body>
 </html>
 '''
-    review = [f'# {week}일차 슬라이드 내용 검증', '', '현재 산출물은 강의 작성용 골격이다. 전체 강의안 검증 완료를 뜻하지 않는다.', '', '| 화면 | 제목 | 상태 | 공식 근거 |', '|---|---|---|---|']
+    review = [f'# {week}일차 슬라이드 내용 검증', '', '표지의 시간표는 교수 설계이며, 미작성 본문은 draft로 표시한다.', '', '| 화면 | 제목 | 상태 | 공식 근거 |', '|---|---|---|---|']
     for slide in slide_map:
         links = ', '.join(f"[{sid}]({registry[sid]['url']})" for sid in slide.get('source_ids', [])) or '—'
         review.append(f"| {slide['number']} | {slide['title']} | {slide['status']} | {links} |")

@@ -5,6 +5,10 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const base = process.env.DECK_URL || 'http://127.0.0.1:4317';
 const output = process.env.REVIEW_OUTPUT || path.join(require('node:os').tmpdir(), 'lecture-roblox-slides-review');
+const root = path.resolve(__dirname, '..');
+const map01 = JSON.parse(fs.readFileSync(path.join(root, 'lectures/01/materials/slide-map.json'), 'utf8'));
+const map02 = JSON.parse(fs.readFileSync(path.join(root, 'lectures/02/materials/slide-map.json'), 'utf8'));
+const practiceIndex = map02.findIndex(slide => slide.id === 'chapter-02-practice') + 1;
 const ready = page => page.waitForFunction(() => !!document.querySelector('[data-web-deck]')?.__webDeck);
 
 (async () => {
@@ -23,7 +27,7 @@ const ready = page => page.waitForFunction(() => !!document.querySelector('[data
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(/#\/2$/);
     await page.keyboard.press('End');
-    await page.waitForURL(/#\/8$/);
+    await page.waitForURL(new RegExp(`#\\/${map02.length}$`));
     await page.keyboard.press('Home');
     await page.waitForURL(/#\/1$/);
     await page.locator('[data-locale="en"]').click();
@@ -32,9 +36,9 @@ const ready = page => page.waitForFunction(() => !!document.querySelector('[data
     await ready(page);
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     await page.locator('[data-locale="ko"]').click();
-    await page.goto(base + '/lectures/02/index.html#/4');
+    await page.goto(`${base}/lectures/02/index.html#/${practiceIndex}`);
     await ready(page);
-    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), 'variables');
+    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), 'chapter-02-practice');
     await page.keyboard.press('f');
     await page.waitForFunction(() => !!document.fullscreenElement);
     await page.keyboard.press('f');
@@ -48,10 +52,11 @@ const ready = page => page.waitForFunction(() => !!document.querySelector('[data
     await page.waitForURL(base + '/');
     await page.goto(pathToFileURL(path.resolve(__dirname, '../lectures/01/index.html')).href);
     await ready(page);
-    assert.equal(await page.locator('[data-wd-slide]').count(), 9);
+    assert.equal(await page.locator('[data-wd-slide]').count(), map01.length);
+    assert.equal(await page.locator('[data-wd-slide="cover"] .cover-schedule li').count(), 3);
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(/#\/2$/);
-    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), 'session-plan');
+    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), 'chapter-01');
     await page.goto(base + '/');
     await page.setViewportSize({width: 390, height: 844});
     await page.screenshot({path: path.join(output, 'archive-mobile.png'), fullPage: true});
