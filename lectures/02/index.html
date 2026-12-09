@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title data-wd-i18n="page_title">02 | 로블록스 개발의 핵심 개념 배우기</title>
+<title data-wd-i18n="page_title">02 | 로블록스 스크립팅 입문</title>
 <link rel="stylesheet" href="../../packages/web-deck/web-deck.css">
 <link rel="stylesheet" href="../../packages/web-deck/authoring.css">
 <link rel="stylesheet" href="../shared/lecture.css">
@@ -13,14 +13,18 @@
 <main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
 <div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
 <section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">
-<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 개발의 핵심 개념 배우기</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">마을에서 얻은 코인으로 점프를 강화할 수 있도록 Luau로 보상과 가격을 조정한다.</p></div><div class="cover-schedule"><h2 data-wd-i18n="cover_schedule_heading">2026-12-09 · 오늘의 시간표</h2><ol><li><b>15:00–16:00</b><span data-wd-i18n="cover_topic_0">마을·조명과 블록·메시 아트</span></li><li><b>16:00–17:00</b><span data-wd-i18n="cover_topic_1">변수·연산과 훈련 이벤트</span></li><li><b>17:00–18:00</b><span data-wd-i18n="cover_topic_2">조건문과 점프 업그레이드</span></li></ol></div><p class="wd-lesson-source">LECTURE 02</p></section>
+<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 스크립팅 입문</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">스크립팅 환경, Luau 문법과 타워맵 기믹·UI 구현</p></div><div class="cover-schedule"><h2 data-wd-i18n="cover_schedule_heading">2026-12-09 · 오늘의 시간표</h2><ol><li><b>15:00–16:00</b><span data-wd-i18n="cover_topic_0">로블록스 스크립팅 환경</span></li><li><b>16:00–17:00</b><span data-wd-i18n="cover_topic_1">스크립트 구조와 Luau</span></li><li><b>17:00–18:00</b><span data-wd-i18n="cover_topic_2">타워맵 기믹과 인터페이스</span></li></ol></div><p class="wd-lesson-source">LECTURE 02</p></section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-01" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_01_number">01</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">타워 입구를 쉽게 찾을 수 있는 마을을 만듭니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">로블록스 스크립팅 환경</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_01_lead">15:00–16:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_01_summary_0">지난 시간에는 한 발판에서 다음 발판까지 뛰었습니다. 오늘은 점프를 시작할 곳까지 가는 길을 만듭니다.</li><li data-wd-i18n="chapter_01_summary_1">완성된 마을에서는 광장에서 타워를 발견하고, 길을 따라 A 코스의 출발 발판까지 걸어갈 수 있습니다.</li></ul>
-<aside hidden class="wd-lesson-notes">15:00~15:02 · 도입. 지난 시간에는 점프가 닿는지 물었다. 오늘은 캐릭터가 점프를 시작하기 전에 어디로 걸어야 하는지 알아볼 수 있는지가 질문이다. 학생은 [공통 마을 시작 파일](Village-Start.rbxlx)을 연다. 이 파일은 day-1 기반의 점프업 타워 마을이다. 전날 만든 Obby는 따로 보관한다. 강사는 10장의 도착 사진을 먼저 보여 주어도 좋다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_01_summary_0">Studio 스크립팅 환경 · Output · 디버깅</li><li data-wd-i18n="chapter_01_summary_1">Hello World 실행과 오류 읽기 실습</li><li data-wd-i18n="chapter_01_summary_2">Rokit · Rojo 외부 개발환경 구축 소개</li></ul>
+<aside hidden class="wd-lesson-notes">[맥락] 1교시에서는 Roblox Studio의 스크립팅 환경과 Rokit·Rojo 기반 외부 개발환경을 익히고, 첫 Hello World 프로젝트를 실행합니다.
+
+15:00~15:02 · 1교시 도입. 1일차에 블록 배치만으로 타워 Obby를 완성했다면, 오늘 2일차 1교시는 코드를 작성·실행·점검하는 개발환경을 먼저 손에 익히는 시간임을 안내한다.
+
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 Status: curriculum
 
 [Sources]
@@ -28,230 +32,301 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-plaza" data-wd-status="verified" data-wd-concept="chapter-01-plaza" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_plaza_title">광장에서 길을 찾으려면 타워와 첫 갈림길이 함께 보여야 합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_plaza_lead">Village-Start.rbxlx를 열고, 광장에서 보이는 건물과 그 뒤에 있는 목적지를 찾아보세요.</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/village-start.jpg" alt="광장 한가운데 모인 두 집 뒤로 타워와 A 코스가 보이는 시작 파일 전경" data-wd-i18n-alt="chapter_01_plaza_b0_0_alt"><figcaption data-wd-i18n="chapter_01_plaza_b0_0_caption">시작 파일 · 광장 앞에 모인 두 채의 집</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_plaza_b1_0_0_title">먼 곳의 목표</strong><p data-wd-i18n="chapter_01_plaza_b1_0_0_body">노란 불빛이 타워의 꼭대기입니다. 실제로 걸어갈 곳은 타워 왼쪽에 놓인 A 코스의 파란 출발 발판입니다.</p></li><li><strong data-wd-i18n="chapter_01_plaza_b1_0_1_title">가까운 단서</strong><p data-wd-i18n="chapter_01_plaza_b1_0_1_body">길은 광장에서 앞으로 뻗다가 왼쪽으로 꺾입니다. 시작 파일에서는 집 두 채가 모여 있어 광장에서 그 갈림길을 읽기 어렵습니다.</p></li><li><strong data-wd-i18n="chapter_01_plaza_b1_0_2_title">두 시점</strong><p data-wd-i18n="chapter_01_plaza_b1_0_2_body">위에서 내려다본 화면에서 경로를 짚은 뒤 캐릭터 눈높이로 낮춰 보세요. 지붕 너머로 보이던 길이 벽에 가려집니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-why-scripting" data-wd-status="curriculum" data-wd-concept="chapter-01-why-scripting" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_why_scripting_title">스크립팅이 필요한 이유</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_why_scripting_lead">정적인 타워 블록에 반응·규칙·움직임을 더하는 스크립트</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-why-scripting.jpg" alt="1일차 정적 타워 Obby와 2일차 스크립트 기믹·UI 적용 비교 도식" data-wd-i18n-alt="chapter_01_why_scripting_b0_0_alt"></figure></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:02~15:05 · 시작 화면 확인. 시작 파일을 Studio의 Open from File로 연다. Explorer의 Workspace → JumpUpWorld를 펼친 후 위에서 광장, 가로 길, A 입구를 짚는다. 강사는 Test로 출발한 다음 타워를 향해 바라보고 집 벽이 시야에 들어오는 것을 보인다. Stop으로 돌아온다. 학생은 이때 파일이 열리고 두 집과 타워가 보이는지만 확인한다.
-Status: verified
-로컬 파일 열기와 Studio의 카메라·Test를 공식 문서와 대조했다. 배치와 사진은 day-1 기반 수업용 시작본이다. 광장 중앙에서 전방으로 향하는 시선이 WestHouse의 벽과 만나는 것을 이 파일에서 확인했다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-STUDIO-WINDOWS · 2026-12-01 · Toolbar / 3D viewport / Explorer / Properties
-Home의 Part 도구, F로 선택 대상에 초점 맞추기, 카메라 회전, Explorer 계층과 선택 대상에 따라 바뀌는 Properties의 역할을 확인했다. 공식 예시 이미지 assets/tutorials/studio-lesson/Explorer.jpg에서 격자 바닥의 출발 패드와 오른쪽 Explorer 위치를 보여준다.
+<aside hidden class="wd-lesson-notes">[맥락] 1일차에 블록 배치만으로 완성한 80×80 타워 Obby는 아직 정적인 공간이지만, 스크립트를 더하면 플레이어에 반응하고 스스로 움직이는 살아있는 게임으로 발전시킬 수 있습니다.
+
+15:02~15:06 · 동기 부여. 어제 만든 타워는 점프해서 오를 수는 있지만 용암에 닿아도 죽지 않고 발판이 사라지거나 도착 시 축포가 터지지도 않는다. 오늘 3시간 동안 바로 그 정적 타워에 규칙과 UI를 입혀 진짜 게임으로 완성함을 예고한다.
+
+이미지 출처: 1일차 80×80 타워 예제(ObbySample) 화면과 2일차 확장 기믹 비교 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: curriculum
+1일차 80×80 타워 과제에서 2일차 스크립팅으로 이어지는 교수 설계 슬라이드다.
 [Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md
+
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-houses" data-wd-status="verified" data-wd-concept="chapter-01-houses" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_houses_title">두 집을 길 양옆으로 옮기면 광장에서 갈림길이 드러납니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_houses_lead">강사 시연 · 지붕과 문까지 한꺼번에 옮기려면 Explorer에서 집 한 채를 선택합니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-studio-env" data-wd-status="verified" data-wd-concept="chapter-01-studio-env" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_studio_env_title">Studio 스크립팅 환경</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_studio_env_lead">편집·탐색·출력·분석 도구가 한곳에 통합된 제작 환경</p>
 <div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/village-cleared.jpg" alt="두 집을 광장 양옆으로 옮겨 중앙 길과 왼쪽 A 입구가 보이는 마을" data-wd-i18n-alt="chapter_01_houses_b0_0_alt"><figcaption data-wd-i18n="chapter_01_houses_b0_0_caption">배치 예시 · 광장에서 갈림길까지 이어진 빈 공간</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_houses_b1_0_0_title">집 한 채 선택</strong><p data-wd-i18n="chapter_01_houses_b1_0_0_body">JumpUpWorld → Scenery에서 WestHouse를 고릅니다. 이 Model 안에는 벽, 지붕, 창문과 현관을 이루는 부품이 들어 있습니다.</p></li><li><strong data-wd-i18n="chapter_01_houses_b1_0_1_title">광장 비우기</strong><p data-wd-i18n="chapter_01_houses_b1_0_1_body">Move의 수평 화살표로 WestHouse를 길 왼쪽에, EastHouse를 오른쪽에 놓습니다. 현관 끝까지 길 바깥에 두세요.</p></li><li><strong data-wd-i18n="chapter_01_houses_b1_0_2_title">빈자리 읽기</strong><p data-wd-i18n="chapter_01_houses_b1_0_2_body">광장으로 돌아가 두 집 사이를 봅니다. 타워가 보이고, 가로 길에서 왼쪽으로 꺾을 자리도 보여야 합니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-studio-env.jpg" alt="Roblox Studio 공식 Script 탭, Script Editor, Output 창 통합 구성 화면" data-wd-i18n-alt="chapter_01_studio_env_b0_0_alt"><figcaption data-wd-i18n="chapter_01_studio_env_b0_0_caption">Studio 스크립팅 3대 영역 · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_studio_env_b1_0_0_title">Script 탭 · 편집기</strong><p data-wd-i18n="chapter_01_studio_env_b1_0_0_body">Explorer에서 Script 생성·더블클릭 시 즉시 열림</p></li><li><strong data-wd-i18n="chapter_01_studio_env_b1_0_1_title">Script Analysis</strong><p data-wd-i18n="chapter_01_studio_env_b1_0_1_body">Script 탭 Analysis 버튼 · 문법 오류·경고 실시간 표시</p></li><li><strong data-wd-i18n="chapter_01_studio_env_b1_0_2_title">Output · Command Bar</strong><p data-wd-i18n="chapter_01_studio_env_b1_0_2_body">Window 메뉴 또는 Script 탭에서 실행 로그·즉시 실행</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:05~15:08 · 건물 배치 시연. 뷰포트에서 지붕 한 조각만 선택한 경우와 Explorer에서 WestHouse를 선택한 경우의 외곽선을 비교한다. 건물을 하나씩 옮기되 바닥 높이는 유지한다. 강사 예시는 건물 중심을 각각 X=-32와 32, Z=53에 두었다. 학생에게는 좌표 일치보다 현관이 중앙 통로와 가로 길을 침범하는지 보게 한다. 이 두 Model은 배포용 시작 파일에서 기존 집의 부품과 벽돌·지붕 장식을 함께 묶어 둔 것이다.
+<aside hidden class="wd-lesson-notes">[맥락] 이를 위해 Roblox Studio는 별도 프로그램 없이도 Script 탭, Script Editor, Explorer, Output, Script Analysis, Command Bar가 한곳에 통합된 스크립팅 환경을 기본 제공합니다.
+
+15:06~15:11 · Studio 스크립팅 지도. 1일차에 익힌 4대 영역(상단 툴바·뷰포트·Explorer·Properties)에 오늘 Script Editor·Output·Script Analysis·Command Bar가 추가된다. 별도 IDE 설치 없이 Studio 안에서 바로 코딩하고 Play로 검증할 수 있음을 짚는다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(Script Editor · Output · Debugging)의 실제 Studio 인터페이스 화면 결합
 Status: verified
-Model을 선택해 전체를 Move로 이동하는 동작을 원문과 대조했다. 두 Model의 이름·구성·좌표와 배치 사진은 강의용 파일의 사례다.
-R-MODEL-TOOLS · 2026-12-02 · Create models / Select models / Transform models
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-R-PART-TOOLS · 2026-12-01 · Insert parts / Customize course / Anchor platforms
-Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다.
+Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Studio interface 문서와 대조했다.
+R-SCRIPT-EDITOR · 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor
+Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다.
+R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
+Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
+R-STUDIO-COMMAND · 2026-12-02 · Command Bar
+Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다.
+R-STUDIO-OVERVIEW · 2026-12-02 · Toolbar and mezzanine / 3D viewport &amp; Camera controls / Frequently-used tools
+상단 메자닌·툴바(Home·Model·Avatar·UI·Script·Plugins 탭과 왼쪽 테스트 컨트롤), 중앙 3D 뷰포트(WASD·Q/E·Shift·F·우클릭 드래그·휠 카메라 조작), Explorer·Properties 창을 하나의 작업 환경에 통합해 제공한다. 공식 UI 이미지(Editor-Window.jpg, Editor-Window-Object-Selection.jpg, Toolbar-Mezzanine.png, Mezzanine-Default-Tabs.png, Mezzanine-Testing-Controls.png, Parent-Child-Hierarchy.png)를 확인했다.
+[Sources]
+https://create.roblox.com/docs/studio/script-editor.md
+https://create.roblox.com/docs/studio/output.md
+https://create.roblox.com/docs/studio/overview.md
+https://create.roblox.com/docs/studio/overview
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-script-editor" data-wd-status="verified" data-wd-concept="chapter-01-script-editor" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_script_editor_title">스크립트 편집기 핵심 기능</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_script_editor_lead">자동 완성·구문 검사·탐색 기능으로 오타와 실수 최소화</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-script-editor.jpg" alt="Roblox Studio 공식 Autocomplete, Script Analysis, Find/Replace 실제 화면" data-wd-i18n-alt="chapter_01_script_editor_b0_0_alt"><figcaption data-wd-i18n="chapter_01_script_editor_b0_0_caption">Script Editor 지원 기능 · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_script_editor_b1_0_0_title">자동 완성 (Autocomplete)</strong><p data-wd-i18n="chapter_01_script_editor_b1_0_0_body">데이터 모델·변수·API 제안 · Tab/Enter로 즉시 입력</p></li><li><strong data-wd-i18n="chapter_01_script_editor_b1_0_1_title">실시간 구문 검사</strong><p data-wd-i18n="chapter_01_script_editor_b1_0_1_body">오류·경고 밑줄 표시 · 마우스 올려 원인 진단 확인</p></li><li><strong data-wd-i18n="chapter_01_script_editor_b1_0_2_title">탐색 · 찾기 · 바꾸기</strong><p data-wd-i18n="chapter_01_script_editor_b1_0_2_body">Ctrl+F(⌘F) 찾기·바꾸기 · Ctrl+Shift+F 전체 검색</p></li><li><strong data-wd-i18n="chapter_01_script_editor_b1_0_3_title">다중 커서 · Code Assist</strong><p data-wd-i18n="chapter_01_script_editor_b1_0_3_body">Alt(⌥)+클릭 동시 편집 · AI 코드 제안 참고 지원</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 그중 코드를 작성하는 Script Editor는 자동 완성(Autocomplete), 실시간 구문 검사(Linter), 코드 접기, 찾기·바꾸기 기능을 지원해 초심자도 오타와 문법 실수를 줄이며 빠르게 코드를 입력할 수 있습니다.
+
+15:11~15:16 · 편집기 기능 안내. 비전공자가 가장 많이 겪는 문제는 철자 오타다. 끝까지 손으로 다 치려 하지 말고 자동 완성 목록에서 ↑/↓로 고른 뒤 Tab이나 Enter를 누르는 습관을 강조한다. Code Assist는 보조 도구이며 생성 코드를 반드시 직접 확인·테스트해야 함을 함께 안내한다.
+
+이미지 출처: Roblox Creator Hub 공식 Script Editor 문서의 Autocomplete·Script Analysis·Find/Replace 실제 화면 결합
+Status: verified
+Autocomplete(데이터 모델·변수·API 제안 및 Tab/Enter 확정), Script Analysis 실시간 진단, Find/Replace 단축키, Multi-cursor, Code Assist 주의사항을 공식 Script Editor 문서와 대조했다.
+R-SCRIPT-EDITOR · 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor
+Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다.
+[Sources]
+https://create.roblox.com/docs/studio/script-editor.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-output-debug" data-wd-status="verified" data-wd-concept="chapter-01-output-debug" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_output_debug_title">실행 확인과 디버깅 도구</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_output_debug_lead">Output 로그·Command Bar 즉시 실행·중단점 점검</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-output-debug.jpg" alt="Roblox Studio 공식 Output 창 도해, 활성 Breakpoint, 단계 실행 도구 화면" data-wd-i18n-alt="chapter_01_output_debug_b0_0_alt"><figcaption data-wd-i18n="chapter_01_output_debug_b0_0_caption">Output · Breakpoint · Stepping · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_output_debug_b1_0_0_title">Output 창 필터 · 지우기</strong><p data-wd-i18n="chapter_01_output_debug_b1_0_0_body">print·warn·오류 표시 · 유형/컨텍스트 필터 · Ctrl+K 지우기</p></li><li><strong data-wd-i18n="chapter_01_output_debug_b1_0_1_title">중단점 (Breakpoint)</strong><p data-wd-i18n="chapter_01_output_debug_b1_0_1_body">줄 번호 옆 여백 클릭 · 빨간 점 위치에서 실행 일시 정지</p></li><li><strong data-wd-i18n="chapter_01_output_debug_b1_0_2_title">단계 실행 · Watch</strong><p data-wd-i18n="chapter_01_output_debug_b1_0_2_body">F11(Step Into)·F10(Step Over)로 한 줄씩 변수 점검</p></li><li><strong data-wd-i18n="chapter_01_output_debug_b1_0_3_title">Command Bar</strong><p data-wd-i18n="chapter_01_output_debug_b1_0_3_body">Window → Script → Command Bar · 한 줄 Luau 즉시 실행</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 작성한 코드가 의도대로 동작하는지는 Output 창에서 실행 로그와 오류 위치를 확인하고, Command Bar로 한 줄 명령을 즉시 시험하거나 중단점(Breakpoint)으로 실행 흐름을 멈춰 점검합니다.
+
+15:16~15:21 · 디버깅 도구 안내. 오늘 입문 단계에서는 Output 창과 Command Bar를 주로 쓰고, 중단점(Breakpoint)과 Step Over(F10)·Watch는 코드가 길어질 때 쓰는 강력한 도구로 존재와 위치만 확실히 눈에 익혀 둔다.
+
+이미지 출처: Roblox Creator Hub 공식 Output·Debugging 문서의 실제 창 도해 및 중단점·스텝 도구 화면 결합
+Status: verified
+Output 창의 유형·컨텍스트·검색 필터와 Ctrl+K(⌘K) 지우기, Breakpoint 여백 클릭 설정·노란 활성 화살표·F11/F10/Shift+F11 단계 실행, Command Bar 경로를 공식 Output·Debugging·Studio interface 문서와 대조했다.
+R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
+Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
+R-STUDIO-DEBUGGING · 2026-12-09 · Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console)
+Script Editor 여백 클릭으로 중단점(Standard·Conditional·Logpoint)을 설정해 실행을 멈추고, Resume·Step Into(F11)·Step Over(F10)·Step Out(Shift+F11)과 Watch·Call Stack·Command Bar로 변수와 실행 흐름을 점검할 수 있다.
+R-STUDIO-COMMAND · 2026-12-02 · Command Bar
+Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다.
+[Sources]
+https://create.roblox.com/docs/studio/output.md
+https://create.roblox.com/docs/studio/debugging.md
+https://create.roblox.com/docs/studio/overview.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-hello-world" data-wd-status="verified" data-wd-concept="chapter-01-hello-world" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_hello_world_title">실습 ① Hello World</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_hello_world_lead">첫 Script 생성 후 print 실행과 Output 출력 확인</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_01_hello_world_b0_0_label">ServerScriptService / HelloScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="32" data-wd-i18n="chapter_01_hello_world_b0_0_code">print(&quot;Hello, World!&quot;)
+print(&quot;My Tower Obby Ready&quot;)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_hello_world_b1_0_0_title">1. 파일 · Output 열기</strong><p data-wd-i18n="chapter_01_hello_world_b1_0_0_body">1일차 타워 파일 열기 · Window → Output 창 활성화</p></li><li><strong data-wd-i18n="chapter_01_hello_world_b1_0_1_title">2. Script 추가</strong><p data-wd-i18n="chapter_01_hello_world_b1_0_1_body">ServerScriptService 옆 + 클릭 → Script 선택·이름 변경</p></li><li><strong data-wd-i18n="chapter_01_hello_world_b1_0_2_title">3. 코드 작성</strong><p data-wd-i18n="chapter_01_hello_world_b1_0_2_body">기본 줄 아래 내 타워 인사말 print() 한 줄 추가</p></li><li><strong data-wd-i18n="chapter_01_hello_world_b1_0_3_title">4. Play 확인 · Stop</strong><p data-wd-i18n="chapter_01_hello_world_b1_0_3_body">▶ Play 실행 → Output 두 줄 확인 후 ■ Stop 복귀</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 이제 직접 내 1일차 타워 파일(또는 제공 예제 파일)의 ServerScriptService에 첫 Script를 추가하고 `print(&quot;Hello, World!&quot;)`를 실행해 Output 창에 인사말이 출력되는지 확인해 봅니다.
+
+15:21~15:29 · 개인 실습 ① (8분). 1일차 타워 과제가 없는 수강생은 제공 예제 파일(ObbySample)로 바로 합류시킨다. Script를 추가하면 기본으로 print(&quot;Hello world!&quot;)가 들어 있음을 확인시키고, 직접 따옴표 안 문구를 수정하거나 두 번째 print() 줄을 추가해 Play → Output 확인 → Stop까지 전원 완주를 점검한다.
+
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: verified
+ServerScriptService에 Script를 삽입해 print()를 작성하고 Play·Output·Stop으로 확인하는 절차를 공식 Create a script·Output·Testing modes·Explorer 문서와 대조했다.
+R-SCRIPT-INTRO · 2026-12-02 · Create a script / Test output / Create variables
+ServerScriptService의 Script를 편집하고 테스트하여 Output에서 print 결과를 확인한 뒤 Stop으로 돌아온다.
+R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
+Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
+R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
+Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
 Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
 [Sources]
-https://create.roblox.com/docs/parts/models.md
-https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md
+https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md
+https://create.roblox.com/docs/studio/output.md
+https://create.roblox.com/docs/studio/testing-modes.md
 https://create.roblox.com/docs/studio/explorer.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-surfaces" data-wd-status="verified" data-wd-concept="chapter-01-surfaces" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_surfaces_title">길과 출발 발판의 색과 재질을 달리하면 어디서 점프할지 보입니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_surfaces_lead">강사 시연 · 돌길을 따라 걷다가 파란 널빤지에 닿는 순간을 만듭니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-error-command" data-wd-status="verified" data-wd-concept="chapter-01-error-command" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_error_command_title">실습 ② 오류 읽기와 실행</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_error_command_lead">Output 오류 추적과 Command Bar 한 줄 실행 체험</p>
 <div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/entrance-surfaces.jpg" alt="돌무늬 진입로가 파란 나뭇결 출발 발판과 만나는 모습" data-wd-i18n-alt="chapter_01_surfaces_b0_0_alt"><figcaption data-wd-i18n="chapter_01_surfaces_b0_0_caption">수업 예시 · Cobblestone 길과 WoodPlanks 발판</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_surfaces_b1_0_0_title">길 이어 붙이기</strong><p data-wd-i18n="chapter_01_surfaces_b1_0_0_body">Village의 MainPath는 광장 길, CrossPath는 가로 길, ApproachA는 입구 쪽 짧은 길입니다. ApproachA의 긴 변을 늘려 가로 길과 만나게 합니다.</p></li><li><strong data-wd-i18n="chapter_01_surfaces_b1_0_1_title">걷는 면</strong><p data-wd-i18n="chapter_01_surfaces_b1_0_1_body">세 길에 같은 Color와 Material을 적용합니다. 예시의 따뜻한 돌색과 Cobblestone 무늬는 갈림길을 지나서도 이어집니다.</p></li><li><strong data-wd-i18n="chapter_01_surfaces_b1_0_2_title">점프를 시작할 면</strong><p data-wd-i18n="chapter_01_surfaces_b1_0_2_body">Courses → A → Start에는 파란 Color와 WoodPlanks를 적용합니다. 색의 경계와 나뭇결이 첫 발판을 구분해 줍니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-error-command.jpg" alt="닫는 괄호 누락 시 Output 빨간 오류 추적과 Command Bar 즉시 실행 흐름 도식" data-wd-i18n-alt="chapter_01_error_command_b0_0_alt"><figcaption data-wd-i18n="chapter_01_error_command_b0_0_caption">오류 추적 · Command Bar 실행 흐름 · 수업 실습 도식</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_error_command_b1_0_0_title">1. 의도적 오타 만들기</strong><p data-wd-i18n="chapter_01_error_command_b1_0_0_body">HelloScript 1번 줄의 닫는 괄호 ) 삭제 후 Play 실행</p></li><li><strong data-wd-i18n="chapter_01_error_command_b1_0_1_title">2. 빨간 오류 클릭 이동</strong><p data-wd-i18n="chapter_01_error_command_b1_0_1_body">Output 빨간 줄 클릭 → 오류가 난 스크립트·줄로 즉시 이동</p></li><li><strong data-wd-i18n="chapter_01_error_command_b1_0_2_title">3. 수정 후 재확인</strong><p data-wd-i18n="chapter_01_error_command_b1_0_2_body">■ Stop → 괄호 복구 → 다시 Play해 정상 출력 확인</p></li><li><strong data-wd-i18n="chapter_01_error_command_b1_0_3_title">4. Command Bar 시험</strong><p data-wd-i18n="chapter_01_error_command_b1_0_3_body">하단 Command Bar에 print(&quot;OK&quot;, 10 + 20) 입력·Enter</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:08~15:11 · 바닥 시연. 강사 화면에서 길을 이루는 세 Part를 차례로 가리킨다. ApproachA의 Size에서 X와 Y를 유지한 채 Z를 16에서 24로 바꾸면 가로 길의 끝과 이어진다. Properties의 Color로 색을 고르고 Material에서 재질을 바꾼다. 파란 발판 이름은 Start이다. 발판을 그대로 둔 채 옆 경계의 무늬가 어떻게 달라지는지 보여 준다. 색을 구분하기 어려운 플레이어도 돌과 나뭇결로 경계를 짚을 수 있는지 확인한다.
-Status: verified
-Part의 Color, 기본 재질 적용, Size 성분 편집을 원문과 대조했다. 주어진 경로와 Z 치수는 시작 파일 실측값이며 사진은 수정한 같은 장소에서 촬영했다.
-R-VILLAGE-MATERIALS · 2026-12-02 · 소개 / Apply materials / Material widget / Base materials
-Part에 기본 재질을 적용하면 표면 외형과 재질에 따른 물리적 성질이 정해진다. 길의 Cobblestone과 입구의 WoodPlanks는 수업에서 비교할 선택이다.
-R-PART-COLOR · 2026-12-01 · Color / Color Popup / Scale
-Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
-[Sources]
-https://create.roblox.com/docs/parts/materials.md
-https://create.roblox.com/docs/parts.md
-https://create.roblox.com/docs/studio/properties.md
-[/Sources]</aside>
-</section>
+<aside hidden class="wd-lesson-notes">[맥락] 이어 코드에 일부러 오타를 넣어 Output의 빨간 오류 메시지와 줄 번호 클릭 이동을 직접 익히고, Command Bar에서 간단한 출력 명령을 실행하며 오류를 두려워하지 않는 습관을 기릅니다.
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-light" data-wd-status="verified" data-wd-concept="chapter-01-light" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_light_title">같은 길도 해가 기울면 눈에 띄는 단서가 달라집니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_light_lead">Lighting에서 Brightness는 2.5로 두고 ClockTime만 바꿉니다. 두 화면에서 입구와 길 가장자리를 찾아보세요.</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/plaza-day.jpg" alt="광장에서 낮의 타워와 왼쪽 입구를 바라본 모습" data-wd-i18n-alt="chapter_01_light_b0_0_alt"><figcaption data-wd-i18n="chapter_01_light_b0_0_caption">낮 13:30 · ClockTime 13.5 · 파란 발판과 갈림길 확인</figcaption></figure></div>
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/plaza-evening.jpg" alt="같은 시점의 저녁 광장에서 타워의 불빛이 드러나고 진입로 가장자리가 어두워진다." data-wd-i18n-alt="chapter_01_light_b1_0_alt"><figcaption data-wd-i18n="chapter_01_light_b1_0_caption">저녁 18:15 · ClockTime 18.25 · 타워 불빛과 길 경계 비교</figcaption></figure></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:11~15:15 · 시간대 비교. Explorer에서 Lighting 서비스를 고른다. 시작값 ClockTime 13.5와 Brightness 2.5를 읽는다. 카메라를 고정하고 ClockTime만 18.25로 바꾼다. 두 값은 13시 30분과 18시 15분이다. 타워 불빛은 눈에 띄어도 발밑 경계는 읽기 어려울 수 있음을 비교한다. 이어 저녁을 유지한 채 Brightness를 2.5에서 3으로 바꿔 조명의 강도가 달라지는지 본다. Brightness의 효과는 시간대와 주변광의 영향도 받는다. 이 예시에서는 다시 낮을 골랐지만 학생은 자기 화면에서 길이 보이는 이유를 말할 수 있는 값을 남긴다.
-Status: verified
-ClockTime과 TimeOfDay의 연동, Brightness의 조명 강도 조절을 공식 문서에서 확인했다. 두 캡처는 카메라 및 Brightness를 고정하고 시간만 바꾼 수업 예시다.
-R-GLOBAL-LIGHT · 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
-[Sources]
-https://create.roblox.com/docs/environment/lighting.md
-[/Sources]</aside>
-</section>
+15:29~15:37 · 개인 실습 ② (8분). 초심자는 빨간 오류가 뜨면 당황해 코드를 지워 버리곤 한다. 오류가 &quot;어느 스크립트 몇 번째 줄이 문제인지 알려 주는 친절한 힌트&quot;임을 직접 클릭 이동으로 체감시킨다. 마지막에 Command Bar를 열어 Play 없이도 한 줄 Luau를 즉시 시험할 수 있음을 확인한다.
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-props" data-wd-status="verified" data-wd-concept="chapter-01-props" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_props_title">갈림길에 놓을 소품은 모양과 표면을 따로 살펴 고릅니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_props_lead">비교 코너 · Workspace → JumpUpWorld → AssetExamples</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/asset-examples.jpg" alt="비교대에 왼쪽부터 스터드 블록 상자, 텍스처 나무 상자, 붉은 버섯이 놓여 있다." data-wd-i18n-alt="chapter_01_props_b0_0_alt"><figcaption data-wd-i18n="chapter_01_props_b0_0_caption">왼쪽부터 블록 상자 · 메시 상자(FelinG0re) · 버섯(GibsonKid64)</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_props_b1_0_0_title">블록 상자 · StudCrate</strong><p data-wd-i18n="chapter_01_props_b1_0_0_body">Model을 펼치면 몸통과 모서리가 각각 Part입니다. 뚜껑 StudLid의 윗면에는 사각 스터드(Studs)가 반복됩니다.</p></li><li><strong data-wd-i18n="chapter_01_props_b1_0_1_title">텍스처 상자 · TexturedCrate</strong><p data-wd-i18n="chapter_01_props_b1_0_1_body">Model 안의 MeshWithTexture는 MeshPart입니다. MeshId는 입체 모양을, TextureID는 그 위에 입힌 이미지를 가리킵니다.</p></li><li><strong data-wd-i18n="chapter_01_props_b1_0_2_title">버섯 · TexturedMushroom</strong><p data-wd-i18n="chapter_01_props_b1_0_2_body">갓의 윤곽과 흰 점무늬를 구분해 봅니다. 이 소품을 작게 복제해 길 옆에 두면 방향을 알려 주는 표식으로 쓸 수 있습니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:15~15:20 · 비교 코너 시연 5분. 첫 2분은 StudCrate를 펼쳐 CrateBody와 StudLid를 고르고 학생이 어느 조각을 보고 있는지 확인한다. 이 상자의 뚜껑은 Plastic 재질이고 윗면의 SurfaceType은 Studs다. 다음 2분은 TexturedCrate의 MeshWithTexture를 골라 MeshId와 TextureID를 나란히 읽는다. 강사는 상자 복사본의 TextureID 값을 잠시 보관했다 비우고, 윤곽은 같고 이미지가 사라지는 모습을 보인 뒤 복원한다. 마지막 1분은 버섯의 갓과 점무늬를 짚고 복사본을 길 가장자리에 놓을 위치를 예상하게 한다. [소품 제작자와 원본](../../../lecture-project/game/assets.md)은 강사 자료에 남겨 둔다.
+이미지 출처: Roblox Studio 공식 Output 오류 추적 및 Command Bar 실행 흐름을 정리한 교육용 도식
 Status: verified
-공식 SurfaceType.Studs의 사각 표면, Model과 MeshPart의 역할, MeshId와 TextureID의 의미를 확인했다. 이 파일에서 두 MeshPart의 기하·텍스처 로드를 확인하고 복사본의 TextureID를 비웠다가 복원해 MeshId와 크기가 유지됨도 점검했다.
-R-STUDS · 2026-12-02 · Items: Smooth / Studs / Inlet
-Studs는 표면에 사각 스터드를 표시한다. Smooth는 표면 세부 무늬를 추가하지 않는다. Inlet은 스터드 위치에 대응하는 사각 홈을 표시한다.
-R-MESH · 2026-12-02 · Description / MeshId / TextureID
-MeshPart는 사용자 정의 형태의 BasePart다. MeshId는 메시 형상을 가리키고 TextureID는 메시 표면 이미지의 참조다. TextureID를 비우면 해당 텍스처가 적용되지 않는다. 이 예제는 제공된 MeshPart를 사용하며 MeshId는 읽어서 비교한다.
-R-MODEL-TOOLS · 2026-12-02 · Create models / Select models / Transform models
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-R-OBBY-DUPLICATE · 2026-12-01 · Duplicate and paste / Contextual options
-Duplicate는 Explorer에서 선택한 대상을 같은 부모 아래 복제한다. Windows는 Ctrl+D, Mac은 ⌘D이며 대상의 우클릭 메뉴에서도 Duplicate를 선택할 수 있다. 복제 직후 Move로 착지 위치를 벌리고 이름을 확인하는 것은 수업 절차다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md
-https://create.roblox.com/docs/reference/engine/classes/MeshPart.md
-https://create.roblox.com/docs/parts/models.md
-https://create.roblox.com/docs/studio/explorer.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-build" data-wd-status="verified" data-wd-concept="chapter-01-build" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_build_title">먼저 두 건물과 바닥을 배치해 광장에서 입구까지 길을 잇습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_build_lead">Studio 제작 ① · 10분 · 집 사이로 타워가 보이고 돌길이 파란 발판까지 이어지면 다음 단계로 갑니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_build_b0_0_0_title">두 건물 · 4분</strong><p data-wd-i18n="chapter_01_build_b0_0_0_body">JumpUpWorld → Scenery에서 WestHouse와 EastHouse를 하나씩 선택합니다. Move로 광장 양옆에 두고 현관 앞을 비웁니다.</p></li><li><strong data-wd-i18n="chapter_01_build_b0_0_1_title">길 세 조각 · 4분</strong><p data-wd-i18n="chapter_01_build_b0_0_1_body">Village → ApproachA의 Size를 13, 0.2, 24로 바꿉니다. MainPath·CrossPath·ApproachA에 같은 색과 Cobblestone을 적용합니다.</p></li><li><strong data-wd-i18n="chapter_01_build_b0_0_2_title">출발 발판 · 2분</strong><p data-wd-i18n="chapter_01_build_b0_0_2_body">Courses → A → Start를 고릅니다. 길과 구분되는 색과 WoodPlanks를 적용하고, 위에서 길이 만나는 곳을 짚어 보세요.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:20~15:30 · 개인 제작. 이 장을 10분간 띄운다. 학생마다 건물 위치와 색 선택에 여지를 둔다. 지붕만 움직였다면 방금 한 이동을 되돌리고 Explorer에서 집 Model을 다시 선택한다. 길을 찾지 못하면 Explorer에서 정확한 이름을 선택하고 F로 초점을 맞춘다. 입구 쪽에 풀밭이 끼어 있으면 위에서 CrossPath와 ApproachA가 만나는지 먼저 본다. 세 길과 입구의 재질을 선택한 후에는 색과 표면이 모두 달라졌는지 학생 화면에서 확인한다.
-Status: verified
-Model 전체 이동, Part 크기·색·재질 편집과 초점 조작을 공식 문서로 확인했다. 강사 예제에서 ApproachA를 늘리고 세 길에 Cobblestone, Start에 WoodPlanks를 적용했다.
-R-MODEL-TOOLS · 2026-12-02 · Create models / Select models / Transform models
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-R-PART-TOOLS · 2026-12-01 · Insert parts / Customize course / Anchor platforms
-Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
-R-PART-COLOR · 2026-12-01 · Color / Color Popup / Scale
-Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다.
-R-VILLAGE-MATERIALS · 2026-12-02 · 소개 / Apply materials / Material widget / Base materials
-Part에 기본 재질을 적용하면 표면 외형과 재질에 따른 물리적 성질이 정해진다. 길의 Cobblestone과 입구의 WoodPlanks는 수업에서 비교할 선택이다.
-[Sources]
-https://create.roblox.com/docs/parts/models.md
-https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md
-https://create.roblox.com/docs/studio/properties.md
-https://create.roblox.com/docs/parts.md
-https://create.roblox.com/docs/parts/materials.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-dress" data-wd-status="verified" data-wd-concept="chapter-01-dress" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_dress_title">그 길에 어울리는 시간대를 고르면 입구가 어떻게 보이는지 확인할 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_dress_lead">Studio 제작 ② · 10분 · 시간대를 먼저 고르고 여유가 있으면 표식을 더합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_dress_b0_0_0_title">조명 비교 · 4분</strong><p data-wd-i18n="chapter_01_dress_b0_0_0_body">광장에서 같은 곳을 보며 Lighting의 ClockTime을 13.5와 18.25로 바꿉니다. 한 시간대를 고른 뒤 Brightness 2.5와 3을 비교해 값을 정합니다.</p></li><li><strong data-wd-i18n="chapter_01_dress_b0_0_1_title">선택 · 소품 배치</strong><p data-wd-i18n="chapter_01_dress_b0_0_1_body">AssetExamples의 TexturedMushroom 또는 TexturedCrate Model을 Duplicate합니다. 복사본을 Move로 진입로 옆에 놓고 Rotate와 Scale로 방향과 크기를 조절합니다.</p></li><li><strong data-wd-i18n="chapter_01_dress_b0_0_2_title">입구 확인 · 2분</strong><p data-wd-i18n="chapter_01_dress_b0_0_2_body">광장에서 파란 발판이 보이는지 확인합니다. 소품을 놓았다면 발판을 가리지 않게 조정합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:30~15:40 · 개인 제작. 같은 카메라에서 낮과 저녁을 비교하며 Brightness는 고정한다. 선택한 시간대에서 밝기도 확인하고 ClockTime 값을 적는다. 15:36까지 입구가 잘 보이는 시간대를 고른 학생은 선택으로 길 표식 하나를 배치한다. 시간이 밀리면 소품 작업을 줄이고 15:40에 보행 테스트를 시작한다.
-Status: verified
-ClockTime과 Brightness, 같은 부모 아래 복제, Model 변형을 공식 원문과 대조했다. 시간대·밝기·소품 크기·회전량은 비교용 수업 값이다.
-R-GLOBAL-LIGHT · 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
-R-OBBY-DUPLICATE · 2026-12-01 · Duplicate and paste / Contextual options
-Duplicate는 Explorer에서 선택한 대상을 같은 부모 아래 복제한다. Windows는 Ctrl+D, Mac은 ⌘D이며 대상의 우클릭 메뉴에서도 Duplicate를 선택할 수 있다. 복제 직후 Move로 착지 위치를 벌리고 이름을 확인하는 것은 수업 절차다.
-R-MODEL-TOOLS · 2026-12-02 · Create models / Select models / Transform models
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-R-INSTANCE-NAME · 2026-12-01 · Property: Instance.Name
-Name은 객체를 가리키는 읽기·쓰기 가능한 이름이며 고유할 필요가 없다. 수업에서는 삽입한 블록 하나를 다시 찾기 위한 이름으로 사용한다.
-[Sources]
-https://create.roblox.com/docs/environment/lighting.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/parts/models.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-walk" data-wd-status="verified" data-wd-concept="chapter-01-walk" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_walk_title">직접 걸어 보면 위에서 놓친 가림과 끊긴 길을 찾을 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_walk_lead">플레이 테스트·수정 · 10분 · 광장 → 가로 길 → 왼쪽 진입로 → A 출발 발판</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/arrival.jpg" alt="캐릭터가 돌길을 따라 A의 파란 발판 위에 도착했고 버섯 표식은 옆에 놓여 있다." data-wd-i18n-alt="chapter_01_walk_b0_0_alt"><figcaption data-wd-i18n="chapter_01_walk_b0_0_caption">보행 테스트 · 입구 발판에 도착한 캐릭터</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_walk_b1_0_0_title">첫걸음</strong><p data-wd-i18n="chapter_01_walk_b1_0_0_body">Test → ▶ Play로 들어가 타워 쪽을 봅니다. 현관을 피해 빙 돌아가지 않고 두 집 사이로 걸어갈 수 있나요?</p></li><li><strong data-wd-i18n="chapter_01_walk_b1_0_1_title">갈림길</strong><p data-wd-i18n="chapter_01_walk_b1_0_1_body">WASD로 가로 길을 따라 왼쪽으로 갑니다. 소품 옆에서 다음 길을 보고, 풀밭으로 새지 않고 A 발판에 올라섭니다.</p></li><li><strong data-wd-i18n="chapter_01_walk_b1_0_2_title">같은 자리에서 재확인</strong><p data-wd-i18n="chapter_01_walk_b1_0_2_body">막힌 곳이 있으면 Stop을 누릅니다. 집 위치·길 끝·소품 크기 중 원인 하나를 고치고 Test로 같은 길을 다시 걷습니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:40~15:50 · 결과 확인. 첫 3분은 광장에서 A 입구까지 걷고 막혔거나 망설인 곳을 한 곳만 고른다. 4분은 Stop 뒤 수정한다. 벽이 앞을 가리면 집 전체를, 돌길이 끊기면 진입로 길이를, 발판을 찾기 어려우면 소품 위치나 바닥 대비를 고른다. 마지막 3분은 출발점에서 같은 길을 다시 걷는다. 처음부터 통과했다면 한 눈에 보였던 단서를 말하게 한다. 먼저 끝낸 학생은 길 밖에 숨은 쉼터 장식을 하나 더하고 기본 동선이 그대로 보이는지 확인한다. 완료 증거는 A의 Start 위에 선 캐릭터와 자신이 고른 시각적 단서 한 가지다.
-Status: verified
-공식 Test·Play·Stop과 기본 PC 이동을 대조했다. 배포용 시작 파일을 별도 Studio에서 열어 수정하고, 실제 캐릭터가 Plaza → CrossPath → ApproachA → Courses.A.Start를 걸어서 밟은 것을 확인했다. 캡처에서 수업용 HUD를 잠시 숨겼다.
+Script Editor 구문 오류 밑줄, Output의 오류 표시·줄 번호 확인, Command Bar의 Luau 즉시 실행 동작을 공식 Script Editor·Output·Studio interface 문서와 대조했다.
+R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
+Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
+R-SCRIPT-EDITOR · 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor
+Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다.
+R-STUDIO-COMMAND · 2026-12-02 · Command Bar
+Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다.
 R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
 Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-R-MODEL-TOOLS · 2026-12-02 · Create models / Select models / Transform models
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-R-PART-TOOLS · 2026-12-01 · Insert parts / Customize course / Anchor platforms
-Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다.
 [Sources]
+https://create.roblox.com/docs/studio/output.md
+https://create.roblox.com/docs/studio/script-editor.md
+https://create.roblox.com/docs/studio/overview.md
 https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/input.md
-https://create.roblox.com/docs/parts/models.md
-https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-save" data-wd-status="verified" data-wd-concept="chapter-01-save" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_save_title">마을을 저장하고 고른 시간대를 다음 교시의 훈련 마을로 가져갑니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_01_save_lead">수업 결과 · 걸을 수 있는 길 하나와 그 길이 잘 보이는 이유 한 가지</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-external-tools" data-wd-status="verified" data-wd-concept="chapter-01-external-tools" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_external_tools_title">외부 도구 · Rokit과 Rojo</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_external_tools_lead">VS Code·Git 환경에서 로블록스 코드를 작성하는 심화 방식</p>
 <div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_save_b0_0_0_title">내가 바꾼 장면</strong><p data-wd-i18n="chapter_01_save_b0_0_0_body">“저녁에는 길 끝이 어두워서 낮을 골랐다”처럼 바꾼 값과 플레이어가 볼 수 있게 된 단서를 함께 말합니다.</p></li><li><strong data-wd-i18n="chapter_01_save_b0_0_1_title">다음 파일에 가져갈 값</strong><p data-wd-i18n="chapter_01_save_b0_0_1_body">Explorer에서 Lighting을 선택하고 Properties의 ClockTime을 적습니다. 다음 교시에 공통 훈련 파일에 이 값을 입력합니다.</p></li><li><strong data-wd-i18n="chapter_01_save_b0_0_2_title">저장과 다음 교시</strong><p data-wd-i18n="chapter_01_save_b0_0_2_body">Stop 후 File → Save to File 또는 Download a Copy로 Village-Art.rbxl을 보관합니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-external-tools.jpg" alt="Roblox Studio 내장 편집기와 Rokit·Rojo 기반 외부 도구 워크플로우 비교" data-wd-i18n-alt="chapter_01_external_tools_b0_0_alt"></figure></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:50~15:55 · 저장과 인계. 편집 상태에서 최종 ClockTime을 적고 Village-Art.rbxl을 저장한다. 다음 교시는 훈련 시설과 코드가 있는 공통 사본에서 시작하며 학생은 기록한 ClockTime 한 가지를 옮긴다. 건물·길·소품을 편집한 원본은 Village-Art.rbxl에 보관한다.
+<aside hidden class="wd-lesson-notes">[맥락] 한편 VS Code나 Git 같은 외부 개발 도구에 이미 익숙한 수강생이라면, Studio 내장 편집기 대신 도구 관리자인 Rokit과 동기화 도구인 Rojo를 조합해 익숙한 에디터와 협업 환경을 그대로 활용할 수 있습니다.
+
+15:37~15:42 · 심화 소개(개발 친숙자 대상). 비전공자는 &quot;현업이나 전공 팀에서는 이런 도구도 쓰는구나&quot; 수준으로 가볍게 듣고, 이미 VS Code와 Git을 쓰는 수강생은 2단계 팀 프로젝트·해커톤에서 훨씬 쾌적하게 협업할 수 있음을 강조한다.
+
+이미지 출처: Studio 내장 편집기와 Rokit·Rojo 기반 외부 도구 워크플로우 비교 교육용 와이드 도식
+Status: verified
+Rokit의 Roblox 프로젝트 툴체인 관리 역할과 Rojo의 로컬 파일–Studio 동기화 역할을 Rokit 공식 README 및 Rojo v7 공식 Installation 문서와 대조했다.
+R-ROKIT-DOCS · 2026-12-09 · Features / Installation / Usage
+Rokit은 Roblox 프로젝트용 차세대 툴체인 관리자로 rokit init, rokit add, rokit install, rokit update 명령으로 프로젝트별 도구 버전을 rokit.toml에서 일관되게 관리하며 Foreman·Aftman 설정과도 호환된다.
+R-ROJO-INSTALL · 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI)
+Rojo는 서버 CLI와 Roblox Studio 플러그인 두 부분으로 구성된다. Rokit으로 rokit add rojo-rbx/rojo 및 rokit install로 CLI를 설치하고, rojo plugin install 또는 Creator Marketplace로 Studio 플러그인을 설치한다.
+[Sources]
+https://github.com/rojo-rbx/rokit
+https://rojo.space/docs/v7/getting-started/installation/
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-rokit-rojo-arch" data-wd-status="verified" data-wd-concept="chapter-01-rokit-rojo-arch" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_rokit_rojo_arch_title">Rokit · Rojo 연동 구조</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_rokit_rojo_arch_lead">Rokit 버전 관리와 Rojo의 로컬–Studio 실시간 동기화</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-rokit-rojo-arch.jpg" alt="Rokit rokit.toml, 로컬 Luau 파일과 default.project.json, rojo serve, Roblox Studio Rojo 플러그인 실시간 동기화 4단계 구조도" data-wd-i18n-alt="chapter_01_rokit_rojo_arch_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 이 워크플로우에서는 Rokit이 프로젝트별 도구 버전을 일관되게 관리하고, Rojo가 로컬의 `.luau` 파일과 `default.project.json` 설정을 Studio Rojo 플러그인으로 실시간 동기화합니다.
+
+15:42~15:46 · 아키텍처 도식 설명. 4단계 화살표를 따라 ① Rokit(`rokit.toml`)이 팀원 간 도구 버전을 맞추고 ② 로컬 폴더(`src/`, `default.project.json`)에서 코드를 편집하면 ③ `rojo serve`(기본 `localhost:34872`)가 변경을 감지해 ④ Studio Rojo 플러그인(Connect)으로 Explorer에 실시간 반영하는 구조를 한눈에 짚는다.
+
+이미지 출처: Rokit 공식 README와 Rojo v7 공식 문서(Installation · Creating a New Game)를 바탕으로 제작한 와이드 연동 아키텍처 도식
+Status: verified
+Rokit의 프로젝트별 도구 관리(rokit.toml), Rojo의 default.project.json·src/ 구조, rojo serve(localhost:34872) 및 Studio 플러그인 Connect 실시간 동기화 흐름을 공식 문서와 대조했다.
+R-ROKIT-DOCS · 2026-12-09 · Features / Installation / Usage
+Rokit은 Roblox 프로젝트용 차세대 툴체인 관리자로 rokit init, rokit add, rokit install, rokit update 명령으로 프로젝트별 도구 버전을 rokit.toml에서 일관되게 관리하며 Foreman·Aftman 설정과도 호환된다.
+R-ROJO-INSTALL · 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI)
+Rojo는 서버 CLI와 Roblox Studio 플러그인 두 부분으로 구성된다. Rokit으로 rokit add rojo-rbx/rojo 및 rokit install로 CLI를 설치하고, rojo plugin install 또는 Creator Marketplace로 Studio 플러그인을 설치한다.
+R-ROJO-NEWGAME · 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio
+rojo init으로 default.project.json과 src/ 폴더 기반 새 프로젝트를 생성하고, rojo serve(기본 localhost:34872) 실행 후 Roblox Studio의 Rojo 플러그인에서 Connect를 누르면 로컬 파일이 Studio와 실시간 동기화된다.
+[Sources]
+https://github.com/rojo-rbx/rokit
+https://rojo.space/docs/v7/getting-started/installation/
+https://rojo.space/docs/v7/getting-started/new-game/
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-rokit-rojo-setup" data-wd-status="verified" data-wd-concept="chapter-01-rokit-rojo-setup" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_rokit_rojo_setup_title">Rojo 환경 구축 4단계</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_rokit_rojo_setup_lead">Rokit 초기화부터 rojo serve·Studio 플러그인 연결까지</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_01_rokit_rojo_setup_b0_0_label">Terminal · Rokit + Rojo 구축 명령</p><pre class="wd-code" data-wd-code="bash" data-wd-code-width="36" data-wd-i18n="chapter_01_rokit_rojo_setup_b0_0_code"># 1. Rokit 초기화 및 Rojo 추가
+rokit init
+rokit add rojo-rbx/rojo
+rokit install
+
+# 2. Studio 플러그인 설치 (최초 1회)
+rojo plugin install
+
+# 3. Hello World 프로젝트 생성 및 동기화
+rojo init
+rojo serve</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_0_title">1. Rokit으로 Rojo 설치</strong><p data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_0_body">rokit init → rokit add rojo-rbx/rojo → rokit install</p></li><li><strong data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_1_title">2. Studio 플러그인 설치</strong><p data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_1_body">rojo plugin install 실행 또는 Creator Marketplace 설치</p></li><li><strong data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_2_title">3. 프로젝트 생성 · 실행</strong><p data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_2_body">rojo init으로 Hello World 생성 → rojo serve 서버 실행</p></li><li><strong data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_3_title">4. Studio Connect 연결</strong><p data-wd-i18n="chapter_01_rokit_rojo_setup_b1_0_3_body">Studio Plugins 탭 → Rojo → Connect 클릭 시 실시간 반영</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 실제 구축은 `rokit init`과 `rokit add rojo-rbx/rojo`로 도구를 준비한 뒤 `rojo init`으로 Hello World 프로젝트를 만들고, `rojo serve`와 Studio 플러그인의 Connect를 눌러 로컬 코드를 Studio에 반영하는 4단계로 이루어집니다.
+
+15:46~15:52 · 구축 절차 안내(강사 시연 또는 명령 흐름 설명). Rokit 자체 설치는 공식 README의 macOS/Linux(`install.sh`)·Windows(`install.ps1` 또는 `rokit.exe`) 안내를 따른다. VS Code 사용자는 Rojo VS Code 확장(`Rojo: Open Menu`)으로도 동일 흐름을 실행할 수 있음을 덧붙인다.
+
+참고 문서: Rokit 공식 README, Rojo v7 공식 Installation · Creating a New Game
+Status: verified
+rokit init, rokit add rojo-rbx/rojo, rokit install, rojo plugin install, rojo init, rojo serve 및 Studio Plugins 탭 Rojo Connect 절차를 Rokit·Rojo v7 공식 원문과 대조했다.
+R-ROKIT-DOCS · 2026-12-09 · Features / Installation / Usage
+Rokit은 Roblox 프로젝트용 차세대 툴체인 관리자로 rokit init, rokit add, rokit install, rokit update 명령으로 프로젝트별 도구 버전을 rokit.toml에서 일관되게 관리하며 Foreman·Aftman 설정과도 호환된다.
+R-ROJO-INSTALL · 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI)
+Rojo는 서버 CLI와 Roblox Studio 플러그인 두 부분으로 구성된다. Rokit으로 rokit add rojo-rbx/rojo 및 rokit install로 CLI를 설치하고, rojo plugin install 또는 Creator Marketplace로 Studio 플러그인을 설치한다.
+R-ROJO-NEWGAME · 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio
+rojo init으로 default.project.json과 src/ 폴더 기반 새 프로젝트를 생성하고, rojo serve(기본 localhost:34872) 실행 후 Roblox Studio의 Rojo 플러그인에서 Connect를 누르면 로컬 파일이 Studio와 실시간 동기화된다.
+[Sources]
+https://github.com/rojo-rbx/rokit
+https://rojo.space/docs/v7/getting-started/installation/
+https://rojo.space/docs/v7/getting-started/new-game/
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-studio-mcp" data-wd-status="verified" data-wd-concept="chapter-01-studio-mcp" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_studio_mcp_title">Studio MCP 연동 방법</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_studio_mcp_lead">내장 MCP 서버로 AI 코딩 도구와 Studio를 직접 연결</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-studio-mcp.jpg" alt="Roblox Studio 내장 MCP 서버 활성화, Quick Connect 지원 AI 클라이언트, 수동 JSON/CLI 경로 및 보안 주의 도식" data-wd-i18n-alt="chapter_01_studio_mcp_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 더 나아가 Roblox Studio 내장 MCP(Model Context Protocol) 서버를 켜고 Quick connect로 Antigravity·Cursor·Claude Code·VS Code 같은 AI 코딩 도구를 연결하면, AI가 열린 Studio의 스크립트 편집·Luau 실행·플레이 테스트까지 직접 도울 수 있습니다.
+
+15:48~15:52 · 심화 소개 · Studio MCP 연동(개발·AI 친숙자 선택). 별도 외부 서버를 컴파일하지 않고 Studio에 기본 내장된 MCP 서버를 켜는 3단계와 Quick connect 지원 도구(Antigravity·Cursor·Claude Code·VS Code·Codex CLI·Gemini CLI)를 안내한다. 연결 후에는 AI가 열린 Place를 직접 수정할 수 있으므로 반드시 신뢰하는 클라이언트만 연결하고 중요한 작업 전 저장하는 습관을 강조한다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(Connect to the Roblox Studio MCP server, 2026.12) 기반 와이드 연동 흐름 도식
+Status: verified
+Studio 내장 MCP 서버(stdio), Assistant → … → Manage MCP Servers → Enable Studio as MCP server, Quick connect 지원 7종 클라이언트, macOS/Windows 수동 경로, 녹색 표시등 및 보안 경고를 공식 Connect to the Roblox Studio MCP server 문서(2026-12-07 갱신)와 대조했다.
+R-STUDIO-MCP · 2026-12-09 · How the Studio MCP server works / Enable the MCP server in Studio / Connect your client (Quick connect, JSON, CLI) / Verify your connection
+Roblox Studio에 내장된 MCP 서버는 로컬 stdio 방식으로 AI 클라이언트와 연결된다. Assistant → … → Manage MCP Servers → Enable Studio as MCP server를 켜고 Quick connect(Antigravity·Claude Code·Claude Desktop·Codex CLI·Cursor·Gemini CLI·VS Code) 또는 JSON/CLI 설정으로 연동하며, 녹색 표시등으로 연결을 확인한다.
+[Sources]
+https://create.roblox.com/docs/studio/mcp.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-01-wrapup" data-wd-status="curriculum" data-wd-concept="chapter-01-wrapup" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_wrapup_title">개발환경 선택 가이드</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_01_wrapup_lead">Studio 공통 실습 기준과 Rojo·MCP 선택 병행 안내</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p1-env-choice.jpg" alt="수업 공통 Studio 내장 편집기 트랙과 개발 친숙자 Rokit·Rojo·Studio MCP 병행 트랙 선택 가이드 도식" data-wd-i18n-alt="chapter_01_wrapup_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 이처럼 수업의 공통 실습은 누구나 바로 따라올 수 있는 Studio 내장 환경으로 진행하되 개발·AI 친숙자는 Rojo와 Studio MCP를 병행할 수 있으며, 잠시 뒤 2교시에서는 이 환경 위에서 세 가지 스크립트 구조와 Luau 언어의 특징·문법을 본격적으로 배워 봅니다.
+
+15:52~15:55 · 1교시 정리. Rojo와 MCP는 심화 선택 도구이므로 설치 때문에 막힐 필요가 전혀 없으며, 수업 중에는 Studio 내장 환경으로 함께 나아감을 안심시키며 마무리한다.
 
 15:55~16:00 · 휴식.
-Status: verified
-Properties의 ClockTime과 로컬 장소 저장을 공식 원문과 대조했다. 값을 공통 사본에 옮기고 원본을 보관하는 절차는 수업 설계다.
-R-GLOBAL-LIGHT · 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
+
+이미지 출처: 수업 공통 Studio 트랙과 개발 친숙자 Rojo·MCP 트랙 선택 가이드 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: curriculum
+수업 공통 실습 기준(Studio)과 개발·AI 친숙자 선택 병행(Rojo·MCP) 운영 방침을 안내하는 교수 설계 슬라이드다.
 [Sources]
-https://create.roblox.com/docs/environment/lighting.md
-https://create.roblox.com/docs/studio/properties.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/projects/place-files.md
+
 [/Sources]</aside>
 </section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-02" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_02_number">02</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">이번에는 훈련장에서 행동을 코인 보상으로 연결합니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">스크립트 구조와 Luau</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_02_lead">16:00–17:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_02_summary_0">코인 0에서 시작해 훈련할 때마다 잔액이 얼마나 늘어날지 예측합니다.</li><li data-wd-i18n="chapter_02_summary_1">훈련 보상을 5에서 10으로 바꾸고, 세 번 훈련해 잔액과 안내가 모두 맞는지 확인합니다.</li></ul>
-<aside hidden class="wd-lesson-notes">16:00~16:02 · 도입. 강사 화면에서 초록 훈련장까지 걸어가 보상 한 번으로 0코인이 5로 바뀌는 모습을 보인다. 세 번 성공하면 얼마가 되는지 묻는다. 강사용 Test는 끝내고 학생은 다음 장에서 훈련 사본을 연다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_02_summary_0">서버·클라이언트와 Script 3종 구분</li><li data-wd-i18n="chapter_02_summary_1">Luau 언어 특징과 핵심 문법 6종</li><li data-wd-i18n="chapter_02_summary_2">실제 게임 상황 가정 Studio 실습</li></ul>
+<aside hidden class="wd-lesson-notes">[맥락] 2교시에서는 Script·LocalScript·ModuleScript의 역할과 실행 위치를 구분하고, 실제 게임 상황을 가정해 Luau 언어의 특징과 핵심 문법을 실습합니다.
+
+16:00~16:02 · 2교시 도입. 1교시에 준비한 개발환경 위에서 이제 로블록스 코드의 세 가지 그릇(Script·LocalScript·ModuleScript)과 공식 언어 Luau의 핵심 문법을 타워 게임 상황에 맞춰 익힌다.
+
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 Status: curriculum
 
 [Sources]
@@ -259,229 +334,399 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-training-place" data-wd-status="verified" data-wd-concept="chapter-02-training-place" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_training_place_title">훈련이 성공했는지는 화면의 코인 잔액으로 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_training_place_lead">Village-Training-Start.rbxlx를 열고 광장 왼쪽의 초록색 훈련장을 찾습니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-client-server" data-wd-status="verified" data-wd-concept="chapter-02-client-server" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_client_server_title">서버와 클라이언트의 역할</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_client_server_lead">멀티플레이 게임의 공용 규칙(서버)과 개별 화면(클라이언트)</p>
 <div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/training-station.jpg" alt="광장 왼쪽 초록 훈련장과 세 번 훈련한 뒤의 잔액 30이 보이는 Studio 화면" data-wd-i18n-alt="chapter_02_training_place_b0_0_alt"><figcaption data-wd-i18n="chapter_02_training_place_b0_0_caption">수정 후 예시 · 훈련 3회로 30코인</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_training_place_b1_0_0_title">시간대 가져오기</strong><p data-wd-i18n="chapter_02_training_place_b1_0_0_body">Lighting → Properties에서 지난 교시에 적은 ClockTime을 입력합니다.</p></li><li><strong data-wd-i18n="chapter_02_training_place_b1_0_1_title">입력</strong><p data-wd-i18n="chapter_02_training_place_b1_0_1_body">훈련 기구 가까이 가서 E를 누르고 원이 찰 때까지 유지합니다.</p></li><li><strong data-wd-i18n="chapter_02_training_place_b1_0_2_title">결과</strong><p data-wd-i18n="chapter_02_training_place_b1_0_2_body">훈련 한 번이 성공하면 화면의 잔액이 0에서 5로 바뀝니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-client-server.jpg" alt="Roblox 공식 Client-Server 연결 도해와 서버·클라이언트 역할 비교" data-wd-i18n-alt="chapter_02_client_server_b0_0_alt"><figcaption data-wd-i18n="chapter_02_client_server_b0_0_caption">Client-Server 모델 · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_client_server_b1_0_0_title">기본 멀티플레이 구조</strong><p data-wd-i18n="chapter_02_client_server_b1_0_0_body">모든 로블록스 게임은 1개 서버와 다수 클라이언트로 동작</p></li><li><strong data-wd-i18n="chapter_02_client_server_b1_0_1_title">서버 (Server)</strong><p data-wd-i18n="chapter_02_client_server_b1_0_1_body">게임 상태의 최종 권한 · 변경 사항을 복제(Replication)</p></li><li><strong data-wd-i18n="chapter_02_client_server_b1_0_2_title">클라이언트 (Client)</strong><p data-wd-i18n="chapter_02_client_server_b1_0_2_body">각 플레이어 기기에서 3D 렌더링 · 입력 · 로컬 UI 처리</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:02~16:05 · 시작 파일 확인. [훈련 실습 시작 파일](Village-Training-Start.rbxlx)을 열어 편집 상태에서 Lighting → Properties의 ClockTime에 기록한 값을 입력한다. 먼저 1교시 값을 입력하게 하고, 값이 없는 학생은 파일에 들어 있는 시간대로 시작하게 한다. 개인 아트 사본은 Village-Art.rbxl에 있다. 학생의 첫 Test는 18장에서 진행한다.
+<aside hidden class="wd-lesson-notes">[맥락] 로블록스 멀티플레이 게임은 모든 플레이어가 공유하는 규칙을 처리하는 ‘서버’와 각 플레이어의 화면·입력을 다루는 ‘클라이언트’로 나뉘어 동작합니다.
+
+16:02~16:06 · 서버–클라이언트 개념. Script와 LocalScript를 왜 나누는지 이해하려면 먼저 “모두가 함께 보는 공용 규칙 = 서버”, “내 화면과 입력 = 클라이언트” 구분이 필요하다. 공식 도해의 1대다 연결 구조를 짚어 준다.
+
+이미지 출처: Roblox Creator Hub 공식 Client-server runtime 문서 도해(Client-Server-Model.png)와 역할 요약 결합
 Status: verified
-로컬 파일 열기, ClockTime 편집과 누르고 유지하는 입력은 공식 원문에 근거한다. E·기본 보상 5·시작 잔액 0은 실습 파일 기준이다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-GLOBAL-LIGHT · 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
+Roblox의 기본 멀티플레이 클라이언트–서버 구조, 서버 최종 권한과 Replication, 클라이언트의 3D 렌더링·로컬 UI 실행을 공식 Client-server runtime 문서와 대조했다.
+R-CLIENT-SERVER · 2026-12-09 · Server / Client / Replication
+Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다.
 [Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/environment/lighting.md
-https://create.roblox.com/docs/studio/properties.md
+https://create.roblox.com/docs/projects/client-server.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-math" data-wd-status="verified" data-wd-concept="chapter-02-math" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_math_title">잔액을 변수에 담으면 보상을 더한 결과를 다시 저장할 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_math_lead">오른쪽의 덧셈을 먼저 계산하고 왼쪽 이름에 결과를 넣습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--code">
-<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_math_b0_0_label">TrainingMath · 실습 Script</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="32" data-wd-i18n="chapter_02_math_b0_0_code">local coins = 0
-local reward = 5
-coins = coins + reward
-print(&quot;TrainingMath&quot;, coins)</pre></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_math_b1_0_0_title">이름과 값</strong><p data-wd-i18n="chapter_02_math_b1_0_0_body">local로 잔액 coins와 보상 reward를 만듭니다.</p></li><li><strong data-wd-i18n="chapter_02_math_b1_0_1_title">계산과 대입</strong><p data-wd-i18n="chapter_02_math_b1_0_1_body">오른쪽에서 0 + 5를 계산한 뒤 왼쪽 coins에 5를 저장합니다.</p></li><li><strong data-wd-i18n="chapter_02_math_b1_0_2_title">결과 확인</strong><p data-wd-i18n="chapter_02_math_b1_0_2_body">Output에서 print가 남긴 TrainingMath 5를 찾습니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-script-types" data-wd-status="verified" data-wd-concept="chapter-02-script-types" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_script_types_title">Script 3종의 역할 비교</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_script_types_lead">서버·클라이언트·공용 모듈 3종 스크립트 역할 구분</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-script-types.jpg" alt="Script, LocalScript, ModuleScript 3종의 실행 주체와 용도 비교 도식" data-wd-i18n-alt="chapter_02_script_types_b0_0_alt"></figure></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:05~16:11 · 변수·출력 시연 6분. ServerScriptService → TrainingMath를 두 번 클릭한다. Script를 선택해 Properties의 Enabled를 켜고 Window → Output을 연다. 3번째 줄을 0 + 5로 읽고 어디에 5가 남는지 먼저 묻는다. Test → Play로 실행해서 TrainingMath의 출력 5를 보여 주고 Stop한다. 연습 스크립트의 잔액이 화면 속 실제 플레이어 잔액에 연결되어 있지 않다는 점은 두 숫자를 동시에 보여 준다.
+<aside hidden class="wd-lesson-notes">[맥락] 서버 규칙은 `Script`, 플레이어 개별 화면·입력은 `LocalScript`, 여러 스크립트가 함께 쓰는 공용 코드는 `ModuleScript`에 나누어 작성합니다.
+
+16:06~16:10 · Script 3종 비교. 3교시 타워맵에서 파트 기믹(킬파트·사라지는 발판)은 `Script`로, 화면 HUD와 버튼은 `LocalScript`로 작성하게 됨을 미리 연결해 목적 의식을 분명히 한다.
+
+이미지 출처: Roblox Creator Hub 공식 Script types and locations 문서 기반 3종 스크립트 역할 비교 와이드 도식
 Status: verified
-변수 선언, 덧셈·대입, Script 실행과 print를 공식 문서와 대조했다. 0과 5는 실습 값이다.
+Script(Legacy 기본 서버 실행 및 RunContext), LocalScript(클라이언트 전용), ModuleScript(require() 재사용)의 정의를 공식 Script types and locations 문서와 대조했다.
+R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
+ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
+[Sources]
+https://create.roblox.com/docs/scripting/locations.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-script-locations" data-wd-status="verified" data-wd-concept="chapter-02-script-locations" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_script_locations_title">스크립트 실행 위치 규칙</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_script_locations_lead">배치 컨테이너와 RunContext에 따른 실행·미실행 차이</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-script-locations.jpg" alt="Explorer 5대 컨테이너별 Script와 LocalScript 실행 가능 여부 비교표" data-wd-i18n-alt="chapter_02_script_locations_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `Script`는 `ServerScriptService`나 `Workspace`에서, `LocalScript`는 `StarterPlayerScripts`·`StarterGui` 등 클라이언트 컨테이너에서, `ModuleScript`는 `ReplicatedStorage` 등에서 `require()`로 실행됩니다.
+
+16:10~16:14 · 실행 위치 규칙. 초심자가 가장 자주 겪는 &quot;코드는 맞는데 왜 아무 일도 안 일어나죠?&quot;의 1순위 원인이 잘못된 폴더 배치다. `ReplicatedStorage`에 일반 `Script`를 넣으면 실행되지 않음을 표로 강조한다.
+
+이미지 출처: Roblox Creator Hub 공식 Script types and locations 문서 기반 컨테이너별 실행 규칙 와이드 표
+Status: verified
+ServerScriptService·Workspace·StarterPlayerScripts·StarterGui·ReplicatedStorage별 Script(Legacy)와 LocalScript 실행 여부를 공식 Script types and locations·Data model 문서와 대조했다.
+R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
+ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
+R-DATA-MODEL · 2026-12-02 · Objects / Object organization: Workspace, Environment, Replication, Server, Client / Folders and models
+모든 장소는 Instance 계층인 데이터 모델로 구성되며 역할별 컨테이너 서비스로 나뉜다. 3D 월드는 Workspace, 전역 조명·하늘은 Lighting, 공유 리소스는 ReplicatedStorage, 서버 전용 스크립트는 ServerScriptService, 클라이언트 화면 UI는 StarterGui, 플레이어 스크립트는 StarterPlayer에 둔다. Folder와 Model로 객체를 묶어 정리한다.
+[Sources]
+https://create.roblox.com/docs/scripting/locations.md
+https://create.roblox.com/docs/projects/data-model
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-luau-features" data-wd-status="verified" data-wd-concept="chapter-02-luau-features" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_luau_features_title">Luau 언어의 핵심 특징</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_luau_features_lead">Lua 5.1 기반의 빠른 성능·점진적 타입·엔진 통합 언어</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-luau-features.jpg" alt="Luau의 Lua 5.1 기반, 자료형 표기 생략 가능, 엔진 최적화, 타 언어 대비 주의점 4대 특징 카드" data-wd-i18n-alt="chapter_02_luau_features_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] Luau는 Lua 5.1을 기반으로 Roblox가 자체 개발한 언어로, 빠른 실행 성능, 점진적 타입 검사, `task` 라이브러리 등 실제 게임 개발에 최적화된 기능을 제공합니다.
+
+16:14~16:18 · Luau 언어 특징. Python·JavaScript를 조금 아는 수강생은 특히 &quot;목록(배열)이 1부터 시작한다&quot;, &quot;같지 않음은 `!=`이 아니라 `~=`&quot;, &quot;숫자 `0`도 참(`true`)으로 평가된다&quot;는 세 가지를 꼭 짚어 준다.
+
+이미지 출처: Roblox Creator Hub 공식 Luau 및 Scripting 문서 기반 Luau 4대 특징 요약 와이드 도식
+Status: verified
+Luau의 Lua 5.1 파생, 점진적 타입, 1-based 배열, ~= 연산자, nil/false 거짓 평가, 복합 대입 및 일반화 반복을 공식 Luau·Scripting 문서와 대조했다.
+R-LUAU-OVERVIEW · 2026-12-09 · 개요 / Support in Studio / Types / Features
+Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다.
+R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
+ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
+[Sources]
+https://create.roblox.com/docs/luau.md
+https://create.roblox.com/docs/scripting/locations.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-variables" data-wd-status="verified" data-wd-concept="chapter-02-variables" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_variables_title">변수와 기본 자료형</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_variables_lead">게임 데이터를 담는 local 변수와 4대 기본 자료형</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_variables_b0_0_label">타워 게임 데이터 변수 예시</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="36" data-wd-i18n="chapter_02_variables_b0_0_code">local stageName = &quot;Lava Floor&quot; -- string
+local jumpBoost = 14           -- number
+local isActive = true          -- boolean
+local reward = nil             -- nil
+
+print(stageName, jumpBoost, isActive)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_variables_b1_0_0_title">local 변수 선언</strong><p data-wd-i18n="chapter_02_variables_b1_0_0_body">값에 이름을 붙여 보관 · 항상 local 키워드 사용 권장</p></li><li><strong data-wd-i18n="chapter_02_variables_b1_0_1_title">number · string</strong><p data-wd-i18n="chapter_02_variables_b1_0_1_body">점프 높이·체력 같은 숫자(number) · 이름·문구(string)</p></li><li><strong data-wd-i18n="chapter_02_variables_b1_0_2_title">boolean · nil</strong><p data-wd-i18n="chapter_02_variables_b1_0_2_body">켜짐/꺼짐(true·false) · 값이 비어 있음(nil)</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 실제 게임에서 플레이어 체력(`number`), 안내 문구(`string`), 발판 고정 여부(`boolean`)처럼 바뀌는 데이터를 이름 붙여 보관하는 것이 `local` 변수입니다.
+
+16:18~16:22 · 변수와 자료형. 1일차 Properties 창에서 보았던 `Name`(string), `Transparency`(number), `Anchored` 체크박스(boolean)가 바로 Luau의 기본 자료형임을 먼저 짚고, 이어지는 장에서 오브젝트 자체도 `local` 변수에 담아 제어한다.
+
+참고 문서: Roblox Creator Hub Luau · Variables
+Status: verified
+local 범위 선언 권장, string·number·boolean·nil 기본 자료형을 공식 Luau·Scripting·Variables 문서와 대조했다.
+R-LUAU-OVERVIEW · 2026-12-09 · 개요 / Support in Studio / Types / Features
+Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다.
 R-VARIABLES · 2026-12-02 · Assign values / Change values
 local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
-R-SCRIPT-INTRO · 2026-12-02 · Create a script / Test output / Create variables
-ServerScriptService의 Script를 편집하고 테스트하여 Output에서 print 결과를 확인한 뒤 Stop으로 돌아온다.
-R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
-Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
-R-SCRIPT-ENABLED · 2026-12-02 · Property: Enabled
-Enabled로 해당 Script의 실행 여부를 정한다. 연습 Script만 켜고 끄는 절차에 적용한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 [Sources]
+https://create.roblox.com/docs/luau.md
 https://create.roblox.com/docs/luau/variables.md
-https://create.roblox.com/docs/luau/operators.md
-https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md
-https://create.roblox.com/docs/studio/output.md
-https://create.roblox.com/docs/reference/engine/classes/BaseScript.md
-https://create.roblox.com/docs/studio/testing-modes.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-event" data-wd-status="verified" data-wd-concept="chapter-02-event" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_event_title">마을에서는 훈련 이벤트가 그 계산을 실행할 때를 알려 줍니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_event_lead">ServerScriptService → JumpUpServer에서 Bootstrap과 Economy를 열어 흐름을 읽습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_event_b0_0_0_title">언제 · Triggered</strong><p data-wd-i18n="chapter_02_event_b0_0_0_body">E 입력을 마치면 ProximityPrompt.Triggered가 발생하고 입력한 Player가 전달됩니다.</p></li><li><strong data-wd-i18n="chapter_02_event_b0_0_1_title">무슨 일 · Economy.Train</strong><p data-wd-i18n="chapter_02_event_b0_0_1_body">Bootstrap의 Connect가 훈련 함수를 연결합니다. 훈련 함수는 그 플레이어의 상태와 지급 간격을 확인합니다.</p></li><li><strong data-wd-i18n="chapter_02_event_b0_0_2_title">얼마나 · TrainingReward</strong><p data-wd-i18n="chapter_02_event_b0_0_2_body">조건을 통과하면 s.Coins += Config.TrainingReward로 현재 잔액에 보상을 더하고 화면에 반영합니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-hierarchy-props" data-wd-status="verified" data-wd-concept="chapter-02-hierarchy-props" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_hierarchy_props_title">계층 경로와 속성 제어</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_hierarchy_props_lead">점(.) 표기법과 script.Parent로 타워 발판 속성 변경</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_hierarchy_props_b0_0_label">Workspace / Pad01 / StyleScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="36" data-wd-i18n="chapter_02_hierarchy_props_b0_0_code">local pad = script.Parent
+pad.Color = Color3.fromRGB(255, 170, 0)
+pad.Transparency = 0.3
+pad.CanCollide = true
+pad.Material = Enum.Material.Neon</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_hierarchy_props_b1_0_0_title">점(.) 계층 경로</strong><p data-wd-i18n="chapter_02_hierarchy_props_b1_0_0_body">Explorer 부모→자식 구조를 점(.)으로 연결해 대상 지정</p></li><li><strong data-wd-i18n="chapter_02_hierarchy_props_b1_0_1_title">local pad = script.Parent</strong><p data-wd-i18n="chapter_02_hierarchy_props_b1_0_1_body">방금 배운 local 변수에 현재 스크립트의 부모 파트를 저장</p></li><li><strong data-wd-i18n="chapter_02_hierarchy_props_b1_0_2_title">속성(Properties) 대입</strong><p data-wd-i18n="chapter_02_hierarchy_props_b1_0_2_body">마우스로 바꾸던 Color·Transparency·CanCollide를 코드로 변경</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:11~16:16 · 이벤트 읽기. Bootstrap에서 Training.ProximityPrompt.Triggered:Connect(Economy.Train)을 찾는다. Triggered는 실행 계기, Economy.Train은 그때 할 일이라고 부른다. 이벤트가 넘겨준 Player를 Economy.Train(player)가 받는 것을 짚는다. Economy에서 s.Coins += Config.TrainingReward를 찾고 이 예에서는 “잔액 = 잔액 + 보상”으로 읽는다. 실제 화면은 State.Sync(player) 뒤 갱신된다. 함수·조건을 직접 쓰는 실습은 뒤 교시의 범위다.
+<aside hidden class="wd-lesson-notes">[맥락] 1일차에 본 Explorer의 부모–자식 구조는 코드에서 `game.Workspace`나 `script.Parent`처럼 점(`.`)으로 연결해 타워 발판의 `Color`·`Transparency`·`CanCollide`를 제어합니다.
+
+16:22~16:26 · 계층과 속성 제어. 방금 배운 `local` 변수에 `script.Parent`를 담아 두면 발판 이름을 바꾸더라도 스크립트가 깨지지 않으며, `Color3.fromRGB(빨강, 초록, 파랑)`과 `Enum.Material`로 색·재질까지 바꿀 수 있음을 설명한다.
+
+참고 문서: Roblox Creator Hub Explorer · BasePart · Parts
 Status: verified
-이벤트·함수 연결과 Player 인수는 공식 문서에서, 연결·판정·보상·화면 갱신은 수업용 Bootstrap, Economy, State에서 확인했다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
+Explorer 부모–자식 계층, script.Parent 참조, BasePart의 Color·Transparency·CanCollide·Material 속성 대입을 공식 문서와 대조했다.
+R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
+Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
+R-PART-PHYSICS · 2026-12-08 · Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched
+Anchored는 중력과 물리적 힘에 의한 이동을 막고(스크립트의 CFrame·Position 변경은 별도), CanCollide는 다른 물체와의 물리 충돌을 정한다. Anchored=false이고 CanCollide=false이면 바닥을 통과해 떨어져 FallenPartsDestroyHeight에서 제거될 수 있다. CanCollide=false여도 CanTouch=true이면 물리 이동하는 대상(아바타 등)과 닿을 때 Touched 이벤트가 발생할 수 있으며, Transparency(0~1)로 가시성을 조절한다.
+R-PART-COLOR · 2026-12-01 · Color / Color Popup / Scale
+Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다.
+[Sources]
+https://create.roblox.com/docs/studio/explorer.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/parts.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-conditionals" data-wd-status="verified" data-wd-concept="chapter-02-conditionals" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_conditionals_title">연산자와 if 조건문</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_conditionals_lead">비교·논리 연산과 if 분기로 캐릭터·상태 조건 판별</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_conditionals_b0_0_label">타워 체력 판정 조건문 예시</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="34" data-wd-i18n="chapter_02_conditionals_b0_0_code">local health = 0
+
+if health &lt;= 0 then
+    print(&quot;리스폰 필요&quot;)
+elseif health &lt; 50 then
+    print(&quot;위험 상태&quot;)
+else
+    print(&quot;안전 상태&quot;)
+end</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_conditionals_b1_0_0_title">대입(=) vs 비교(==, ~=)</strong><p data-wd-i18n="chapter_02_conditionals_b1_0_0_body">=는 값 저장 · ==(같음)·~=(다름)·&lt;·&lt;=로 참/거짓 판별</p></li><li><strong data-wd-i18n="chapter_02_conditionals_b1_0_1_title">논리 연산자</strong><p data-wd-i18n="chapter_02_conditionals_b1_0_1_body">and(모두 참) · or(하나 이상 참) · not(참/거짓 반전)</p></li><li><strong data-wd-i18n="chapter_02_conditionals_b1_0_2_title">if ~ elseif ~ else ~ end</strong><p data-wd-i18n="chapter_02_conditionals_b1_0_2_body">위에서부터 첫 참 조건만 실행 · 끝은 반드시 end로 닫기</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 산술·비교·논리 연산자와 `if` 조건문을 사용하면 “닿은 대상이 플레이어(`Humanoid`)인가?”처럼 게임 상황에 따라 다른 동작을 실행할 수 있습니다.
+
+16:26~16:30 · 연산자와 조건문. 입문자가 가장 자주 헷갈리는 `=`(대입)와 `==`(비교), 그리고 `then`과 `end` 짝 맞추기를 코드 9줄로 명확히 짚는다.
+
+참고 문서: Roblox Creator Hub Operators · Control structures
+Status: verified
+대입(=), 비교(==, ~=, &lt;=, &lt;), 논리(and, or, not) 연산자와 if–elseif–else–end 위에서 아래 평가 규칙을 공식 Operators·Control structures 문서와 대조했다.
+R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
++와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
+R-LUAU-IF · 2026-12-02 · If statements
+if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
+[Sources]
+https://create.roblox.com/docs/luau/operators.md
+https://create.roblox.com/docs/luau/control-structures.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-loops" data-wd-status="verified" data-wd-concept="chapter-02-loops" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_loops_title">반복문과 task.wait()</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_loops_lead">while·for 반복 실행과 무한 루프 멈춤 방지 규칙</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_loops_b0_0_label">카운트다운 for · 무한 while 예시</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="36" data-wd-i18n="chapter_02_loops_b0_0_code">-- 정해진 횟수 반복 (카운트다운)
+for count = 3, 1, -1 do
+    print(&quot;출발:&quot;, count)
+    task.wait(1)
+end
+
+-- 무한 반복 (반드시 task.wait 포함)
+while true do
+    task.wait(1)
+end</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_loops_b1_0_0_title">for 반복문</strong><p data-wd-i18n="chapter_02_loops_b1_0_0_body">시작·끝·증감값으로 정해진 횟수 실행 (예: 3→1 카운트)</p></li><li><strong data-wd-i18n="chapter_02_loops_b1_0_1_title">while true do 무한 반복</strong><p data-wd-i18n="chapter_02_loops_b1_0_1_body">조건이 참인 동안 계속 실행 · 깜빡이는 장애물·HUD 갱신</p></li><li><strong data-wd-i18n="chapter_02_loops_b1_0_2_title">필수 안전 규칙 · task.wait()</strong><p data-wd-i18n="chapter_02_loops_b1_0_2_body">무한 반복 안 task.wait() 누락 시 게임·Studio 멈춤 발생</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 깜빡이는 장애물이나 카운트다운처럼 반복되는 게임 동작은 `while`·`for` 반복문으로 작성하며, 무한 반복 안에는 반드시 `task.wait()`를 넣어 스튜디오 멈춤을 방지합니다.
+
+16:30~16:34 · 반복문과 안전 규칙. 공식 문서에서도 경고(Error)로 강조하듯 `while true do` 안에 `task.wait()`를 빠뜨리면 Studio가 멈춘다. 작성 습관으로 `while true do`를 쓰자마자 `task.wait()`부터 먼저 적도록 안내한다.
+
+참고 문서: Roblox Creator Hub Control structures · task library
+Status: verified
+숫자 for 루프(시작·끝·증감), while true do 무한 루프, 무한 루프 내 task.wait() 필수 경고를 공식 Control structures·task 문서와 대조했다.
+R-LUAU-IF · 2026-12-02 · If statements
+if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
+[Sources]
+https://create.roblox.com/docs/luau/control-structures.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-events-debounce" data-wd-status="verified" data-wd-concept="chapter-02-events-debounce" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_events_debounce_title">함수와 Touched 이벤트</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_events_debounce_lead">이벤트 연결(Connect)과 debounce 중복 실행 방지</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_events_debounce_b0_0_label">Touched + Humanoid + debounce 패턴</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="38" data-wd-i18n="chapter_02_events_debounce_b0_0_code">local pad = script.Parent
+local busy = false
+
+local function onTouch(hit)
+    if busy then return end
+    local hum = hit.Parent:FindFirstChild(&quot;Humanoid&quot;)
+    if not hum then return end
+    busy = true
+    print(&quot;캐릭터 접촉!&quot;)
+    task.wait(1)
+    busy = false
+end
+pad.Touched:Connect(onTouch)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_events_debounce_b1_0_0_title">함수 (local function)</strong><p data-wd-i18n="chapter_02_events_debounce_b1_0_0_body">반복 동작을 이름으로 묶어 호출하거나 이벤트에 전달</p></li><li><strong data-wd-i18n="chapter_02_events_debounce_b1_0_1_title">Touched:Connect(함수)</strong><p data-wd-i18n="chapter_02_events_debounce_b1_0_1_body">파트 접촉 시 자동 실행 · 닿은 부위(hit)를 매개변수로 전달</p></li><li><strong data-wd-i18n="chapter_02_events_debounce_b1_0_2_title">Humanoid 판별 · debounce</strong><p data-wd-i18n="chapter_02_events_debounce_b1_0_2_body">발(hit)의 부모 캐릭터에서 Humanoid 확인 · busy로 중복 차단</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `local function`으로 동작을 묶고 1일차 28장에서 예고한 `BasePart.Touched:Connect`에 연결하면 접촉 시 실행되며, `debounce` 변수로 중복 실행을 제어합니다.
+
+16:34~16:38 · 함수·이벤트·debounce. 캐릭터가 발판에 닿으면 왼발·오른발·몸통이 동시에 닿아 `Touched`가 순식간에 여러 번 실행된다. `busy` boolean 잠금(debounce) 패턴이 3교시 모든 타워 기믹의 뼈대가 됨을 강조한다. 제공 예제 `ObbySample`의 `Rest_1.SfxPart.Script`도 똑같은 `onTouch(hit)` + `Humanoid` + `debounce` 뼈대로 작성되어 있음을 함께 짚어 줄 수 있다.
+
+참고 문서: Roblox Creator Hub Functions · Events · BasePart.Touched
+Status: verified
+local function 선언, BasePart.Touched:Connect(함수)와 hit 매개변수 전달, task.wait()를 이용한 중복 방지 흐름을 공식 Functions·Events·BasePart·task 문서와 대조했다.
+R-LUAU-FUNCTIONS · 2026-12-02 · Basic functions / Return
+함수 본문에서 return은 결과를 반환하고 그 함수의 실행을 끝낸다. Economy.Buy는 잔액이 부족하면 false를 반환하여 차감 줄에 도달하지 않는다.
 R-EVENT-CONNECT · 2026-12-02 · Connect to an event / 이벤트 예제
 Connect로 이벤트에 실행할 함수를 연결한다. 이벤트에서 전달하는 인수를 함수 매개변수에서 사용할 수 있다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
 [Sources]
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
+https://create.roblox.com/docs/luau/functions.md
 https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md
-https://create.roblox.com/docs/luau/operators.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-amount-and-copy" data-wd-status="verified" data-wd-concept="chapter-02-amount-and-copy" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_amount_and_copy_title">보상 숫자와 화면 문구를 함께 맞춰야 안내한 만큼 코인이 들어옵니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_amount_and_copy_lead">훈련장 경로는 Workspace → JumpUpWorld에서 시작합니다. 안내와 지급량을 모두 +10으로 맞춥니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_amount_and_copy_b0_0_0_title">지급량 · TrainingReward</strong><p data-wd-i18n="chapter_02_amount_and_copy_b0_0_0_body">ReplicatedStorage → JumpUp → Config를 열어 5를 10으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_02_amount_and_copy_b0_0_1_title">E 옆 안내 · ActionText</strong><p data-wd-i18n="chapter_02_amount_and_copy_b0_0_1_body">Village → Training → ProximityPrompt를 고르고 Properties의 ActionText를 “훈련하기 · +10코인”으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_02_amount_and_copy_b0_0_2_title">훈련장 표지 · Text</strong><p data-wd-i18n="chapter_02_amount_and_copy_b0_0_2_body">Village → TrainingSignBoard → SurfaceGui → RewardText를 골라 Properties의 Text를 “E · +10코인 / 2초 간격”으로 바꿉니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:16~16:20 · 강사 시연. 훈련장의 두 경로는 모두 Workspace → JumpUpWorld 안의 Village에서 시작한다. 강사는 보상 5를 두고 안내 숫자만 10으로 바꿔도 지급량은 5임을 짧게 보여 준 뒤 복원한다. 학생에게 5와 10 각각으로 세 번 성공하면 얼마가 늘어날지 적게 한다. 이어 훈련 기구 앞에서 E 입력을 떼고 잔액이 바뀐 뒤 약 3초를 기다리는 동작을 보여 준다. 다음 입력까지 기다리는 3초는 수업 게임의 2초 지급 간격을 넘기기 위한 실습 여유다.
-Status: verified
-ActionText와 Text의 표시 용도는 공식 API와 대조했다. 보상은 Config를 읽으며 안내와 표지는 시작 파일에서 별도 속성으로 보관된다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-TRAINING-SIGN · 2026-12-02 · Property: Text
-Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
 [/Sources]</aside>
 </section>
 
 <section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-practice" data-wd-status="verified" data-wd-concept="chapter-02-practice" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_practice_title">먼저 짧은 스크립트에서 보상을 두 배로 바꿔 결과를 예측합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_practice_lead">Studio 실습 ① · 6분 · Output에서 5와 10을 한 차례씩 확인합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_practice_b0_0_0_title">첫 실행</strong><p data-wd-i18n="chapter_02_practice_b0_0_0_body">Window → Output을 엽니다. ServerScriptService → TrainingMath를 선택하고 Properties에서 Enabled를 켠 뒤 Test → Play를 눌러 5를 확인합니다.</p></li><li><strong data-wd-i18n="chapter_02_practice_b0_0_1_title">예측하고 다시 실행</strong><p data-wd-i18n="chapter_02_practice_b0_0_1_body">Stop 뒤 TrainingMath를 열고 local reward = 5의 숫자를 10으로 바꿉니다. 예상값을 적고 다시 실행해 최신 TrainingMath 줄을 확인합니다.</p></li><li><strong data-wd-i18n="chapter_02_practice_b0_0_2_title">훈련장으로 돌아가기</strong><p data-wd-i18n="chapter_02_practice_b0_0_2_body">10이 맞으면 Stop을 누르고 TrainingMath의 Enabled를 끕니다.</p></li></ol></div>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_practice_title">실습 ① 실행 위치 비교</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_practice_lead">Server·Client 실행 주체와 Output 컨텍스트 비교</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-practice-context.jpg" alt="ServerScriptService Script와 StarterPlayerScripts LocalScript의 Output Server/Client 컨텍스트 비교" data-wd-i18n-alt="chapter_02_practice_b0_0_alt"><figcaption data-wd-i18n="chapter_02_practice_b0_0_caption">실습 ① Server · Client 로그 비교 · 수업 실습 도식</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_practice_b1_0_0_title">1. Server Script 추가</strong><p data-wd-i18n="chapter_02_practice_b1_0_0_body">ServerScriptService에 ServerTest 추가 후 print() 작성</p></li><li><strong data-wd-i18n="chapter_02_practice_b1_0_1_title">2. LocalScript 추가</strong><p data-wd-i18n="chapter_02_practice_b1_0_1_body">StarterPlayer → StarterPlayerScripts에 ClientTest 추가</p></li><li><strong data-wd-i18n="chapter_02_practice_b1_0_2_title">3. Show Context 확인</strong><p data-wd-i18n="chapter_02_practice_b1_0_2_body">Output ⋯ 메뉴 → Show Context 켜고 Play로 Server/Client 확인</p></li><li><strong data-wd-i18n="chapter_02_practice_b1_0_3_title">4. 보너스 실험</strong><p data-wd-i18n="chapter_02_practice_b1_0_3_body">ReplicatedStorage에 Script 추가 시 미실행 여부 직접 확인</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:20~16:26 · 개인 실습 6분. 첫 2분은 Script와 Output 찾기, 다음 3분은 5와 10을 차례로 출력, 마지막 1분은 Stop과 Enabled 정리. 출력이 없으면 Explorer에서 정해진 Script를 골랐는지와 Enabled를 먼저 확인한다. 창에 이전 메시지가 남으면 최신 TrainingMath 줄을 읽는다. 문법 오류가 있으면 14장의 네 줄과 대조한다.
+<aside hidden class="wd-lesson-notes">[맥락] `ServerScriptService`의 `Script`와 `StarterPlayerScripts`의 `LocalScript`에 각각 `print()`를 넣어 `Output`에서 실행 주체(Server/Client) 차이를 직접 확인합니다.
+
+16:38~16:44 · 개인 실습 ① (6분). Output 오른쪽 ⋯ 메뉴에서 `Show Context`를 켜면 각 줄 오른쪽에 `Server`와 `Client`가 표시된다. 공식 문서의 “Your second script” 예제처럼 `ReplicatedStorage` 미실행까지 확인하면 위치 규칙이 확실히 각인된다.
+
+이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 도식
 Status: verified
-Enabled, print, Play와 Stop의 역할을 공식 원문과 대조했다. 연습 파일에 제공하는 Script의 출력은 실제 Studio 실행 결과를 확인했다.
-R-VARIABLES · 2026-12-02 · Assign values / Change values
-local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
+Output 창의 Show Context 옵션, ServerScriptService/StarterPlayerScripts 실행과 ReplicatedStorage 미실행 동작을 공식 Output·Script types and locations 문서와 대조했다.
+R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
+ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
 R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
 Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
-R-SCRIPT-ENABLED · 2026-12-02 · Property: Enabled
-Enabled로 해당 Script의 실행 여부를 정한다. 연습 Script만 켜고 끄는 절차에 적용한다.
 R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
 Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 [Sources]
-https://create.roblox.com/docs/luau/variables.md
+https://create.roblox.com/docs/scripting/locations.md
 https://create.roblox.com/docs/studio/output.md
-https://create.roblox.com/docs/reference/engine/classes/BaseScript.md
 https://create.roblox.com/docs/studio/testing-modes.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-baseline" data-wd-status="verified" data-wd-concept="chapter-02-baseline" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_baseline_title">그다음 기본 보상으로 세 번 훈련해 비교 기준을 잡습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_baseline_lead">Studio 실습 ② · 5분 · 시작 잔액과 성공할 때마다 바뀐 잔액을 적습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_baseline_b0_0_0_title">조건 맞추기</strong><p data-wd-i18n="chapter_02_baseline_b0_0_0_body">Test → Play로 들어가 잔액 0과 초록 훈련장의 +5 안내를 확인합니다.</p></li><li><strong data-wd-i18n="chapter_02_baseline_b0_0_1_title">성공 세 번</strong><p data-wd-i18n="chapter_02_baseline_b0_0_1_body">E를 길게 눌러 잔액이 바뀌면 손을 뗍니다. 약 3초를 기다렸다가 다시 입력합니다. 화면에서 0 → 5 → 10 → 15가 되는지 봅니다.</p></li><li><strong data-wd-i18n="chapter_02_baseline_b0_0_2_title">증가량 남기기</strong><p data-wd-i18n="chapter_02_baseline_b0_0_2_body">끝 잔액 15에서 시작 잔액 0을 빼면 총 15코인입니다. 값을 기록하고 Stop을 누릅니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-practice-loop" data-wd-status="verified" data-wd-concept="chapter-02-practice-loop" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_practice_loop_title">실습 ② 깜빡이는 발판</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_practice_loop_lead">while·task.wait()로 1초마다 깜빡이는 발판 구현</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_practice_loop_b0_0_label">Workspace / BlinkPad / BlinkScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="36" data-wd-i18n="chapter_02_practice_loop_b0_0_code">local pad = script.Parent
+
+while true do
+    pad.Transparency = 0
+    pad.Color = Color3.fromRGB(50, 190, 110)
+    task.wait(1)
+    pad.Transparency = 0.6
+    pad.Color = Color3.fromRGB(230, 80, 80)
+    task.wait(1)
+end</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_practice_loop_b1_0_0_title">1. 연습 발판 준비</strong><p data-wd-i18n="chapter_02_practice_loop_b1_0_0_body">타워 옆에 BlinkPad 파트 생성 · Anchored ☑ 확인</p></li><li><strong data-wd-i18n="chapter_02_practice_loop_b1_0_1_title">2. Script 삽입</strong><p data-wd-i18n="chapter_02_practice_loop_b1_0_1_body">BlinkPad 아래 + 클릭 → Script 추가 후 왼쪽 10줄 작성</p></li><li><strong data-wd-i18n="chapter_02_practice_loop_b1_0_2_title">3. Play 동작 확인</strong><p data-wd-i18n="chapter_02_practice_loop_b1_0_2_body">1초마다 초록(불투명) ↔ 빨강(반투명) 전환 관찰</p></li><li><strong data-wd-i18n="chapter_02_practice_loop_b1_0_3_title">4. 변형 실험</strong><p data-wd-i18n="chapter_02_practice_loop_b1_0_3_body">■ Stop 후 task.wait(0.3)으로 바꿔 속도 변화 체감</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:26~16:31 · 기준 측정 5분. 자원 숫자는 화면의 코인 잔액으로 읽는다. E를 세 번 누르는 것보다 보상이 세 번 들어왔는지를 센다. 짧게 눌러 원이 도중에 끊겼거나 2초 지급 간격이 지나지 않았다면 확인하고 다시 누른다. 잔액을 적는 동안 공방 이용은 뒤 교시로 미룬다.
+<aside hidden class="wd-lesson-notes">[맥락] 타워 옆 연습 발판에 `script.Parent`와 `while true do`·`task.wait(1)`을 작성해 1초마다 색과 투명도가 바뀌는 동작을 Studio에서 확인합니다.
+
+16:44~16:50 · 개인 실습 ② (6분). `script.Parent`가 방금 만든 `BlinkPad`를 가리킨다는 점과, `task.wait()` 숫자를 줄이면 깜빡임 주기가 빨라진다는 점을 직접 바꿔 보며 체감한다.
+
+참고 문서: Roblox Creator Hub Control structures · task · BasePart
 Status: verified
-길게 눌러 Triggered를 일으키는 동작을 공식 문서와 확인했다. 수업용 장소의 기본값에서 세 번의 지급으로 0 → 5 → 10 → 15가 되는 것을 실제 Studio에서 확인했다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
+while true do, task.wait(), BasePart.Transparency·Color3.fromRGB 변경 및 Play/Stop 검증 절차를 공식 문서와 대조했다.
+R-LUAU-IF · 2026-12-02 · If statements
+if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
+R-PART-COLOR · 2026-12-01 · Color / Color Popup / Scale
+Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다.
 R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
 Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 [Sources]
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
+https://create.roblox.com/docs/luau/control-structures.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
+https://create.roblox.com/docs/parts.md
 https://create.roblox.com/docs/studio/testing-modes.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-adjust" data-wd-status="verified" data-wd-concept="chapter-02-adjust" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_adjust_title">보상과 안내를 10으로 맞추고 같은 훈련을 세 번 반복합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_adjust_lead">Studio 실습 ③ · 9분 · 숫자 하나와 안내 두 곳을 편집한 뒤, 새 Test를 시작합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_adjust_b0_0_0_title">지급량 · 3분</strong><p data-wd-i18n="chapter_02_adjust_b0_0_0_body">Stop 상태에서 ReplicatedStorage → JumpUp → Config를 엽니다. TrainingReward = 5의 5를 10으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_02_adjust_b0_0_1_title">화면 안내 · 3분</strong><p data-wd-i18n="chapter_02_adjust_b0_0_1_body">16장의 경로로 들어가 ProximityPrompt의 ActionText와 표지 RewardText의 Text에 있는 +5를 +10으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_02_adjust_b0_0_2_title">재시험 · 3분</strong><p data-wd-i18n="chapter_02_adjust_b0_0_2_body">0코인에서 다시 시작해 안내 두 곳이 +10인지 확인합니다. 지급 사이에 약 3초를 두고 세 번 성공한 뒤 증가량을 적습니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-practice-touch" data-wd-status="verified" data-wd-concept="chapter-02-practice-touch" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_practice_touch_title">실습 ③ 밟으면 반응하는 발판</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_practice_touch_lead">Touched·if·debounce 조합 반응형 발판 구현</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_02_practice_touch_b0_0_label">Workspace / TouchPad / ReactScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="38" data-wd-i18n="chapter_02_practice_touch_b0_0_code">local pad = script.Parent
+local busy = false
+
+local function onTouch(hit)
+    if busy then return end
+    if not hit.Parent:FindFirstChild(&quot;Humanoid&quot;) then return end
+    busy = true
+    pad.Color = Color3.fromRGB(255, 200, 40)
+    task.wait(1)
+    pad.Color = Color3.fromRGB(80, 170, 255)
+    busy = false
+end
+pad.Touched:Connect(onTouch)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_practice_touch_b1_0_0_title">1. 반응 발판 생성</strong><p data-wd-i18n="chapter_02_practice_touch_b1_0_0_body">TouchPad 생성 · Anchored ☑ · 밟을 높이 배치</p></li><li><strong data-wd-i18n="chapter_02_practice_touch_b1_0_1_title">2. 이벤트 코드 작성</strong><p data-wd-i18n="chapter_02_practice_touch_b1_0_1_body">TouchPad Script에 Touched·Humanoid·busy 작성</p></li><li><strong data-wd-i18n="chapter_02_practice_touch_b1_0_2_title">3. Play 접촉 검증</strong><p data-wd-i18n="chapter_02_practice_touch_b1_0_2_body">발판을 밟으면 노란색으로 바뀌고 1초 뒤 파란색 복구 확인</p></li><li><strong data-wd-i18n="chapter_02_practice_touch_b1_0_3_title">4. 원리 확인</strong><p data-wd-i18n="chapter_02_practice_touch_b1_0_3_body">연속으로 밟아도 1초 동안 중복 실행되지 않음을 확인</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:31~16:40 · 개인 수정과 재시험 9분. 처음 6분 동안 학생이 각자 Config와 두 문구를 수정한다. 문구 경로를 놓친 학생은 16장의 경로를 다시 본다. 숫자를 10으로 입력하고 기존 쉼표는 유지한다. 새 Test에서는 실제 훈련 기구까지 걸어가고 변경한 안내를 읽은 뒤 잔액을 0 → 10 → 20 → 30 순서로 기록한다. 수정 전의 15와 비교하도록 20장으로 넘어간다.
+<aside hidden class="wd-lesson-notes">[맥락] 연습 발판에 `Touched:Connect`, `Humanoid` 판별(`if`), `debounce`를 조합해 플레이어가 밟을 때만 색이 바뀌고 1초 뒤 복구되는 발판을 완성합니다.
+
+16:50~16:56 · 개인 실습 ③ (6분). 이 12줄 코드가 3교시 킬파트·사라지는 발판·부스트 패드의 공통 뼈대다. 전원 발판 색이 바뀌는지 순회 확인한다. 여유가 있는 수강생은 `ObbySample`의 `Rest_1.SfxPart.Script`를 열어 색 변경 자리에 `sfx:Play()`만 바뀐 실전 사운드 트리거와 비교해 보게 한다. 배포 스크립트: `lectures/02/materials/scripts/05-ReactScript.server.luau`.
+
+참고 문서: Roblox Creator Hub BasePart.Touched · Events · task
 Status: verified
-Stop 후 편집과 새 Test, ActionText·Text의 속성 의미를 확인했다. 경로와 두 문구는 제공 파일의 실제 이름이며 10코인 설정에서 세 번의 지급을 확인했다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-TRAINING-SIGN · 2026-12-02 · Property: Text
-Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다.
+BasePart.Touched:Connect, FindFirstChild(&quot;Humanoid&quot;) 분기, boolean debounce와 task.wait() 복구 흐름을 공식 문서와 대조했다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-EVENT-CONNECT · 2026-12-02 · Connect to an event / 이벤트 예제
+Connect로 이벤트에 실행할 함수를 연결한다. 이벤트에서 전달하는 인수를 함수 매개변수에서 사용할 수 있다.
+R-LUAU-IF · 2026-12-02 · If statements
+if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
 [Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md
+https://create.roblox.com/docs/luau/control-structures.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-verify" data-wd-status="verified" data-wd-concept="chapter-02-verify" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_verify_title">두 번의 실습에서 늘어난 코인을 비교해 바뀐 보상을 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_verify_lead">확인·수정 · 10분 · 세 번 성공 후 기준은 +15, 수정 후 기대값은 +30입니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-summary" data-wd-status="curriculum" data-wd-concept="chapter-02-summary" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_summary_title">Luau 핵심 문법 요약</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_02_summary_lead">2교시 스크립트 구조·문법과 실전 타워 기믹 1:1 매핑</p>
 <div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="chapter_02_verify_b0_0_h0">관찰한 결과</th><th scope="col" data-wd-i18n="chapter_02_verify_b0_0_h1">먼저 볼 곳</th><th scope="col" data-wd-i18n="chapter_02_verify_b0_0_h2">다시 확인할 것</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="chapter_02_verify_b0_0_r0_0">안내는 +10인데 5만 늘어납니다.</th><td data-wd-i18n="chapter_02_verify_b0_0_r0_1">Stop 뒤 Config.TrainingReward가 10인지 확인합니다.</td><td data-wd-i18n="chapter_02_verify_b0_0_r0_2">새 Test에서 성공 1회가 +10</td></tr><tr><th scope="row" data-wd-i18n="chapter_02_verify_b0_0_r1_0">10이 늘어나지만 안내가 +5입니다.</th><td data-wd-i18n="chapter_02_verify_b0_0_r1_1">보이는 위치를 보고 ActionText 또는 표지 RewardText.Text를 확인합니다.</td><td data-wd-i18n="chapter_02_verify_b0_0_r1_2">두 문구 모두 +10</td></tr><tr><th scope="row" data-wd-i18n="chapter_02_verify_b0_0_r2_0">어떤 입력에서는 잔액이 그대로입니다.</th><td data-wd-i18n="chapter_02_verify_b0_0_r2_1">기구 가까이서 원이 찰 때까지 E를 누르고, 다음 입력 전에 약 3초를 기다립니다.</td><td data-wd-i18n="chapter_02_verify_b0_0_r2_2">세 번 성공하면 0 → 10 → 20 → 30</td></tr></tbody></table></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p2-cheat-sheet.jpg" alt="2교시 Luau 핵심 문법 6종과 3교시 타워 기믹·인터페이스 1:1 매핑 치트시트" data-wd-i18n-alt="chapter_02_summary_b0_0_alt"></figure></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:40~16:50 · 검증과 수정. 학생은 +15와 +30의 차이를 설명한다. 한 번의 지급량이 5 증가해 성공 3회에서 차이가 15가 되었다. 한 항목만 수정해 다시 실행하도록 돕는다. 먼저 끝난 학생은 추가 과제로 보상을 7로 바꾸면 세 번에 21이 되는지 예측·검증하고 화면 안내도 맞춘다. 모든 학생이 자신의 결과를 기록한 뒤 21장에서 기본 보상 5를 복원한다.
-Status: verified
-화면 속성과 입력 동작은 공식 원문, 지급량·간격·검증 사례는 이 수업의 Script와 로컬 플레이 테스트에 근거한다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-TRAINING-SIGN · 2026-12-02 · Property: Text
-Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-https://create.roblox.com/docs/studio/testing-modes.md
-[/Sources]</aside>
-</section>
+<aside hidden class="wd-lesson-notes">[맥락] 2교시에서 익힌 스크립트 구조와 Luau 핵심 문법이 3교시 타워맵 기믹과 UI에 어떻게 그대로 쓰이는지 정리하고 휴식 후 실전 적용으로 넘어갑니다.
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-02-handoff" data-wd-status="verified" data-wd-concept="chapter-02-handoff" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_handoff_title">훈련 기능을 저장하고 다음 교시에는 코인을 다시 모아 점프를 강화합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_02_handoff_lead">저장·정리 · 5분 · 숫자와 안내를 기본값 5로 맞춰 다음 교시를 준비합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_02_handoff_b0_0_0_title">확인 질문</strong><p data-wd-i18n="chapter_02_handoff_b0_0_0_body">대입의 오른쪽 숫자를 바꾸면 무엇이 달라지고, 안내의 숫자를 바꾸면 무엇이 달라지나요?</p></li><li><strong data-wd-i18n="chapter_02_handoff_b0_0_1_title">복원과 저장</strong><p data-wd-i18n="chapter_02_handoff_b0_0_1_body">Stop 뒤 TrainingReward와 두 안내를 5로 되돌립니다. File에서 Save to File 또는 Download a Copy로 Village-Training.rbxl에 저장합니다.</p></li><li><strong data-wd-i18n="chapter_02_handoff_b0_0_2_title">다음 교시의 질문</strong><p data-wd-i18n="chapter_02_handoff_b0_0_2_body">새 Test는 0코인으로 시작합니다. 한 번에 5코인이라면 첫 강화 가격 20코인까지 몇 번 훈련해야 할까요?</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:50~16:55 · 저장. 변화 15 → 30을 먼저 기록한다. Stop 후 지급량과 프롬프트·표지 두 곳을 5로 복원하고 TrainingMath의 Enabled가 꺼졌는지 확인한다. Village-Training.rbxl에 저장한다. 장소에 훈련 설정과 조명은 남고 새 Test에서는 0코인부터 다시 모은다.
+16:56~16:58 · 2교시 정리. 6가지 핵심 문법이 3교시 파트 기믹(Script)과 화면 UI(LocalScript)에 각각 어떻게 연결되는지 한눈에 짚는다.
 
-16:55~17:00 · 휴식.
-Status: verified
-대입, Stop과 로컬 사본 저장 방법은 공식 원문에 근거한다. 보상 5와 첫 가격 20은 수업 프로젝트에 사용하는 기본값이다.
-R-VARIABLES · 2026-12-02 · Assign values / Change values
-local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
+16:58~17:00 · 짧은 휴식 후 3교시 타워맵 실전 적용 시작.
+
+이미지 출처: 2교시 Luau 핵심 문법 6종과 3교시 타워 기믹·UI 매핑 교육용 와이드 치트시트
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: curriculum
+2교시 학습 문법을 3교시 타워맵 기믹과 인터페이스 실습으로 연결하는 교수 설계 정리 슬라이드다.
 [Sources]
-https://create.roblox.com/docs/luau/variables.md
-https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/studio/testing-modes.md
+
 [/Sources]</aside>
 </section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-03" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_03_number">03</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">이제 훈련으로 모은 코인으로 점프를 강화합니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">타워맵 기믹과 인터페이스</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_03_lead">17:00–18:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_03_summary_0">코인이 부족한 경우와 가격만큼 모은 경우를 각각 시험합니다.</li><li data-wd-i18n="chapter_03_summary_1">공방의 가격과 첫 강화 높이를 바꾼 뒤 같은 체험대에 다시 도전합니다.</li></ul>
-<aside hidden class="wd-lesson-notes">17:00~17:02 · 도입. 2교시에는 보상을 더했다. 이제 모은 값을 가격과 비교하고 쓸 차례다. 20코인이 있으면 첫 강화를 살 수 있는지 먼저 묻는다. 학생은 2교시에 저장한 Village-Training.rbxl을 연다. 저장본이 없으면 [공통 훈련 시작 파일](Village-Training-Start.rbxlx)을 사용한다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_03_summary_0">1일차 타워맵 파트 기믹 적용 (Script)</li><li data-wd-i18n="chapter_03_summary_1">ScreenGui · SurfaceGui · Decal · Texture</li><li data-wd-i18n="chapter_03_summary_2">이미지 · 텍스처 · 폰트 · LocalScript UI 실습</li></ul>
+<aside hidden class="wd-lesson-notes">[맥락] 3교시에서는 타워 파트에 서버 Script 기믹을 적용하고, ScreenGui·SurfaceGui·Decal과 이미지·텍스처·폰트로 게임 인터페이스를 완성합니다.
+
+17:00~17:02 · 3교시 도입. 이제 1·2교시에서 익힌 개발환경과 Script/LocalScript·Luau 문법을 어제 만든 80×80 타워맵에 직접 적용해 파트 기믹과 게임 인터페이스를 모두 완성한다.
+
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 Status: curriculum
 
 [Sources]
@@ -489,248 +734,352 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-workshop" data-wd-status="verified" data-wd-concept="chapter-03-workshop" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_workshop_title">점프 공방에서 강화를 누르면 게임이 잔액과 가격을 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_workshop_lead">초록 훈련장이 코인을 주고, 광장 오른쪽 노란 점프 공방이 코인을 받아 점프 단계를 올립니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-tower-map" data-wd-status="curriculum" data-wd-concept="chapter-03-tower-map" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_tower_map_title">타워 적용 지도</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_tower_map_lead">파트 기믹(Script)과 인터페이스(UI·Decal) 역할 분담</p>
 <div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_workshop_b0_0_0_title">새 플레이 시작</strong><p data-wd-i18n="chapter_03_workshop_b0_0_0_body">저장한 마을을 열고 Test → Play를 눌러 코인 0, 점프 0단계, 높이 7을 확인합니다.</p></li><li><strong data-wd-i18n="chapter_03_workshop_b0_0_1_title">첫 강화 요청</strong><p data-wd-i18n="chapter_03_workshop_b0_0_1_body">노란 기구 가까이에서 E를 길게 누릅니다. 가진 코인이 0이면 부족 안내가 나오고 잔액과 점프 단계가 그대로입니다.</p></li><li><strong data-wd-i18n="chapter_03_workshop_b0_0_2_title">나중에 비교할 장소</strong><p data-wd-i18n="chapter_03_workshop_b0_0_2_body">공방 바깥쪽의 노란 성장 체험대는 높이 8스터드입니다. 잠시 뒤 같은 곳에서 강화 전후를 비교합니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-tower-map.jpg" alt="1일차 타워맵에 파트 기믹(Script)과 인터페이스(Decal·SurfaceGui·ScreenGui)를 적용하는 구성 지도" data-wd-i18n-alt="chapter_03_tower_map_b0_0_alt"></figure></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:02~17:05 · 시작 상태 확인. 새 Test는 0코인과 0단계에서 시작한다. 저장한 것은 장소와 Script 설정이다. 광장 오른쪽의 노란 공방을 찾아 E를 누르고 부족 안내를 보여 준 뒤 체험대를 가리킨다. 2교시 실습에서 바꾼 훈련 보상이 남아 있으면 편집 모드에서 5로 되돌려 이후의 예시와 맞춘다.
+<aside hidden class="wd-lesson-notes">[맥락] 게임의 물리 규칙은 `Workspace`의 `Script`로, 시각 안내와 조작은 `Decal`·`Texture`·`SurfaceGui`·`ScreenGui`(`LocalScript`)로 나누어 구현합니다.
+
+17:02~17:05 · 적용 지도. 3교시가 두 부분(파트 스크립트 20분 + 인터페이스·이미지·폰트 30분 + 전체 완주 저장 10분)으로 나뉨을 한눈에 안내한다.
+
+이미지 출처: 1일차 80×80 타워 예제(ObbySample)와 3교시 Part A·Part B 적용 구성을 정리한 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: curriculum
+2교시에서 배운 Script(서버)와 LocalScript(클라이언트)를 1일차 타워맵에 적용하는 교수 설계 지도다.
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-killpart" data-wd-status="verified" data-wd-concept="chapter-03-killpart" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_killpart_title">파트 예제 ① 킬파트</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_killpart_lead">Touched와 Health = 0으로 닿으면 리스폰되는 함정 구현</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_killpart_b0_0_label">Workspace / KillPart / KillScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="36" data-wd-i18n="chapter_03_killpart_b0_0_code">local lava = script.Parent
+
+local function onTouch(hit)
+    local hum = hit.Parent:FindFirstChild(&quot;Humanoid&quot;)
+    if hum then
+        hum.Health = 0
+    end
+end
+lava.Touched:Connect(onTouch)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_killpart_b1_0_0_title">접촉 감지 (Touched)</strong><p data-wd-i18n="chapter_03_killpart_b1_0_0_body">용암·레이저 파트 아래 Script 삽입 후 Touched:Connect</p></li><li><strong data-wd-i18n="chapter_03_killpart_b1_0_1_title">캐릭터 판별 (Humanoid)</strong><p data-wd-i18n="chapter_03_killpart_b1_0_1_body">hit.Parent:FindFirstChild(&quot;Humanoid&quot;)로 플레이어 확인</p></li><li><strong data-wd-i18n="chapter_03_killpart_b1_0_2_title">즉시 리스폰 처리</strong><p data-wd-i18n="chapter_03_killpart_b1_0_2_body">hum.Health = 0으로 사망 후 SpawnLocation 복귀</p></li><li><strong data-wd-i18n="chapter_03_killpart_b1_0_3_title">ObbySample 비교 · DamageBrick</strong><p data-wd-i18n="chapter_03_killpart_b1_0_3_body">Preview.Damage는 TakeDamage(20)로 일부 체력만 감소</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `Touched` 이벤트로 닿은 대상의 `Humanoid`를 찾아 `Health = 0`으로 설정하면 닿는 즉시 리스폰되는 킬파트를 만들 수 있습니다.
+
+17:05~17:08 · 파트 예제 ① 킬파트. 2교시에서 배운 `Touched:Connect`와 `if` 조건문을 딱 8줄로 응용한 첫 실전 기믹이다. 빨간 `Neon` 재질을 주면 플레이어가 위험 구역임을 즉시 알아본다. 제공 예제 `ObbySample`의 `Preview.Damage.DamageBrick`을 열어 비교하면 즉시 사망(`Health = 0`) 대신 `TakeDamage(20)` + 1초 debounce로 체력만 깎는 변형을 보여 줄 수 있으며, 구버전 `wait(1)`→`task.wait(1)`·`hit.parent`→`hit.Parent` 개선 포인트도 함께 짚는다.
+
+참고 문서: Roblox Creator Hub BasePart.Touched · Humanoid
 Status: verified
-로컬 파일 열기, Test 및 Prompt 입력을 공식 원문과 대조했다. 공방 위치, 시작 코인과 점프 단계, 체험대 높이는 제공 파일과 State 초기값에서 확인했다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
+BasePart.Touched, FindFirstChild(&quot;Humanoid&quot;), Humanoid.Health = 0 사망·리스폰 동작을 공식 문서와 대조했다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-EVENT-CONNECT · 2026-12-02 · Connect to an event / 이벤트 예제
+Connect로 이벤트에 실행할 함수를 연결한다. 이벤트에서 전달하는 인수를 함수 매개변수에서 사용할 수 있다.
+R-LUAU-IF · 2026-12-02 · If statements
+if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
 R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
 JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
 [Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md
+https://create.roblox.com/docs/luau/control-structures.md
 https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-condition" data-wd-status="verified" data-wd-concept="chapter-03-condition" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_condition_title">Luau의 조건문은 비교 결과에 따라 실행할 줄을 고릅니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_condition_lead">연습 예제 · 가격이 15일 때 coins에 10과 15를 넣어 어떤 줄이 출력될지 예측합니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-fadepad" data-wd-status="verified" data-wd-concept="chapter-03-fadepad" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_fadepad_title">파트 예제 ② 사라지는 발판</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_fadepad_lead">debounce와 투명도·충돌 제어로 사라지는 발판 구현</p>
 <div class="wd-lesson-body wd-lesson-body--code">
-<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_condition_b0_0_label">조건문 연습 · Command Bar</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="32" data-wd-i18n="chapter_03_condition_b0_0_code">local coins = 10
-local price = 15
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_fadepad_b0_0_label">Workspace / FadePad / FadeScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="40" data-wd-i18n="chapter_03_fadepad_b0_0_code">local pad = script.Parent
+local busy = false
 
-if coins &lt; price then
-    print(&quot;부족&quot;)
-else
-    print(&quot;구매 가능&quot;)
-end</pre></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_condition_b1_0_0_title">값을 넣기 · =</strong><p data-wd-i18n="chapter_03_condition_b1_0_0_body">coins에 숫자 10을 대입합니다.</p></li><li><strong data-wd-i18n="chapter_03_condition_b1_0_1_title">값을 비교하기 · &lt;와 ==</strong><p data-wd-i18n="chapter_03_condition_b1_0_1_body">10 &lt; 15는 참이고 15 &lt; 15는 거짓입니다. 같은 값을 비교하는 기호는 ==입니다.</p></li><li><strong data-wd-i18n="chapter_03_condition_b1_0_2_title">실행할 줄 고르기</strong><p data-wd-i18n="chapter_03_condition_b1_0_2_body">조건이 참이면 then 쪽이, 거짓이면 else 쪽이 실행됩니다.</p></li></ol></div>
+local function onTouch(hit)
+    if busy then return end
+    if not hit.Parent:FindFirstChild(&quot;Humanoid&quot;) then return end
+    busy = true
+    task.wait(0.5)
+    pad.Transparency = 1
+    pad.CanCollide = false
+    task.wait(2)
+    pad.Transparency = 0
+    pad.CanCollide = true
+    busy = false
+end
+pad.Touched:Connect(onTouch)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_fadepad_b1_0_0_title">중복 실행 잠금 (busy)</strong><p data-wd-i18n="chapter_03_fadepad_b1_0_0_body">밟는 순간 busy = true로 설정해 복구 전 재실행 차단</p></li><li><strong data-wd-i18n="chapter_03_fadepad_b1_0_1_title">0.5초 후 소멸</strong><p data-wd-i18n="chapter_03_fadepad_b1_0_1_body">Transparency = 1 · CanCollide = false로 발판 통과 처리</p></li><li><strong data-wd-i18n="chapter_03_fadepad_b1_0_2_title">2초 후 자동 복구</strong><p data-wd-i18n="chapter_03_fadepad_b1_0_2_body">task.wait(2) 뒤 투명도 0·충돌 true 복구 후 잠금 해제</p></li><li><strong data-wd-i18n="chapter_03_fadepad_b1_0_3_title">ObbySample 심화 · DisappearPart</strong><p data-wd-i18n="chapter_03_fadepad_b1_0_3_body">Test_3.Sphere는 TweenService로 1초간 서서히 투명 전환</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:05~17:10 · 비교식과 조건문. 가격 15에서 10 &lt; 15, 15 &lt; 15를 차례로 물어본다. 앞서 배운 =는 왼쪽 이름에 값을 저장하고, &lt;와 ==는 참 또는 거짓을 만든다. 강사는 Script 탭의 Command Bar에서 편집 모드로 코드 블록을 실행해 첫 출력이 부족, coins를 15로 바꿨을 때 구매 가능임을 Output으로 본다. 이 코드는 분기를 읽기 위한 독립 예제다.
+<aside hidden class="wd-lesson-notes">[맥락] `Touched`와 `debounce`를 결합해 밟은 뒤 잠시 후 `Transparency = 1`·`CanCollide = false`로 사라지고 `task.wait()` 후 복구되는 발판을 구현합니다.
+
+17:08~17:11 · 파트 예제 ② 사라지는 발판. 1일차 28장의 `Transparency`·`CanCollide`와 2교시 `debounce`·`task.wait()`가 그대로 결합된다. 0.5초·2초 숫자를 바꾸면 난이도를 자유롭게 조절할 수 있다. 제공 예제 `ObbySample`의 `Test_3.Sphere.DisappearPart`를 열어 보면 같은 구조에 `TweenService`만 더해 1초 동안 서서히 투명해지고 복구되는 연출로 확장할 수 있음을 보여 준다.
+
+참고 문서: Roblox Creator Hub BasePart · task
 Status: verified
-공식 문서의 if·else, 비교 연산자와 대입을 대조했다. 10과 15의 비교 결과를 Studio에서 실행해 확인했다.
+BasePart.Transparency(0~1), BasePart.CanCollide, Touched, task.wait() 조합을 공식 BasePart·task 문서와 대조했다. 0.5초·2초는 수업용 밸런스 값이다.
+R-PART-PHYSICS · 2026-12-08 · Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched
+Anchored는 중력과 물리적 힘에 의한 이동을 막고(스크립트의 CFrame·Position 변경은 별도), CanCollide는 다른 물체와의 물리 충돌을 정한다. Anchored=false이고 CanCollide=false이면 바닥을 통과해 떨어져 FallenPartsDestroyHeight에서 제거될 수 있다. CanCollide=false여도 CanTouch=true이면 물리 이동하는 대상(아바타 등)과 닿을 때 Touched 이벤트가 발생할 수 있으며, Transparency(0~1)로 가시성을 조절한다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
 R-LUAU-IF · 2026-12-02 · If statements
 if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
-R-VARIABLES · 2026-12-02 · Assign values / Change values
-local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
+[Sources]
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
+https://create.roblox.com/docs/luau/control-structures.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-boostpad" data-wd-status="verified" data-wd-concept="chapter-03-boostpad" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_boostpad_title">파트 예제 ③ 부스트 패드</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_boostpad_lead">Humanoid 점프·이동속도 일시 강화와 자동 복구 구현</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_boostpad_b0_0_label">Workspace / BoostPad / BoostScript</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="38" data-wd-i18n="chapter_03_boostpad_b0_0_code">local pad = script.Parent
+local busy = false
+
+local function onTouch(hit)
+    if busy then return end
+    local hum = hit.Parent:FindFirstChild(&quot;Humanoid&quot;)
+    if not hum then return end
+    busy = true
+    hum.UseJumpPower = false
+    hum.JumpHeight = 14
+    task.wait(3)
+    hum.JumpHeight = 7.2
+    busy = false
+end
+pad.Touched:Connect(onTouch)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_boostpad_b1_0_0_title">UseJumpPower = false</strong><p data-wd-i18n="chapter_03_boostpad_b1_0_0_body">스터드 단위 JumpHeight 적용을 위해 먼저 false로 설정</p></li><li><strong data-wd-i18n="chapter_03_boostpad_b1_0_1_title">점프 높이 일시 상승</strong><p data-wd-i18n="chapter_03_boostpad_b1_0_1_body">JumpHeight = 14 적용 · 기본값(약 7.2)의 2배 높이 도약</p></li><li><strong data-wd-i18n="chapter_03_boostpad_b1_0_2_title">스피드 패드 응용</strong><p data-wd-i18n="chapter_03_boostpad_b1_0_2_body">같은 구조에서 WalkSpeed = 32 → 16으로 바꾸면 가속 패드</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `Humanoid`의 `JumpHeight`(`UseJumpPower = false`)나 `WalkSpeed`를 잠시 높였다가 되돌려 높은 구간을 넘는 부스트 패드를 만듭니다.
+
+17:11~17:14 · 파트 예제 ③ 부스트 패드. `Humanoid` 속성 이름만 바꾸면 점프 패드와 스피드 패드를 똑같은 코드 구조로 만들 수 있음을 강조한다.
+
+참고 문서: Roblox Creator Hub Humanoid · BasePart.Touched · task
+Status: verified
+Humanoid.UseJumpPower=false 및 JumpHeight(스터드 단위) 제어를 공식 Humanoid 문서와 대조했다. 14·7.2·3초는 수업용 체험 값이다.
+R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
+JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-TASK-LIB · 2026-12-09 · Description / task.wait / task.spawn / task.defer
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
+[Sources]
+https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/reference/engine/libraries/task.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-practice-parts" data-wd-status="verified" data-wd-concept="chapter-03-practice-parts" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_practice_parts_title">실습 ① 타워 파트 기믹</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_practice_parts_lead">내 타워맵에 킬파트·사라지는 발판·부스트 패드 직접 배치</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-practice-parts.jpg" alt="킬파트, 사라지는 발판, 부스트 패드 3종 적용 및 테스트 체크리스트 도식" data-wd-i18n-alt="chapter_03_practice_parts_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 내 80×80 타워맵에 킬파트 1구간과 사라지는 발판(또는 부스트 패드)을 직접 배치·연결하고 `Play`로 동작을 검증합니다.
+
+17:14~17:24 · 개인 실습 ① (10분). 하나를 제대로 만들고 테스트한 뒤 `Duplicate`하면 스크립트까지 함께 복사되는 효율적인 제작 습관을 익힌다. 여유 있는 수강생은 `ObbySample` 안의 `DamageBrick`·`DisappearPart`·`SfxPart`·`RotatePart`·`CelebrationTrigger` 스크립트를 직접 열어 보거나 파트를 복제해 응용해 볼 수 있다. 전체 실습 스크립트와 `ObbySample` 경로표는 `lectures/02/materials/scripts/README.md`에 정리되어 있다.
+
+이미지 출처: 3교시 파트 기믹 3종 적용 체크리스트 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: verified
+Explorer Duplicate(자식 Script 포함 복제)와 Play/Stop 검증 절차를 공식 Explorer·Testing modes 문서와 대조했다. 기믹 배치는 수업 설계다.
+R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+R-OBBY-DUPLICATE · 2026-12-01 · Duplicate and paste / Contextual options
+Duplicate는 Explorer에서 선택한 대상을 같은 부모 아래 복제한다. Windows는 Ctrl+D, Mac은 ⌘D이며 대상의 우클릭 메뉴에서도 Duplicate를 선택할 수 있다. 복제 직후 Move로 착지 위치를 벌리고 이름을 확인하는 것은 수업 절차다.
+R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
+Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
+[Sources]
+https://create.roblox.com/docs/reference/engine/classes/BasePart.md
+https://create.roblox.com/docs/studio/explorer.md
+https://create.roblox.com/docs/studio/testing-modes.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-ui-concepts" data-wd-status="verified" data-wd-concept="chapter-03-ui-concepts" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_ui_concepts_title">게임 인터페이스 3대 유형</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_ui_concepts_lead">2D 화면 HUD와 3D 월드 UI 컨테이너 3종 역할 구분</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-ui-concepts.jpg" alt="Roblox 공식 ScreenGui, SurfaceGui, BillboardGui 3종 실제 화면 비교" data-wd-i18n-alt="chapter_03_ui_concepts_b0_0_alt"><figcaption data-wd-i18n="chapter_03_ui_concepts_b0_0_caption">UI 컨테이너 3종 · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_ui_concepts_b1_0_0_title">ScreenGui (2D 화면 고정)</strong><p data-wd-i18n="chapter_03_ui_concepts_b1_0_0_body">StarterGui 배치 → 입장 시 PlayerGui 복제 · HUD·메뉴·버튼</p></li><li><strong data-wd-i18n="chapter_03_ui_concepts_b1_0_1_title">SurfaceGui (3D 파트 면)</strong><p data-wd-i18n="chapter_03_ui_concepts_b1_0_1_body">BasePart 면(Face)에 평면 표시 · 층수 표지판·경고판</p></li><li><strong data-wd-i18n="chapter_03_ui_concepts_b1_0_2_title">BillboardGui (카메라 추적)</strong><p data-wd-i18n="chapter_03_ui_concepts_b1_0_2_body">3D 공간에서 항상 카메라를 바라봄 · 머리 위 이름표·마커</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 플레이어 화면에 고정되는 `ScreenGui`, 3D 파트 면에 UI를 띄우는 `SurfaceGui`, 파트 면에 이미지를 입히는 `Decal`·`Texture`의 역할과 차이를 구분합니다.
+
+17:24~17:29 · UI 컨테이너 3종 비교. 공식 문서 실제 화면 3종을 나란히 보며 &quot;화면 고정 = ScreenGui&quot;, &quot;벽·기둥 표지판 = SurfaceGui&quot;, &quot;항상 나를 보는 3D 표시 = BillboardGui&quot;로 직관적으로 구분한다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(On-screen / In-game UI containers)의 ScreenGui·SurfaceGui·BillboardGui 실제 예시 결합
+Status: verified
+ScreenGui(StarterGui→PlayerGui 복제), SurfaceGui(BasePart Face 평면 표시), BillboardGui(항상 카메라 방향 표시)의 정의와 공식 이미지를 Creator Hub 원문과 대조했다.
+R-UI-SCREENGUI · 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI
+ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다.
+R-UI-SURFACEGUI · 2026-12-09 · Surface UI (Face, Size) / Billboard UI
+SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다.
+[Sources]
+https://create.roblox.com/docs/ui/on-screen-containers.md
+https://create.roblox.com/docs/ui/in-experience-containers.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-decal-texture" data-wd-status="verified" data-wd-concept="chapter-03-decal-texture" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_decal_texture_title">Decal과 Texture 적용</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_decal_texture_lead">단일 맞춤(Decal)과 반복 타일(Texture) 이미지 적용법</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-decal-texture.jpg" alt="Roblox 공식 Decal 단일 맞춤과 Texture 반복 타일링 비교 화면" data-wd-i18n-alt="chapter_03_decal_texture_b0_0_alt"><figcaption data-wd-i18n="chapter_03_decal_texture_b0_0_caption">Decal vs Texture · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_decal_texture_b1_0_0_title">Decal (이미지 1장 맞춤)</strong><p data-wd-i18n="chapter_03_decal_texture_b1_0_0_body">지정 Face에 이미지 1장을 늘려 표시 · 포스터·스폰 마크</p></li><li><strong data-wd-i18n="chapter_03_decal_texture_b1_0_1_title">Texture (반복 타일링)</strong><p data-wd-i18n="chapter_03_decal_texture_b1_0_1_body">StudsPerTileU/V 크기로 가로·세로 반복 · 격자·벽돌 패턴</p></li><li><strong data-wd-i18n="chapter_03_decal_texture_b1_0_2_title">적용 핵심 속성</strong><p data-wd-i18n="chapter_03_decal_texture_b1_0_2_body">Face(면 방향) · ColorMapContent(Asset ID) · Color3 · Transparency</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 1일차 `SpawnLocation`(`Decal`)과 `Baseplate`(`Texture`)을 확장해 `Face` 방향과 Asset ID(`rbxassetid://`)·`StudsPerTileU/V`로 타워 벽·발판에 이미지와 패턴을 입힙니다.
+
+17:29~17:33 · Decal과 Texture. 1일차에 본 SpawnLocation 태양 마크가 Decal이고, Baseplate 4×4 격자가 Texture였음을 상기시킨다. 면 방향이 헷갈릴 때는 파트 우클릭 → `Show Orientation Indicator`로 Front(파란 F)·Top(초록 화살표)을 확인하는 팁을 알려 준다.
+
+이미지 출처: Roblox Creator Hub 공식 Textures and decals 문서의 Decal·Texture 비교 화면 결합
+Status: verified
+Decal(면 맞춤 스트레치)과 Texture(StudsPerTileU/V 반복), Face·ColorMapContent·Color3·Transparency 속성 및 Show Orientation Indicator를 공식 Textures and decals 문서와 대조했다.
+R-TEXTURES-DECALS · 2026-12-09 · 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V)
+Decal은 Part의 지정 면(Face)에 이미지 1장을 늘려 맞추고, Texture는 StudsPerTileU/V 크기로 가로·세로 반복 타일링한다. Asset ID·Color3·Transparency로 외형을 조정한다.
+R-DECAL · 2026-12-08 · Description
+Decal은 부모 BasePart의 지정 면(Face)에 단일 이미지를 적용하며 크기는 해당 면 크기에 맞춰진다.
+R-TEXTURE · 2026-12-08 · Description
+Texture는 부모 BasePart의 지정 면(Face)에 반복되는 이미지를 적용한다. Decal과 달리 부모 BasePart 크기를 조절해도 StudsPerTileU·StudsPerTileV 단위로 타일이 반복된다.
+[Sources]
+https://create.roblox.com/docs/parts/textures-decals.md
+https://create.roblox.com/docs/reference/engine/classes/Decal.md
+https://create.roblox.com/docs/reference/engine/classes/Texture.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-ui-styling" data-wd-status="verified" data-wd-concept="chapter-03-ui-styling" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_ui_styling_title">이미지 · 폰트 UI 디자인</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_ui_styling_lead">FontFace·Image·UICorner로 표지판과 화면 HUD 꾸미기</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-ui-styling.jpg" alt="Roblox 공식 StarterGui에서 PlayerGui 복제 도해 및 TextLabel·ImageLabel·TextButton 핵심 속성 카드" data-wd-i18n-alt="chapter_03_ui_styling_b0_0_alt"><figcaption data-wd-i18n="chapter_03_ui_styling_b0_0_caption">StarterGui 복제 · UI 스타일링 · Roblox Creator Hub(2026.12)</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_ui_styling_b1_0_0_title">TextLabel · 폰트 지정</strong><p data-wd-i18n="chapter_03_ui_styling_b1_0_0_body">FontFace로 글꼴·굵기 선택 · TextScaled로 자동 크기 맞춤</p></li><li><strong data-wd-i18n="chapter_03_ui_styling_b1_0_1_title">ImageLabel · 배경 숨김</strong><p data-wd-i18n="chapter_03_ui_styling_b1_0_1_body">Image 속성에 Asset ID 입력 · BackgroundTransparency = 1</p></li><li><strong data-wd-i18n="chapter_03_ui_styling_b1_0_2_title">TextButton · 외형 보정</strong><p data-wd-i18n="chapter_03_ui_styling_b1_0_2_body">UICorner(둥근 모서리)·UIStroke(테두리)로 깔끔한 카드 연출</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `TextLabel`·`ImageLabel`·`TextButton`의 `FontFace`·`TextScaled`·`Image`·`UICorner` 속성을 다뤄 타워 표지판(`SurfaceGui`)과 화면 HUD(`ScreenGui`)를 디자인합니다.
+
+17:33~17:37 · 이미지·폰트 스타일링. `SurfaceGui`와 `ScreenGui` 안에 들어가는 `TextLabel`·`ImageLabel`·`TextButton`의 속성은 완전히 동일하므로 한 번 익히면 3D 표지판과 2D HUD를 모두 꾸밀 수 있다.
+
+이미지 출처: Roblox Creator Hub 공식 StarterGui→PlayerGui 복제 도해와 UI 요소 스타일링 정리
+Status: verified
+StarterGui→PlayerGui 복제 구조, TextLabel(FontFace·TextScaled·TextColor3), ImageLabel(Image·BackgroundTransparency=1), TextButton(Activated) 속성을 공식 UI 문서와 대조했다.
+R-UI-SCREENGUI · 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI
+ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다.
+R-UI-LABELS · 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties
+TextLabel은 스타일 가능한 텍스트를, ImageLabel은 업로드된 이미지 에셋을 ScreenGui 또는 SurfaceGui에 표시한다. BackgroundTransparency=1로 이미지 배경 사각형을 숨길 수 있다.
+R-UI-BUTTONS · 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated)
+TextButton과 ImageButton은 FontFace·Text·TextColor3·Image 속성으로 스타일을 정하며, LocalScript에서 크로스플랫폼 클릭/탭 이벤트인 Activated:Connect()로 동작을 연결한다.
+[Sources]
+https://create.roblox.com/docs/ui/on-screen-containers.md
+https://create.roblox.com/docs/ui/labels.md
+https://create.roblox.com/docs/ui/buttons.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-ui-script" data-wd-status="verified" data-wd-concept="chapter-03-ui-script" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_ui_script_title">화면 UI 스크립트 연동</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_ui_script_lead">Activated 클릭 토글과 버튼 문구 전환 코드 패턴</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_ui_script_b0_0_label">StarterGui / TowerHud / HelpBtn / ToggleUI</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="40" data-wd-i18n="chapter_03_ui_script_b0_0_code">-- TextButton 아래 LocalScript
+local button = script.Parent
+local panel = button.Parent.HelpPanel
+
+local function onToggle()
+    panel.Visible = not panel.Visible
+    if panel.Visible then
+        button.Text = &quot;안내 닫기&quot;
+    else
+        button.Text = &quot;안내 열기&quot;
+    end
+end
+button.Activated:Connect(onToggle)</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_ui_script_b1_0_0_title">클라이언트 LocalScript</strong><p data-wd-i18n="chapter_03_ui_script_b1_0_0_body">개인 기기 화면 반응 → TextButton에 LocalScript 배치</p></li><li><strong data-wd-i18n="chapter_03_ui_script_b1_0_1_title">Activated 이벤트 연결</strong><p data-wd-i18n="chapter_03_ui_script_b1_0_1_body">PC 클릭·모바일 탭 모두 지원하는 Activated:Connect() 사용</p></li><li><strong data-wd-i18n="chapter_03_ui_script_b1_0_2_title">Visible 반전 · if 문구 전환</strong><p data-wd-i18n="chapter_03_ui_script_b1_0_2_body">not으로 창을 열고 닫으며 if~else로 버튼 글자까지 전환</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] `ScreenGui` 아래 `LocalScript`를 붙여 실시간 타워 높이/타이머를 표시(`while` + `task.wait`)하거나 `Activated` 이벤트로 안내 창을 열고 닫습니다.
+
+17:37~17:41 · UI와 LocalScript 연동. 2교시에서 배운 `not` 논리 연산자가 `panel.Visible = not panel.Visible` 토글 한 줄로 쓰이는 순간을 짚어 준다. `Activated`가 PC 클릭과 모바일 터치를 모두 지원하는 공식 권장 이벤트임을 안내한다.
+
+참고 문서: Roblox Creator Hub Text &amp; image buttons · On-screen UI containers
+Status: verified
+LocalScript에서 GuiButton.Activated:Connect() 연결과 GuiObject.Visible 반전 토글 동작을 공식 Text &amp; image buttons·On-screen UI containers 문서와 대조했다.
+R-UI-BUTTONS · 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated)
+TextButton과 ImageButton은 FontFace·Text·TextColor3·Image 속성으로 스타일을 정하며, LocalScript에서 크로스플랫폼 클릭/탭 이벤트인 Activated:Connect()로 동작을 연결한다.
+R-UI-SCREENGUI · 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI
+ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다.
 R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
 +와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
+[Sources]
+https://create.roblox.com/docs/ui/buttons.md
+https://create.roblox.com/docs/ui/on-screen-containers.md
+https://create.roblox.com/docs/luau/operators.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-practice-ui" data-wd-status="verified" data-wd-concept="chapter-03-practice-ui" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_practice_ui_title">실습 ② 이미지·폰트·UI</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_practice_ui_lead">Decal·SurfaceGui 표지판과 ScreenGui HUD 직접 구현</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-practice-ui.jpg" alt="Decal·Texture·SurfaceGui 3D 표지판과 ScreenGui·ImageLabel·TextButton 2D HUD 실습 미션 도식" data-wd-i18n-alt="chapter_03_practice_ui_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 타워에 `Decal`/`Texture`와 `SurfaceGui` 표지판(폰트 적용)을 붙이고, `StarterGui`에 `ScreenGui`(이미지·폰트·`LocalScript` 연동)를 직접 구성해 확인합니다.
+
+17:41~17:52 · 개인 실습 ② (11분). Toolbox(Creator Store) → Images에서 원하는 이미지를 찾아 우클릭 `Copy Asset ID`로 바로 붙여 보는 실습을 진행한다. 표지판 글자가 안 보이면 `SurfaceGui.Face` 방향을 먼저 확인하도록 안내한다.
+
+이미지 출처: 3교시 이미지·텍스처·폰트 및 SurfaceGui·ScreenGui 실습 미션 안내 와이드 도식
+Status: verified
+Decal/Texture Asset ID 적용, SurfaceGui.Face 방향 확인, StarterGui 내 ScreenGui·ImageLabel·TextLabel(FontFace)·TextButton(Activated) 실습 절차를 공식 UI·Decal 문서와 대조했다.
+R-TEXTURES-DECALS · 2026-12-09 · 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V)
+Decal은 Part의 지정 면(Face)에 이미지 1장을 늘려 맞추고, Texture는 StudsPerTileU/V 크기로 가로·세로 반복 타일링한다. Asset ID·Color3·Transparency로 외형을 조정한다.
+R-UI-SURFACEGUI · 2026-12-09 · Surface UI (Face, Size) / Billboard UI
+SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다.
+R-UI-SCREENGUI · 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI
+ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다.
+R-UI-LABELS · 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties
+TextLabel은 스타일 가능한 텍스트를, ImageLabel은 업로드된 이미지 에셋을 ScreenGui 또는 SurfaceGui에 표시한다. BackgroundTransparency=1로 이미지 배경 사각형을 숨길 수 있다.
+R-UI-BUTTONS · 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated)
+TextButton과 ImageButton은 FontFace·Text·TextColor3·Image 속성으로 스타일을 정하며, LocalScript에서 크로스플랫폼 클릭/탭 이벤트인 Activated:Connect()로 동작을 연결한다.
+[Sources]
+https://create.roblox.com/docs/parts/textures-decals.md
+https://create.roblox.com/docs/ui/in-experience-containers.md
+https://create.roblox.com/docs/ui/on-screen-containers.md
+https://create.roblox.com/docs/ui/labels.md
+https://create.roblox.com/docs/ui/buttons.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-final-wrapup" data-wd-status="verified" data-wd-concept="chapter-03-final-wrapup" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_final_wrapup_title">완주 검증과 2일차 정리</h2>
+<p class="wd-slide-lead" data-wd-i18n="chapter_03_final_wrapup_lead">파트 기믹·UI 통합 테스트와 MyTowerDay2.rbxl 최종 저장</p>
+<div class="wd-lesson-body wd-lesson-body--single">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/p3-final-tower.jpg" alt="1일차 정적 타워에서 2일차 MyTowerDay2.rbxl 완성 및 3일차 확장 로드맵 도식" data-wd-i18n-alt="chapter_03_final_wrapup_b0_0_alt"></figure></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 출발부터 꼭대기까지 파트 기믹·표지판·화면 UI·`Output`을 함께 검증하고 `MyTowerDay2.rbxl`로 저장·재열기하며 2일차를 마무리합니다.
+
+17:52~18:00 · 통합 검증 및 마무리 (8분). 1일차 정적 블록 타워가 오늘 3시간 만에 살아 움직이는 게임으로 변모한 성취를 함께 확인하고, 저장한 `MyTowerDay2.rbxl`을 바탕으로 3일차 게임 시스템 확장으로 이어감을 안내하며 마친다.
+
+이미지 출처: 1일차→2일차→3일차 타워 프로젝트 누적 성장 로드맵 및 최종 저장 체크 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+Status: verified
+Play/Stop 검증, Output 오류 확인, .rbxl 로컬 저장과 재열기 절차를 공식 Testing modes·Output·Place files 문서와 대조했다. 파일명 MyTowerDay2.rbxl은 수업 설계다.
+R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
+Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
 Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
-R-STUDIO-COMMAND · 2026-12-02 · Command Bar
-Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다.
-[Sources]
-https://create.roblox.com/docs/luau/control-structures.md
-https://create.roblox.com/docs/luau/variables.md
-https://create.roblox.com/docs/luau/operators.md
-https://create.roblox.com/docs/studio/output.md
-https://create.roblox.com/docs/studio/overview.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-buy" data-wd-status="verified" data-wd-concept="chapter-03-buy" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_buy_title">공방은 코인이 부족하면 구매를 끝내고 충분하면 비용을 차감합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_buy_lead">ServerScriptService → JumpUpServer → Economy에서 Economy.Buy를 찾아 읽습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--code">
-<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="chapter_03_buy_b0_0_label">Economy.Buy · 핵심 발췌</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="32" data-wd-i18n="chapter_03_buy_b0_0_code">if s.Coins &lt; price then
-    -- 부족 안내
-    return false
-end
-
-s.Coins -= price
-s.Level += 1
-State.ApplyJump(player)</pre></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_buy_b1_0_0_title">부족하면 종료</strong><p data-wd-i18n="chapter_03_buy_b1_0_0_body">잔액이 가격보다 작으면 부족 안내를 띄우고 return false에서 구매 처리를 끝냅니다.</p></li><li><strong data-wd-i18n="chapter_03_buy_b1_0_1_title">충분하면 차감과 적용</strong><p data-wd-i18n="chapter_03_buy_b1_0_1_body">잔액이 가격과 같거나 더 많으면 비용을 빼고 단계를 1 올립니다. 이어 새 단계의 점프 높이를 적용합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:10~17:15 · 실제 코드 읽기. Economy.Buy에서 local price = Config.UpgradeCosts[s.Level + 1] 아래의 잔액 비교를 찾는다. 가격이 15일 때 잔액 10은 return에 이르고, 잔액 15는 그 줄을 건너뛴다. 실제 소스의 긴 안내 문구와 화면 갱신은 발췌에서 생략했다. State.ApplyJump(player)는 캐릭터의 Humanoid에 UseJumpPower=false와 현재 단계의 JumpHeight를 적용한다. 학생이 읽을 순서는 확인 → 차감 → 적용이다.
-Status: verified
-분기와 함수 반환, 복합 대입, Humanoid의 두 속성을 공식 문서와 대조했다. 코드 발췌는 Economy.Buy와 State.ApplyJump의 수업용 경로이며 안내와 화면 갱신을 생략했다.
-R-LUAU-IF · 2026-12-02 · If statements
-if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else는 앞선 조건이 거짓일 때 실행된다. 실습 게임은 잔액 부족 시 return으로 나가고, 통과하면 아래의 차감 단계로 이어진다.
-R-LUAU-FUNCTIONS · 2026-12-02 · Basic functions / Return
-함수 본문에서 return은 결과를 반환하고 그 함수의 실행을 끝낸다. Economy.Buy는 잔액이 부족하면 false를 반환하여 차감 줄에 도달하지 않는다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-[Sources]
-https://create.roblox.com/docs/luau/control-structures.md
-https://create.roblox.com/docs/luau/functions.md
-https://create.roblox.com/docs/luau/operators.md
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-prediction" data-wd-status="verified" data-wd-concept="chapter-03-prediction" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_prediction_title">가격은 필요한 훈련 횟수를, 강화 높이는 닿을 수 있는 곳을 바꿉니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_prediction_lead">훈련 한 번에 5코인을 받습니다. 가격과 높이에서 첫 강화에 해당하는 값만 찾습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="chapter_03_prediction_b0_0_h0">확인할 값</th><th scope="col" data-wd-i18n="chapter_03_prediction_b0_0_h1">기본 설정</th><th scope="col" data-wd-i18n="chapter_03_prediction_b0_0_h2">실습 설정과 예측</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="chapter_03_prediction_b0_0_r0_0">첫 강화 가격</th><td data-wd-i18n="chapter_03_prediction_b0_0_r0_1">20코인 · 훈련 4회</td><td data-wd-i18n="chapter_03_prediction_b0_0_r0_2">15코인 · 훈련 3회</td></tr><tr><th scope="row" data-wd-i18n="chapter_03_prediction_b0_0_r1_0">0단계의 점프 높이</th><td data-wd-i18n="chapter_03_prediction_b0_0_r1_1">7스터드</td><td data-wd-i18n="chapter_03_prediction_b0_0_r1_2">7스터드 · 체험대에 닿지 않음</td></tr><tr><th scope="row" data-wd-i18n="chapter_03_prediction_b0_0_r2_0">1단계의 점프 높이</th><td data-wd-i18n="chapter_03_prediction_b0_0_r2_1">9스터드</td><td data-wd-i18n="chapter_03_prediction_b0_0_r2_2">10스터드 · 같은 체험대에 착지</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:15~17:20 · 설정 시연과 가설. 기본값으로 15코인에서 거절, 20코인에서 0코인과 높이 9가 되는 것을 보여 준다. 이 장의 가격 배열 첫 값이 0단계에서 1단계로 가는 비용이다. 높이 배열은 0단계 높이부터 시작하므로 1단계 높이는 두 번째 값이다. Config를 열어 값 두 곳을 가리킨다. 체험대의 이름 Practice8과 높이 8을 보여 준다. 체험대의 타워 쪽 잔디에서 가장자리와 약 3스터드 떨어진 자리를 보여 준다. Space로 제자리에서 먼저 뛰고 거의 정점에서 앞으로 움직인다. 수강생이 0단계와 1단계에서 각각 무슨 일이 일어날지 말한 뒤 다음 장에서 편집한다.
-Status: verified
-JumpHeight의 의미와 기본 점프 입력을 원문과 대조했다. 기본·실습 수치는 수업 파일의 설정이다. 같은 체험대에서의 외형상 결과와 높이 변화는 별도 Studio 플레이 테스트로 확인했다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-https://create.roblox.com/docs/luau/operators.md
-https://create.roblox.com/docs/input.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-practice" data-wd-status="verified" data-wd-concept="chapter-03-practice" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_practice_title">실습에서는 바꾼 가격과 높이를 공방 표지에도 표시합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_practice_lead">Studio 실습 ① · 7분 · Stop 상태에서 설정 두 값과 공방의 표시를 바꿉니다.</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/upgrade-workshop.jpg" alt="밝은 금색 바닥에 놓인 점프 공방과 왼쪽 가격 표지, 뒤쪽에 있는 노란 체험대" data-wd-i18n-alt="chapter_03_practice_b0_0_alt"><figcaption data-wd-i18n="chapter_03_practice_b0_0_caption">수업 예제 · 수정한 공방 표지와 바닥</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_practice_b1_0_0_title">설정값 · 3분</strong><p data-wd-i18n="chapter_03_practice_b1_0_0_body">ReplicatedStorage → JumpUp → Config를 엽니다. UpgradeCosts의 첫 20을 15로, JumpHeights의 두 번째 값 9를 10으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_03_practice_b1_0_1_title">공방 표지 · 4분</strong><p data-wd-i18n="chapter_03_practice_b1_0_1_body">Workspace → JumpUpWorld → Village에서 UpgradeSignBoard → SurfaceGui를 펼칩니다. 두 TextLabel 중 아랫줄의 Text를 “15코인 / 1단계 높이 10”으로 바꿉니다.</p></li><li><strong data-wd-i18n="chapter_03_practice_b1_0_2_title">선택 · 공방 색</strong><p data-wd-i18n="chapter_03_practice_b1_0_2_body">Village → UpgradeMat의 Color를 밝은 금색으로 조정해 초록 훈련장과 구분합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:20~17:27 · 개인 편집. 설정 두 값에 3분, 공방 표지에 4분을 쓴다. Config는 UpgradeCosts = {15, 40, 80}, JumpHeights = {7, 10, 11, 13}으로 바꾼다. 두 TextLabel의 이름이 같으면 Text가 “1단계부터 B 코스 해금”인 아랫줄을 고른다. 색 변경은 구매와 착지 확인을 모두 마친 경우에 선택으로 진행한다.
-Status: verified
-Stop 뒤 편집, TextLabel.Text, Part.Color와 JumpHeight는 공식 문서에서 확인했다. 이름이 같은 표지 두 항목, Config 항목과 색 수정 대상은 배포용 실습 파일의 실제 경로다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-TRAINING-SIGN · 2026-12-02 · Property: Text
-Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다.
-R-PART-COLOR · 2026-12-01 · Color / Color Popup / Scale
-Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있다. Scale은 선택한 축 방향으로 크기를 조절한다. 넓고 노란 도착판은 수업용 표식이다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-https://create.roblox.com/docs/parts.md
-https://create.roblox.com/docs/studio/properties.md
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-purchase-test" data-wd-status="verified" data-wd-concept="chapter-03-purchase-test" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_purchase_test_title">잔액 10과 15에서 각각 요청해 구매 조건의 경계를 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_purchase_test_lead">Studio 실습 ② · 8분 · Test → Play에서 시작해 중간에 Stop을 누르지 않고 두 경우를 비교합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_purchase_test_b0_0_0_title">두 번 훈련 → 10코인</strong><p data-wd-i18n="chapter_03_purchase_test_b0_0_0_body">초록 훈련장에서 E를 눌러 두 번 성공합니다. 성공 사이에 약 3초를 두고 잔액 10을 확인합니다.</p></li><li><strong data-wd-i18n="chapter_03_purchase_test_b0_0_1_title">가격보다 부족 → 거절</strong><p data-wd-i18n="chapter_03_purchase_test_b0_0_1_body">노란 공방에서 E를 길게 누릅니다. 부족 안내와 잔액 10·0단계·높이 7을 적습니다.</p></li><li><strong data-wd-i18n="chapter_03_purchase_test_b0_0_2_title">가격과 같음 → 성공</strong><p data-wd-i18n="chapter_03_purchase_test_b0_0_2_body">먼저 29장에서 살펴볼 체험대에 0단계로 한 번 뛰어 봅니다. 훈련 한 번을 더 해 15코인을 만든 뒤 공방에서 15 → 0, 0 → 1단계, 높이 7 → 10을 확인합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:27~17:35 · 두 구매 시도. 3분은 훈련 두 번과 첫 요청, 2분은 체험대 0단계 시도, 3분은 세 번째 훈련과 구매에 사용한다. 체험대는 공방 오른쪽의 동쪽 잔디 위에 있다. 타워 쪽 잔디에서 체험대의 옆면까지 약 3스터드 떨어진 자리를 짚어 둔다. 시간에 맞춰 체험대의 기준 사진이 있는 29장을 잠시 보여 준다. 성공 후 같은 Test를 유지한 채 29장으로 진행한다. 확실한 비교를 위해 구매는 15코인에서 한 번만 한다.
-Status: verified
-Play와 상호작용은 공식 문서와 대조했다. 수정된 실습 파일에서 코인 10은 거절되어 잔액과 단계가 유지되고, 코인 15는 구매되어 0코인·1단계·JumpHeight 10이 되는 것을 실제 검증했다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-practice-eight" data-wd-status="verified" data-wd-concept="chapter-03-practice-eight" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_practice_eight_title">같은 체험대에서 강화 전후의 착지를 비교하고 적용된 높이는 HUD에서 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_practice_eight_lead">Studio 실습 ③ · 5분 · 공방 오른쪽의 Practice8에서 방향과 출발 위치를 맞춥니다.</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/upgrade-practice8.jpg" alt="높이 8의 노란 성장 체험대 윗면에 1단계 캐릭터가 착지한 Studio 화면" data-wd-i18n-alt="chapter_03_practice_eight_b0_0_alt"><figcaption data-wd-i18n="chapter_03_practice_eight_b0_0_caption">수업 예제 · 높이 10으로 강화한 뒤 Practice8 착지</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_practice_eight_b1_0_0_title">같은 곳</strong><p data-wd-i18n="chapter_03_practice_eight_b1_0_0_body">체험대의 타워 쪽 잔디에서 옆면과 약 3스터드 떨어져 섭니다. 0단계와 같은 자리입니다.</p></li><li><strong data-wd-i18n="chapter_03_practice_eight_b1_0_1_title">같은 동작</strong><p data-wd-i18n="chapter_03_practice_eight_b1_0_1_body">Space로 먼저 뛰고 점프가 가장 높아질 때 발판 쪽으로 움직입니다. 윗면 위로 들어오면 키를 놓습니다.</p></li><li><strong data-wd-i18n="chapter_03_practice_eight_b1_0_2_title">같은 기준으로 비교</strong><p data-wd-i18n="chapter_03_practice_eight_b1_0_2_body">0단계와 1단계의 착지 결과를 적습니다. HUD에서 1단계의 높이가 10인지 확인합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:35~17:40 · 개인 점프 테스트. 강화 전과 같은 출발 자리에서 다시 뛰어 0단계와 1단계의 착지를 비교한다. 너무 일찍 앞으로 움직이면 벽에 닿으므로 살짝 떨어진 자리에서 먼저 뛴다. 체험대는 강화 전후(높이 7과 10)를 비교하는 곳이다. 설정이 실제로 높이 10을 적용했는지는 HUD에서 읽는다. 해당 시험은 같은 Test를 유지한다.
-Status: verified
-공식 문서의 Humanoid 속성과 기본 조작을 바탕으로 했다. 로컬 Studio 검증에서 Practice8의 타워 쪽 잔디에서 약 2.6스터드 떨어져 뛰었을 때, 높이 7은 잔디에, 높이 10은 윗면에 착지하는 것을 각각 세 번 확인했다. 사진에서는 캐릭터와 발판이 보이도록 HUD를 숨겼다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-https://create.roblox.com/docs/input.md
-https://create.roblox.com/docs/studio/testing-modes.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-verify" data-wd-status="verified" data-wd-concept="chapter-03-verify" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_verify_title">잔액·단계·착지를 함께 보면 어느 부분을 고칠지 알 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_verify_lead">검증·수정 · 10분 · 예측과 달라진 숫자나 착지 위치를 하나 골라 다시 시험합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="chapter_03_verify_b0_0_h0">관찰한 결과</th><th scope="col" data-wd-i18n="chapter_03_verify_b0_0_h1">먼저 볼 곳</th><th scope="col" data-wd-i18n="chapter_03_verify_b0_0_h2">다시 확인할 것</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="chapter_03_verify_b0_0_r0_0">15코인인데 구매가 거절됩니다.</th><td data-wd-i18n="chapter_03_verify_b0_0_r0_1">새 Test에서 화면 가격이 15인지 봅니다. 20이면 Config의 첫 값을 고칩니다.</td><td data-wd-i18n="chapter_03_verify_b0_0_r0_2">15 → 0코인, 0 → 1단계</td></tr><tr><th scope="row" data-wd-i18n="chapter_03_verify_b0_0_r1_0">1단계인데 높이가 9입니다.</th><td data-wd-i18n="chapter_03_verify_b0_0_r1_1">Stop 뒤 JumpHeights의 두 번째 값이 10인지 확인합니다.</td><td data-wd-i18n="chapter_03_verify_b0_0_r1_2">재구매 뒤 높이 10</td></tr><tr><th scope="row" data-wd-i18n="chapter_03_verify_b0_0_r2_0">높이 10인데 발판에 못 섭니다.</th><td data-wd-i18n="chapter_03_verify_b0_0_r2_1">타워 쪽 잔디에서 먼저 뛰고, 가장 높이 올라갈 때 윗면 쪽으로 움직입니다.</td><td data-wd-i18n="chapter_03_verify_b0_0_r2_2">윗면에 착지</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:40~17:50 · 결과 확인과 재시험. 잔액 10에서 거절, 15에서 차감과 1단계 높이 10을 먼저 확인한다. 값과 표시가 다르면 27장으로 돌아가 수정하고 새 Test로 다시 측정한다. 모두 마친 학생은 선택으로 금색을 조정하거나, 가격 12에서 15코인으로 구매한 뒤 3코인이 남는지 확인한다. 가격을 바꾼 경우 표지와 함께 15로 복원한다.
-Status: verified
-설정 이후 새 Test, 점프 입력, 비교·차감 연산을 공식 원문과 대조했다. 공방 가격과 배열 위치는 현재 수업 게임 구현에 근거한다.
-R-JUMP-HEIGHT · 2026-12-02 · Properties: JumpHeight / UseJumpPower
-JumpHeight는 점프 높이를 스터드 단위로 설정한다. UseJumpPower가 false이면 JumpHeight가 사용된다. 단계별 설정값과 높이 8의 체험대는 수업 프로젝트의 설계다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/Humanoid.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/input.md
-https://create.roblox.com/docs/luau/operators.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="chapter-03-handoff" data-wd-status="verified" data-wd-concept="chapter-03-handoff" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_handoff_title">강화 결과를 저장하고 다음 회차에는 공통 설정에서 코스 도전을 시작합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="chapter_03_handoff_lead">정리 · 5분 · 거절과 성공의 차이를 한 문장으로 남긴 뒤 저장합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="chapter_03_handoff_b0_0_0_title">검증 결과 한 줄</strong><p data-wd-i18n="chapter_03_handoff_b0_0_0_body">“10코인에서는 거절됐고, 15코인에서는 15를 내고 1단계가 됐다”처럼 조건과 결과를 함께 씁니다.</p></li><li><strong data-wd-i18n="chapter_03_handoff_b0_0_1_title">장소 저장</strong><p data-wd-i18n="chapter_03_handoff_b0_0_1_body">Stop 뒤 File → Save to File 또는 Download a Copy에서 Village-Upgrade.rbxl로 저장합니다.</p></li><li><strong data-wd-i18n="chapter_03_handoff_b0_0_2_title">다음 회차 준비</strong><p data-wd-i18n="chapter_03_handoff_b0_0_2_body">다음 회차의 공통 코스 파일은 첫 가격 20·강화 높이 9에서 시작합니다. 내 마을의 ClockTime을 다음 파일에도 가져갑니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:50~17:55 · 정리와 저장. 구매 거절과 성공 결과를 적고 실습 설정 15·10이 든 Village-Upgrade.rbxl을 보관한다. 오늘 고른 ClockTime을 다시 확인한다. 다음 회차에는 판정 코드가 준비된 공통 사본의 가격 20·높이 9를 사용하며, 학생은 기록한 시간대를 가져간다. 새 Test의 코인과 단계는 초기 상태에서 시작한다.
-
-17:55~18:00 · 저장 위치를 확인하고 퇴실을 준비한다.
-Status: verified
-Stop 복귀, 장소 파일 저장과 ClockTime은 공식 원문에 근거한다. 실습용 15·10과 다음 회차 기준 20·9는 수업 파일에 맞춘 값이다.
-R-VARIABLES · 2026-12-02 · Assign values / Change values
-local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
-R-OPERATORS · 2026-12-02 · Relational / Arithmetic / Compound assignment
-+와 -는 수의 덧셈과 뺄셈이다. &lt;와 ==는 비교하여 참·거짓을 구한다. 단순 필드 s.Coins를 갱신하는 예에서 +=와 -=는 계산한 결과를 기존 필드에 다시 저장한다.
-R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
-Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
 File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-GLOBAL-LIGHT · 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
+R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
+Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
 [Sources]
-https://create.roblox.com/docs/luau/variables.md
-https://create.roblox.com/docs/luau/operators.md
 https://create.roblox.com/docs/studio/testing-modes.md
+https://create.roblox.com/docs/studio/output.md
 https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/environment/lighting.md
+https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
 [/Sources]</aside>
 </section>
 </div></div></main>

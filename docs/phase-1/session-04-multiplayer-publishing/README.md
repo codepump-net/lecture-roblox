@@ -1,50 +1,85 @@
-# 4회차 멀티플레이 검증·게시와 2단계 연결
+# 4회차 로블록스 게임 출시와 운영
 
-웹 슬라이드: [04회차 웹 슬라이드](../../../lectures/04/index.html) · [편집 원본](../../../lectures/04/lesson.py) · [내용 검증 기록](../../../lectures/04/materials/verification.md)
+웹 슬라이드: [4회차 강의 슬라이드](../../../lectures/04/index.html) · [편집 원본](../../../lectures/04/lesson.py) · [내용 검증 기록](../../../lectures/04/materials/verification.md)
 
-2026-12-11(금) 15:00~18:00 · 기초 응용 · [공식 자료](official-resources.md) · [전체 설계](../README.md)
+2026-12-11(금) 15:00~18:00 · 입문·이론 중심 · [공식 자료](official-resources.md) · [전체 설계](../README.md)
 
-목표는 3일간 완성한 게임을 “내 Studio에서 혼자 테스트하는 파일”에서 “여러 플레이어가 동시에 경쟁하고 외부에 전달할 수 있는 멀티플레이 제품”으로 마무리하는 것이다. 2·3회차 제공 코드가 서버 중심이었던 이유를 구조적으로 이해하고, 두 클라이언트의 기록 비교와 게시·업데이트를 거친 뒤 개인별 설명·변형 확인과 2단계 희망 역할 정리를 마쳐 다음 주 4팀 제작에 바로 진입한다. 강사는 서버 측 기록 계산, 결과 표시 HUD, 코스별 순위 표시 틀(`day-4` 기반)을 준비한다.
+목표는 3회차에 완성한 `MyTowerDay3.rbxl`(80×80 타워 Obby · 코어 게임 루프 · `leaderstats` · `RemoteEvent` 상점 · Game Feel 연출 · 6대 QA 통과)을 기반으로, **클라우드 첫 게시 · `DataStoreService` 영구 저장 · 2인 멀티플레이 검증**을 거쳐 출시 가능한 상태(`MyTowerDay4.rbxl`)로 마무리한 뒤, **Creator Dashboard 기반 공개·판매(수익화)·분석·운영(LiveOps)·홍보**의 라이브 서비스 전 과정을 2026년 최신 공식 기준에 맞춰 이해하고 2단계 팀 프로젝트로 연결하는 것이다.
 
-## 15시 서버·클라이언트와 코스별 기록
+---
 
-[1교시 슬라이드](../../../lectures/04/index.html#/2) · [강사 노트](../../../lectures/04/materials/first-hour-notes.md) · [기록 실습 시작 파일](../../../lectures/04/materials/Village-Records-Start.rbxlx)
+## 슬라이드 작성 지침 (1회차 동일 기준)
 
-- **목표:** 게임 상태의 최종 권한을 가진 서버와 3D 화면·입력을 담당하는 클라이언트의 역할을 구분하고, `RemoteEvent`로 서버가 특정 플레이어에게 완주 알림을 보내는 흐름을 따라가며 HUD 문구를 수정하고 Client/Server 화면을 전환 관찰해 서버 중심 규칙 처리의 이유를 설명한다.
-- **이론:** Roblox 게임은 기본적으로 멀티플레이 구조임을 설명하고, 서버(공통 규칙·보상·기록)와 클라이언트(화면·입력)의 역할 및 `RemoteEvent` 단방향 전달을 다룬다. 2·3회차에서 보상을 서버에서 처리해 온 이유를 여기서 회수해 정리한다.
-- **20분 실습:** `JumpUpClient`의 목표와 완주 제목을 수정한다. 첫 Test에서 기록 버튼을 확인한 뒤 A를 완주한다. 같은 Test에서 A 최단 시간과 B 미완주를 비교하고 Server 보기의 `BestA`·`BestB`를 확인한다.
-- **완료 기준:** 바꾼 문구가 나타나고, 서버의 코스별 값과 두 탭의 표시가 일치한다. 보상량과 기록을 서버에서 결정하는 이유를 한 문장으로 설명한다.
-- **선택 확장:** 완주 알림에 코스 이름과 맞춤 안내 문구를 함께 표시한다.
-- **자료:** S4-01~03, S4-05. [검증 기록](../../../lectures/04/materials/verification.md)에 적용한 공식 문서와 프로젝트 기준을 정리했다. 통신 코드는 제공한다.
+4회차 모든 교시 슬라이드는 [슬라이드 작성 안내](../../../lectures/authoring/README.md)와 1회차(`lectures/01/lesson.py`)에 적용된 아래 6대 지침을 그대로 따른다.
 
-## 16시 두 클라이언트에서 보상과 기록 비교
+1. **5단계 제작 워크플로우 준수:** ① 구 기획·미사용 자료 초기화(완료) → ② 교시별 맥락 1문단·장별 1문장 확정 → ③ 2026년 최신 Roblox 1차 공식 원문 검증(`official-sources.json` 등록) → ④ 모든 본문 장 시각 자료(공식 화면·도식·실행 캡처) 확보 → ⑤ `lesson.py` 작성 → `npm run build` · `npm test` · `npm run test:layout` · 육안 검수 → 본 문서 슬라이드 번호·딥링크(`#/N`) 동기화.
+2. **명사구·개조식 문체 통일:** 슬라이드 화면 텍스트는 짧은 명사구·명사형 개조식으로 작성하고 마침표(`.`)를 생략한다.
+   - 표지 제목 15자 이내 / 표지 부제 35자 이내(1줄) / 챕터 제목(`TOPICS` 100% 일치) 15자 이내
+   - 본문 제목 16자 이내(1줄 권장) / 본문 리드 35자 이내(1줄 명사형 요약)
+   - 단계·포인트 소제목 12자 이내 / 본문 40자 이내(1~2줄), 장당 3~4항목, 표 최대 3~4열 × 4행
+3. **스토리와 화면 분리 (1슬라이드 1메시지):** 확정된 서술형 맥락 문장은 강사 노트(`note`)의 `[맥락]` 항목에만 기록하고, 슬라이드 본문에 그대로 복사하지 않는다.
+4. **강사 노트 4단 표준 형식:** `[맥락]` 원문 → `HH:MM~HH:MM · 발표 가이드` → `이미지 출처:` → `참고 문서(수업 설계):` (기술 `verified` 장은 `source_ids`로 `### 참고 자료` 자동 출력).
+5. **빈 공간 최소화·시각 자료 필수 배치:** 모든 본문 장에 근거 있는 시각 자료(Creator Hub 공식 화면, Studio 실행 캡처, `#256747` 톤 구조·흐름 도식)를 배치한다. 도식 자체가 핵심 내용을 모두 담고 있으면 `body=None` 단일 와이드 이미지(`1280×580` 내외)로 중복 본문과 캡션을 생략한다.
+6. **2026년 최신 공식 자료 검증:** 구 `Engagement-Based Payouts(EBP)` 등 폐지된 명칭·정책을 사용하지 않고, 2026년 12월 기준 Roblox Creator Hub 최신 공식 원문(**Creator Rewards**, **Publish 3단계 티어 & Content Maturity/IARC**, **Analytics**, **Events & Updates**, **Migrate to Latest Update**, **Home Recommendations**, **16:9 Ads Manager & Thumbnail Personalization**)을 직접 확인해 근거와 확인일을 기록한다.
 
-[2교시 슬라이드](../../../lectures/04/index.html#/13) · [강사 노트](../../../lectures/04/materials/second-hour-notes.md) · [기록 실습 시작 파일](../../../lectures/04/materials/Village-Records-Start.rbxlx)
+---
 
-- **목표:** 현재 접속 세션 범위의 완주 횟수(`leaderstats`)와 코스별 최단 시간 순위 UI(0.1초 반올림·공동 순위·미완주 제외·퇴장자 제거)의 차이를 이해하고, `Server & Clients` 두 클라이언트에서 훈련과 완주 결과가 해당 플레이어에게 반영되는지 비교한다.
-- **이론:** 완주 횟수와 소요 시간은 서로 다른 기록이며, 현재 서버 세션 기록과 영구 저장 순위가 구분됨을 설명한다. 짧은 완주 시간일수록 좋은 기록이고 동점은 공동 순위로 처리하는 규칙을 확인한다.
-- **시연 10분:** 준비된 두 클라이언트에서 코인·완주 횟수·순위의 차이를 짚고 두 번 완주한 결과를 예측한다.
-- **25분 실습:** 16:15부터 각자 한 컴퓨터에서 두 창을 실행한다. 실행 5분, P1의 훈련 비교 3분, 두 창의 A 완주 13분, A·B 탭 비교 4분으로 진행한다. 16:36까지 P2가 미완주면 현재 순위와 미완주를 적고 검증 시간에 다시 시도한다.
-- **완료 기준:** 플레이어별 자원·완주 횟수·기록이 섞이지 않고 보상이 중복되지 않으며, 미완주 상태가 최단 기록으로 표시되지 않는다.
-- **자료:** S4-04~05. [검증 기록](../../../lectures/04/materials/verification.md)에 다중 클라이언트 실행과 기록 표시의 공식 근거를 정리했다.
+## 15시 출시 준비와 영구 저장
 
-동시 완주(P11)와 동점·퇴장(P12)은 강사가 [기존 테스트 결과](../../../lecture-project/game/verification.md)로 해설한다.
+> **난이도·방식:** 입문자 난이도 · 개념 이해 + 제공 스크립트 핵심 연결·확인 중심
 
-완주 횟수 비교는 기본 `leaderstats`로, 최단 시간의 명시적 순위는 제공 UI로 구성한다. 미완주 기록은 제외하고 시간을 오름차순으로 정렬하는 규칙을 제공하며 영구 저장·전 세계 순위 제작은 제외한다.
+**교시 맥락 1문단**
+> 3주차에 완성한 `MyTowerDay3.rbxl`이 로컬 파일 상태에서는 재접속 시 데이터가 사라지고 혼자만 테스트할 수 있다는 한계를 확인한 뒤, `Publish to Roblox`로 클라우드에 첫 게시를 하고 `Experience Settings`에서 `Enable Studio Access to API Services`를 활성화한다. 이어 `DataStoreService`가 Key–Value 방식으로 플레이어 데이터를 클라우드에 보관하고 `pcall`로 네트워크 오류를 방어하는 원리를 입문 수준에서 이해한 뒤, 제공된 저장 스크립트의 핵심 지점(`PlayerAdded` 불러오기 · `PlayerRemoving`·`BindToClose` 저장)을 연결해 재접속 유지 여부를 확인하고, Studio `Server & Clients`(2인) 테스트로 두 플레이어의 기록·상점이 섞이지 않음을 검증해 `MyTowerDay4.rbxl`을 완성한다.
 
-## 17시 게시·접속 확인과 개인 회고
+| 시간 | 슬라이드 | 핵심 내용 | 상태 |
+|---|---|---|---|
+| 15:00~15:07 | [2~3장](../../../lectures/04/index.html#/2) | 1교시 도입, 로컬 완성작(`MyTowerDay3.rbxl`)의 두 가지 한계(재접속 초기화·1인 테스트 한계) | 완료 |
+| 15:07~15:27 | [4~6장](../../../lectures/04/index.html#/4) | 첫 게시와 `Enable Studio Access to API Services`, `DataStoreService` Key–Value 원리, `pcall` 안전 호출 | 완료 |
+| 15:27~15:43 | [7~8장](../../../lectures/04/index.html#/7) | `PlayerAdded`/`PlayerRemoving`/`BindToClose` 수명 주기, 재접속 검증과 라이브·테스트 환경 분리 | 완료 |
+| 15:43~15:55 | [9~10장](../../../lectures/04/index.html#/9) | Studio `Server & Clients` 2인 멀티플레이 검증, `MyTowerDay4.rbxl` 최종 게시와 Creator Dashboard 등록 확인 | 완료 |
 
-[3교시 슬라이드](../../../lectures/04/index.html#/24) · [강사 노트](../../../lectures/04/materials/third-hour-notes.md) · [공통 시작 파일](../../../lectures/04/materials/Village-Records-Start.rbxlx)
+[1교시 챕터 슬라이드](../../../lectures/04/index.html#/2) · [강사 노트](../../../lectures/04/materials/first-hour-notes.md) · [공식 출처와 검증 기록](../../../lectures/04/materials/verification.md)
 
-- **목표:** 클라우드 게시(Publish)와 이용자 공개·접근 설정이 별개 단계임을 이해하고 이름·설명·콘텐츠 등급·접근 대상 설정과 수정 후 업데이트를 실습하며, 각자 다룬 기능을 설명·변형·검증하고 2단계 팀 프로젝트 희망 역할을 공유해 1단계를 마무리한다.
-- **이론:** 클라우드 게시와 대상 이용자 공개의 차이, 게임 이름·설명과 콘텐츠 등급·접근 대상 설정의 의미를 설명한다.
-- **20분 실습:** 2교시 저장본에 게임 이름·장르·설명을 입력해 게시하고 허용된 범위에서 별도 계정의 접속을 확인한다. 17:34까지 접속이 해결되지 않으면 확인 대기로 기록하고 Studio에서 첫 화면을 확인한다. 이어 문구를 개선해 같은 장소를 업데이트한다.
-- **확인·개인 회고 10분:** 17:40부터 변경을 확인하고, 17:45에는 한 기능의 수정 위치·예상·실제 결과를 적는다. 이어 인계 5분에 희망 역할(월드·아트 / 스크립팅 / UI·테스트)과 필요한 도움을 남긴다.
-- **완료 기준:** 게시 상태와 실제 접근 대상을 구분해 설명하고(테스트 계정이 준비된 경우 실제 접속 결과 확인), 개인별 수정 기능 설명과 2단계 희망 역할 정리를 마친다.
-- **자료:** S4-06~08. [검증 기록](../../../lectures/04/materials/verification.md)에 첫 게시, 대상·등급, 접속 확인과 버전 업데이트 근거를 정리했다. 계정 조건과 전체 콘텐츠 등급 설문은 수업 전에 확인한다.
+---
 
-## 강사 준비와 결과 기록
+## 16시 대시보드 공개와 판매
 
-공개 조건이 충족되지 않은 계정은 게시 저장과 Studio 2인 테스트까지 진행하고, 공개·외부 접속은 미완료 항목으로 남긴다. 운영팀이 준비한 적격 계정의 시연으로 전체 절차를 함께 확인하며, 제한된 테스트를 공개 배포 완료로 기록하지 않는다.
+> **난이도·방식:** 이론 위주 · Creator Dashboard 구조 이해 및 수익화 설계 중심
 
-수강생은 게임 링크, 접근 가능 대상, 테스트 결과, 남은 문제 한 가지와 함께 **개인별 2단계 희망 역할(월드·아트 / 스크립팅 / UI·테스트)**을 정리해 다음 주 4팀 편성과 2단계 팀 프로젝트의 출발점으로 사용한다.
+**교시 맥락 1문단**
+> 클라우드 게시가 곧 전 세계 공개를 뜻하지 않음을 짚고, Creator Dashboard의 게임 메타데이터 구성과 3단계 공개 티어(Playtest · 16세 이상 · 전 연령), 그리고 Roblox Content Maturity 및 IARC 등급 설문(`Content ratings`) 요건을 최신 정책 기준으로 정리한다. 이어 Roblox 수익화의 4대 축인 **Passes(Game Passes)**·**Developer Products**(크리에이터 70% 분배), 2025년 7월 EBP를 대체한 **Creator Rewards**(일일 참여·유저 확장 보상), 그리고 구독·아바타 아이템과 **DevEx** 현금화 구조를 비교하고, 대시보드 상품 등록부터 `MarketplaceService` 연동 원리와 건강한 수익화 설계 원칙까지 이론 중심으로 익힌다.
+
+| 시간 | 슬라이드 | 핵심 내용 | 상태 |
+|---|---|---|---|
+| 16:00~16:15 | [11~13장](../../../lectures/04/index.html#/11) | 2교시 도입, 저장·게시·공개 3단계 구분, `Manage Audience` 3단계 공개 티어(Playtest·16+·All Ages)와 계정 요건 | 완료 |
+| 16:15~16:28 | [14~15장](../../../lectures/04/index.html#/14) | `Content ratings` 설문 기반 Content Maturity·IARC 등급, Creator Dashboard 메타데이터·16:9 썸네일·`Copy URL` | 완료 |
+| 16:28~16:44 | [16~17장](../../../lectures/04/index.html#/16) | Passes vs Developer Products(70% 분배), 2025년 7월 EBP를 대체한 Creator Rewards와 DevEx 현금 정산 | 완료 |
+| 16:44~16:55 | [18~19장](../../../lectures/04/index.html#/18) | 대시보드 상품 ID·`MarketplaceService` 서버 검증 연동 원리, Pay-to-Win 회피와 건강한 수익화 설계 원칙 | 완료 |
+
+[2교시 챕터 슬라이드](../../../lectures/04/index.html#/11) · [강사 노트](../../../lectures/04/materials/second-hour-notes.md) · [공식 출처와 검증 기록](../../../lectures/04/materials/verification.md)
+
+---
+
+## 17시 분석·운영·홍보와 2단계
+
+> **난이도·방식:** 이론 위주 · 데이터 기반 의사결정과 라이브 서비스 전략 중심
+
+**교시 맥락 1문단**
+> 게임은 게시가 끝이 아니라 라이브 운영의 시작임을 짚고, Creator Dashboard의 **Analytics** 4대 축(Acquisition · Retention · Monetization · Error Report)과 데이터 개방 기준(10 DAU·10시간 7일 연속 등)을 이해하며 지표 하락 시 원인을 찾는 진단 프레임워크를 익힌다. 이어 `Version History`와 무중단 전환(`Migrate to Latest Update`), `Events & Updates` 알림과 커뮤니티 기반 운영(LiveOps) 전략을 살펴보고, **Home Recommendations** 2단계 추천 알고리즘(Retrieval → Ranking)과 6대 핵심 신호, **16:9 Thumbnail Personalization(A/B 최적화)**, **Roblox Ads Manager** 및 외부 채널 홍보 전략을 정리한 뒤 2단계 팀 프로젝트 역할 공유로 1단계를 마무리한다.
+
+| 시간 | 슬라이드 | 핵심 내용 | 상태 |
+|---|---|---|---|
+| 17:00~17:15 | [20~22장](../../../lectures/04/index.html#/20) | 3교시 도입, 라이브 게임 4대 성장 축(획득·유지·수익화·안정성), Creator Dashboard Analytics 핵심 지표와 10 DAU 개방 기준 | 완료 |
+| 17:15~17:28 | [23~24장](../../../lectures/04/index.html#/23) | 지표 하락 시 병목 진단·처방 매트릭스, `Version History`와 `Migrate to Latest Update` 무중단 서버 전환 | 완료 |
+| 17:28~17:42 | [25~26장](../../../lectures/04/index.html#/25) | `Events & Updates` `Notify Me` 알림·그룹 피드백 LiveOps, 홈 추천 2단계 알고리즘(Retrieval→Ranking)·6대 신호·16:9 썸네일 개인화 | 완료 |
+| 17:42~17:55 | [27~28장](../../../lectures/04/index.html#/27) | Roblox Ads Manager 16:9 스폰서 광고·외부 채널 홍보, 1단계 `MyTowerDay4` 마무리와 2단계 4팀 프로젝트 역할 공유 | 완료 |
+
+[3교시 챕터 슬라이드](../../../lectures/04/index.html#/20) · [강사 노트](../../../lectures/04/materials/third-hour-notes.md) · [공식 출처와 검증 기록](../../../lectures/04/materials/verification.md)
+
+---
+
+## 강사 준비와 2단계 연결
+
+- 1교시 `DataStoreService`는 `File > Publish to Roblox` 후 `Experience Settings > Security > Enable Studio Access to API Services`가 켜져 있어야 Studio에서 동작한다. 계정 제한 등으로 클라우드 게시가 어려운 학생은 로컬 `Server & Clients` 2인 검증과 강사 시연으로 이어 간다.
+- 2·3교시는 코딩 부담을 줄이고 Creator Dashboard 실제 화면과 2026년 최신 정책·알고리즘·수익화 구조를 명확히 전달하는 이론·시연 중심으로 운영한다.
+- 1단계 마무리 시 각 수강생의 게임 링크(또는 로컬 파일)와 2단계 희망 역할(월드·아트 / 스크립팅 / UI·운영·홍보)을 취합해 다음 주 4팀 편성에 반영한다.

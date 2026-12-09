@@ -1,100 +1,117 @@
 # 3회차 2교시 강사 노트
 
-16:00~17:00 · 도입 5분 · 시연 10분 · Studio 실습 25분 · 검증·수정 10분 · 저장 5분 · 휴식 5분 · [강의 슬라이드](../index.html)
+16:00~17:00 · 도입 2분 · 핵심 개념 13분 · Studio 실습 40분 · 정리·휴식 5분 · [강의 슬라이드](../index.html)
 
-## [12장](../index.html#/12) · A에서 받은 보상으로 다음 도전을 준비합니다.
+## [12장](../index.html#/12) · 통신과 능력 업그레이드
 
-16:00~16:02 · 도입. 1교시에 별 발판을 다시 밟아도 추가 지급이 없었던 결과를 짚는다. 이번에는 한 번 받은 코인이 다음 점프 높이와 갈 수 있는 코스를 어떻게 바꾸는지 묻는다.
+[맥락] 2교시에서는 RemoteEvent로 클라이언트 UI와 서버 로직을 연결해, 코인으로 점프력과 이동속도를 강화하는 상점·업그레이드 시스템을 만듭니다.
 
-## [13장](../index.html#/13) · 완주 보상은 훈련으로 얻는 코인과 같은 잔액에 쌓입니다.
+16:00~16:02 · 2교시 도입. 1교시에서 정상 완주로 코인이 쌓이기 시작했다. 이제 모은 코인을 점프와 스피드 강화에 쓰도록 클라이언트 상점 UI와 서버 검증 로직을 연결한다.
 
-16:02~16:05 · 시작 파일 확인. 1교시에서 도착 연결을 완료하고 저장한 장소 파일을 사용한다. 저장본이 없거나 연결을 끝내지 못했으면 [공통 시작 파일](Village-Rewards-Start.rbxlx)을 연다. 이 파일은 1교시의 판정 연결을 완료한 A와 기존 마을을 제공한다. Explorer에서 Courses 아래 A를 찾고 판정용 이름이 들어 있는지 확인한다. B는 학생이 복제해 만든다.
+참고 문서(수업 설계): docs/phase-1/session-03-gameplay-logic/README.md
+
+## [13장](../index.html#/13) · RemoteEvent 통신
+
+[맥락] 2일차에 만든 LocalScript의 UI 버튼 클릭만으로는 서버의 코인이나 캐릭터 능력을 안전하게 바꿀 수 없기 때문에, ReplicatedStorage에 둔 RemoteEvent로 클라이언트는 요청(FireServer)을 보내고 서버는 처리 결과(FireClient)를 돌려줍니다.
+
+16:02~16:06 · 개념 강의. RemoteEvent는 클라이언트와 서버 경계를 넘는 단방향 통신 채널이다. 양쪽에서 모두 접근할 수 있는 ReplicatedStorage에 배치하며, 클라이언트가 FireServer("Jump")를 호출하면 서버의 OnServerEvent 첫 번째 인수로 요청한 player가 엔진에 의해 자동 전달된다는 점을 강조한다.
+
+이미지 출처: Roblox 공식 RemoteEvent 문서 기반 Client↔Server 양방향 통신 교육용 와이드 도식
 
 ### 참고 자료
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
-- [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
+- [R-REMOTE-FINISH · Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote.md) *(확인일: 2026-12-02 · Remote events / Server → client)*
+- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
+- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-09 · Server / Client / Replication)*
 
-## [14장](../index.html#/14) · 게임은 완주한 코스의 보상을 찾아 한 번만 더합니다.
+## [14장](../index.html#/14) · 서버 권한 검증
 
-16:05~16:08 · 코드 읽기. Challenge.Finish에서 State.ClearRun(player) 뒤에 보상과 횟수를 더하는 순서를 짚는다. A와 B는 같은 함수에서 코스 이름으로 Reward를 읽는다.
+[맥락] 이때 클라이언트가 보낸 가격이나 잔액을 그대로 믿으면 조작에 취약해지므로, 실제 가격 조회와 잔액 비교(Coins >= Price), 차감, 능력 적용은 반드시 서버가 최종 확인하고 실행해야 합니다.
+
+16:06~16:10 · 개념 설명. Roblox 보안의 제1원칙은 "클라이언트를 절대 신뢰하지 않는다(Never trust the client)"이다. 클라이언트는 버튼 클릭이라는 의도만 알리고, 실제 가격 조회·잔액 확인·차감과 능력치 변경은 모두 서버가 판단해야 치트를 막을 수 있다.
+
+이미지 출처: Roblox 공식 Securing the client-server boundary 문서 기반 서버 권한 검증 비교 도식
 
 ### 참고 자료
+- [R-CLIENT-SERVER-VALIDATION · Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) *(확인일: 2026-12-02 · Validating remote inputs / Context/permission validation)*
+- [R-REMOTE-FINISH · Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote.md) *(확인일: 2026-12-02 · Remote events / Server → client)*
+- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-09 · Server / Client / Replication)*
+
+## [15장](../index.html#/15) · 능력 강화와 부활 유지
+
+[맥락] 점프 높이(JumpHeight)와 이동속도(WalkSpeed)의 단계별 가격과 목표 수치는 GameConfig에 정리해 두고, 구매 직후 즉시 반영하는 동시에 CharacterAdded에서도 다시 적용해야 캐릭터가 떨어져 부활한 뒤에도 강화 효과가 그대로 남습니다.
+
+16:10~16:15 · 개념 설명. 캐릭터가 킬파트에 닿아 부활하면 엔진이 새 Humanoid를 기본값(높이 7.2, 속도 16)으로 생성한다. 따라서 플레이어별 현재 강화 단계를 서버에 기록해 두고, 구매 직후와 CharacterAdded 두 곳에서 같은 applyStats 함수를 호출해야 부활 후에도 강화가 유지된다.
+
+이미지 출처: Humanoid 공식 속성(UseJumpPower·JumpHeight·WalkSpeed)과 수업용 0~3단계 성장 표 도식
+
+### 참고 자료
+- [R-HUMANOID-MOVEMENT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-09 · Properties: WalkSpeed / UseJumpPower / JumpHeight)*
+- [R-CHARACTER-RESPAWN · Player](https://create.roblox.com/docs/reference/engine/classes/Player.md) *(확인일: 2026-12-02 · Event: CharacterAdded / Property: RespawnLocation)*
+- [R-MODULE-SCRIPT · ModuleScript](https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md) *(확인일: 2026-12-09 · Overview / Structure / require() / Server and client separation)*
+
+## [16장](../index.html#/16) · 실습 ① Remotes와 설정
+
+[맥락] 이제 MyTowerDay3.rbxl을 열어 ReplicatedStorage에 Remotes 폴더와 BuyUpgrade·NotifyClient RemoteEvent를 만들고, GameConfig에 점프·스피드 단계별 가격과 능력치 표를 추가합니다.
+
+16:15~16:23 · 개인 실습 ① (8분). 1교시에 저장한 MyTowerDay3.rbxl에서 이어간다. RemoteEvent 이름이 한 글자라도 다르면 서버와 클라이언트가 서로 찾지 못하므로 Explorer에서 정확한 철자를 확인하게 한다.
+
+참고: 코드는 ReplicatedStorage.GameConfig에 추가하는 업그레이드 표 발췌.
+
+### 참고 자료
+- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
+- [R-MODULE-SCRIPT · ModuleScript](https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md) *(확인일: 2026-12-09 · Overview / Structure / require() / Server and client separation)*
 - [R-LUAU-TABLES · Tables](https://create.roblox.com/docs/luau/tables.md) *(확인일: 2026-12-02 · Dictionaries)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-- [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 
-## [15장](../index.html#/15) · 모은 코인으로 점프 1단계를 사면 B에 도전할 수 있습니다.
+## [17장](../index.html#/17) · 실습 ② 서버 구매 검증
 
-16:08~16:11 · 경로 예측. 0단계 B 거절 → A 완주 +10 → 훈련 두 번으로 20 → 구매 → B 입장 순서로 예상한다. 같은 Test에서 이어가는 이유를 설명한다.
+[맥락] 다음으로 ServerScriptService에서 BuyUpgrade.OnServerEvent를 받아 최대 단계와 잔액을 확인한 뒤 코인을 차감하고, 캐릭터 능력 적용과 부활 시 재적용, NotifyClient:FireClient 결과 알림까지 연결합니다.
 
-### 참고 자료
-- [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
+16:23~16:35 · 개인 실습 ② (12분). 코드의 분기 순서(허용 항목 확인 → 최대 단계 확인 → 잔액 부족 거절 → 차감·단계 갱신·적용·알림)를 칠판에 짚어 주며 작성하게 한다. 코인이 부족할 때 return으로 함수를 바로 빠져나오는 조기 반환(Early Return) 패턴을 강조한다.
 
-## [16장](../index.html#/16) · B는 A의 판정 구조를 이어받고 더 높은 발판을 사용합니다.
-
-16:11~16:15 · 강사 시연. 편집 상태에서 A를 복제해 B로 이름을 바꾸고 배치 보조 코드의 실행을 보여 준다. 준비된 B에서 Pad1의 Y 7→8, Edge1의 Y 7.76→8.76을 짚는다. 입장 1단계와 보상 20을 확인한다.
+참고: 코드는 ServerScriptService.UpgradeServer 핵심 검증 발췌.
 
 ### 참고 자료
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-- [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
+- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
+- [R-CLIENT-SERVER-VALIDATION · Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) *(확인일: 2026-12-02 · Validating remote inputs / Context/permission validation)*
+- [R-HUMANOID-MOVEMENT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-09 · Properties: WalkSpeed / UseJumpPower / JumpHeight)*
+- [R-CHARACTER-RESPAWN · Player](https://create.roblox.com/docs/reference/engine/classes/Player.md) *(확인일: 2026-12-02 · Event: CharacterAdded / Property: RespawnLocation)*
 
-## [17장](../index.html#/17) · 먼저 A를 복제해 타워 반대편에 B를 배치합니다.
+## [18장](../index.html#/18) · 실습 ③ 상점 UI와 배너
 
-16:15~16:21 · 개인 복제와 배치 6분. 멀티라인 Command Bar를 수업 전에 확인한다. [B 배치 보조 코드](LayOutCourseB.luau) 전체를 열어 복사하고 편집 상태에서 실행한다. A는 왼쪽에 남고 B가 오른쪽에 놓여야 한다. 두 코스의 Start·Pad3·Finish를 확인한다.
+[맥락] 이어서 2일차 ScreenGui에 상점 열기·닫기 버튼과 점프·스피드 구매 버튼을 추가하고, LocalScript에서 FireServer 구매 요청과 NotifyClient.OnClientEvent 결과 배너 표시를 연결합니다.
 
-### 참고 자료
-- [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
-- [R-INSTANCE-NAME · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-01 · Property: Instance.Name)*
-- [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
-- [R-B-LAYOUT-TOOLS · RunService](https://create.roblox.com/docs/reference/engine/classes/RunService.md) *(확인일: 2026-12-02 · Methods: IsEdit / IsRunning)*
-- [R-INSTANCE-CLONE · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Method: Clone)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
+16:35~16:47 · 개인 실습 ③ (12분). ShopFrame의 초기 Visible은 false로 두고 ShopBtn.Activated에서 ShopFrame.Visible = not ShopFrame.Visible로 토글한다. 상단 알림 배너는 성공(초록)과 부족(주황/빨강)의 배경색을 달리하면 피드백이 한눈에 읽힌다.
 
-## [18장](../index.html#/18) · B의 첫 발판을 높이고 입구에서 필요한 단계와 보상을 확인합니다.
-
-16:21~16:25 · 개인 변형 4분. 두 Y를 함께 올리고 입구와 Config의 값을 확인한다. 16:25까지 배치를 복구하기 어려우면 [B가 배치된 공통 파일](Village-Retry-Start.rbxlx)로 전환한다. 기본 1단계·20코인과 이미 높인 첫 발판을 확인하고 플레이한다. 개인 사본을 다시 열 수 있도록 보관한다. 공통 파일로 합류할 때는 파일에 반영한 범위와 내가 확인한 플레이 결과를 기록한다.
+이미지 출처: 2일차 HUD 위에 상점 패널(ShopFrame)과 결과 알림 배너를 배치한 실습 ③ UI 구성도
 
 ### 참고 자료
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-LUAU-TABLES · Tables](https://create.roblox.com/docs/luau/tables.md) *(확인일: 2026-12-02 · Dictionaries)*
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
+- [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
+- [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
+- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
 
-## [19장](../index.html#/19) · 한 번의 플레이에서 A 완주부터 B 입장까지 이어 봅니다.
+## [19장](../index.html#/19) · 실습 ④ 성장 루프 검증
 
-16:25~16:35 · 개인 플레이 10분. B Start에서 0단계 거절을 본 뒤 A를 완주한다. 정상에서 귀환 후 훈련을 두 번 성공하고 첫 강화를 구매한 뒤 같은 Test에서 B Start를 밟는다. A가 늦어지면 첫 점프와 ③ 통과부터 돕는다. A를 아직 완주하지 못한 학생은 확인한 지점까지 기록하고 기본 주행을 이어간다.
+[맥락] 모든 연결이 끝나면 한 번의 플레이 테스트 안에서 잔액 부족 거절부터 정상 완주로 코인 모으기, 업그레이드 구매, 점프·스피드 체감, 킬파트 사망 후 능력 유지까지 전 구간을 확인합니다.
+
+16:47~16:55 · 통합 검증 (8분). 5단계 중 가장 놓치기 쉬운 5번(킬파트 사망 후 강화 유지)을 꼭 확인하게 한다. 부활 후 점프가 7.2로 되돌아갔다면 ServerScript의 CharacterAdded 안에서 applyStats를 호출하고 있는지 점검한다.
+
+이미지 출처: 한 번의 Test 세션에서 점검할 5단계 성장 루프 검증 시나리오 표
 
 ### 참고 자료
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
+- [R-HUMANOID-MOVEMENT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-09 · Properties: WalkSpeed / UseJumpPower / JumpHeight)*
+- [R-CHARACTER-RESPAWN · Player](https://create.roblox.com/docs/reference/engine/classes/Player.md) *(확인일: 2026-12-02 · Event: CharacterAdded / Property: RespawnLocation)*
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
 
-## [20장](../index.html#/20) · B에서 완주한 뒤 정상에 다시 닿아도 같은 도전의 보상은 한 번만 받습니다.
+## [20장](../index.html#/20) · 2교시 정리와 저장
 
-16:35~16:40 · B 첫 주행 5분. 첫 점프에서 Start 끝 한 걸음 전에 먼저 뛰도록 돕는다. A에서 늦어진 학생은 B 입장부터 이어간다.
+[맥락] 이렇게 보상과 성장이 맞물린 결과를 MyTowerDay3.rbxl에 저장하고, 잘 동작하는 시스템을 플레이하고 싶은 게임으로 끌어올릴 3교시 사운드·연출 폴리싱으로 넘어갑니다.
 
-16:40~16:50 · 검증과 수정. 기본 보상 +20과 정상 재접촉 뒤 잔액을 먼저 확인한다. B에서 떨어지면 취소 뒤 현재 단계로 다시 출발한다. 편집 후 재시험하면 코인·강화가 초기화되므로 시간이 부족할 때는 검증을 이어 가고 필요한 수정을 기록한다. 먼저 끝난 학생은 Courses → B → Start → Label → TextLabel의 Text와 Config.Courses.B.Reward를 25로 바꿔 새 Test에서 지급을 확인할 수 있다.
+16:55~16:57 · 정리 및 저장. 16:57~17:00 · 짧은 휴식 후 3교시 사운드·파티클·TweenService·조명·QA로 마무리한다.
 
-### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
-- [R-LUAU-TABLES · Tables](https://create.roblox.com/docs/luau/tables.md) *(확인일: 2026-12-02 · Dictionaries)*
-- [R-TRAINING-SIGN · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: Text)*
-
-## [21장](../index.html#/21) · 이제 실패 이후의 재도전을 검증할 차례입니다.
-
-16:50~16:55 · 저장과 설명. A에서 모은 코인이 강화와 B 입장에 어떻게 쓰였는지 연결한다. 기본 보상 20을 확인하고, 선택 변형을 한 학생만 Config와 표지를 복원한다. B 배치와 첫 발판을 포함해 Village-Course-AB.rbxl을 저장한다. 전환에 공통 사본을 사용했다면 확인한 범위를 남긴다.
-
-16:55~17:00 · 휴식.
+이미지 출처: 2교시 완성 항목과 3교시 폴리싱 계획을 연결한 교육용 로드맵 도식
+참고 문서(수업 설계): docs/phase-1/session-03-gameplay-logic/README.md
 
 ### 참고 자료
 - [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-TRAINING-SIGN · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: Text)*

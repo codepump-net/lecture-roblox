@@ -1,99 +1,156 @@
 # 2회차 3교시 강사 노트
 
-17:00~18:00 · 도입 5분 · 시연 15분 · Studio 실습 20분 · 검증·수정 10분 · 저장 5분 · 퇴실 준비 5분 · [강의 슬라이드](../index.html)
+17:00~18:00 · 도입 2분 · 파트 기믹 3종·실습 ① 22분 · ScreenGui·SurfaceGui·Decal·이미지·폰트·실습 ② 28분 · 통합 검증·저장 8분 · [강의 슬라이드](../index.html)
 
-## [22장](../index.html#/22) · 이제 훈련으로 모은 코인으로 점프를 강화합니다.
+## [28장](../index.html#/28) · 타워맵 기믹과 인터페이스
 
-17:00~17:02 · 도입. 2교시에는 보상을 더했다. 이제 모은 값을 가격과 비교하고 쓸 차례다. 20코인이 있으면 첫 강화를 살 수 있는지 먼저 묻는다. 학생은 2교시에 저장한 Village-Training.rbxl을 연다. 저장본이 없으면 [공통 훈련 시작 파일](Village-Training-Start.rbxlx)을 사용한다.
+[맥락] 3교시에서는 타워 파트에 서버 Script 기믹을 적용하고, ScreenGui·SurfaceGui·Decal과 이미지·텍스처·폰트로 게임 인터페이스를 완성합니다.
 
-## [23장](../index.html#/23) · 점프 공방에서 강화를 누르면 게임이 잔액과 가격을 확인합니다.
+17:00~17:02 · 3교시 도입. 이제 1·2교시에서 익힌 개발환경과 Script/LocalScript·Luau 문법을 어제 만든 80×80 타워맵에 직접 적용해 파트 기믹과 게임 인터페이스를 모두 완성한다.
 
-17:02~17:05 · 시작 상태 확인. 새 Test는 0코인과 0단계에서 시작한다. 저장한 것은 장소와 Script 설정이다. 광장 오른쪽의 노란 공방을 찾아 E를 누르고 부족 안내를 보여 준 뒤 체험대를 가리킨다. 2교시 실습에서 바꾼 훈련 보상이 남아 있으면 편집 모드에서 5로 되돌려 이후의 예시와 맞춘다.
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+## [29장](../index.html#/29) · 타워 적용 지도
+
+[맥락] 게임의 물리 규칙은 `Workspace`의 `Script`로, 시각 안내와 조작은 `Decal`·`Texture`·`SurfaceGui`·`ScreenGui`(`LocalScript`)로 나누어 구현합니다.
+
+17:02~17:05 · 적용 지도. 3교시가 두 부분(파트 스크립트 20분 + 인터페이스·이미지·폰트 30분 + 전체 완주 저장 10분)으로 나뉨을 한눈에 안내한다.
+
+이미지 출처: 1일차 80×80 타워 예제(ObbySample)와 3교시 Part A·Part B 적용 구성을 정리한 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+## [30장](../index.html#/30) · 파트 예제 ① 킬파트
+
+[맥락] `Touched` 이벤트로 닿은 대상의 `Humanoid`를 찾아 `Health = 0`으로 설정하면 닿는 즉시 리스폰되는 킬파트를 만들 수 있습니다.
+
+17:05~17:08 · 파트 예제 ① 킬파트. 2교시에서 배운 `Touched:Connect`와 `if` 조건문을 딱 8줄로 응용한 첫 실전 기믹이다. 빨간 `Neon` 재질을 주면 플레이어가 위험 구역임을 즉시 알아본다. 제공 예제 `ObbySample`의 `Preview.Damage.DamageBrick`을 열어 비교하면 즉시 사망(`Health = 0`) 대신 `TakeDamage(20)` + 1초 debounce로 체력만 깎는 변형을 보여 줄 수 있으며, 구버전 `wait(1)`→`task.wait(1)`·`hit.parent`→`hit.Parent` 개선 포인트도 함께 짚는다.
+
+참고 문서: Roblox Creator Hub BasePart.Touched · Humanoid
 
 ### 참고 자료
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
+- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
+- [R-EVENT-CONNECT · Use parameters and events](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md) *(확인일: 2026-12-02 · Connect to an event / 이벤트 예제)*
+- [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 - [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
 
-## [24장](../index.html#/24) · Luau의 조건문은 비교 결과에 따라 실행할 줄을 고릅니다.
+## [31장](../index.html#/31) · 파트 예제 ② 사라지는 발판
 
-17:05~17:10 · 비교식과 조건문. 가격 15에서 10 < 15, 15 < 15를 차례로 물어본다. 앞서 배운 =는 왼쪽 이름에 값을 저장하고, <와 ==는 참 또는 거짓을 만든다. 강사는 Script 탭의 Command Bar에서 편집 모드로 코드 블록을 실행해 첫 출력이 부족, coins를 15로 바꿨을 때 구매 가능임을 Output으로 본다. 이 코드는 분기를 읽기 위한 독립 예제다.
+[맥락] `Touched`와 `debounce`를 결합해 밟은 뒤 잠시 후 `Transparency = 1`·`CanCollide = false`로 사라지고 `task.wait()` 후 복구되는 발판을 구현합니다.
+
+17:08~17:11 · 파트 예제 ② 사라지는 발판. 1일차 28장의 `Transparency`·`CanCollide`와 2교시 `debounce`·`task.wait()`가 그대로 결합된다. 0.5초·2초 숫자를 바꾸면 난이도를 자유롭게 조절할 수 있다. 제공 예제 `ObbySample`의 `Test_3.Sphere.DisappearPart`를 열어 보면 같은 구조에 `TweenService`만 더해 1초 동안 서서히 투명해지고 복구되는 연출로 확장할 수 있음을 보여 준다.
+
+참고 문서: Roblox Creator Hub BasePart · task
 
 ### 참고 자료
+- [R-PART-PHYSICS · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-08 · Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched)*
+- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
+- [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
-- [R-VARIABLES · Variables](https://create.roblox.com/docs/luau/variables.md) *(확인일: 2026-12-02 · Assign values / Change values)*
+
+## [32장](../index.html#/32) · 파트 예제 ③ 부스트 패드
+
+[맥락] `Humanoid`의 `JumpHeight`(`UseJumpPower = false`)나 `WalkSpeed`를 잠시 높였다가 되돌려 높은 구간을 넘는 부스트 패드를 만듭니다.
+
+17:11~17:14 · 파트 예제 ③ 부스트 패드. `Humanoid` 속성 이름만 바꾸면 점프 패드와 스피드 패드를 똑같은 코드 구조로 만들 수 있음을 강조한다.
+
+참고 문서: Roblox Creator Hub Humanoid · BasePart.Touched · task
+
+### 참고 자료
+- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
+- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
+- [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
+
+## [33장](../index.html#/33) · 실습 ① 타워 파트 기믹
+
+[맥락] 내 80×80 타워맵에 킬파트 1구간과 사라지는 발판(또는 부스트 패드)을 직접 배치·연결하고 `Play`로 동작을 검증합니다.
+
+17:14~17:24 · 개인 실습 ① (10분). 하나를 제대로 만들고 테스트한 뒤 `Duplicate`하면 스크립트까지 함께 복사되는 효율적인 제작 습관을 익힌다. 여유 있는 수강생은 `ObbySample` 안의 `DamageBrick`·`DisappearPart`·`SfxPart`·`RotatePart`·`CelebrationTrigger` 스크립트를 직접 열어 보거나 파트를 복제해 응용해 볼 수 있다. 전체 실습 스크립트와 `ObbySample` 경로표는 `lectures/02/materials/scripts/README.md`에 정리되어 있다.
+
+이미지 출처: 3교시 파트 기믹 3종 적용 체크리스트 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+### 참고 자료
+- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
+- [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
+- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
+
+## [34장](../index.html#/34) · 게임 인터페이스 3대 유형
+
+[맥락] 플레이어 화면에 고정되는 `ScreenGui`, 3D 파트 면에 UI를 띄우는 `SurfaceGui`, 파트 면에 이미지를 입히는 `Decal`·`Texture`의 역할과 차이를 구분합니다.
+
+17:24~17:29 · UI 컨테이너 3종 비교. 공식 문서 실제 화면 3종을 나란히 보며 "화면 고정 = ScreenGui", "벽·기둥 표지판 = SurfaceGui", "항상 나를 보는 3D 표시 = BillboardGui"로 직관적으로 구분한다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(On-screen / In-game UI containers)의 ScreenGui·SurfaceGui·BillboardGui 실제 예시 결합
+
+### 참고 자료
+- [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
+- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
+
+## [35장](../index.html#/35) · Decal과 Texture 적용
+
+[맥락] 1일차 `SpawnLocation`(`Decal`)과 `Baseplate`(`Texture`)을 확장해 `Face` 방향과 Asset ID(`rbxassetid://`)·`StudsPerTileU/V`로 타워 벽·발판에 이미지와 패턴을 입힙니다.
+
+17:29~17:33 · Decal과 Texture. 1일차에 본 SpawnLocation 태양 마크가 Decal이고, Baseplate 4×4 격자가 Texture였음을 상기시킨다. 면 방향이 헷갈릴 때는 파트 우클릭 → `Show Orientation Indicator`로 Front(파란 F)·Top(초록 화살표)을 확인하는 팁을 알려 준다.
+
+이미지 출처: Roblox Creator Hub 공식 Textures and decals 문서의 Decal·Texture 비교 화면 결합
+
+### 참고 자료
+- [R-TEXTURES-DECALS · Textures and decals](https://create.roblox.com/docs/parts/textures-decals.md) *(확인일: 2026-12-09 · 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V))*
+- [R-DECAL · Decal](https://create.roblox.com/docs/reference/engine/classes/Decal.md) *(확인일: 2026-12-08 · Description)*
+- [R-TEXTURE · Texture](https://create.roblox.com/docs/reference/engine/classes/Texture.md) *(확인일: 2026-12-08 · Description)*
+
+## [36장](../index.html#/36) · 이미지 · 폰트 UI 디자인
+
+[맥락] `TextLabel`·`ImageLabel`·`TextButton`의 `FontFace`·`TextScaled`·`Image`·`UICorner` 속성을 다뤄 타워 표지판(`SurfaceGui`)과 화면 HUD(`ScreenGui`)를 디자인합니다.
+
+17:33~17:37 · 이미지·폰트 스타일링. `SurfaceGui`와 `ScreenGui` 안에 들어가는 `TextLabel`·`ImageLabel`·`TextButton`의 속성은 완전히 동일하므로 한 번 익히면 3D 표지판과 2D HUD를 모두 꾸밀 수 있다.
+
+이미지 출처: Roblox Creator Hub 공식 StarterGui→PlayerGui 복제 도해와 UI 요소 스타일링 정리
+
+### 참고 자료
+- [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
+- [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
+- [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
+
+## [37장](../index.html#/37) · 화면 UI 스크립트 연동
+
+[맥락] `ScreenGui` 아래 `LocalScript`를 붙여 실시간 타워 높이/타이머를 표시(`while` + `task.wait`)하거나 `Activated` 이벤트로 안내 창을 열고 닫습니다.
+
+17:37~17:41 · UI와 LocalScript 연동. 2교시에서 배운 `not` 논리 연산자가 `panel.Visible = not panel.Visible` 토글 한 줄로 쓰이는 순간을 짚어 준다. `Activated`가 PC 클릭과 모바일 터치를 모두 지원하는 공식 권장 이벤트임을 안내한다.
+
+참고 문서: Roblox Creator Hub Text & image buttons · On-screen UI containers
+
+### 참고 자료
+- [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
+- [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
 - [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
+
+## [38장](../index.html#/38) · 실습 ② 이미지·폰트·UI
+
+[맥락] 타워에 `Decal`/`Texture`와 `SurfaceGui` 표지판(폰트 적용)을 붙이고, `StarterGui`에 `ScreenGui`(이미지·폰트·`LocalScript` 연동)를 직접 구성해 확인합니다.
+
+17:41~17:52 · 개인 실습 ② (11분). Toolbox(Creator Store) → Images에서 원하는 이미지를 찾아 우클릭 `Copy Asset ID`로 바로 붙여 보는 실습을 진행한다. 표지판 글자가 안 보이면 `SurfaceGui.Face` 방향을 먼저 확인하도록 안내한다.
+
+이미지 출처: 3교시 이미지·텍스처·폰트 및 SurfaceGui·ScreenGui 실습 미션 안내 와이드 도식
+
+### 참고 자료
+- [R-TEXTURES-DECALS · Textures and decals](https://create.roblox.com/docs/parts/textures-decals.md) *(확인일: 2026-12-09 · 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V))*
+- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
+- [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
+- [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
+- [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
+
+## [39장](../index.html#/39) · 완주 검증과 2일차 정리
+
+[맥락] 출발부터 꼭대기까지 파트 기믹·표지판·화면 UI·`Output`을 함께 검증하고 `MyTowerDay2.rbxl`로 저장·재열기하며 2일차를 마무리합니다.
+
+17:52~18:00 · 통합 검증 및 마무리 (8분). 1일차 정적 블록 타워가 오늘 3시간 만에 살아 움직이는 게임으로 변모한 성취를 함께 확인하고, 저장한 `MyTowerDay2.rbxl`을 바탕으로 3일차 게임 시스템 확장으로 이어감을 안내하며 마친다.
+
+이미지 출처: 1일차→2일차→3일차 타워 프로젝트 누적 성장 로드맵 및 최종 저장 체크 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+### 참고 자료
+- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 - [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
-- [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
-
-## [25장](../index.html#/25) · 공방은 코인이 부족하면 구매를 끝내고 충분하면 비용을 차감합니다.
-
-17:10~17:15 · 실제 코드 읽기. Economy.Buy에서 local price = Config.UpgradeCosts[s.Level + 1] 아래의 잔액 비교를 찾는다. 가격이 15일 때 잔액 10은 return에 이르고, 잔액 15는 그 줄을 건너뛴다. 실제 소스의 긴 안내 문구와 화면 갱신은 발췌에서 생략했다. State.ApplyJump(player)는 캐릭터의 Humanoid에 UseJumpPower=false와 현재 단계의 JumpHeight를 적용한다. 학생이 읽을 순서는 확인 → 차감 → 적용이다.
-
-### 참고 자료
-- [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
-- [R-LUAU-FUNCTIONS · Functions](https://create.roblox.com/docs/luau/functions.md) *(확인일: 2026-12-02 · Basic functions / Return)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-
-## [26장](../index.html#/26) · 가격은 필요한 훈련 횟수를, 강화 높이는 닿을 수 있는 곳을 바꿉니다.
-
-17:15~17:20 · 설정 시연과 가설. 기본값으로 15코인에서 거절, 20코인에서 0코인과 높이 9가 되는 것을 보여 준다. 이 장의 가격 배열 첫 값이 0단계에서 1단계로 가는 비용이다. 높이 배열은 0단계 높이부터 시작하므로 1단계 높이는 두 번째 값이다. Config를 열어 값 두 곳을 가리킨다. 체험대의 이름 Practice8과 높이 8을 보여 준다. 체험대의 타워 쪽 잔디에서 가장자리와 약 3스터드 떨어진 자리를 보여 준다. Space로 제자리에서 먼저 뛰고 거의 정점에서 앞으로 움직인다. 수강생이 0단계와 1단계에서 각각 무슨 일이 일어날지 말한 뒤 다음 장에서 편집한다.
-
-### 참고 자료
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-
-## [27장](../index.html#/27) · 실습에서는 바꾼 가격과 높이를 공방 표지에도 표시합니다.
-
-17:20~17:27 · 개인 편집. 설정 두 값에 3분, 공방 표지에 4분을 쓴다. Config는 UpgradeCosts = {15, 40, 80}, JumpHeights = {7, 10, 11, 13}으로 바꾼다. 두 TextLabel의 이름이 같으면 Text가 “1단계부터 B 코스 해금”인 아랫줄을 고른다. 색 변경은 구매와 착지 확인을 모두 마친 경우에 선택으로 진행한다.
-
-### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-TRAINING-SIGN · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: Text)*
-- [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-
-## [28장](../index.html#/28) · 잔액 10과 15에서 각각 요청해 구매 조건의 경계를 확인합니다.
-
-17:27~17:35 · 두 구매 시도. 3분은 훈련 두 번과 첫 요청, 2분은 체험대 0단계 시도, 3분은 세 번째 훈련과 구매에 사용한다. 체험대는 공방 오른쪽의 동쪽 잔디 위에 있다. 타워 쪽 잔디에서 체험대의 옆면까지 약 3스터드 떨어진 자리를 짚어 둔다. 시간에 맞춰 체험대의 기준 사진이 있는 29장을 잠시 보여 준다. 성공 후 같은 Test를 유지한 채 29장으로 진행한다. 확실한 비교를 위해 구매는 15코인에서 한 번만 한다.
-
-### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-
-## [29장](../index.html#/29) · 같은 체험대에서 강화 전후의 착지를 비교하고 적용된 높이는 HUD에서 확인합니다.
-
-17:35~17:40 · 개인 점프 테스트. 강화 전과 같은 출발 자리에서 다시 뛰어 0단계와 1단계의 착지를 비교한다. 너무 일찍 앞으로 움직이면 벽에 닿으므로 살짝 떨어진 자리에서 먼저 뛴다. 체험대는 강화 전후(높이 7과 10)를 비교하는 곳이다. 설정이 실제로 높이 10을 적용했는지는 HUD에서 읽는다. 해당 시험은 같은 Test를 유지한다.
-
-### 참고 자료
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-
-## [30장](../index.html#/30) · 잔액·단계·착지를 함께 보면 어느 부분을 고칠지 알 수 있습니다.
-
-17:40~17:50 · 결과 확인과 재시험. 잔액 10에서 거절, 15에서 차감과 1단계 높이 10을 먼저 확인한다. 값과 표시가 다르면 27장으로 돌아가 수정하고 새 Test로 다시 측정한다. 모두 마친 학생은 선택으로 금색을 조정하거나, 가격 12에서 15코인으로 구매한 뒤 3코인이 남는지 확인한다. 가격을 바꾼 경우 표지와 함께 15로 복원한다.
-
-### 참고 자료
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-
-## [31장](../index.html#/31) · 강화 결과를 저장하고 다음 회차에는 공통 설정에서 코스 도전을 시작합니다.
-
-17:50~17:55 · 정리와 저장. 구매 거절과 성공 결과를 적고 실습 설정 15·10이 든 Village-Upgrade.rbxl을 보관한다. 오늘 고른 ClockTime을 다시 확인한다. 다음 회차에는 판정 코드가 준비된 공통 사본의 가격 20·높이 9를 사용하며, 학생은 기록한 시간대를 가져간다. 새 Test의 코인과 단계는 초기 상태에서 시작한다.
-
-17:55~18:00 · 저장 위치를 확인하고 퇴실을 준비한다.
-
-### 참고 자료
-- [R-VARIABLES · Variables](https://create.roblox.com/docs/luau/variables.md) *(확인일: 2026-12-02 · Assign values / Change values)*
-- [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 - [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
-- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
+- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*

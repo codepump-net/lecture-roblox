@@ -2,11 +2,20 @@
 
 15:00~15:50 · 강의 50분 (1교시 맥락·공식 출처 포함) · [강의 슬라이드](../index.html)
 
-## [2장](../index.html#/2) · 로블록스란?
+## [2장](../index.html#/2) · 강사 소개
+
+[맥락] 4일간 로블록스 개발을 함께할 강사 오현석(Jeff)의 현업 경력과 실제 제작·운영 중인 로블록스 게임 포트폴리오를 소개합니다.
+
+15:00~15:02 · 강사 인사 및 소개. 강사 오현석(Jeff)은 현재 아주대학교 디지털미디어학과 겸임교수이자 (주)트리플엔게임즈 대표로서 다양한 로블록스 게임을 직접 개발·운영하고 있으며, 이전에는 원밀리언 CTO, 우아한형제들·스노우 시니어 엔지니어로 현업 서비스를 구축해 왔다. 왼쪽의 8개 작품(Tomato Splatter, Enchant a Weapon, Hunt a Slime, ASMR UGC Town, Loppy ASMR Tower, Archer Simulator, Tower Flood Race, Free UGC RNG)처럼 실제 라이브 게임을 만든 경험을 바탕으로 4일간 실전 중심의 개발 흐름을 안내한다.
+
+이미지 출처: 강사 제공 · (주)트리플엔게임즈 제작 Roblox 게임 포트폴리오 8종 및 강사 Roblox 아바타
+참고 문서(수업 설계): docs/phase-1/session-01-studio-building/README.md
+
+## [3장](../index.html#/3) · 로블록스란?
 
 15:00~15:02 · 1교시 도입. 오늘은 로블록스를 단순한 게임이 아니라 누구나 3D 세계를 만들고 공유하는 플랫폼 관점에서 살펴보고, 4일간 우리가 만들 게임과 2교시 첫 실습으로 연결한다.
 
-## [3장](../index.html#/3) · 로블록스(Roblox)
+## [4장](../index.html#/4) · 로블록스(Roblox)
 
 [맥락] 로블록스는 하나의 게임이 아니라, 누구나 직접 3D 게임을 만들고 다른 사람들과 함께 즐길 수 있는 플랫폼입니다.
 
@@ -19,7 +28,7 @@
 - [R-ABOUT-HOME · About Roblox](https://about.roblox.com/) *(확인일: 2026-12-02 · 메인 소개 및 공식 대표 이미지(og:image))*
 - [R-HOW-DIFFERENT · How is Roblox different from other platforms?](https://create.roblox.com/docs/get-started/how-is-roblox-different) *(확인일: 2026-12-02 · Frictionless play / Collaborate with your players)*
 
-## [4장](../index.html#/4) · 20년의 시작과 성장
+## [5장](../index.html#/5) · 20년의 시작과 성장
 
 [맥락] 이 플랫폼은 2004년 데이비드 바주키와 에릭 캐슬이 개발을 시작해 2006년 공개한 이래, 20년 가까이 성장해 온 서비스입니다.
 
@@ -32,7 +41,7 @@
 - [R-ROBLOX-20TH · Play 20 Years of Roblox History (The Hunt: Roblox 20)](https://about.roblox.com/newsroom/2026/09/join-the-hunt-roblox-20) *(확인일: 2026-12-02 · Roblox 20th Anniversary)*
 - [R-RDC-2026 · RDC 2026: The World Needs More Play](https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play) *(확인일: 2026-12-02 · Roblox at 20 / Transforming creator earnings)*
 
-## [5장](../index.html#/5) · 글로벌 플랫폼 규모
+## [6장](../index.html#/6) · 글로벌 플랫폼 규모
 
 [맥락] 그 결과 오늘날 로블록스는 매일 전 세계에서 1억 명이 넘는 사람들이 접속해 함께 게임을 즐기는 거대한 글로벌 플랫폼이 되었습니다.
 
@@ -44,7 +53,7 @@
 - [R-Q3-2026 · Roblox Q3 2026 Shareholder Letter](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf) *(확인일: 2026-12-02 · 3Q26 Highlights (p.2), Scaled Distribution & O18 (p.4~5), Discovery (p.7), Data Set (p.8), Key Metrics & DevEx (p.11~12, 16))*
 - [R-INFRA-2025 · The Infrastructure Supporting Record-Breaking Experiences](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) *(확인일: 2026-12-02 · Record-Breaking Scale / Edge & Core Data Centers)*
 
-## [6장](../index.html#/6) · 공존하는 다양한 장르
+## [7장](../index.html#/7) · 공존하는 다양한 장르
 
 [맥락] 이곳에서는 가벼운 점프 게임부터 친구와 협동하는 공포 게임, 나만의 공간을 키우는 시뮬레이터까지 수많은 장르의 게임이 공존합니다.
 
@@ -60,7 +69,7 @@
 - [R-GAME-RIVALS · RIVALS (Roblox 공식 게임 페이지)](https://www.roblox.com/games/17625359962/RIVALS) *(확인일: 2026-12-02 · 공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회)*
 - [R-INNOVATION-2026 · 2026 Roblox Innovation Awards](https://about.roblox.com/newsroom/2026/09/2026-roblox-innovation-awards) *(확인일: 2026-12-02 · 2026 Winners)*
 
-## [7장](../index.html#/7) · 아이디어 중심 인기작
+## [8장](../index.html#/8) · 아이디어 중심 인기작
 
 [맥락] 실제로 전 세계 플레이어를 사로잡은 대표 게임들을 보면, 거창한 기술보다 아이디어 하나를 명확한 놀이 규칙으로 풀어낸 작품들이 많습니다.
 
@@ -74,7 +83,7 @@
 - [R-GAME-SPEED-KB · +1 Speed Keyboard Escape (Roblox 공식 게임 페이지)](https://www.roblox.com/games/95082159892680/1-Speed-Keyboard-Escape-Candy-Chocolate) *(확인일: 2026-12-02 · 공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회)*
 - [R-INFRA-2025 · The Infrastructure Supporting Record-Breaking Experiences](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) *(확인일: 2026-12-02 · Record-Breaking Scale / Edge & Core Data Centers)*
 
-## [8장](../index.html#/8) · 개인·소규모 크리에이터
+## [9장](../index.html#/9) · 개인·소규모 크리에이터
 
 [맥락] 더 놀라운 점은 이런 인기 게임들이 대형 게임사가 아니라, 평범한 이용자나 소규모 크리에이터 팀의 손에서 탄생했다는 사실입니다.
 
@@ -88,7 +97,7 @@
 - [R-STANDOUT-NOV-2026 · New Standout Games to Check Out on Roblox This Month](https://about.roblox.com/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month) *(확인일: 2026-12-02 · Cat Battles / Evermore)*
 - [R-Q3-2026 · Roblox Q3 2026 Shareholder Letter](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf) *(확인일: 2026-12-02 · 3Q26 Highlights (p.2), Scaled Distribution & O18 (p.4~5), Discovery (p.7), Data Set (p.8), Key Metrics & DevEx (p.11~12, 16))*
 
-## [9장](../index.html#/9) · 무료 도구와 클라우드 지원
+## [10장](../index.html#/10) · 무료 도구와 클라우드 지원
 
 [맥락] 개인이나 소규모 팀도 도전할 수 있는 비결은, 무료 도구인 Roblox Studio로 게임을 만들고 서버나 배포 부담 없이 곧바로 전 세계에 공개할 수 있기 때문입니다.
 
@@ -103,7 +112,7 @@
 - [R-INFRA-2025 · The Infrastructure Supporting Record-Breaking Experiences](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) *(확인일: 2026-12-02 · Record-Breaking Scale / Edge & Core Data Centers)*
 - [R-CROSS-PLATFORM · Cross-platform development](https://create.roblox.com/docs/projects/cross-platform) *(확인일: 2026-12-02 · 개요 / Input)*
 
-## [10장](../index.html#/10) · 크리에이터 경제와 기회
+## [11장](../index.html#/11) · 크리에이터 경제와 기회
 
 [맥락] 이렇게 공개한 게임이 플레이어의 사랑을 받으면, 크리에이터는 로블록스 안에서 실제 수익을 얻고 새로운 커리어로도 확장할 수 있습니다.
 
@@ -118,7 +127,7 @@
 - [R-MONETIZATION · Monetization (Creator Hub)](https://create.roblox.com/docs/production/monetization) *(확인일: 2026-12-02 · 개요 / Products)*
 - [R-DEVEX-HELP · Developer Exchange (DevEx) Overview, How to Submit, Requirements](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements) *(확인일: 2026-12-02 · Overview / Requirements)*
 
-## [11장](../index.html#/11) · 전체 교육 여정
+## [12장](../index.html#/12) · 전체 교육 여정
 
 [맥락] 우리도 이번 과정에서 먼저 4일 동안 게임 제작의 전 과정을 직접 경험하고, 그 기본기를 바탕으로 팀을 이루어 우리만의 게임을 완성해 보겠습니다.
 
@@ -126,7 +135,7 @@
 
 참고 문서(수업 설계): docs/project-overview.md (왼쪽 로드맵 도식은 본 교육 운영 일정표를 바탕으로 제작)
 
-## [12장](../index.html#/12) · 4일간 만들 게임
+## [13장](../index.html#/13) · 4일간 만들 게임
 
 [맥락] 앞으로 4일 동안 우리는 장애물 코스에 도전해 보상을 모으고, 점프 능력을 키워 더 어려운 코스와 기록 경쟁에 도전하는 멀티플레이 게임을 단계별로 완성합니다.
 
@@ -134,7 +143,7 @@
 
 참고 문서(수업 설계): docs/phase-1/game-spec.md, docs/phase-1/README.md (왼쪽 이미지는 1~4회차 실제 실습 프로젝트 실행 화면)
 
-## [13장](../index.html#/13) · 오늘의 첫걸음
+## [14장](../index.html#/14) · 오늘의 첫걸음
 
 [맥락] 그 첫걸음으로 잠시 뒤 2교시부터는 Roblox Studio를 직접 열어, 기본 조작을 익히고 내 캐릭터가 뛰는 첫 번째 장애물 코스를 만들어 봅니다.
 

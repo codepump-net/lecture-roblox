@@ -12,21 +12,27 @@ def comparison(head, *rows):
     return dict(kind='table', head=head, rows=rows)
 
 
-def artwork(filename, alt, caption=None):
-    return dict(kind='figure', src=f'materials/images/{filename}', alt=alt, caption=caption)
+def artwork(filename, alt, caption=None, *, links=None, grid=None):
+    item = dict(kind='figure', src=f'materials/images/{filename}', alt=alt, caption=caption)
+    if links:
+        item['links'] = links
+        if grid:
+            item['grid'] = grid
+    return item
 
 
-def lecture_slide(ident, title, lead, body, note, *, sources=(), review='', image=None, code=None):
+def lecture_slide(ident, title, lead, body, note, *, sources=(), review='', image=None, code=None, layout=None):
     assert image is None or code is None
+    body_col = body if isinstance(body, list) else ([body] if body is not None else None)
     if code is not None:
-        columns, layout = [[code], [body]], 'code'
-    elif image is not None and body is None:
-        columns, layout = [[image]], 'single'
+        columns, default_layout = [[code], body_col], 'code'
+    elif image is not None and body_col is None:
+        columns, default_layout = [[image]], 'single'
     elif image is not None:
-        columns, layout = [[image], [body]], 'split'
+        columns, default_layout = [[image], body_col], 'split'
     else:
-        columns, layout = [[body]], 'single'
-    return dict(id=ident, title=title, lead=lead, columns=columns, layout=layout, note=note,
+        columns, default_layout = [body_col], 'single'
+    return dict(id=ident, title=title, lead=lead, columns=columns, layout=layout or default_layout, note=note,
                 status='verified' if sources else 'curriculum', source_ids=sources, review_note=review)
 
 

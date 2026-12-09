@@ -3,11 +3,94 @@
   white-space: pre-line;
 }
 
+.wd-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--wd-line);
+}
+
+.wd-profile-avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--wd-line);
+  background: #ffffff;
+}
+
+.wd-profile-meta {
+  display: grid;
+  gap: .2rem;
+}
+
+.wd-profile-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--wd-ink, #16211d);
+  letter-spacing: -0.02em;
+}
+
+.wd-profile-sub {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--wd-accent);
+}
+
 .wd-lesson-body--single .wd-lesson-figure img {
   max-height: 25.5rem;
   width: auto;
   max-width: 100%;
   margin-inline: auto;
+}
+
+.wd-lesson-figure--linked {
+  text-align: center;
+}
+
+.wd-figure-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.wd-figure-stage img {
+  display: block;
+}
+
+.wd-figure-links {
+  position: absolute;
+  inset: 3.1% 1.7%;
+  display: grid;
+  row-gap: 2.4%;
+  column-gap: 1.1%;
+}
+
+.wd-figure-link {
+  display: block;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+  cursor: pointer;
+}
+
+.wd-figure-link:hover,
+.wd-figure-link:focus-visible {
+  border-color: var(--wd-accent);
+  background: rgba(37, 103, 71, 0.08);
+  box-shadow: 0 4px 14px rgba(24, 70, 48, 0.16);
+  outline: none;
+}
+
+@media print {
+  .wd-figure-links {
+    display: none;
+  }
 }
 
 .wd-chapter-summary {

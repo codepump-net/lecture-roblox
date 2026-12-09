@@ -1,109 +1,104 @@
 # 4회차 1교시 강사 노트
 
-15:00~16:00 · 도입 5분 · 시연 15분 · Studio 실습 20분 · 검증·수정 10분 · 저장 5분 · 휴식 5분 · [강의 슬라이드](../index.html)
+15:00~16:00 · 출시 준비(첫 게시 · DataStore 영구 저장 · 2인 멀티플레이 검증) · [강의 슬라이드](../index.html)
 
-## [2장](../index.html#/2) · A 코스에서 받은 보상과 기록이 내 화면에 어떻게 나타나는지 따라갑니다.
+## [2장](../index.html#/2) · 출시 준비와 영구 저장
 
-15:00~15:02 · 도입. A를 완주했을 때 코인은 늘고 결과 카드가 뜬다는 3회차 장면을 떠올린다. “누가 완주 시간과 보상을 정하고, 누가 그 결과를 보여 주나요?”를 묻는다. 오늘은 각자 한 클라이언트로 완주하고 A와 B 기록을 함께 확인한다.
+15:00~15:02 · 1교시 도입. 3일차까지 만든 MyTowerDay3.rbxl을 실제 출시 가능한 게임으로 넘기기 위해 영구 저장과 2인 멀티플레이 검증을 순서대로 마무리한다.
 
-## [3장](../index.html#/3) · 기록 기능을 켜면 지난 시간에 만든 두 코스를 그대로 사용할 수 있습니다.
+## [3장](../index.html#/3) · 로컬 완성작의 두 가지 한계
 
-15:02~15:05 · 시작 파일 확인. Village-Retry.rbxl의 코스와 장애물 배치를 이어 쓴다. 파일이 없거나 완주 연결에 문제가 있으면 [공통 기록 시작 파일](Village-Records-Start.rbxlx)을 연다. 개인 파일에서 Config.Day를 4로 바꾼 뒤 편집 상태에 머문다. 첫 학생 Test는 HUD 문구를 고친 뒤 한 번만 시작한다.
+[맥락] 3일차에 완성한 MyTowerDay3.rbxl은 코어 게임 루프와 상점·연출을 모두 갖추었지만, 로컬 파일 상태에서는 재접속할 때마다 코인과 업그레이드가 초기화되고 혼자서만 테스트할 수 있다는 두 가지 출시 전 한계가 남아 있습니다.
+
+15:02~15:07 · 발표 가이드. 3일차 완성작의 6대 QA 통과 성과를 짚은 뒤, "지금 게임을 껐다 다시 켜면 내 코인과 점프 강화는 어떻게 될까요?"라고 질문하며 영구 저장과 2인 멀티 검증의 필요성을 자연스럽게 꺼낸다.
+
+이미지 출처: 자체 제작 도식 · MyTowerDay3 로컬 완성작과 MyTowerDay4 출시 준비본 비교 구조
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+
+## [4장](../index.html#/4) · 첫 게시와 API 권한 설정
+
+[맥락] 이러한 한계를 해결하려면 먼저 File > Publish to Roblox로 내 타워를 클라우드에 게시하고, Experience Settings > Security에서 Enable Studio Access to API Services를 활성화해야 Studio 테스트 환경에서 Roblox 클라우드 데이터 서비스와 통신할 수 있습니다.
+
+15:07~15:14 · 발표 가이드. 왜 로컬 파일에서 바로 DataStoreService를 쓰면 HTTP 403 오류가 나는지 설명한다. 라이브 데이터 보호를 위해 기본값이 꺼져 있으며, 클라우드 게시 → Security 탭 → API 접근 켜기 → Save 순서를 강사 화면으로 먼저 보여 주고 따라 하게 한다.
+
+이미지 출처: 자체 제작 도식 · Roblox 공식 Data Stores 문서 기반 3단계 API 설정 흐름
 
 ### 참고 자료
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
-- [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
+- [R-PUBLISH-CREATE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games) *(확인일: 2026-12-02 · Publish games / Game name / Game description)*
+- [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
+
+## [5장](../index.html#/5) · DataStore 저장 원리
+
+[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.
+
+15:14~15:21 · 발표 가이드. 사물함 번호(Key)와 사물함 내용물(Value) 비유로 Key–Value 구조를 설명한다. 특히 "왜 플레이어 이름 대신 UserId를 키로 쓰는가?"를 묻고, 닉네임을 바꾸면 기록이 사라지는 문제를 짚어 준다.
+
+이미지 출처: 자체 제작 도식 · Player.UserId 키와 Luau 프로필 테이블 매핑 구조
+
+### 참고 자료
+- [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
+- [R-PLAYERS-LIFECYCLE · Players](https://create.roblox.com/docs/reference/engine/classes/Players) *(확인일: 2026-12-09 · Events: PlayerAdded / PlayerRemoving · Player.UserId)*
+
+## [6장](../index.html#/6) · pcall 안전 호출
+
+[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.
+
+15:21~15:27 · 발표 가이드. 일반 함수 호출에서 오류가 나면 그 아래 줄이 전부 멈추지만, pcall로 감싸면 success가 false로 돌아올 뿐 서버 스크립트가 죽지 않는다. 입문자 단계에서는 pcall 문법 자체를 외우기보다 "외부 클라우드 호출은 항상 pcall로 감싼다"는 원칙만 확실히 잡는다.
+
+### 참고 자료
+- [R-LUAU-PCALL · Lua Globals — pcall](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) *(확인일: 2026-12-09 · pcall)*
+- [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
+
+## [7장](../index.html#/7) · 불러오기와 저장 시점
+
+[맥락] 실제 게임에서는 플레이어가 입장하는 PlayerAdded 시점에 GetAsync로 기존 기록을 불러와 leaderstats와 캐릭터 능력에 복원하고, 퇴장하는 PlayerRemoving과 서버 종료 직전 game:BindToClose 시점에 SetAsync로 최신 상태를 저장하는 흐름으로 영구 저장을 완성합니다.
+
+15:27~15:35 · 발표 가이드. "코인을 1개 먹을 때마다 클라우드에 저장하면 안 되나요?"라는 질문으로 API 요청 제한(Throttling)을 직관적으로 설명한다. 입장 시 1회 읽기 → 메모리에서 빠르게 갱신 → 퇴장·종료 시 저장하는 3단계 주기를 강조하며, 제공 스크립트에서 세 이벤트 연결 지점을 함께 확인한다.
+
+이미지 출처: 자체 제작 도식 · PlayerAdded·메모리 캐시·PlayerRemoving/BindToClose 수명 주기
+
+### 참고 자료
+- [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
+- [R-PLAYERS-LIFECYCLE · Players](https://create.roblox.com/docs/reference/engine/classes/Players) *(확인일: 2026-12-09 · Events: PlayerAdded / PlayerRemoving · Player.UserId)*
+- [R-DATAMODEL-BINDTOCLOSE · DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) *(확인일: 2026-12-09 · Methods: BindToClose)*
+
+## [8장](../index.html#/8) · 재접속 검증과 환경 분리
+
+[맥락] 제공된 저장 스크립트의 핵심 연결을 마친 뒤 Studio Test에서 코인을 얻고 업그레이드한 다음 재실행해 데이터가 그대로 유지되는지 Output 로그와 함께 확인하며, 실제 서비스 단계에서는 라이브 데이터 오염을 막기 위해 테스트용 장소를 분리해 운영하는 원칙도 함께 익힙니다.
+
+15:35~15:43 · 발표 가이드. 제공된 DataStore 스크립트 연결 후 1차 실행 → Stop → 2차 실행으로 데이터가 살아 돌아오는 장면을 함께 확인한다. 마지막으로 실무에서 Studio API를 라이브 게임에 켜 둔 채 테스트하다 실제 유저 데이터를 덮어쓰는 사고를 경고하며 테스트 장소 분리 원칙을 짚는다.
+
+이미지 출처: 자체 제작 도식 · 재접속 3단계 검증 루프와 테스트/라이브 환경 분리 비교
+
+### 참고 자료
+- [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [4장](../index.html#/4) · 플레이 중 서버는 완주와 보상을 확정하고 클라이언트는 결과를 표시합니다.
+## [9장](../index.html#/9) · 2인 멀티플레이 검증
 
-15:05~15:09 · 역할 설명. 훈련 코인과 공방 구매도 2회차부터 서버에서 처리했다는 점을 회수한다. 3회차의 ③ 통과와 정상 판정을 가리키며 서버가 확인한 결과가 여러 플레이어에게 일관된 기준이 되는 이유를 묻는다. 한 플레이어의 카드 문구만 고쳐도 서버의 보상액과 기록 계산은 같은 코드를 실행한다는 예측을 받는다.
+[맥락] 이어 혼자 플레이할 때는 놓치기 쉬운 데이터 섞임이나 중복 보상 문제를 잡아내기 위해 Studio의 Server & Clients 모드로 2인 클라이언트를 동시에 실행하고, 두 플레이어의 leaderstats·체크포인트·상점 구매가 서로 간섭 없이 독립적으로 동작하는지 검증합니다.
 
-### 참고 자료
-- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-02 · Server / Client / Replication)*
-- [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
-- [R-CLIENT-SERVER-VALIDATION · Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) *(확인일: 2026-12-02 · Validating remote inputs / Context/permission validation)*
-- [R-SERVER-TIME · Workspace](https://create.roblox.com/docs/reference/engine/classes/Workspace.md) *(확인일: 2026-12-02 · Method: GetServerTimeNow)*
+15:43~15:51 · 발표 가이드. 1인 테스트에서는 전역 변수 실수가 숨겨지지만, 2인 창을 띄우면 P1의 코인이나 강화가 P2에게 번지는 버그가 즉시 드러난다. 강사 시연 또는 각자 2인 실행으로 P1만 행동했을 때 P2 화면이 흔들리지 않는지 확인하고 End Session으로 깔끔하게 닫는다.
 
-## [5장](../index.html#/5) · 서버가 보낸 완주 메시지는 해당 플레이어의 결과 카드를 엽니다.
-
-15:09~15:13 · 발췌 코드 읽기. 같은 ReplicatedStorage → JumpUp → Event를 양쪽에서 사용한다. RemoteEvent 한 번의 호출은 한 방향으로 메시지를 보내고 응답을 기다리지 않는다. 발췌는 설명을 위해 전달 값 일부만 보여 준다. 실습에서는 이벤트를 새로 만들 필요 없이 JumpUpClient의 문구 두 곳을 찾아 쓴다. result.Visible이 true가 되는 줄도 함께 찾는다.
+이미지 출처: 자체 제작 도식 · Studio Server & Clients 2인 독립 상태 검증 구조
 
 ### 참고 자료
-- [R-REMOTE-FINISH · Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote.md) *(확인일: 2026-12-02 · Remote events / Server → client)*
-- [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
-- [R-HUD-TEXT · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: TextLabel.Text)*
+- [R-STUDIO-MULTICLIENT · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation) *(확인일: 2026-12-02 · Multi-client simulation)*
+- [R-MULTICLIENT-PLAYERLIST · Leaderboards](https://create.roblox.com/docs/players/leaderboards.md) *(확인일: 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats)*
+- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-09 · Server / Client / Replication)*
 
-## [6장](../index.html#/6) · 서버는 0.1초 단위로 같은 코스의 시간을 비교해 가장 빠른 기록을 남깁니다.
+## [10장](../index.html#/10) · 최종 게시와 대시보드 확인
 
-15:13~15:16 · 예상값 계산. 12.34에 10을 곱한 뒤 0.5를 더하고 math.floor로 내리면 정수 123을 얻는다. 화면에는 10으로 나눈 12.3초가 보인다. ServerScriptService → JumpUpServer → Records의 Update에서 s.Best[course]와 ticks < old.Ticks를 연결해 읽는다. 각 행은 같은 첫 기록과 독립적으로 비교하는 예시다. 같은 시간이면 당시 단계도 그대로 남는다. 이 교시에서 동점은 개인 기록의 갱신 여부만 다루고 다음 교시에서 플레이어 간 순위를 비교한다.
+[맥락] 마지막으로 영구 저장과 2인 멀티플레이 검증을 모두 통과한 최종본 MyTowerDay4.rbxl을 클라우드에 업데이트하고 Creator Dashboard에 내 게임이 정상 등록된 것을 확인함으로써, 2교시 대시보드 기반 공개 설정과 수익화 단계로 나아갈 준비를 마칩니다.
 
-### 참고 자료
-- [R-RECORDS-ROUNDING · math](https://create.roblox.com/docs/reference/engine/libraries/math.md) *(확인일: 2026-12-02 · math.floor)*
-
-## [7장](../index.html#/7) · Studio의 Client와 Server 보기를 전환하면 표시와 처리 위치를 함께 확인할 수 있습니다.
-
-15:16~15:20 · 시연. Test 중 Client에서는 플레이어 화면을 보여 주고 Server에서는 Explorer와 Properties를 열어 실행 위치와 BestA·BestB를 확인한다. 기록 버튼은 서버에 목록을 요청하고, 서버는 A·B 목록을 요청한 플레이어에게 보낸다. 탭을 바꾸면 받은 목록 중 선택한 코스를 그린다. Properties의 Attributes가 아래쪽에 있으면 스크롤한다. 작은 화면에서 기록 창이 잘리면 Explorer·Properties를 접어 뷰포트를 넓힌다. 편집 시연 전 Stop을 누른다.
-
-### 참고 자료
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
-- [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
-- [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
-- [R-STUDIO-ATTRIBUTES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-02 · Property filter / Instance attributes)*
-- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
-- [R-STUDIO-DOCKS · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Layout customization / Pin windows)*
-- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
-- [R-REMOTE-FINISH · Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote.md) *(확인일: 2026-12-02 · Remote events / Server → client)*
-
-## [8장](../index.html#/8) · 클라이언트의 목표와 완주 문구를 고쳐 플레이할 때 읽을 안내를 만듭니다.
-
-15:20~15:27 · 개인 편집 7분. 2분에 경로를 열고, 4분에 목표와 완주 제목을 바꾼다. 예시 목표는 “A 기록에 도전하거나 훈련해”, 예시 완주 문구는 “ 코스 시간 기록 완료!”다. 마지막 1분에 첫 Test를 열어 문구와 “서버 기록” 버튼을 함께 확인한다. 버튼이 없으면 Stop 후 Day = 4를 확인한다.
-
-### 참고 자료
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
-- [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
-- [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
-- [R-HUD-TEXT · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: TextLabel.Text)*
-
-## [9장](../index.html#/9) · A를 완주한 뒤 두 탭을 열어 같은 플레이어의 A와 B 기록을 비교합니다.
-
-15:27~15:40 · 개인 실행. 8분은 A 완주와 필요 시 재시도, 3분은 기록 패널의 A·B 탭 비교, 2분은 Server 보기의 값 확인에 배정한다. 결과 카드는 잠시 뒤 닫히므로 먼저 제목·시간을 읽는다. 같은 Test에서 탭만 바꿔 본다. 실습 중 이미 B까지 완주했다면 새 Test에서 A만 완주해 B의 미완주 표시를 확인한다. 슬라이드 그림은 공통 시작 사본을 1인 Test로 실행해 같은 세션에서 찍은 A·B 탭이다. 플레이어 이름은 “테스트 플레이어”로 표시했다.
-
-### 참고 자료
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
-- [R-RECORDS-ROUNDING · math](https://create.roblox.com/docs/reference/engine/libraries/math.md) *(확인일: 2026-12-02 · math.floor)*
-- [R-REMOTE-FINISH · Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote.md) *(확인일: 2026-12-02 · Remote events / Server → client)*
-
-## [10장](../index.html#/10) · 서버가 계산한 값과 화면의 결과를 맞춰 보면 어느 단계가 동작했는지 설명할 수 있습니다.
-
-15:40~15:46 · 확인. 입장 문구가 달라졌는지와 실제로 바꾼 완주 제목을 먼저 확인한다. 결과 카드의 이번 시간과 A 탭의 최단 시간은 첫 완주에서 같다. 시간이 남으면 같은 Test에서 A를 다시 완주해 이번 시간이 더 길 때 카드만 새 시간을 보여 주고 A 탭의 최단은 유지되는지 확인한다. 한 번의 추가 완주 시 10코인과 완주 횟수는 정상적으로 늘어난다. 기록 동점은 위 예시 계산으로 판단한다.
-
-### 참고 자료
-- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
-- [R-HUD-TEXT · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: TextLabel.Text)*
-- [R-RECORDS-ROUNDING · math](https://create.roblox.com/docs/reference/engine/libraries/math.md) *(확인일: 2026-12-02 · math.floor)*
-
-## [11장](../index.html#/11) · 값과 표시가 어긋나면 서버 기록에서 클라이언트 표시까지 차례로 확인합니다.
-
-15:46~15:50 · 수정 시간. 여러 변경을 동시에 하기보다 증상에 맞는 한 곳을 찾게 한다. 서버 BestA가 정상인데 카드의 제목만 예상과 다르면 메시지 처리 지점의 resultTitle.Text를 봐야 한다. 실제 완주에 시간이 필요한 학생은 이전 시도의 결과와 비교하고 새 Test에서 문구를 확인한다. 새 Test는 초기 상태에서 시작하므로 A 기록을 다시 만들려면 완주가 필요하다.
-
-### 참고 자료
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
-- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
-- [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
-- [R-HUD-TEXT · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: TextLabel.Text)*
-- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
-
-## [12장](../index.html#/12) · 확인한 기록 화면을 저장본에 담고 다음 교시에 두 클라이언트로 비교 범위를 넓힙니다.
-
-15:50~15:55 · 저장 및 설명. 4일차 설정과 문구는 장소 파일에 남고, 실제 완주 결과는 관찰 기록으로 남긴다. 수업 게임은 현재 서버 세션의 기록을 메모리에 보관한다. “서버가 같은 규칙으로 시간과 보상을 계산하고 내 클라이언트는 이를 받아 보여 준다” 정도의 자기 문장을 확인한다. 다음 교시에는 같은 장소 파일에서 두 클라이언트를 띄운다.
+15:51~15:55 · 발표 가이드. 1교시 완료 체크(영구 저장 재접속 OK · 2인 독립 동작 OK · 클라우드 업데이트 OK)를 함께 점검한다. 이제 Studio 안에서의 제작을 넘어, 2교시부터는 Creator Dashboard라는 "게임 운영 관제실"로 시야를 넓힌다고 예고한다.
 
 15:55~16:00 · 휴식.
 
+이미지 출처: 자체 제작 도식 · MyTowerDay4 최종 업데이트 및 Creator Dashboard 연결 흐름
+
 ### 참고 자료
-- [R-STUDIO-SOLO-SIDES · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode)*
 - [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
-- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-02 · Server / Client / Replication)*
+- [R-PUBLISH-CREATE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games) *(확인일: 2026-12-02 · Publish games / Game name / Game description)*
+- [R-PUBLISH-UPDATES · Update games](https://create.roblox.com/docs/projects/update-games) *(확인일: 2026-12-02 · 소개 / Restart servers)*

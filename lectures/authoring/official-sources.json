@@ -51,9 +51,37 @@
   "R-BASEPLATE": {
     "title": "Templates",
     "url": "https://create.roblox.com/docs/resources/templates.md",
-    "checked_on": "2026-12-01",
-    "section": "Templates 소개 / Baseplate",
-    "finding": "Studio 시작 화면에서 템플릿을 선택한다. Baseplate에는 격자 바닥과 캐릭터가 등장하는 SpawnLocation이 있다."
+    "checked_on": "2026-12-08",
+    "section": "Baseplate",
+    "finding": "Baseplate 템플릿에는 기본 오브젝트 2개만 포함된다: 플레이어 입장·체력 0 리스폰 지점인 SpawnLocation과 스터드 단위에 맞춰 4x4 격자 텍스처가 적용된 바닥 Baseplate."
+  },
+  "R-PART-LOCKED": {
+    "title": "BasePart (Locked)",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+    "checked_on": "2026-12-08",
+    "section": "Property: BasePart.Locked",
+    "finding": "Locked는 Studio 3D 뷰포트에서 클릭해 해당 Part(또는 포함 Model)를 선택할 수 있는지 정한다. 편집하지 않는 환경 바닥·배경에 켜 두어 실수 선택·이동을 막는다."
+  },
+  "R-SPAWNLOCATION": {
+    "title": "SpawnLocation",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation.md",
+    "checked_on": "2026-12-08",
+    "section": "Description / Spawning Rules / Enabled / Duration / Neutral / TeamColor / AllowTeamChangeOnTouch",
+    "finding": "SpawnLocation은 Part를 상속하며 플레이어 입장·리스폰 위치를 지정한다. Enabled로 스폰 및 팀 전환 활성 여부를 제어하고, Duration(기본 10초, 0이면 미생성)으로 스폰 직후 ForceField 보호막 시간을 설정한다. Neutral이 true면 공용, false면 TeamColor 일치 팀만 스폰되며, AllowTeamChangeOnTouch를 true로 두어 밟을 때 팀을 전환하는 Obby 체크포인트로 활용할 수 있다."
+  },
+  "R-TEXTURE": {
+    "title": "Texture",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Texture.md",
+    "checked_on": "2026-12-08",
+    "section": "Description",
+    "finding": "Texture는 부모 BasePart의 지정 면(Face)에 반복되는 이미지를 적용한다. Decal과 달리 부모 BasePart 크기를 조절해도 StudsPerTileU·StudsPerTileV 단위로 타일이 반복된다."
+  },
+  "R-DECAL": {
+    "title": "Decal",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Decal.md",
+    "checked_on": "2026-12-08",
+    "section": "Description",
+    "finding": "Decal은 부모 BasePart의 지정 면(Face)에 단일 이미지를 적용하며 크기는 해당 면 크기에 맞춰진다."
   },
   "R-TEST-MODE": {
     "title": "Studio testing modes",
@@ -100,9 +128,9 @@
   "R-PART-PHYSICS": {
     "title": "BasePart",
     "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-    "checked_on": "2026-12-01",
-    "section": "Properties: Anchored / CanCollide",
-    "finding": "Anchored는 중력과 물리적 힘에 의한 이동을 막고 CanCollide는 다른 물체와의 물리 충돌을 정한다. 고정·충돌을 독립적으로 바꾸는 실험은 기본 충돌 그룹·단일 블록·충돌 가능한 바닥에서 설명한다."
+    "checked_on": "2026-12-08",
+    "section": "Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched",
+    "finding": "Anchored는 중력과 물리적 힘에 의한 이동을 막고(스크립트의 CFrame·Position 변경은 별도), CanCollide는 다른 물체와의 물리 충돌을 정한다. Anchored=false이고 CanCollide=false이면 바닥을 통과해 떨어져 FallenPartsDestroyHeight에서 제거될 수 있다. CanCollide=false여도 CanTouch=true이면 물리 이동하는 대상(아바타 등)과 닿을 때 Touched 이벤트가 발생할 수 있으며, Transparency(0~1)로 가시성을 조절한다."
   },
   "R-PLAYER-CONTROLS": {
     "title": "Input",
@@ -670,5 +698,306 @@
     "checked_on": "2026-12-02",
     "section": "Overview / Requirements",
     "finding": "크리에이터가 정당하게 획득한 Earned Robux를 실제 화폐로 교환하는 DevEx 프로그램 개요와 최소 30,000 Earned Robux 보유 등 기본 자격 요건을 설명한다."
+  },
+  "R-PART-TYPES": {
+    "title": "Parts & PartType Enum",
+    "url": "https://create.roblox.com/docs/parts.md",
+    "checked_on": "2026-12-08",
+    "section": "Basic part types / Insert parts / Transform snapping",
+    "finding": "Part는 Block(기본값), Sphere(PartType.Ball), Cylinder(X축 정렬), Wedge(한쪽 경사면), CornerWedge(양쪽 경사면) 5가지 기본 도형을 제공하며 Home/Model 탭의 Part 드롭다운에서 삽입한다. 추가로 사다리처럼 기어오를 수 있는 TrussPart는 Explorer에서 삽입한다. 이동·크기 조절의 스냅 단위는 Studs, 회전 스냅은 각도(°)로 조절할 수 있다."
+  },
+  "R-GAME-TOH": {
+    "title": "Tower of Hell (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/1962086868/Tower-of-Hell",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "YXceptional Studios 제작, Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 실시간 동시접속 약 2.7만 명(26,987명), 누적 방문 약 295.7억 회(29,574,669,860)."
+  },
+  "R-GAME-TROLL-HUG": {
+    "title": "TROLL Hug Tower (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/103037106396302/TROLL-Hug-Tower",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "Trash Container 제작, Obby & Platformer / Tower Obby. 한국에서 인기 있는 트롤 타워 계열 대표작. 2026-12-08 조회 기준 실시간 동시접속 약 7,000명(6,968명), 누적 방문 약 3.05억 회(305,098,847)."
+  },
+  "R-GAME-WAX-ASMR": {
+    "title": "Wax ASMR Tower (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/107894105055312/UPDATE-Wax-ASMR-Tower",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "solarstone314 제작, Obby & Platformer / Tower Obby. 한국에서 인기 있는 ASMR 콘셉트 타워 Obby. 2026-12-08 조회 기준 실시간 동시접속 약 5,200명(5,243명), 누적 방문 약 1.57억 회(156,799,029)."
+  },
+  "R-GAME-TFR": {
+    "title": "Tower Flood Race (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/77732766603333/Tower-Flood-Race",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "NNN PLAY 제작, Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 누적 방문 약 1,152만 회(11,521,162). 차오르는 홍수를 피해 타워 장애물 코스를 오르는 경쟁형 Obby 게임."
+  },
+  "R-GAME-CRONG-TROLL2": {
+    "title": "Troll is a pinning tower 2 (Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/83312952548612/Troll-is-a-pinning-tower-2",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "크롱 스튜디오(C_rongg) 제작 게임 중 최고 지표 작품. Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 누적 방문 약 5.23억 회(523,506,027), 실시간 동시접속 350명."
+  },
+  "R-GAME-JAMMIN": {
+    "title": "잼민이는 못 깨는 타워 (Tower that can't be broken · Roblox 공식 게임 페이지)",
+    "url": "https://www.roblox.com/games/12476971095/Tower-that-cant-be-broken",
+    "checked_on": "2026-12-08",
+    "section": "공식 게임 페이지·썸네일 및 Games API 실시간 조회",
+    "finding": "수린 커뮤니티(surin0410) 제작, Obby & Platformer / Tower Obby. 한국에서 '잼못타'로 널리 알려진 대표 타워 점프맵 원작. 2026-12-08 조회 기준 누적 방문 약 1.55억 회(155,164,414)."
+  },
+  "R-SCRIPT-EDITOR": {
+    "title": "Script Editor",
+    "url": "https://create.roblox.com/docs/studio/script-editor.md",
+    "checked_on": "2026-12-09",
+    "section": "Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor",
+    "finding": "Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다."
+  },
+  "R-STUDIO-DEBUGGING": {
+    "title": "Debugging",
+    "url": "https://create.roblox.com/docs/studio/debugging.md",
+    "checked_on": "2026-12-09",
+    "section": "Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console)",
+    "finding": "Script Editor 여백 클릭으로 중단점(Standard·Conditional·Logpoint)을 설정해 실행을 멈추고, Resume·Step Into(F11)·Step Over(F10)·Step Out(Shift+F11)과 Watch·Call Stack·Command Bar로 변수와 실행 흐름을 점검할 수 있다."
+  },
+  "R-ROKIT-DOCS": {
+    "title": "Rokit — Next-generation toolchain manager for Roblox projects",
+    "url": "https://github.com/rojo-rbx/rokit",
+    "checked_on": "2026-12-09",
+    "section": "Features / Installation / Usage",
+    "finding": "Rokit은 Roblox 프로젝트용 차세대 툴체인 관리자로 rokit init, rokit add, rokit install, rokit update 명령으로 프로젝트별 도구 버전을 rokit.toml에서 일관되게 관리하며 Foreman·Aftman 설정과도 호환된다."
+  },
+  "R-ROJO-INSTALL": {
+    "title": "Rojo v7 — Installation",
+    "url": "https://rojo.space/docs/v7/getting-started/installation/",
+    "checked_on": "2026-12-09",
+    "section": "Installing the Server (With Rokit) / Installing the Plugin (Using the CLI)",
+    "finding": "Rojo는 서버 CLI와 Roblox Studio 플러그인 두 부분으로 구성된다. Rokit으로 rokit add rojo-rbx/rojo 및 rokit install로 CLI를 설치하고, rojo plugin install 또는 Creator Marketplace로 Studio 플러그인을 설치한다."
+  },
+  "R-ROJO-NEWGAME": {
+    "title": "Rojo v7 — Creating a New Game",
+    "url": "https://rojo.space/docs/v7/getting-started/new-game/",
+    "checked_on": "2026-12-09",
+    "section": "Creating the Rojo Project / Building Your Place / Live-Syncing into Studio",
+    "finding": "rojo init으로 default.project.json과 src/ 폴더 기반 새 프로젝트를 생성하고, rojo serve(기본 localhost:34872) 실행 후 Roblox Studio의 Rojo 플러그인에서 Connect를 누르면 로컬 파일이 Studio와 실시간 동기화된다."
+  },
+  "R-CLIENT-SERVER": {
+    "title": "Client-server runtime",
+    "url": "https://create.roblox.com/docs/projects/client-server.md",
+    "checked_on": "2026-12-09",
+    "section": "Server / Client / Replication",
+    "finding": "Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다."
+  },
+  "R-LUAU-OVERVIEW": {
+    "title": "Luau",
+    "url": "https://create.roblox.com/docs/luau.md",
+    "checked_on": "2026-12-09",
+    "section": "개요 / Support in Studio / Types / Features",
+    "finding": "Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다."
+  },
+  "R-TASK-LIB": {
+    "title": "task",
+    "url": "https://create.roblox.com/docs/reference/engine/libraries/task.md",
+    "checked_on": "2026-12-09",
+    "section": "Description / task.wait / task.spawn / task.defer",
+    "finding": "task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다."
+  },
+  "R-UI-SCREENGUI": {
+    "title": "On-screen UI containers",
+    "url": "https://create.roblox.com/docs/ui/on-screen-containers.md",
+    "checked_on": "2026-12-09",
+    "section": "개요 / StarterGui to PlayerGui / Enabled / Access player UI",
+    "finding": "ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다."
+  },
+  "R-UI-SURFACEGUI": {
+    "title": "In-game UI containers",
+    "url": "https://create.roblox.com/docs/ui/in-experience-containers.md",
+    "checked_on": "2026-12-09",
+    "section": "Surface UI (Face, Size) / Billboard UI",
+    "finding": "SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다."
+  },
+  "R-UI-LABELS": {
+    "title": "Text & image labels",
+    "url": "https://create.roblox.com/docs/ui/labels.md",
+    "checked_on": "2026-12-09",
+    "section": "Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties",
+    "finding": "TextLabel은 스타일 가능한 텍스트를, ImageLabel은 업로드된 이미지 에셋을 ScreenGui 또는 SurfaceGui에 표시한다. BackgroundTransparency=1로 이미지 배경 사각형을 숨길 수 있다."
+  },
+  "R-UI-BUTTONS": {
+    "title": "Text & image buttons",
+    "url": "https://create.roblox.com/docs/ui/buttons.md",
+    "checked_on": "2026-12-09",
+    "section": "Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated)",
+    "finding": "TextButton과 ImageButton은 FontFace·Text·TextColor3·Image 속성으로 스타일을 정하며, LocalScript에서 크로스플랫폼 클릭/탭 이벤트인 Activated:Connect()로 동작을 연결한다."
+  },
+  "R-TEXTURES-DECALS": {
+    "title": "Textures and decals",
+    "url": "https://create.roblox.com/docs/parts/textures-decals.md",
+    "checked_on": "2026-12-09",
+    "section": "개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V)",
+    "finding": "Decal은 Part의 지정 면(Face)에 이미지 1장을 늘려 맞추고, Texture는 StudsPerTileU/V 크기로 가로·세로 반복 타일링한다. Asset ID·Color3·Transparency로 외형을 조정한다."
+  },
+  "R-STUDIO-MCP": {
+    "title": "Connect to the Roblox Studio MCP server",
+    "url": "https://create.roblox.com/docs/studio/mcp.md",
+    "checked_on": "2026-12-09",
+    "section": "How the Studio MCP server works / Enable the MCP server in Studio / Connect your client (Quick connect, JSON, CLI) / Verify your connection",
+    "finding": "Roblox Studio에 내장된 MCP 서버는 로컬 stdio 방식으로 AI 클라이언트와 연결된다. Assistant → … → Manage MCP Servers → Enable Studio as MCP server를 켜고 Quick connect(Antigravity·Claude Code·Claude Desktop·Codex CLI·Cursor·Gemini CLI·VS Code) 또는 JSON/CLI 설정으로 연동하며, 녹색 표시등으로 연결을 확인한다."
+  },
+  "R-MODULE-SCRIPT": {
+    "title": "ModuleScript",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Structure / require() / Server and client separation",
+    "finding": "ModuleScript는 테이블·함수·상수를 반환해 여러 Script와 LocalScript가 require()로 재사용하는 스크립트다. ReplicatedStorage에 두면 서버와 클라이언트 양쪽에서 불러올 수 있으며, 최초 require() 시 1회 실행 후 반환값을 캐시하고 서버·클라이언트 메모리 공간은 독립적으로 유지된다."
+  },
+  "R-INTVALUE-CHANGED": {
+    "title": "IntValue",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/IntValue.md",
+    "checked_on": "2026-12-09",
+    "section": "Property: Value / Event: Changed",
+    "finding": "IntValue는 64비트 정수를 저장하는 값 객체로 leaderstats 폴더 안에 배치해 리더보드 열을 구성한다. IntValue.Changed 이벤트는 일반 Instance.Changed와 달리 Value가 변경될 때마다 새 정수 값(number)을 인수로 직접 전달한다."
+  },
+  "R-MODEL-PIVOTTO": {
+    "title": "PVInstance",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/PVInstance.md",
+    "checked_on": "2026-12-09",
+    "section": "Method: PivotTo",
+    "finding": "Model과 BasePart가 상속하는 PVInstance:PivotTo(targetCFrame) 메서드는 모델의 모든 하위 부품을 피벗 기준으로 새 월드 좌표 CFrame으로 일괄 이동시킨다. 캐릭터 리스폰 이동 시 HumanoidRootPart 로드 후 호출하면 안전하게 텔레포트할 수 있다."
+  },
+  "R-HUMANOID-MOVEMENT": {
+    "title": "Humanoid",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "checked_on": "2026-12-09",
+    "section": "Properties: WalkSpeed / UseJumpPower / JumpHeight",
+    "finding": "Humanoid.WalkSpeed(기본 16 studs/s)는 이동 속도를 제어하며, UseJumpPower=false로 설정하면 JumpPower 대신 JumpHeight(기본 7.2 studs)로 정확한 점프 높이를 제어한다. 캐릭터 재생성 시 새 Humanoid가 생성되므로 CharacterAdded에서 강화 수치를 다시 적용해야 한다."
+  },
+  "R-SOUND-AUDIO": {
+    "title": "Sound",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Sound.md",
+    "checked_on": "2026-12-09",
+    "section": "Properties: SoundId / Volume / Looped / Playing · Methods: Play / Stop · 3D Positional Audio",
+    "finding": "Sound를 SoundService나 클라이언트 UI 아래에 두면 거리와 무관한 2D 사운드(BGM·UI 효과음)로 재생되고, BasePart나 Attachment 아래에 두면 거리에 따라 볼륨이 감쇠하는 3D 위치 기반 오디오로 동작한다."
+  },
+  "R-PARTICLE-EMITTER": {
+    "title": "ParticleEmitter",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md",
+    "checked_on": "2026-12-09",
+    "section": "Properties: Rate / Lifetime / Enabled · Method: Emit",
+    "finding": "ParticleEmitter는 2D 이미지 파티클을 방출하는 시각 효과 객체다. Enabled=true일 때 Rate(초당 방출 수)로 지속 방출하며, Emit(count) 메서드를 호출하면 완주 폭죽처럼 원하는 순간에 지정 개수를 한꺼번에 방출할 수 있다."
+  },
+  "R-TWEEN-SERVICE": {
+    "title": "TweenService",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/TweenService.md",
+    "checked_on": "2026-12-09",
+    "section": "Method: Create / TweenInfo.new / Play",
+    "finding": "TweenService:Create(instance, tweenInfo, propertyTable)는 숫자·Vector3·CFrame·UDim2·Color3 등의 속성을 TweenInfo(시간·EasingStyle·EasingDirection·반복·역재생)에 따라 부드럽게 보간하는 Tween을 생성하고 :Play()로 실행한다."
+  },
+  "R-SKY-ATMOSPHERE": {
+    "title": "Atmospheric effects & Skyboxes",
+    "url": "https://create.roblox.com/docs/environment/atmosphere.md",
+    "checked_on": "2026-12-09",
+    "section": "Lighting / Atmosphere (Density, Offset, Color) / Sky",
+    "finding": "Lighting 서비스 아래에 Sky(스카이박스·태양·달·별)와 Atmosphere(대기 산란·안개·밀도·원경 블렌딩)를 추가하고 ClockTime·Brightness를 조합해 월드의 시간대와 분위기를 완성한다."
+  },
+  "R-UI-UDIM2": {
+    "title": "UI positioning and sizing",
+    "url": "https://create.roblox.com/docs/ui/position-and-size.md",
+    "checked_on": "2026-12-09",
+    "section": "UDim2 / Scale vs Offset",
+    "finding": "GuiObject의 Position과 Size는 UDim2.new(scaleX, offsetX, scaleY, offsetY)로 지정한다. Scale(0~1 비율)은 다양한 화면 해상도에 맞춰 자동 확대·축소되고, Offset은 고정 픽셀 단위로 유지된다."
+  },
+  "R-DATASTORE-BASICS": {
+    "title": "Data Stores",
+    "url": "https://create.roblox.com/docs/cloud-services/data-stores",
+    "checked_on": "2026-12-09",
+    "section": "Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices",
+    "finding": "DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings > Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다."
+  },
+  "R-LUAU-PCALL": {
+    "title": "Lua Globals — pcall",
+    "url": "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals",
+    "checked_on": "2026-12-09",
+    "section": "pcall",
+    "finding": "pcall(f, ...)은 함수를 보호 모드에서 호출해 (성공 여부 boolean, 반환값 또는 오류 메시지)를 돌려준다. DataStoreService의 GetAsync·SetAsync 같은 네트워크 호출을 pcall로 감싸면 일시적 장애 시 스크립트 전체가 중단되는 것을 막을 수 있다."
+  },
+  "R-DATAMODEL-BINDTOCLOSE": {
+    "title": "DataModel",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/DataModel",
+    "checked_on": "2026-12-09",
+    "section": "Methods: BindToClose",
+    "finding": "game:BindToClose(callback)은 게임 서버가 종료되기 직전에 실행할 정리 함수를 등록해 최대 약 30초 유예 시간 동안 남은 플레이어 데이터 저장을 마무리할 수 있게 한다. Studio 테스트 시 RunService:IsStudio() 분기를 함께 고려한다."
+  },
+  "R-PLAYERS-LIFECYCLE": {
+    "title": "Players",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Players",
+    "checked_on": "2026-12-09",
+    "section": "Events: PlayerAdded / PlayerRemoving · Player.UserId",
+    "finding": "Players.PlayerAdded는 플레이어 입장 시, Players.PlayerRemoving은 퇴장 직전 발생한다. 닉네임은 바뀔 수 있으므로 플레이어 영구 저장 키에는 변하지 않는 고유 정수 Player.UserId를 사용한다."
+  },
+  "R-MONETIZATION-PASSES": {
+    "title": "Passes",
+    "url": "https://create.roblox.com/docs/production/monetization/passes",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Create a Pass / MarketplaceService Integration",
+    "finding": "Pass(Game Pass)는 1회 구매로 영구 혜택(VIP, 특수 능력 등)을 제공하는 상품이며, 경험 내 직접 판매 시 크리에이터가 결제 Robux의 70%를 받는다. MarketplaceService의 PromptGamePassPurchase와 UserOwnsGamePassAsync로 연동한다."
+  },
+  "R-MONETIZATION-PRODUCTS": {
+    "title": "Developer Products",
+    "url": "https://create.roblox.com/docs/production/monetization/developer-products",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Create a Developer Product / ProcessReceipt",
+    "finding": "Developer Product는 코인 팩·스테이지 스킵처럼 여러 번 반복 구매할 수 있는 소비형 상품이며, 직접 판매 시 크리에이터가 70%를 받는다. 구매 완료는 서버 측 MarketplaceService.ProcessReceipt 콜백으로 검증·지급한다."
+  },
+  "R-CREATOR-REWARDS": {
+    "title": "Creator Rewards",
+    "url": "https://create.roblox.com/docs/production/monetization/creator-rewards",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Daily Engagement Rewards / Audience Expansion Rewards",
+    "finding": "2025년 7월 24일부로 구 Engagement-Based Payouts(EBP)를 대체한 공식 보상 프로그램이다. 활성 지출 이용자의 10분 이상 플레이에 따른 Daily Engagement Rewards와 신규·복귀 이용자 유입에 따른 Audience Expansion Rewards로 Robux를 자동 지급한다."
+  },
+  "R-DEVEX-PROGRAM": {
+    "title": "Developer Exchange (DevEx)",
+    "url": "https://create.roblox.com/docs/production/monetization/devex",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Eligibility Requirements",
+    "finding": "Passes·Developer Products·Creator Rewards·Subscriptions 등으로 누적된 적격 Robux를 자격 요건 충족 시 현금으로 정산할 수 있는 Roblox 공식 프로그램이다."
+  },
+  "R-ANALYTICS-DASHBOARD": {
+    "title": "Analytics dashboard",
+    "url": "https://create.roblox.com/docs/production/analytics/analytics-dashboard",
+    "checked_on": "2026-12-09",
+    "section": "Acquisition / Retention / Monetization / Eligibility",
+    "finding": "Creator Dashboard Analytics는 Acquisition(유입 경로·전환), Retention(D1/D7/D30·세션 시간), Monetization(매출·전환율·ARPPU) 지표를 제공하며, 전체 KPI 대시보드는 7일 연속 10 DAU와 10 플레이 시간 기준을 충족할 때 개방된다."
+  },
+  "R-ANALYTICS-ERROR-REPORT": {
+    "title": "Error Report",
+    "url": "https://create.roblox.com/docs/production/analytics/error-report",
+    "checked_on": "2026-12-09",
+    "section": "Monitoring / Server and Client Luau Errors",
+    "finding": "Error Report는 라이브 경험에서 발생하는 서버·클라이언트 Luau 오류와 경고를 실시간으로 집계하며, 날짜·장소 버전·심각도·플랫폼·OS별로 필터링해 패치 전후 안정성을 진단할 수 있다."
+  },
+  "R-EXPERIENCE-EVENTS": {
+    "title": "Experience Events & Updates",
+    "url": "https://create.roblox.com/docs/production/promotion/experience-events",
+    "checked_on": "2026-12-09",
+    "section": "Engagement > Events & Updates / Notifications",
+    "finding": "Creator Dashboard의 Engagement > Events & Updates에서 기간 한정 이벤트와 업데이트 일정을 전용 썸네일과 함께 등록할 수 있으며, 플레이어가 Notify Me 알림을 신청해 시작 시점에 재방문하도록 유도한다."
+  },
+  "R-HOME-DISCOVERY": {
+    "title": "Discovery & Home Recommendations",
+    "url": "https://create.roblox.com/docs/production/promotion/discovery",
+    "checked_on": "2026-12-09",
+    "section": "Two-Stage Recommendation / Ranking Signals / Thumbnail Personalization",
+    "finding": "홈 추천(Recommended for You)은 후보 추출(Retrieval)과 개인화 순위(Ranking) 2단계로 동작하며 qPTR·초반 이탈률·7일 방문 일수·플레이 시간·Co-Play·결제 신호를 반영한다. 홈 추천 노출에는 16:9 커스텀 썸네일이 필수이며 다중 썸네일 등록 시 Thumbnail Personalization으로 자동 최적화된다."
+  },
+  "R-ADS-MANAGER": {
+    "title": "Ads Manager & Sponsored Experiences",
+    "url": "https://create.roblox.com/docs/production/promotion/ads-manager",
+    "checked_on": "2026-12-09",
+    "section": "Sponsored Experiences / Campaign Objectives / Automated Thumbnail Optimization / Launch Data",
+    "finding": "Roblox Ads Manager는 16:9 고효율 스폰서 광고를 운영하며 Maximize Plays·Acquire New Users·Drive Retention 캠페인 목표, 캠페인당 최대 10개 썸네일 자동 최적화, 유입 맞춤 온보딩용 Launch Data를 지원한다."
   }
 }

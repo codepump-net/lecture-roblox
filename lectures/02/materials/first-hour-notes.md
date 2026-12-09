@@ -1,94 +1,146 @@
 # 2회차 1교시 강사 노트
 
-15:00~16:00 · 도입 5분 · 시연 15분 · 마을 제작 20분 · 보행 테스트·수정 10분 · 저장·정리 5분 · 휴식 5분 · [강의 슬라이드](../index.html)
+15:00~16:00 · 도입 2분 · Studio 스크립팅 환경 19분 · Hello World·오류·Command Bar 실습 16분 · Rokit·Rojo 소개 15분 · 정리·휴식 8분 · [강의 슬라이드](../index.html)
 
-## [2장](../index.html#/2) · 타워 입구를 쉽게 찾을 수 있는 마을을 만듭니다.
+## [2장](../index.html#/2) · 로블록스 스크립팅 환경
 
-15:00~15:02 · 도입. 지난 시간에는 점프가 닿는지 물었다. 오늘은 캐릭터가 점프를 시작하기 전에 어디로 걸어야 하는지 알아볼 수 있는지가 질문이다. 학생은 [공통 마을 시작 파일](Village-Start.rbxlx)을 연다. 이 파일은 day-1 기반의 점프업 타워 마을이다. 전날 만든 Obby는 따로 보관한다. 강사는 10장의 도착 사진을 먼저 보여 주어도 좋다.
+[맥락] 1교시에서는 Roblox Studio의 스크립팅 환경과 Rokit·Rojo 기반 외부 개발환경을 익히고, 첫 Hello World 프로젝트를 실행합니다.
 
-## [3장](../index.html#/3) · 광장에서 길을 찾으려면 타워와 첫 갈림길이 함께 보여야 합니다.
+15:00~15:02 · 1교시 도입. 1일차에 블록 배치만으로 타워 Obby를 완성했다면, 오늘 2일차 1교시는 코드를 작성·실행·점검하는 개발환경을 먼저 손에 익히는 시간임을 안내한다.
 
-15:02~15:05 · 시작 화면 확인. 시작 파일을 Studio의 Open from File로 연다. Explorer의 Workspace → JumpUpWorld를 펼친 후 위에서 광장, 가로 길, A 입구를 짚는다. 강사는 Test로 출발한 다음 타워를 향해 바라보고 집 벽이 시야에 들어오는 것을 보인다. Stop으로 돌아온다. 학생은 이때 파일이 열리고 두 집과 타워가 보이는지만 확인한다.
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+## [3장](../index.html#/3) · 스크립팅이 필요한 이유
+
+[맥락] 1일차에 블록 배치만으로 완성한 80×80 타워 Obby는 아직 정적인 공간이지만, 스크립트를 더하면 플레이어에 반응하고 스스로 움직이는 살아있는 게임으로 발전시킬 수 있습니다.
+
+15:02~15:06 · 동기 부여. 어제 만든 타워는 점프해서 오를 수는 있지만 용암에 닿아도 죽지 않고 발판이 사라지거나 도착 시 축포가 터지지도 않는다. 오늘 3시간 동안 바로 그 정적 타워에 규칙과 UI를 입혀 진짜 게임으로 완성함을 예고한다.
+
+이미지 출처: 1일차 80×80 타워 예제(ObbySample) 화면과 2일차 확장 기믹 비교 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+## [4장](../index.html#/4) · Studio 스크립팅 환경
+
+[맥락] 이를 위해 Roblox Studio는 별도 프로그램 없이도 Script 탭, Script Editor, Explorer, Output, Script Analysis, Command Bar가 한곳에 통합된 스크립팅 환경을 기본 제공합니다.
+
+15:06~15:11 · Studio 스크립팅 지도. 1일차에 익힌 4대 영역(상단 툴바·뷰포트·Explorer·Properties)에 오늘 Script Editor·Output·Script Analysis·Command Bar가 추가된다. 별도 IDE 설치 없이 Studio 안에서 바로 코딩하고 Play로 검증할 수 있음을 짚는다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(Script Editor · Output · Debugging)의 실제 Studio 인터페이스 화면 결합
 
 ### 참고 자료
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
+- [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
+- [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
+- [R-STUDIO-OVERVIEW · Studio interface](https://create.roblox.com/docs/studio/overview) *(확인일: 2026-12-02 · Toolbar and mezzanine / 3D viewport & Camera controls / Frequently-used tools)*
+
+## [5장](../index.html#/5) · 스크립트 편집기 핵심 기능
+
+[맥락] 그중 코드를 작성하는 Script Editor는 자동 완성(Autocomplete), 실시간 구문 검사(Linter), 코드 접기, 찾기·바꾸기 기능을 지원해 초심자도 오타와 문법 실수를 줄이며 빠르게 코드를 입력할 수 있습니다.
+
+15:11~15:16 · 편집기 기능 안내. 비전공자가 가장 많이 겪는 문제는 철자 오타다. 끝까지 손으로 다 치려 하지 말고 자동 완성 목록에서 ↑/↓로 고른 뒤 Tab이나 Enter를 누르는 습관을 강조한다. Code Assist는 보조 도구이며 생성 코드를 반드시 직접 확인·테스트해야 함을 함께 안내한다.
+
+이미지 출처: Roblox Creator Hub 공식 Script Editor 문서의 Autocomplete·Script Analysis·Find/Replace 실제 화면 결합
+
+### 참고 자료
+- [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
+
+## [6장](../index.html#/6) · 실행 확인과 디버깅 도구
+
+[맥락] 작성한 코드가 의도대로 동작하는지는 Output 창에서 실행 로그와 오류 위치를 확인하고, Command Bar로 한 줄 명령을 즉시 시험하거나 중단점(Breakpoint)으로 실행 흐름을 멈춰 점검합니다.
+
+15:16~15:21 · 디버깅 도구 안내. 오늘 입문 단계에서는 Output 창과 Command Bar를 주로 쓰고, 중단점(Breakpoint)과 Step Over(F10)·Watch는 코드가 길어질 때 쓰는 강력한 도구로 존재와 위치만 확실히 눈에 익혀 둔다.
+
+이미지 출처: Roblox Creator Hub 공식 Output·Debugging 문서의 실제 창 도해 및 중단점·스텝 도구 화면 결합
+
+### 참고 자료
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
+- [R-STUDIO-DEBUGGING · Debugging](https://create.roblox.com/docs/studio/debugging.md) *(확인일: 2026-12-09 · Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console))*
+- [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
+
+## [7장](../index.html#/7) · 실습 ① Hello World
+
+[맥락] 이제 직접 내 1일차 타워 파일(또는 제공 예제 파일)의 ServerScriptService에 첫 Script를 추가하고 `print("Hello, World!")`를 실행해 Output 창에 인사말이 출력되는지 확인해 봅니다.
+
+15:21~15:29 · 개인 실습 ① (8분). 1일차 타워 과제가 없는 수강생은 제공 예제 파일(ObbySample)로 바로 합류시킨다. Script를 추가하면 기본으로 print("Hello world!")가 들어 있음을 확인시키고, 직접 따옴표 안 문구를 수정하거나 두 번째 print() 줄을 추가해 Play → Output 확인 → Stop까지 전원 완주를 점검한다.
+
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
+
+### 참고 자료
+- [R-SCRIPT-INTRO · Create a script](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md) *(확인일: 2026-12-02 · Create a script / Test output / Create variables)*
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-STUDIO-WINDOWS · Explore Studio UI](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md) *(확인일: 2026-12-01 · Toolbar / 3D viewport / Explorer / Properties)*
-
-## [4장](../index.html#/4) · 두 집을 길 양옆으로 옮기면 광장에서 갈림길이 드러납니다.
-
-15:05~15:08 · 건물 배치 시연. 뷰포트에서 지붕 한 조각만 선택한 경우와 Explorer에서 WestHouse를 선택한 경우의 외곽선을 비교한다. 건물을 하나씩 옮기되 바닥 높이는 유지한다. 강사 예시는 건물 중심을 각각 X=-32와 32, Z=53에 두었다. 학생에게는 좌표 일치보다 현관이 중앙 통로와 가로 길을 침범하는지 보게 한다. 이 두 Model은 배포용 시작 파일에서 기존 집의 부품과 벽돌·지붕 장식을 함께 묶어 둔 것이다.
-
-### 참고 자료
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-PART-TOOLS · Work with parts](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) *(확인일: 2026-12-01 · Insert parts / Customize course / Anchor platforms)*
 - [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
 
-## [5장](../index.html#/5) · 길과 출발 발판의 색과 재질을 달리하면 어디서 점프할지 보입니다.
+## [8장](../index.html#/8) · 실습 ② 오류 읽기와 실행
 
-15:08~15:11 · 바닥 시연. 강사 화면에서 길을 이루는 세 Part를 차례로 가리킨다. ApproachA의 Size에서 X와 Y를 유지한 채 Z를 16에서 24로 바꾸면 가로 길의 끝과 이어진다. Properties의 Color로 색을 고르고 Material에서 재질을 바꾼다. 파란 발판 이름은 Start이다. 발판을 그대로 둔 채 옆 경계의 무늬가 어떻게 달라지는지 보여 준다. 색을 구분하기 어려운 플레이어도 돌과 나뭇결로 경계를 짚을 수 있는지 확인한다.
+[맥락] 이어 코드에 일부러 오타를 넣어 Output의 빨간 오류 메시지와 줄 번호 클릭 이동을 직접 익히고, Command Bar에서 간단한 출력 명령을 실행하며 오류를 두려워하지 않는 습관을 기릅니다.
 
-### 참고 자료
-- [R-VILLAGE-MATERIALS · Materials](https://create.roblox.com/docs/parts/materials.md) *(확인일: 2026-12-02 · 소개 / Apply materials / Material widget / Base materials)*
-- [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
+15:29~15:37 · 개인 실습 ② (8분). 초심자는 빨간 오류가 뜨면 당황해 코드를 지워 버리곤 한다. 오류가 "어느 스크립트 몇 번째 줄이 문제인지 알려 주는 친절한 힌트"임을 직접 클릭 이동으로 체감시킨다. 마지막에 Command Bar를 열어 Play 없이도 한 줄 Luau를 즉시 시험할 수 있음을 확인한다.
 
-## [6장](../index.html#/6) · 같은 길도 해가 기울면 눈에 띄는 단서가 달라집니다.
-
-15:11~15:15 · 시간대 비교. Explorer에서 Lighting 서비스를 고른다. 시작값 ClockTime 13.5와 Brightness 2.5를 읽는다. 카메라를 고정하고 ClockTime만 18.25로 바꾼다. 두 값은 13시 30분과 18시 15분이다. 타워 불빛은 눈에 띄어도 발밑 경계는 읽기 어려울 수 있음을 비교한다. 이어 저녁을 유지한 채 Brightness를 2.5에서 3으로 바꿔 조명의 강도가 달라지는지 본다. Brightness의 효과는 시간대와 주변광의 영향도 받는다. 이 예시에서는 다시 낮을 골랐지만 학생은 자기 화면에서 길이 보이는 이유를 말할 수 있는 값을 남긴다.
+이미지 출처: Roblox Studio 공식 Output 오류 추적 및 Command Bar 실행 흐름을 정리한 교육용 도식
 
 ### 참고 자료
-- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
-
-## [7장](../index.html#/7) · 갈림길에 놓을 소품은 모양과 표면을 따로 살펴 고릅니다.
-
-15:15~15:20 · 비교 코너 시연 5분. 첫 2분은 StudCrate를 펼쳐 CrateBody와 StudLid를 고르고 학생이 어느 조각을 보고 있는지 확인한다. 이 상자의 뚜껑은 Plastic 재질이고 윗면의 SurfaceType은 Studs다. 다음 2분은 TexturedCrate의 MeshWithTexture를 골라 MeshId와 TextureID를 나란히 읽는다. 강사는 상자 복사본의 TextureID 값을 잠시 보관했다 비우고, 윤곽은 같고 이미지가 사라지는 모습을 보인 뒤 복원한다. 마지막 1분은 버섯의 갓과 점무늬를 짚고 복사본을 길 가장자리에 놓을 위치를 예상하게 한다. [소품 제작자와 원본](../../../lecture-project/game/assets.md)은 강사 자료에 남겨 둔다.
-
-### 참고 자료
-- [R-STUDS · SurfaceType](https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md) *(확인일: 2026-12-02 · Items: Smooth / Studs / Inlet)*
-- [R-MESH · MeshPart](https://create.roblox.com/docs/reference/engine/classes/MeshPart.md) *(확인일: 2026-12-02 · Description / MeshId / TextureID)*
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
-
-## [8장](../index.html#/8) · 먼저 두 건물과 바닥을 배치해 광장에서 입구까지 길을 잇습니다.
-
-15:20~15:30 · 개인 제작. 이 장을 10분간 띄운다. 학생마다 건물 위치와 색 선택에 여지를 둔다. 지붕만 움직였다면 방금 한 이동을 되돌리고 Explorer에서 집 Model을 다시 선택한다. 길을 찾지 못하면 Explorer에서 정확한 이름을 선택하고 F로 초점을 맞춘다. 입구 쪽에 풀밭이 끼어 있으면 위에서 CrossPath와 ApproachA가 만나는지 먼저 본다. 세 길과 입구의 재질을 선택한 후에는 색과 표면이 모두 달라졌는지 학생 화면에서 확인한다.
-
-### 참고 자료
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-PART-TOOLS · Work with parts](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) *(확인일: 2026-12-01 · Insert parts / Customize course / Anchor platforms)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
-- [R-VILLAGE-MATERIALS · Materials](https://create.roblox.com/docs/parts/materials.md) *(확인일: 2026-12-02 · 소개 / Apply materials / Material widget / Base materials)*
-
-## [9장](../index.html#/9) · 그 길에 어울리는 시간대를 고르면 입구가 어떻게 보이는지 확인할 수 있습니다.
-
-15:30~15:40 · 개인 제작. 같은 카메라에서 낮과 저녁을 비교하며 Brightness는 고정한다. 선택한 시간대에서 밝기도 확인하고 ClockTime 값을 적는다. 15:36까지 입구가 잘 보이는 시간대를 고른 학생은 선택으로 길 표식 하나를 배치한다. 시간이 밀리면 소품 작업을 줄이고 15:40에 보행 테스트를 시작한다.
-
-### 참고 자료
-- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
-- [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-INSTANCE-NAME · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-01 · Property: Instance.Name)*
-
-## [10장](../index.html#/10) · 직접 걸어 보면 위에서 놓친 가림과 끊긴 길을 찾을 수 있습니다.
-
-15:40~15:50 · 결과 확인. 첫 3분은 광장에서 A 입구까지 걷고 막혔거나 망설인 곳을 한 곳만 고른다. 4분은 Stop 뒤 수정한다. 벽이 앞을 가리면 집 전체를, 돌길이 끊기면 진입로 길이를, 발판을 찾기 어려우면 소품 위치나 바닥 대비를 고른다. 마지막 3분은 출발점에서 같은 길을 다시 걷는다. 처음부터 통과했다면 한 눈에 보였던 단서를 말하게 한다. 먼저 끝낸 학생은 길 밖에 숨은 쉼터 장식을 하나 더하고 기본 동선이 그대로 보이는지 확인한다. 완료 증거는 A의 Start 위에 선 캐릭터와 자신이 고른 시각적 단서 한 가지다.
-
-### 참고 자료
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
+- [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
+- [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-MODEL-TOOLS · Models](https://create.roblox.com/docs/parts/models.md) *(확인일: 2026-12-02 · Create models / Select models / Transform models)*
-- [R-PART-TOOLS · Work with parts](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) *(확인일: 2026-12-01 · Insert parts / Customize course / Anchor platforms)*
 
-## [11장](../index.html#/11) · 마을을 저장하고 고른 시간대를 다음 교시의 훈련 마을로 가져갑니다.
+## [9장](../index.html#/9) · 외부 도구 · Rokit과 Rojo
 
-15:50~15:55 · 저장과 인계. 편집 상태에서 최종 ClockTime을 적고 Village-Art.rbxl을 저장한다. 다음 교시는 훈련 시설과 코드가 있는 공통 사본에서 시작하며 학생은 기록한 ClockTime 한 가지를 옮긴다. 건물·길·소품을 편집한 원본은 Village-Art.rbxl에 보관한다.
+[맥락] 한편 VS Code나 Git 같은 외부 개발 도구에 이미 익숙한 수강생이라면, Studio 내장 편집기 대신 도구 관리자인 Rokit과 동기화 도구인 Rojo를 조합해 익숙한 에디터와 협업 환경을 그대로 활용할 수 있습니다.
+
+15:37~15:42 · 심화 소개(개발 친숙자 대상). 비전공자는 "현업이나 전공 팀에서는 이런 도구도 쓰는구나" 수준으로 가볍게 듣고, 이미 VS Code와 Git을 쓰는 수강생은 2단계 팀 프로젝트·해커톤에서 훨씬 쾌적하게 협업할 수 있음을 강조한다.
+
+이미지 출처: Studio 내장 편집기와 Rokit·Rojo 기반 외부 도구 워크플로우 비교 교육용 와이드 도식
+
+### 참고 자료
+- [R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects](https://github.com/rojo-rbx/rokit) *(확인일: 2026-12-09 · Features / Installation / Usage)*
+- [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
+
+## [10장](../index.html#/10) · Rokit · Rojo 연동 구조
+
+[맥락] 이 워크플로우에서는 Rokit이 프로젝트별 도구 버전을 일관되게 관리하고, Rojo가 로컬의 `.luau` 파일과 `default.project.json` 설정을 Studio Rojo 플러그인으로 실시간 동기화합니다.
+
+15:42~15:46 · 아키텍처 도식 설명. 4단계 화살표를 따라 ① Rokit(`rokit.toml`)이 팀원 간 도구 버전을 맞추고 ② 로컬 폴더(`src/`, `default.project.json`)에서 코드를 편집하면 ③ `rojo serve`(기본 `localhost:34872`)가 변경을 감지해 ④ Studio Rojo 플러그인(Connect)으로 Explorer에 실시간 반영하는 구조를 한눈에 짚는다.
+
+이미지 출처: Rokit 공식 README와 Rojo v7 공식 문서(Installation · Creating a New Game)를 바탕으로 제작한 와이드 연동 아키텍처 도식
+
+### 참고 자료
+- [R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects](https://github.com/rojo-rbx/rokit) *(확인일: 2026-12-09 · Features / Installation / Usage)*
+- [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
+- [R-ROJO-NEWGAME · Rojo v7 — Creating a New Game](https://rojo.space/docs/v7/getting-started/new-game/) *(확인일: 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio)*
+
+## [11장](../index.html#/11) · Rojo 환경 구축 4단계
+
+[맥락] 실제 구축은 `rokit init`과 `rokit add rojo-rbx/rojo`로 도구를 준비한 뒤 `rojo init`으로 Hello World 프로젝트를 만들고, `rojo serve`와 Studio 플러그인의 Connect를 눌러 로컬 코드를 Studio에 반영하는 4단계로 이루어집니다.
+
+15:46~15:52 · 구축 절차 안내(강사 시연 또는 명령 흐름 설명). Rokit 자체 설치는 공식 README의 macOS/Linux(`install.sh`)·Windows(`install.ps1` 또는 `rokit.exe`) 안내를 따른다. VS Code 사용자는 Rojo VS Code 확장(`Rojo: Open Menu`)으로도 동일 흐름을 실행할 수 있음을 덧붙인다.
+
+참고 문서: Rokit 공식 README, Rojo v7 공식 Installation · Creating a New Game
+
+### 참고 자료
+- [R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects](https://github.com/rojo-rbx/rokit) *(확인일: 2026-12-09 · Features / Installation / Usage)*
+- [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
+- [R-ROJO-NEWGAME · Rojo v7 — Creating a New Game](https://rojo.space/docs/v7/getting-started/new-game/) *(확인일: 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio)*
+
+## [12장](../index.html#/12) · Studio MCP 연동 방법
+
+[맥락] 더 나아가 Roblox Studio 내장 MCP(Model Context Protocol) 서버를 켜고 Quick connect로 Antigravity·Cursor·Claude Code·VS Code 같은 AI 코딩 도구를 연결하면, AI가 열린 Studio의 스크립트 편집·Luau 실행·플레이 테스트까지 직접 도울 수 있습니다.
+
+15:48~15:52 · 심화 소개 · Studio MCP 연동(개발·AI 친숙자 선택). 별도 외부 서버를 컴파일하지 않고 Studio에 기본 내장된 MCP 서버를 켜는 3단계와 Quick connect 지원 도구(Antigravity·Cursor·Claude Code·VS Code·Codex CLI·Gemini CLI)를 안내한다. 연결 후에는 AI가 열린 Place를 직접 수정할 수 있으므로 반드시 신뢰하는 클라이언트만 연결하고 중요한 작업 전 저장하는 습관을 강조한다.
+
+이미지 출처: Roblox Creator Hub 공식 문서(Connect to the Roblox Studio MCP server, 2026.12) 기반 와이드 연동 흐름 도식
+
+### 참고 자료
+- [R-STUDIO-MCP · Connect to the Roblox Studio MCP server](https://create.roblox.com/docs/studio/mcp.md) *(확인일: 2026-12-09 · How the Studio MCP server works / Enable the MCP server in Studio / Connect your client (Quick connect, JSON, CLI) / Verify your connection)*
+
+## [13장](../index.html#/13) · 개발환경 선택 가이드
+
+[맥락] 이처럼 수업의 공통 실습은 누구나 바로 따라올 수 있는 Studio 내장 환경으로 진행하되 개발·AI 친숙자는 Rojo와 Studio MCP를 병행할 수 있으며, 잠시 뒤 2교시에서는 이 환경 위에서 세 가지 스크립트 구조와 Luau 언어의 특징·문법을 본격적으로 배워 봅니다.
+
+15:52~15:55 · 1교시 정리. Rojo와 MCP는 심화 선택 도구이므로 설치 때문에 막힐 필요가 전혀 없으며, 수업 중에는 Studio 내장 환경으로 함께 나아감을 안심시키며 마무리한다.
 
 15:55~16:00 · 휴식.
 
-### 참고 자료
-- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
+이미지 출처: 수업 공통 Studio 트랙과 개발 친숙자 Rojo·MCP 트랙 선택 가이드 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md

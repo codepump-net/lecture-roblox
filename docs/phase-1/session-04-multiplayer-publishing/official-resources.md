@@ -1,33 +1,30 @@
-# 4회차 공식 학습자료
+# 4회차 공식 학습자료 (2026년 최신화 조사 기준)
 
-첫 확인일은 2026-11-12이며 3교시 게시·접속 근거는 2026-12-02에 재확인했다. Studio 화면과 게시 요건은 수업 직전 다시 확인한다.
+4회차 전면 재설계(2026-12-09 기준)에 맞춰 본문 작성 전 원문을 직접 확인하고 `lectures/authoring/official-sources.json`에 등록할 공식 문서 목록이다. 각 교시 본문 작성 시 실제 URL·절·확인일·근거 요약을 원문 대조해 검증 완료(`verified`) 처리한다.
 
-| ID | 공식 문서와 읽을 범위 | 핵심 내용 | 수업 적용과 우선순위 |
+## 1교시 · 출시 준비와 영구 저장
+
+| ID | 공식 문서 주제 | 확인할 핵심 내용 | 수업 적용 |
 |---|---|---|---|
-| S4-01 | [Client-server runtime](https://create.roblox.com/docs/projects/client-server) — Server, Client, Replication | 서버가 상태를 관리하며 연결된 클라이언트와 동기화 | 15시 역할 구분, 필수 개념 |
-| S4-02 | [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote) — Remote events, Quick reference | RemoteEvent의 단방향 전달, FireServer·FireClient·FireAllClients | 15시 서버에서 개인 완주 알림 전달, 기초 응용 |
-| S4-03 | [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary) — Validating remote inputs | 클라이언트 요청을 서버에서 검증 | 보상·기록의 결정 주체 설명, 강사 참고 |
-| S4-04 | [Leaderboards](https://create.roblox.com/docs/players/leaderboards) — Session leaderboards | leaderstats는 현재 서버의 수치 표시에 사용 | 16시 완주 횟수 비교, 기초 응용 |
-| S4-05 | [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes) — Toggle client/server, Multi-client simulation | Client/Server 전환과 Server & Clients에서 여러 접속 실행 | 15시 관찰, 16시 2인 테스트, 필수 실습 |
-| S4-06 | [Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places) — Publish games, Release games, Target audience, Release requirements | 게시·공개·대상 설정과 계정 조건 | 17시 배포, 수업 전 강사 필수 확인 |
-| S4-07 | [Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings), [Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) | 실제 게임 콘텐츠에 맞춘 등급 설문, 상세 페이지 URL | 17시 등급 상태와 별도 계정 접속 확인 |
-| S4-08 | [Version History](https://create.roblox.com/docs/projects/version-history), [Update games](https://create.roblox.com/docs/projects/update-games) | 게시 버전과 버전 이름, 이전 서버가 유지될 수 있는 범위 | 17시 수정 사항 재게시 및 최신 세션 확인 |
+| S4-01 | Data Stores (`DataStoreService`, `GetAsync`/`SetAsync`, `pcall`) | Key–Value 구조, 오류 방어(`pcall`), `PlayerRemoving`·`BindToClose` 저장 패턴 | 1교시 영구 저장 개념·연결 |
+| S4-02 | Enable Studio Access to API Services | 미게시 장소 차단, `Experience Settings > Security` 활성화, 라이브/테스트 분리 원칙 | 1교시 첫 게시 후 API 설정 |
+| S4-03 | Studio Testing Modes (`Server & Clients`) | 2인 클라이언트 시뮬레이션, 플레이어별 상태·`leaderstats` 독립성 확인 | 1교시 2인 멀티 검증 |
 
-## 최신 문서에서 반영할 사항
+## 2교시 · 대시보드 공개와 판매(수익화)
 
-기존 `publish-experiences-and-places` 주소는 조사 시 `publish-games-and-places`로 이동했다. 자료에는 최종 주소를 사용한다.
+| ID | 공식 문서 주제 | 확인할 핵심 내용 | 수업 적용 |
+|---|---|---|---|
+| S4-04 | Create and Publish Games and Places | 로컬 저장 vs 클라우드 게시 vs `Manage Audience` 3단계 공개 티어(Playtest · 16+ · All Ages) 및 계정 요건 | 2교시 게시·공개 구분 |
+| S4-05 | Content Maturity & Ratings (`Content ratings`) | Roblox Content Maturity 등급, IARC 연동, 설문 응답 의무 및 정책 | 2교시 등급 요건 이해 |
+| S4-06 | Passes & Developer Products (`MarketplaceService`) | 1회 영구 혜택(Passes) vs 반복 소비형(Developer Products), 70% 수익 분배, `PromptGamePassPurchase` 연동 흐름 | 2교시 직접 판매 구조 |
+| S4-07 | Creator Rewards & DevEx | 2025년 7월 EBP 폐지 후 **Creator Rewards**(Daily Engagement · Audience Expansion) 전환, Subscriptions, DevEx 정산 | 2교시 참여 기반 보상·정산 |
 
-현재 게시 문서는 초기 게시 후 접근이 제한되며, 공개 대상에 따라 별도 요건이 적용된다고 안내한다. 16세 이상 및 Trusted Friends 대상 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인, 콘텐츠 관련 응답 등이 명시되어 있다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 조건·평가 등이 있다. 전체 세부 조건은 S4-06의 Release requirements에서 재확인한다. 유료 절차는 이 강의의 필수 과제로 두지 않는다.
+## 3교시 · 분석 · 운영(LiveOps) · 홍보
 
-현재 리더보드 문서에는 세션용 Here와 영구 기록용 Friends·Global이 구분되어 있으며, 영구 순위 기능에는 베타 안내가 있다. 강의는 세션 기록으로 한정한다. `IsPrimary`·`Priority`는 통계 항목의 표시 순서를 다루므로, 이를 최단 시간 플레이어 정렬 기능으로 설명하지 않는다. 시간 순위 UI는 수업 템플릿에서 별도로 제공할 설계다.
-
-## 멀티플레이 및 게시 확인 항목
-
-교시 실습은 두 창에서 잔액과 기록을 비교한다. 아래 항목은 강사가 참고할 제품 검증 범위다.
-
-1. A의 훈련·구매가 B의 자원을 바꾸지 않는다.
-2. A와 B가 각각 완주했을 때 기록과 보상이 개별 반영된다.
-3. 도착 지점을 반복 접촉해도 같은 도전의 보상은 한 번만 지급된다.
-4. 사망·재도전 후 진행 상태가 정상이다.
-5. 완주 알림은 의도한 수신자에게 표시된다.
-6. 게시 후 별도 계정의 실제 접근 범위를 확인한다.
+| ID | 공식 문서 주제 | 확인할 핵심 내용 | 수업 적용 |
+|---|---|---|---|
+| S4-08 | Creator Dashboard Analytics | Acquisition · Retention(D1/D7) · Monetization(ARPPU/전환율) · Error Report, 10 DAU·7일 개방 기준 | 3교시 지표 읽기·진단 |
+| S4-09 | Version History & Update Games (`Migrate to Latest Update`) | 버전 관리, 구 서버 강제 종료 없이 최신 버전으로 전환하는 무중단 업데이트 | 3교시 안전 업데이트 |
+| S4-10 | Experience Events & Updates | `Engagement > Events & Updates` 일정·전용 썸네일·알림(`Notify Me`) 운영 | 3교시 LiveOps 운영 |
+| S4-11 | Experience Discovery & Home Recommendations | 2단계 추천(Retrieval → Ranking), 6대 신호(qPTR·이탈률·7일 방문일·플레이타임·Co-Play·결제), 16:9 `Thumbnail Personalization` | 3교시 추천·썸네일 전략 |
+| S4-12 | Ads Manager & Sponsored Experiences | 16:9 스폰서 광고, 캠페인 목표(Maximize Plays·Acquire New Users·Drive Retention), 최대 10개 썸네일 자동 최적화, Launch Data | 3교시 광고·외부 홍보 |

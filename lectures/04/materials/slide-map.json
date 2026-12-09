@@ -3,8 +3,8 @@
     "number": 1,
     "id": "cover",
     "kind": "cover",
-    "title": "로블록스 게임의 출시",
-    "subtitle": "두 플레이어의 기록을 검증하고 게시한 게임에 다른 계정으로 접속할 수 있는지 확인한다.",
+    "title": "로블록스 게임 출시와 운영",
+    "subtitle": "영구 저장·멀티 검증부터 대시보드 공개·판매·분석·운영·홍보까지",
     "status": "curriculum",
     "sources": []
   },
@@ -12,7 +12,7 @@
     "number": 2,
     "id": "chapter-01",
     "kind": "chapter",
-    "title": "A 코스에서 받은 보상과 기록이 내 화면에 어떻게 나타나는지 따라갑니다.",
+    "title": "출시 준비와 영구 저장",
     "subtitle": "15:00–16:00",
     "status": "curriculum",
     "source_ids": [],
@@ -21,219 +21,147 @@
   },
   {
     "number": 3,
-    "id": "open-records-place",
+    "id": "launch-gaps",
     "kind": "content",
-    "title": "기록 기능을 켜면 지난 시간에 만든 두 코스를 그대로 사용할 수 있습니다.",
-    "subtitle": "저장한 마을을 열고 이 수업 파일의 기록 기능을 활성화합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-LOCAL-OPEN",
-      "R-STUDIO-EXPLORER",
-      "R-TEST-MODE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md",
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "로컬 장소 열기, Explorer 계층, Test와 Stop은 공식 원문에서 확인했다. Config.Day가 켜는 기능과 버튼의 위치는 수업 파일에서 확인했다."
+    "title": "로컬 완성작의 두 가지 한계",
+    "subtitle": "재접속 시 데이터 초기화와 1인 테스트의 한계 점검",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
   },
   {
     "number": 4,
-    "id": "server-decides-client-displays",
+    "id": "first-publish-api",
     "kind": "content",
-    "title": "플레이 중 서버는 완주와 보상을 확정하고 클라이언트는 결과를 표시합니다.",
-    "subtitle": "하나의 완주를 규칙 처리와 화면 표시로 나누어 봅니다.",
+    "title": "첫 게시와 API 권한 설정",
+    "subtitle": "클라우드 게시 후 Studio API 서비스 접근 활성화",
     "status": "verified",
     "source_ids": [
-      "R-CLIENT-SERVER",
-      "R-SCRIPT-LOCATIONS",
-      "R-CLIENT-SERVER-VALIDATION",
-      "R-SERVER-TIME"
+      "R-PUBLISH-CREATE",
+      "R-DATASTORE-BASICS"
     ],
     "sources": [
-      "https://create.roblox.com/docs/projects/client-server.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/scripting/security/client-server-boundary.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Workspace.md"
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
+      "https://create.roblox.com/docs/cloud-services/data-stores"
     ],
-    "review_note": "서버의 상태 권한, 클라이언트의 렌더링, 서버 검증의 목적과 서버 기준 시각을 확인했다. ③ 통과, 보상과 기록 처리는 Challenge의 프로젝트 규칙이다."
+    "review_note": "미게시 상태에서의 DataStore 차단(HTTP 403), Publish to Roblox 후 Experience Settings > Security의 Enable Studio Access to API Services 활성화 절차를 공식 원문과 대조했다."
   },
   {
     "number": 5,
-    "id": "finish-message",
+    "id": "datastore-key-value",
     "kind": "content",
-    "title": "서버가 보낸 완주 메시지는 해당 플레이어의 결과 카드를 엽니다.",
-    "subtitle": "제공 코드에서 보내는 줄과 받는 줄을 찾아 짝지어 읽습니다.",
+    "title": "DataStore 저장 원리",
+    "subtitle": "UserId 키로 코인·클리어·강화 단계를 클라우드 보관",
     "status": "verified",
     "source_ids": [
-      "R-REMOTE-FINISH",
-      "R-SCRIPT-LOCATIONS",
-      "R-HUD-TEXT"
+      "R-DATASTORE-BASICS",
+      "R-PLAYERS-LIFECYCLE"
     ],
     "sources": [
-      "https://create.roblox.com/docs/scripting/events/remote.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md"
+      "https://create.roblox.com/docs/cloud-services/data-stores",
+      "https://create.roblox.com/docs/reference/engine/classes/Players"
     ],
-    "review_note": "RemoteEvent의 비동기 단방향 전달과 FireClient의 수신자, OnClientEvent의 인자 및 Text 속성에 근거한다. Finish의 인자와 분기는 제공 코드에서 확인했다."
+    "review_note": "DataStoreService의 서버 전용 Key-Value 저장 방식과 변경되지 않는 Player.UserId 식별자 사용 근거를 공식 원문에서 확인했다."
   },
   {
     "number": 6,
-    "id": "compare-tenths",
+    "id": "pcall-safety",
     "kind": "content",
-    "title": "서버는 0.1초 단위로 같은 코스의 시간을 비교해 가장 빠른 기록을 남깁니다.",
-    "subtitle": "첫 기록이 12.34초였을 때 각 시도의 결과를 예측합니다.",
+    "title": "pcall 안전 호출",
+    "subtitle": "외부 네트워크 실패에도 게임 중단을 막는 오류 방어",
     "status": "verified",
     "source_ids": [
-      "R-RECORDS-ROUNDING"
+      "R-LUAU-PCALL",
+      "R-DATASTORE-BASICS"
     ],
     "sources": [
-      "https://create.roblox.com/docs/reference/engine/libraries/math.md"
+      "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals",
+      "https://create.roblox.com/docs/cloud-services/data-stores"
     ],
-    "review_note": "math.floor의 내림 의미를 공식 문서에서 확인했다. 정수 0.1초 저장, 더 작은 값만 채택, 코스별 기록과 미완주 처리는 Records와 Challenge의 프로젝트 규칙이다."
+    "review_note": "pcall의 (success, result/error) 반환 구조와 DataStoreService의 GetAsync를 보호 호출로 감싸는 권장 패턴을 공식 문서에서 확인했다."
   },
   {
     "number": 7,
-    "id": "inspect-studio-client-server",
+    "id": "load-save-lifecycle",
     "kind": "content",
-    "title": "Studio의 Client와 Server 보기를 전환하면 표시와 처리 위치를 함께 확인할 수 있습니다.",
-    "subtitle": "같은 Test를 실행한 상태에서 상단의 Client·Server 전환을 사용합니다.",
+    "title": "불러오기와 저장 시점",
+    "subtitle": "입장 시 GetAsync 복원 · 퇴장·종료 시 SetAsync 저장",
     "status": "verified",
     "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-SCRIPT-LOCATIONS",
-      "R-STUDIO-EXPLORER",
-      "R-STUDIO-ATTRIBUTES",
-      "R-RECORDS-ATTRIBUTES",
-      "R-STUDIO-DOCKS",
-      "R-REMOTE-FIRE-SERVER",
-      "R-REMOTE-FINISH"
+      "R-DATASTORE-BASICS",
+      "R-PLAYERS-LIFECYCLE",
+      "R-DATAMODEL-BINDTOCLOSE"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/studio/properties.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
-      "https://create.roblox.com/docs/studio/overview.md",
-      "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
-      "https://create.roblox.com/docs/scripting/events/remote.md"
+      "https://create.roblox.com/docs/cloud-services/data-stores",
+      "https://create.roblox.com/docs/reference/engine/classes/Players",
+      "https://create.roblox.com/docs/reference/engine/classes/DataModel"
     ],
-    "review_note": "Studio 단일 플레이의 보기 전환, Explorer 차이, Properties의 Attributes와 창 접기를 원문에서 확인했다. 요청과 응답의 각 방향은 RemoteEvent에 근거한다. 값과 탭 표시는 수업의 State, Bootstrap, JumpUpClient에서 확인했다."
+    "review_note": "PlayerAdded·PlayerRemoving 이벤트, 인메모리 캐시로 호출 빈도를 줄이는 권장 관행, 서버 종료 유예(BindToClose)를 공식 원문과 대조했다."
   },
   {
     "number": 8,
-    "id": "edit-two-hud-messages",
+    "id": "rejoin-verify-env",
     "kind": "content",
-    "title": "클라이언트의 목표와 완주 문구를 고쳐 플레이할 때 읽을 안내를 만듭니다.",
-    "subtitle": "Stop 상태에서 StarterPlayer → StarterPlayerScripts → JumpUpClient를 엽니다.",
+    "title": "재접속 검증과 환경 분리",
+    "subtitle": "Test 재실행 데이터 유지 확인과 라이브·테스트 장소 분리",
     "status": "verified",
     "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-SCRIPT-LOCATIONS",
-      "R-STUDIO-EXPLORER",
-      "R-HUD-TEXT"
+      "R-DATASTORE-BASICS",
+      "R-STUDIO-OUTPUT",
+      "R-TEST-MODE"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md"
+      "https://create.roblox.com/docs/cloud-services/data-stores",
+      "https://create.roblox.com/docs/studio/output.md",
+      "https://create.roblox.com/docs/studio/testing-modes.md"
     ],
-    "review_note": "StarterPlayerScripts의 LocalScript 위치와 TextLabel.Text의 역할, Stop 뒤 재실행을 원문에서 확인했다. 검색 문자열과 수정 예시는 수업용 JumpUpClient에 해당한다."
+    "review_note": "Studio Output 창 확인, Test/Stop 재실행 검증, 라이브와 테스트 환경 분리 권장 사항을 공식 원문에서 확인했다."
   },
   {
     "number": 9,
-    "id": "finish-a-compare-b",
+    "id": "two-client-verify",
     "kind": "content",
-    "title": "A를 완주한 뒤 두 탭을 열어 같은 플레이어의 A와 B 기록을 비교합니다.",
-    "subtitle": "이번 Test에서 A는 한 번 완주하고 B는 비워 둡니다.",
+    "title": "2인 멀티플레이 검증",
+    "subtitle": "Server & Clients로 두 플레이어 독립 동작 확인",
     "status": "verified",
     "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-PLAYER-CONTROLS",
-      "R-RECORDS-ATTRIBUTES",
-      "R-RECORDS-ROUNDING",
-      "R-REMOTE-FINISH"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/input.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
-      "https://create.roblox.com/docs/reference/engine/libraries/math.md",
-      "https://create.roblox.com/docs/scripting/events/remote.md"
-    ],
-    "review_note": "Studio 전환, 속성 읽기, 시간 단위, 조작과 결과 통지는 공식 문서를 대조했다. 사진과 A·B 비교는 4회차 파일의 같은 1인 Test에서 확인했다."
-  },
-  {
-    "number": 10,
-    "id": "verify-records-flow",
-    "kind": "content",
-    "title": "서버가 계산한 값과 화면의 결과를 맞춰 보면 어느 단계가 동작했는지 설명할 수 있습니다.",
-    "subtitle": "내가 적은 값으로 세 가지 기준을 확인합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-RECORDS-ATTRIBUTES",
-      "R-STUDIO-SOLO-SIDES",
-      "R-HUD-TEXT",
-      "R-RECORDS-ROUNDING"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
-      "https://create.roblox.com/docs/reference/engine/libraries/math.md"
-    ],
-    "review_note": "속성, 텍스트 표시와 반올림에 쓰는 내림을 공식 문서에서 확인했다. 기록값과 카드·탭의 대조는 수업 구현 기준이며 123은 계산 예시다."
-  },
-  {
-    "number": 11,
-    "id": "locate-display-issue",
-    "kind": "content",
-    "title": "값과 표시가 어긋나면 서버 기록에서 클라이언트 표시까지 차례로 확인합니다.",
-    "subtitle": "증상에 해당하는 곳 한 군데를 확인하고 새 Test로 다시 실행합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-STUDIO-OUTPUT",
-      "R-SCRIPT-LOCATIONS",
-      "R-HUD-TEXT",
-      "R-RECORDS-ATTRIBUTES"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/studio/output.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
-    ],
-    "review_note": "Output의 오류 위치 확인, LocalScript UI 표시 및 Studio 실행 경계를 공식 문서에서 확인했다. 증상과 점검 대상의 대응은 수업 장소의 동작을 따른다."
-  },
-  {
-    "number": 12,
-    "id": "save-records-place",
-    "kind": "content",
-    "title": "확인한 기록 화면을 저장본에 담고 다음 교시에 두 클라이언트로 비교 범위를 넓힙니다.",
-    "subtitle": "수정한 장소 파일과 이번 테스트에서 적은 결과를 남깁니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-PLACE-FILE",
+      "R-STUDIO-MULTICLIENT",
+      "R-MULTICLIENT-PLAYERLIST",
       "R-CLIENT-SERVER"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/projects/place-files.md",
+      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
+      "https://create.roblox.com/docs/players/leaderboards.md",
       "https://create.roblox.com/docs/projects/client-server.md"
     ],
-    "review_note": "Stop 후 편집 복귀, 로컬 장소 저장과 서버·클라이언트 역할을 공식 문서에서 확인했다. 기록의 세션 범위는 수업용 State의 저장 방식에 따른다."
+    "review_note": "Studio의 Server & Clients 2인 실행·End Session 절차와 서버 권한 아래 플레이어별 leaderstats 독립 동기화를 공식 원문에서 확인했다."
   },
   {
-    "number": 13,
+    "number": 10,
+    "id": "publish-dashboard-ready",
+    "kind": "content",
+    "title": "최종 게시와 대시보드 확인",
+    "subtitle": "MyTowerDay4 업데이트와 대시보드 등록 확인",
+    "status": "verified",
+    "source_ids": [
+      "R-PLACE-FILE",
+      "R-PUBLISH-CREATE",
+      "R-PUBLISH-UPDATES"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/projects/place-files.md",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
+      "https://create.roblox.com/docs/projects/update-games"
+    ],
+    "review_note": "로컬 파일 백업 저장, Publish to Roblox 업데이트 반영 및 Creator Dashboard 등록 확인 절차를 공식 문서와 대조했다."
+  },
+  {
+    "number": 11,
     "id": "chapter-02",
     "kind": "chapter",
-    "title": "한 서버에 두 플레이어를 접속시켜 보상과 기록이 각 화면에 어떻게 보이는지 비교합니다.",
+    "title": "대시보드 공개와 판매",
     "subtitle": "16:00–17:00",
     "status": "curriculum",
     "source_ids": [],
@@ -241,218 +169,146 @@
     "review_note": ""
   },
   {
-    "number": 14,
-    "id": "open-multiclient-place",
+    "number": 12,
+    "id": "publish-vs-release",
     "kind": "content",
-    "title": "1교시 저장본을 열어 두 플레이어가 같은 시작 조건에서 출발하도록 준비합니다.",
-    "subtitle": "앞에서 수정한 HUD가 있는 장소를 사용합니다.",
+    "title": "게시와 공개의 3단계",
+    "subtitle": "로컬 저장 · 클라우드 게시 · 이용자 공개의 증거 구분",
     "status": "verified",
     "source_ids": [
-      "R-LOCAL-OPEN",
-      "R-STUDIO-EXPLORER",
-      "R-STUDIO-SOLO-SIDES",
-      "R-STUDIO-MULTICLIENT"
+      "R-PLACE-FILE",
+      "R-PUBLISH-CREATE",
+      "R-PUBLISH-AUDIENCE"
     ],
     "sources": [
-      "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md",
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation"
+      "https://create.roblox.com/docs/projects/place-files.md",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience"
     ],
-    "review_note": "로컬 파일 열기와 Explorer, 테스트 전환은 공식 문서를 확인했다. 장소 파일명, Day와 접속별 초기 상태는 수업 프로젝트 구현에 따른다."
+    "review_note": "로컬 파일 저장, 첫 클라우드 게시의 기본 비공개 범위, Manage Audience 공개 설정의 단계적 구분을 공식 원문에서 확인했다."
+  },
+  {
+    "number": 13,
+    "id": "audience-tiers",
+    "kind": "content",
+    "title": "공개 티어와 계정 요건",
+    "subtitle": "Playtest · 16세 이상 · 전 연령 공개의 최신 자격 조건",
+    "status": "verified",
+    "source_ids": [
+      "R-PUBLISH-AUDIENCE",
+      "R-PUBLISH-REQUIREMENTS",
+      "R-PUBLISH-PLAYTEST"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers"
+    ],
+    "review_note": "Playtest 초대, 16세 이상/Trusted Friends(2일 이상 계정·연령 확인·초기 응답), 전 연령(2FA·게시 요건·전체 설문) 3단계 티어 요건을 공식 문서에서 확인했다."
+  },
+  {
+    "number": 14,
+    "id": "content-maturity-ratings",
+    "kind": "content",
+    "title": "콘텐츠 등급과 IARC",
+    "subtitle": "Content ratings 설문 기반 등급 부여 기준",
+    "status": "verified",
+    "source_ids": [
+      "R-PUBLISH-RATINGS",
+      "R-PUBLISH-REQUIREMENTS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings",
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements"
+    ],
+    "review_note": "Content ratings 설문 항목, Roblox Content Maturity 등급 체계, IARC 글로벌 등급 연동 및 허위 응답 제재 원칙을 공식 원문에서 확인했다."
   },
   {
     "number": 15,
-    "id": "distinguish-rewards-and-records",
+    "id": "dashboard-metadata",
     "kind": "content",
-    "title": "비교할 값은 개인 코인, 총 완주 횟수, 코스별 최단 시간입니다.",
-    "subtitle": "같은 서버에 접속해도 화면마다 개인 값과 함께 보는 값이 있습니다.",
+    "title": "대시보드 기본 구성",
+    "subtitle": "게임 이름·설명·16:9 썸네일과 상세 페이지 링크 관리",
     "status": "verified",
     "source_ids": [
-      "R-MULTICLIENT-PLAYERLIST",
-      "R-CLIENT-SERVER",
-      "R-STUDIO-EXPLORER",
-      "R-STUDIO-PROPERTIES"
+      "R-PUBLISH-CREATE",
+      "R-PUBLISH-DETAIL-LINK"
     ],
     "sources": [
-      "https://create.roblox.com/docs/players/leaderboards.md",
-      "https://create.roblox.com/docs/projects/client-server.md",
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/studio/properties.md"
+      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
+      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link"
     ],
-    "review_note": "기본 PlayerList의 Here, leaderstats 값 갱신과 별도 영구 목록을 공식 원문에서 확인했다. “완주”, 코인, 코스별 기록 UI는 State와 JumpUpClient에 근거한다."
+    "review_note": "Creator Dashboard의 게임 이름·장르·설명 설정과 게임 타일 ⋯ 메뉴의 Copy URL 상세 페이지 링크 복사를 공식 원문에서 확인했다."
   },
   {
     "number": 16,
-    "id": "read-course-rankings",
+    "id": "passes-vs-products",
     "kind": "content",
-    "title": "코스 순위는 0.1초 단위의 최단 기록을 빠른 순서로 표시합니다.",
-    "subtitle": "A 코스의 예시 기록으로 순위가 어떻게 매겨지는지 판단합니다.",
+    "title": "패스와 개발자 상품 비교",
+    "subtitle": "영구 혜택 패스 · 반복 소비 상품과 70% 수익 분배",
     "status": "verified",
     "source_ids": [
-      "R-RECORDS-ROUNDING",
-      "R-RECORDS-SORT",
-      "R-RECORDS-DEPARTURE"
+      "R-MONETIZATION-PASSES",
+      "R-MONETIZATION-PRODUCTS"
     ],
     "sources": [
-      "https://create.roblox.com/docs/reference/engine/libraries/math.md",
-      "https://create.roblox.com/docs/reference/engine/libraries/table.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Players.md"
+      "https://create.roblox.com/docs/production/monetization/passes",
+      "https://create.roblox.com/docs/production/monetization/developer-products"
     ],
-    "review_note": "math.floor, table.sort의 비교 기준과 PlayerRemoving의 발생 시점을 공식 문서에서 확인했다. 0.1초 반올림, 공동 순위, 미완주·퇴장자 제외와 당시 단계는 프로젝트 규칙이다."
+    "review_note": "Passes(1회 영구 혜택)와 Developer Products(반복 소비형)의 구분 및 경험 내 직접 판매 70% 크리에이터 분배 구조를 공식 원문에서 확인했다."
   },
   {
     "number": 17,
-    "id": "predict-two-client-results",
+    "id": "creator-rewards-devex",
     "kind": "content",
-    "title": "한 사람씩 행동을 바꿔 두 화면에서 달라질 값을 먼저 예측합니다.",
-    "subtitle": "아래 예측을 강사 시연에서 확인한 뒤 자기 장소에서 재현합니다.",
+    "title": "크리에이터 보상과 DevEx",
+    "subtitle": "EBP 대체 Creator Rewards와 DevEx 정산 구조",
     "status": "verified",
     "source_ids": [
-      "R-STUDIO-MULTICLIENT",
-      "R-CLIENT-SERVER",
-      "R-REMOTE-FINISH",
-      "R-PROMPT-TRAINING"
+      "R-CREATOR-REWARDS",
+      "R-DEVEX-PROGRAM"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-      "https://create.roblox.com/docs/projects/client-server.md",
-      "https://create.roblox.com/docs/scripting/events/remote.md",
-      "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md"
+      "https://create.roblox.com/docs/production/monetization/creator-rewards",
+      "https://create.roblox.com/docs/production/monetization/devex"
     ],
-    "review_note": "여러 클라이언트 실행, Triggered의 플레이어 전달, FireClient의 수신 범위를 공식 원문에서 확인했다. 표는 공통 장소의 훈련 보상 5와 A 완주 보상 10을 기준으로 한 예측이다."
+    "review_note": "2025년 7월 24일 EBP의 Creator Rewards 전환, Daily Engagement·Audience Expansion 보상 구조 및 DevEx 현금 정산 절차를 공식 문서에서 확인했다."
   },
   {
     "number": 18,
-    "id": "launch-two-clients",
+    "id": "marketplace-service-flow",
     "kind": "content",
-    "title": "Studio에서 서버 하나와 클라이언트 두 개를 실행해 같은 시험을 준비합니다.",
-    "subtitle": "개인 실습 ① · 5분 · 같은 컴퓨터의 두 플레이어 창을 준비합니다.",
+    "title": "상품 등록과 연동 원리",
+    "subtitle": "대시보드 상품 ID와 MarketplaceService 서버 연동",
     "status": "verified",
     "source_ids": [
-      "R-STUDIO-MULTICLIENT",
-      "R-STUDIO-DOCKS",
-      "R-MULTICLIENT-PLAYERLIST"
+      "R-MONETIZATION-PASSES",
+      "R-MONETIZATION-PRODUCTS",
+      "R-CLIENT-SERVER-VALIDATION"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-      "https://create.roblox.com/docs/studio/overview.md",
-      "https://create.roblox.com/docs/players/leaderboards.md"
+      "https://create.roblox.com/docs/production/monetization/passes",
+      "https://create.roblox.com/docs/production/monetization/developer-products",
+      "https://create.roblox.com/docs/scripting/security/client-server-boundary.md"
     ],
-    "review_note": "공식 Multi-client simulation의 모드·인원·Play와 Layout customization의 패널 접기를 확인했다. 그림은 공식 문서의 메뉴와 인원 조작부를 발췌한 것이다."
+    "review_note": "Dashboard 상품 생성, MarketplaceService 구매 창 호출, ProcessReceipt·UserOwnsGamePassAsync 기반 서버 측 검증 원칙을 공식 문서와 대조했다."
   },
   {
     "number": 19,
-    "id": "compare-training-reward",
+    "id": "ethical-monetization",
     "kind": "content",
-    "title": "첫 번째 창에서만 훈련해 코인이 해당 플레이어에게 들어오는지 확인합니다.",
-    "subtitle": "개인 실습 ② · 3분 · P2는 마을에 두고 P1만 훈련합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PROMPT-TRAINING",
-      "R-REMOTE-FINISH",
-      "R-MULTICLIENT-PLAYERLIST"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md",
-      "https://create.roblox.com/docs/scripting/events/remote.md",
-      "https://create.roblox.com/docs/players/leaderboards.md"
-    ],
-    "review_note": "ProximityPrompt의 입력과 대상 플레이어 전달, RemoteEvent의 개인 수신, leaderstats의 세션 통계 표시를 근거로 한다. 보상 수치와 훈련 시 완주 불변은 Economy.Train의 프로젝트 동작이다."
+    "title": "건강한 수익화 설계 원칙",
+    "subtitle": "무료 코어 루프 완성과 납득 가능한 가치 제안 기준",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
   },
   {
     "number": 20,
-    "id": "clear-a-in-each-client",
-    "kind": "content",
-    "title": "같은 A 코스를 두 창에서 차례로 완주해 보상과 횟수를 대조합니다.",
-    "subtitle": "개인 실습 ③ · 13분 · 완주할 때마다 결과 카드와 두 창의 잔액을 적습니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PLAYER-CONTROLS",
-      "R-PART-TOUCHED",
-      "R-REMOTE-FINISH",
-      "R-MULTICLIENT-PLAYERLIST",
-      "R-RECORDS-ATTRIBUTES"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/input.md",
-      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-      "https://create.roblox.com/docs/scripting/events/remote.md",
-      "https://create.roblox.com/docs/players/leaderboards.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
-    ],
-    "review_note": "캐릭터 입력, 물리 접촉, 개인 통지, 플레이어의 통계와 속성은 공식 문서에 근거한다. Start·③·정상 판정과 각 플레이어별 보상·기록 반영은 수업 장소의 Challenge와 State에서 확인했다."
-  },
-  {
-    "number": 21,
-    "id": "compare-a-and-b-tabs",
-    "kind": "content",
-    "title": "두 창에서 같은 코스 탭을 열어 서버 순위가 일치하는지 비교합니다.",
-    "subtitle": "개인 실습 ④ · 4분 · 두 창에서 A 탭을 비교하고 B 탭도 확인합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-REMOTE-FINISH",
-      "R-REMOTE-FIRE-SERVER",
-      "R-RECORDS-ATTRIBUTES",
-      "R-RECORDS-SORT"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/scripting/events/remote.md",
-      "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
-      "https://create.roblox.com/docs/reference/engine/libraries/table.md"
-    ],
-    "review_note": "서버 요청, 개인 응답과 플레이어 속성 읽기, 배열 정렬은 공식 원문에 근거한다. Bootstrap이 같은 코스별 목록을 만들며, 내 기록과 탭별 표시는 수업 HUD의 동작이다."
-  },
-  {
-    "number": 22,
-    "id": "verify-multiclient-results",
-    "kind": "content",
-    "title": "예상과 다르면 보상 값과 표시 위치를 대조해 원인을 찾습니다.",
-    "subtitle": "같은 세션에서 아래 기준을 점검하고 필요한 항목을 한 번 더 실행합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-STUDIO-MULTICLIENT",
-      "R-STUDIO-OUTPUT",
-      "R-STUDIO-DOCKS",
-      "R-REMOTE-FIRE-SERVER",
-      "R-MULTICLIENT-PLAYERLIST",
-      "R-PART-TOUCHED"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-      "https://create.roblox.com/docs/studio/output.md",
-      "https://create.roblox.com/docs/studio/overview.md",
-      "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
-      "https://create.roblox.com/docs/players/leaderboards.md",
-      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
-    ],
-    "review_note": "End Session과 Output, 패널 접기, 접촉 이벤트 처리의 근거를 공식 원문에서 확인했다. 동일 도전의 한 번 지급, 기록 목록 갱신과 수치는 수업 코드에 해당한다."
-  },
-  {
-    "number": 23,
-    "id": "save-multiclient-place",
-    "kind": "content",
-    "title": "두 창에서 관찰한 값을 기록하고 검증한 장소 파일을 저장합니다.",
-    "subtitle": "다음 교시에는 이 로컬 파일을 열어 게시와 접속 설정을 진행합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-STUDIO-MULTICLIENT",
-      "R-PLACE-FILE",
-      "R-MULTICLIENT-PLAYERLIST"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/players/leaderboards.md"
-    ],
-    "review_note": "공식 문서에서 End Session과 로컬 장소 사본 저장 절차를 확인했다. 장소 이름과 기록 양식, 세션 데이터 범위는 수업 설계와 게임 구현에 따른다."
-  },
-  {
-    "number": 24,
     "id": "chapter-03",
     "kind": "chapter",
-    "title": "완성한 게임을 게시하고 다른 플레이어가 접속할 수 있는지 확인합니다.",
+    "title": "분석·운영·홍보와 2단계",
     "subtitle": "17:00–18:00",
     "status": "curriculum",
     "source_ids": [],
@@ -460,203 +316,121 @@
     "review_note": ""
   },
   {
-    "number": 25,
-    "id": "open-tested-place-for-publish",
+    "number": 21,
+    "id": "live-growth-loop",
     "kind": "content",
-    "title": "먼저 두 클라이언트로 검증한 장소와 수업에서 사용할 테스트 범위를 확인합니다.",
-    "subtitle": "2교시에서 저장한 장소를 게시와 업데이트에 사용합니다.",
+    "title": "라이브 게임의 4대 성장 축",
+    "subtitle": "획득 · 유지 · 수익화 · 안정성 순환으로 관리하는 성장",
     "status": "verified",
     "source_ids": [
-      "R-LOCAL-OPEN",
-      "R-STUDIO-MULTICLIENT",
-      "R-PUBLISH-PLAYTEST"
+      "R-ANALYTICS-DASHBOARD",
+      "R-ANALYTICS-ERROR-REPORT"
     ],
     "sources": [
-      "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers"
+      "https://create.roblox.com/docs/production/analytics/analytics-dashboard",
+      "https://create.roblox.com/docs/production/analytics/error-report"
     ],
-    "review_note": "로컬 파일 열기, 세션 종료, 테스트 초대 자격을 공식 문서에서 확인했다. 시작 파일과 확인에 쓰는 계정은 수업에서 정한다."
+    "review_note": "Creator Dashboard Analytics의 Acquisition·Retention·Monetization과 Error Report 모니터링 구조를 공식 문서에서 확인했다."
   },
   {
-    "number": 26,
-    "id": "distinguish-saving-publishing-access",
+    "number": 22,
+    "id": "analytics-kpis",
     "kind": "content",
-    "title": "로컬 파일을 저장한 뒤 클라우드에 게시하고 이용자 접근 범위를 설정합니다.",
-    "subtitle": "단계마다 확인할 증거가 다릅니다.",
+    "title": "대시보드 핵심 지표 읽기",
+    "subtitle": "qPTR · D1/D7 · ARPPU · Error Report와 개방 기준",
     "status": "verified",
     "source_ids": [
-      "R-PLACE-FILE",
-      "R-PUBLISH-CREATE",
-      "R-PUBLISH-AUDIENCE",
-      "R-PUBLISH-DETAIL-LINK"
+      "R-ANALYTICS-DASHBOARD",
+      "R-ANALYTICS-ERROR-REPORT"
     ],
     "sources": [
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
-      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link"
+      "https://create.roblox.com/docs/production/analytics/analytics-dashboard",
+      "https://create.roblox.com/docs/production/analytics/error-report"
     ],
-    "review_note": "로컬 파일 내보내기, 첫 게시의 기본 접근 범위, 공개 대상 설정, 상세 페이지 링크를 공식 문서와 대조했다."
+    "review_note": "Analytics 4대 카테고리, 10 DAU·10시간 7일 연속 개방 기준 및 Error Report 필터 기능을 공식 원문에서 확인했다."
   },
   {
-    "number": 27,
-    "id": "enter-game-details",
+    "number": 23,
+    "id": "metric-diagnosis",
     "kind": "content",
-    "title": "첫 게시에서는 이름과 설명으로 플레이어가 할 일을 알려 줍니다.",
-    "subtitle": "File → Publish를 열어 Game details에 게임 정보를 입력합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PUBLISH-CREATE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games"
-    ],
-    "review_note": "Studio의 첫 게시 화면, Name·Genre·Description·Save와 메타데이터 작성 요령을 공식 원문에서 확인했다. 이미지는 해당 절의 Games-Details.png에서 잘라 썼다."
+    "title": "지표 하락 시 진단과 처방",
+    "subtitle": "병목 지표별 원인 파악과 우선 개선 과제 도출 기준",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
   },
   {
-    "number": 28,
-    "id": "check-ratings-and-audience",
+    "number": 24,
+    "id": "safe-updates-migration",
     "kind": "content",
-    "title": "게시한 게임의 콘텐츠 등급과 계정 요건을 확인해 접속 대상을 정합니다.",
-    "subtitle": "Creator Dashboard에서 내 게임을 선택하고 Publish settings를 엽니다.",
+    "title": "안전 업데이트와 무중단 전환",
+    "subtitle": "Version History와 무중단 서버 전환(Migrate)",
     "status": "verified",
     "source_ids": [
-      "R-PUBLISH-RATINGS",
-      "R-PUBLISH-AUDIENCE",
-      "R-PUBLISH-REQUIREMENTS"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements"
-    ],
-    "review_note": "Content ratings 경로, 설문 응답 기준과 시간, Playtest·Public 설정 및 대상별 공개 요건을 공식 원문에서 확인했다. 제한된 테스트 범위와 시간 배분은 수업 설계다."
-  },
-  {
-    "number": 29,
-    "id": "demonstrate-external-join",
-    "kind": "content",
-    "title": "허용된 별도 계정이 게임 페이지에서 Play를 눌러 마을에 들어오는지 확인합니다.",
-    "subtitle": "강사 시연에서 링크를 여는 단계부터 게임이 시작되는 단계까지 봅니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PUBLISH-DETAIL-LINK",
-      "R-PUBLISH-PLAYTEST",
-      "R-PUBLISH-AUDIENCE",
-      "R-PLAYER-CONTROLS"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
-      "https://create.roblox.com/docs/input.md"
-    ],
-    "review_note": "상세 페이지 URL, Play 진입, Early testers 초대와 접근 대상 설정, 기본 캐릭터 조작을 공식 문서에서 확인했다. 마을에서 볼 화면은 수업 게임의 시작 장소와 HUD에 해당한다."
-  },
-  {
-    "number": 30,
-    "id": "publish-your-tested-build",
-    "kind": "content",
-    "title": "이 흐름대로 각자 검증한 장소를 자신의 게임으로 게시합니다.",
-    "subtitle": "2교시 파일을 연 상태에서 이름·장르·설명을 입력하고 첫 버전을 확인합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PUBLISH-CREATE",
-      "R-PUBLISH-DETAIL-LINK",
-      "R-PLACE-FILE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
-      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
-      "https://create.roblox.com/docs/projects/place-files.md"
-    ],
-    "review_note": "첫 게시와 상세 페이지 URL 절차는 공식 원문에 근거한다. 시간과 게시 불가 시 이어서 할 과제는 수업 설계다."
-  },
-  {
-    "number": 31,
-    "id": "test-approved-access",
-    "kind": "content",
-    "title": "준비된 계정으로 링크를 열어 설정한 접근 범위에서 실제로 플레이되는지 확인합니다.",
-    "subtitle": "상세 페이지, Play, 마을 도착의 순서로 확인한 결과를 남깁니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PUBLISH-AUDIENCE",
-      "R-PUBLISH-PLAYTEST",
-      "R-PUBLISH-DETAIL-LINK",
-      "R-STUDIO-SOLO-SIDES"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers",
-      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "대상 설정과 초대 조건, 상세 페이지의 Play와 Studio Test를 공식 문서에서 확인했다. 관찰 기준과 대체 실습은 프로젝트 기준이다."
-  },
-  {
-    "number": 32,
-    "id": "test-and-update-the-same-game",
-    "kind": "content",
-    "title": "첫 화면에서 발견한 개선점 하나를 수정해 같은 게임의 새 버전으로 반영합니다.",
-    "subtitle": "Stop 후 StarterPlayer → StarterPlayerScripts → JumpUpClient를 엽니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-HUD-TEXT",
-      "R-SCRIPT-LOCATIONS",
-      "R-STUDIO-SOLO-SIDES",
-      "R-PUBLISH-VERSION",
-      "R-PUBLISH-UPDATES",
-      "R-PLACE-FILE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
-      "https://create.roblox.com/docs/scripting/locations.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/projects/version-history",
-      "https://create.roblox.com/docs/projects/update-games",
-      "https://create.roblox.com/docs/projects/place-files.md"
-    ],
-    "review_note": "LocalScript 편집 위치, Text의 의미, Test 재실행, 버전 이름을 동반한 게시와 구버전 서버 유지 가능성을 공식 원문에서 확인했다. 예시 문구와 기대 결과는 수업 파일의 새 Test에서 확인했다."
-  },
-  {
-    "number": 33,
-    "id": "reflect-on-a-tested-change",
-    "kind": "content",
-    "title": "수정한 기능을 설명하고 예상했던 변화와 실제 결과를 연결합니다.",
-    "subtitle": "직접 바꾼 기능 하나로 아래 세 문장을 완성합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-STUDIO-SOLO-SIDES",
-      "R-HUD-TEXT",
       "R-PUBLISH-VERSION",
       "R-PUBLISH-UPDATES"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TextLabel.md",
       "https://create.roblox.com/docs/projects/version-history",
       "https://create.roblox.com/docs/projects/update-games"
     ],
-    "review_note": "새 Test와 TextLabel, 버전 상태 및 접속 세션 확인의 근거는 공식 문서에 있다. 회고 질문과 예시에 쓰는 HUD는 프로젝트 사례다."
+    "review_note": "Version History 버전 보관·복구와 Migrate to Latest Update 무중단 서버 전환 방식을 공식 문서에서 확인했다."
   },
   {
-    "number": 34,
-    "id": "hand-off-to-team-project",
+    "number": 25,
+    "id": "events-community-liveops",
     "kind": "content",
-    "title": "확인 결과와 맡아 보고 싶은 작업을 남겨 다음 팀 프로젝트에 연결합니다.",
-    "subtitle": "내 게임을 이어서 검증할 사람에게 필요한 정보와 내가 맡을 작업 한 가지를 적습니다.",
+    "title": "이벤트와 커뮤니티 운영",
+    "subtitle": "Events & Updates 알림과 그룹 피드백 기반 재방문 유도",
     "status": "verified",
     "source_ids": [
-      "R-PLACE-FILE",
-      "R-PUBLISH-DETAIL-LINK",
-      "R-PUBLISH-AUDIENCE"
+      "R-EXPERIENCE-EVENTS"
     ],
     "sources": [
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
-      "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience"
+      "https://create.roblox.com/docs/production/promotion/experience-events"
     ],
-    "review_note": "로컬 사본 저장, 상세 페이지 URL, 접근 범위 설정은 공식 원문에서 확인했다. 개인 기록의 항목, 역할과 팀 편성 활용은 수업 설계다."
+    "review_note": "Creator Dashboard의 Engagement > Events & Updates 일정 등록, 전용 썸네일, Notify Me 알림 기능을 공식 문서에서 확인했다."
+  },
+  {
+    "number": 26,
+    "id": "home-discovery-thumbnails",
+    "kind": "content",
+    "title": "홈 추천과 썸네일 개인화",
+    "subtitle": "2단계 추천 알고리즘 · 핵심 신호와 16:9 다중 썸네일",
+    "status": "verified",
+    "source_ids": [
+      "R-HOME-DISCOVERY"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/production/promotion/discovery"
+    ],
+    "review_note": "Home Recommendations 2단계(Retrieval·Ranking), 오가닉 홈 지표 분리, 6대 신호, 16:9 커스텀 썸네일 필수 및 Thumbnail Personalization을 공식 문서에서 확인했다."
+  },
+  {
+    "number": 27,
+    "id": "ads-manager-external",
+    "kind": "content",
+    "title": "Ads Manager와 외부 홍보",
+    "subtitle": "16:9 스폰서 광고 자동 최적화와 숏폼·커뮤니티 유입",
+    "status": "verified",
+    "source_ids": [
+      "R-ADS-MANAGER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/production/promotion/ads-manager"
+    ],
+    "review_note": "Ads Manager의 16:9 스폰서 광고, 3대 캠페인 목표, 최대 10개 썸네일 자동 최적화, Launch Data 기능을 공식 문서에서 확인했다."
+  },
+  {
+    "number": 28,
+    "id": "phase1-wrapup-phase2",
+    "kind": "content",
+    "title": "1단계 마무리와 2단계 연결",
+    "subtitle": "MyTowerDay4 성과 점검과 2단계 팀 프로젝트 역할 공유",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
   }
 ]

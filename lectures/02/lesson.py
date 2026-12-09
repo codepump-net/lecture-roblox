@@ -1,542 +1,1131 @@
-"""2회차 웹 강의."""
-from blocks import artwork, chapter, comparison, lecture_slide, points
+"""2회차 웹 강의. 1·2·3교시 모두 새 슬라이드 작성 지침(명사구 제목·개조식 본문·강사 노트 맥락 및 출처 분리) 적용."""
+from blocks import artwork, chapter, lecture_slide, points
 
 SESSION = 2
 DATE = '2026-12-09'
-TITLE = ('로블록스 개발의 핵심 개념 배우기', 'Learning Core Roblox Development Concepts')
+TITLE = ('로블록스 스크립팅 입문', 'Introduction to Roblox Scripting')
 SUBTITLE = (
-    '마을에서 얻은 코인으로 점프를 강화할 수 있도록 Luau로 보상과 가격을 조정한다.',
-    'Tune rewards and prices in Luau so players can spend coins earned in the village on jump upgrades.',
+    '스크립팅 환경, Luau 문법과 타워맵 기믹·UI 구현',
+    'Scripting setup, Luau syntax, and tower gimmicks & UI',
 )
 CURRICULUM = 'session-02-luau-growth'
 TOPICS = [
-    ('마을·조명과 블록·메시 아트', 'Village, Lighting, and Block and Mesh Art'),
-    ('변수·연산과 훈련 이벤트', 'Variables, Operators, and Training Events'),
-    ('조건문과 점프 업그레이드', 'Conditionals and Jump Upgrades'),
+    ('로블록스 스크립팅 환경', 'Roblox Scripting Environment'),
+    ('스크립트 구조와 Luau', 'Script Types and Luau'),
+    ('타워맵 기믹과 인터페이스', 'Tower Gimmicks and UI'),
 ]
+
+HELLO_CODE = 'print("Hello, World!")\nprint("My Tower Obby Ready")'
+
+ROJO_SETUP_CODE = (
+    '# 1. Rokit 초기화 및 Rojo 추가\n'
+    'rokit init\n'
+    'rokit add rojo-rbx/rojo\n'
+    'rokit install\n'
+    '\n'
+    '# 2. Studio 플러그인 설치 (최초 1회)\n'
+    'rojo plugin install\n'
+    '\n'
+    '# 3. Hello World 프로젝트 생성 및 동기화\n'
+    'rojo init\n'
+    'rojo serve'
+)
+
+HIERARCHY_CODE = (
+    'local pad = script.Parent\n'
+    'pad.Color = Color3.fromRGB(255, 170, 0)\n'
+    'pad.Transparency = 0.3\n'
+    'pad.CanCollide = true\n'
+    'pad.Material = Enum.Material.Neon'
+)
+
+VARS_CODE = (
+    'local stageName = "Lava Floor" -- string\n'
+    'local jumpBoost = 14           -- number\n'
+    'local isActive = true          -- boolean\n'
+    'local reward = nil             -- nil\n'
+    '\n'
+    'print(stageName, jumpBoost, isActive)'
+)
+
+IF_CODE_KO = (
+    'local health = 0\n'
+    '\n'
+    'if health <= 0 then\n'
+    '    print("리스폰 필요")\n'
+    'elseif health < 50 then\n'
+    '    print("위험 상태")\n'
+    'else\n'
+    '    print("안전 상태")\n'
+    'end'
+)
+
+IF_CODE_EN = (
+    'local health = 0\n'
+    '\n'
+    'if health <= 0 then\n'
+    '    print("Respawn needed")\n'
+    'elseif health < 50 then\n'
+    '    print("Low health")\n'
+    'else\n'
+    '    print("Safe")\n'
+    'end'
+)
+
+LOOP_CODE_KO = (
+    '-- 정해진 횟수 반복 (카운트다운)\n'
+    'for count = 3, 1, -1 do\n'
+    '    print("출발:", count)\n'
+    '    task.wait(1)\n'
+    'end\n'
+    '\n'
+    '-- 무한 반복 (반드시 task.wait 포함)\n'
+    'while true do\n'
+    '    task.wait(1)\n'
+    'end'
+)
+
+LOOP_CODE_EN = (
+    '-- Fixed count loop (countdown)\n'
+    'for count = 3, 1, -1 do\n'
+    '    print("Go:", count)\n'
+    '    task.wait(1)\n'
+    'end\n'
+    '\n'
+    '-- Infinite loop (always include task.wait)\n'
+    'while true do\n'
+    '    task.wait(1)\n'
+    'end'
+)
+
+EVENT_CODE_KO = (
+    'local pad = script.Parent\n'
+    'local busy = false\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    if busy then return end\n'
+    '    local hum = hit.Parent:FindFirstChild("Humanoid")\n'
+    '    if not hum then return end\n'
+    '    busy = true\n'
+    '    print("캐릭터 접촉!")\n'
+    '    task.wait(1)\n'
+    '    busy = false\n'
+    'end\n'
+    'pad.Touched:Connect(onTouch)'
+)
+
+EVENT_CODE_EN = (
+    'local pad = script.Parent\n'
+    'local busy = false\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    if busy then return end\n'
+    '    local hum = hit.Parent:FindFirstChild("Humanoid")\n'
+    '    if not hum then return end\n'
+    '    busy = true\n'
+    '    print("Character touched!")\n'
+    '    task.wait(1)\n'
+    '    busy = false\n'
+    'end\n'
+    'pad.Touched:Connect(onTouch)'
+)
+
+BLINK_CODE = (
+    'local pad = script.Parent\n'
+    '\n'
+    'while true do\n'
+    '    pad.Transparency = 0\n'
+    '    pad.Color = Color3.fromRGB(50, 190, 110)\n'
+    '    task.wait(1)\n'
+    '    pad.Transparency = 0.6\n'
+    '    pad.Color = Color3.fromRGB(230, 80, 80)\n'
+    '    task.wait(1)\n'
+    'end'
+)
+
+TOUCH_PRACTICE_CODE = (
+    'local pad = script.Parent\n'
+    'local busy = false\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    if busy then return end\n'
+    '    if not hit.Parent:FindFirstChild("Humanoid") then return end\n'
+    '    busy = true\n'
+    '    pad.Color = Color3.fromRGB(255, 200, 40)\n'
+    '    task.wait(1)\n'
+    '    pad.Color = Color3.fromRGB(80, 170, 255)\n'
+    '    busy = false\n'
+    'end\n'
+    'pad.Touched:Connect(onTouch)'
+)
+
+KILLPART_CODE = (
+    'local lava = script.Parent\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    local hum = hit.Parent:FindFirstChild("Humanoid")\n'
+    '    if hum then\n'
+    '        hum.Health = 0\n'
+    '    end\n'
+    'end\n'
+    'lava.Touched:Connect(onTouch)'
+)
+
+FADEPAD_CODE = (
+    'local pad = script.Parent\n'
+    'local busy = false\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    if busy then return end\n'
+    '    if not hit.Parent:FindFirstChild("Humanoid") then return end\n'
+    '    busy = true\n'
+    '    task.wait(0.5)\n'
+    '    pad.Transparency = 1\n'
+    '    pad.CanCollide = false\n'
+    '    task.wait(2)\n'
+    '    pad.Transparency = 0\n'
+    '    pad.CanCollide = true\n'
+    '    busy = false\n'
+    'end\n'
+    'pad.Touched:Connect(onTouch)'
+)
+
+BOOSTPAD_CODE = (
+    'local pad = script.Parent\n'
+    'local busy = false\n'
+    '\n'
+    'local function onTouch(hit)\n'
+    '    if busy then return end\n'
+    '    local hum = hit.Parent:FindFirstChild("Humanoid")\n'
+    '    if not hum then return end\n'
+    '    busy = true\n'
+    '    hum.UseJumpPower = false\n'
+    '    hum.JumpHeight = 14\n'
+    '    task.wait(3)\n'
+    '    hum.JumpHeight = 7.2\n'
+    '    busy = false\n'
+    'end\n'
+    'pad.Touched:Connect(onTouch)'
+)
+
+UI_BUTTON_CODE_KO = (
+    '-- TextButton 아래 LocalScript\n'
+    'local button = script.Parent\n'
+    'local panel = button.Parent.HelpPanel\n'
+    '\n'
+    'local function onToggle()\n'
+    '    panel.Visible = not panel.Visible\n'
+    '    if panel.Visible then\n'
+    '        button.Text = "안내 닫기"\n'
+    '    else\n'
+    '        button.Text = "안내 열기"\n'
+    '    end\n'
+    'end\n'
+    'button.Activated:Connect(onToggle)'
+)
+
+UI_BUTTON_CODE_EN = (
+    '-- LocalScript inside TextButton\n'
+    'local button = script.Parent\n'
+    'local panel = button.Parent.HelpPanel\n'
+    '\n'
+    'local function onToggle()\n'
+    '    panel.Visible = not panel.Visible\n'
+    '    if panel.Visible then\n'
+    '        button.Text = "Close Help"\n'
+    '    else\n'
+    '        button.Text = "Open Help"\n'
+    '    end\n'
+    'end\n'
+    'button.Activated:Connect(onToggle)'
+)
 
 
 FIRST_HOUR = [
     dict(
-        chapter(1, ('타워 입구를 쉽게 찾을 수 있는 마을을 만듭니다.',
-                    'Today we will build a village where a newcomer can find the tower entrance.'),
-                [('지난 시간에는 한 발판에서 다음 발판까지 뛰었습니다. 오늘은 점프를 시작할 곳까지 가는 길을 만듭니다.',
-                  'Last time you jumped from pad to pad. Today you will build the walk that leads to the first jump.'),
-                 ('완성된 마을에서는 광장에서 타워를 발견하고, 길을 따라 A 코스의 출발 발판까지 걸어갈 수 있습니다.',
-                  'In the finished village, a player can spot the tower from the plaza and follow the path to the start of course A.')]),
-        note='15:00~15:02 · 도입. 지난 시간에는 점프가 닿는지 물었다. 오늘은 캐릭터가 점프를 시작하기 전에 어디로 걸어야 하는지 알아볼 수 있는지가 질문이다. 학생은 [공통 마을 시작 파일](Village-Start.rbxlx)을 연다. 이 파일은 day-1 기반의 점프업 타워 마을이다. 전날 만든 Obby는 따로 보관한다. 강사는 10장의 도착 사진을 먼저 보여 주어도 좋다.',
+        chapter(
+            1,
+            TOPICS[0],
+            [
+                ('Studio 스크립팅 환경 · Output · 디버깅', 'Studio scripting tools, Output, and debugging'),
+                ('Hello World 실행과 오류 읽기 실습', 'Hello World execution and error reading'),
+                ('Rokit · Rojo 외부 개발환경 구축 소개', 'External workflow with Rokit and Rojo'),
+            ],
+        ),
+        note=(
+            '[맥락] 1교시에서는 Roblox Studio의 스크립팅 환경과 Rokit·Rojo 기반 외부 개발환경을 익히고, 첫 Hello World 프로젝트를 실행합니다.\n\n'
+            '15:00~15:02 · 1교시 도입. 1일차에 블록 배치만으로 타워 Obby를 완성했다면, 오늘 2일차 1교시는 코드를 작성·실행·점검하는 개발환경을 먼저 손에 익히는 시간임을 안내한다.\n\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
     ),
     lecture_slide(
-        'chapter-01-plaza',
-        ('광장에서 길을 찾으려면 타워와 첫 갈림길이 함께 보여야 합니다.',
-         'A player in the plaza needs to see both the tower and the first turn.'),
-        ('Village-Start.rbxlx를 열고, 광장에서 보이는 건물과 그 뒤에 있는 목적지를 찾아보세요.',
-         'Open Village-Start.rbxlx and find the houses in the plaza and the destination beyond them.'),
-        points(
-            (('먼 곳의 목표', 'A landmark in the distance'),
-             ('노란 불빛이 타워의 꼭대기입니다. 실제로 걸어갈 곳은 타워 왼쪽에 놓인 A 코스의 파란 출발 발판입니다.',
-              'The yellow beacon marks the tower. Your destination on foot is the blue course A start pad to its left.')),
-            (('가까운 단서', 'A cue close to the player'),
-             ('길은 광장에서 앞으로 뻗다가 왼쪽으로 꺾입니다. 시작 파일에서는 집 두 채가 모여 있어 광장에서 그 갈림길을 읽기 어렵습니다.',
-              'The route heads forward from the plaza and turns left. In the starter, two houses crowd the plaza and obscure that turn.')),
-            (('두 시점', 'Two viewpoints'),
-             ('위에서 내려다본 화면에서 경로를 짚은 뒤 캐릭터 눈높이로 낮춰 보세요. 지붕 너머로 보이던 길이 벽에 가려집니다.',
-              'Trace the route from above, then lower the view to character height. The wall hides the path you could see over the roof.'))),
-        '15:02~15:05 · 시작 화면 확인. 시작 파일을 Studio의 Open from File로 연다. Explorer의 Workspace → JumpUpWorld를 펼친 후 위에서 광장, 가로 길, A 입구를 짚는다. 강사는 Test로 출발한 다음 타워를 향해 바라보고 집 벽이 시야에 들어오는 것을 보인다. Stop으로 돌아온다. 학생은 이때 파일이 열리고 두 집과 타워가 보이는지만 확인한다.',
-        image=artwork('village-start.jpg', ('광장 한가운데 모인 두 집 뒤로 타워와 A 코스가 보이는 시작 파일 전경', 'Starter village with two houses crowding the plaza in front of the tower and course A'),
-                      ('시작 파일 · 광장 앞에 모인 두 채의 집', 'Starter file · two houses in front of the plaza')),
-        sources=['R-LOCAL-OPEN', 'R-TEST-MODE', 'R-STUDIO-WINDOWS'],
-        review='로컬 파일 열기와 Studio의 카메라·Test를 공식 문서와 대조했다. 배치와 사진은 day-1 기반 수업용 시작본이다. 광장 중앙에서 전방으로 향하는 시선이 WestHouse의 벽과 만나는 것을 이 파일에서 확인했다.'),
+        'chapter-01-why-scripting',
+        ('스크립팅이 필요한 이유', 'Why Scripting Matters'),
+        ('정적인 타워 블록에 반응·규칙·움직임을 더하는 스크립트', 'Adding rules, reactions, and motion to static tower blocks'),
+        None,
+        (
+            '[맥락] 1일차에 블록 배치만으로 완성한 80×80 타워 Obby는 아직 정적인 공간이지만, 스크립트를 더하면 플레이어에 반응하고 스스로 움직이는 살아있는 게임으로 발전시킬 수 있습니다.\n\n'
+            '15:02~15:06 · 동기 부여. 어제 만든 타워는 점프해서 오를 수는 있지만 용암에 닿아도 죽지 않고 발판이 사라지거나 도착 시 축포가 터지지도 않는다. 오늘 3시간 동안 바로 그 정적 타워에 규칙과 UI를 입혀 진짜 게임으로 완성함을 예고한다.\n\n'
+            '이미지 출처: 1일차 80×80 타워 예제(ObbySample) 화면과 2일차 확장 기믹 비교 교육용 와이드 도식\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p1-why-scripting.jpg',
+            ('1일차 정적 타워 Obby와 2일차 스크립트 기믹·UI 적용 비교 도식', 'Comparison of Day 1 static tower Obby and Day 2 scripted gimmicks and UI'),
+        ),
+        review='1일차 80×80 타워 과제에서 2일차 스크립팅으로 이어지는 교수 설계 슬라이드다.',
+    ),
     lecture_slide(
-        'chapter-01-houses',
-        ('두 집을 길 양옆으로 옮기면 광장에서 갈림길이 드러납니다.',
-         'Moving the houses to either side reveals the turn from the plaza.'),
-        ('강사 시연 · 지붕과 문까지 한꺼번에 옮기려면 Explorer에서 집 한 채를 선택합니다.',
-         'Instructor demo · select the whole house in Explorer so the roof and door move with it.'),
+        'chapter-01-studio-env',
+        ('Studio 스크립팅 환경', 'Studio Scripting Workspace'),
+        ('편집·탐색·출력·분석 도구가 한곳에 통합된 제작 환경', 'Integrated editor, explorer, output, and analysis tools'),
         points(
-            (('집 한 채 선택', 'Select one whole house'),
-             ('JumpUpWorld → Scenery에서 WestHouse를 고릅니다. 이 Model 안에는 벽, 지붕, 창문과 현관을 이루는 부품이 들어 있습니다.',
-              'Select WestHouse under JumpUpWorld → Scenery. This Model contains the parts that make up its walls, roof, windows, and porch.')),
-            (('광장 비우기', 'Open the plaza'),
-             ('Move의 수평 화살표로 WestHouse를 길 왼쪽에, EastHouse를 오른쪽에 놓습니다. 현관 끝까지 길 바깥에 두세요.',
-              'Use the horizontal Move arrows to put WestHouse to the left and EastHouse to the right. Keep even the porch edges clear of the path.')),
-            (('빈자리 읽기', 'Read the opening'),
-             ('광장으로 돌아가 두 집 사이를 봅니다. 타워가 보이고, 가로 길에서 왼쪽으로 꺾을 자리도 보여야 합니다.',
-              'Look between the houses from the plaza. You should see the tower and the place to turn left on the cross path.'))),
-        '15:05~15:08 · 건물 배치 시연. 뷰포트에서 지붕 한 조각만 선택한 경우와 Explorer에서 WestHouse를 선택한 경우의 외곽선을 비교한다. 건물을 하나씩 옮기되 바닥 높이는 유지한다. 강사 예시는 건물 중심을 각각 X=-32와 32, Z=53에 두었다. 학생에게는 좌표 일치보다 현관이 중앙 통로와 가로 길을 침범하는지 보게 한다. 이 두 Model은 배포용 시작 파일에서 기존 집의 부품과 벽돌·지붕 장식을 함께 묶어 둔 것이다.',
-        image=artwork('village-cleared.jpg', ('두 집을 광장 양옆으로 옮겨 중앙 길과 왼쪽 A 입구가 보이는 마을', 'Houses moved apart to reveal the main path and the entrance to course A on the left'),
-                      ('배치 예시 · 광장에서 갈림길까지 이어진 빈 공간', 'Example layout · a clear opening from the plaza to the turn')),
-        sources=['R-MODEL-TOOLS', 'R-PART-TOOLS', 'R-STUDIO-EXPLORER'],
-        review='Model을 선택해 전체를 Move로 이동하는 동작을 원문과 대조했다. 두 Model의 이름·구성·좌표와 배치 사진은 강의용 파일의 사례다.'),
+            (('Script 탭 · 편집기', 'Script tab & editor'),
+             ('Explorer에서 Script 생성·더블클릭 시 즉시 열림', 'Opens on Script creation or double-click in Explorer')),
+            (('Script Analysis', 'Script Analysis'),
+             ('Script 탭 Analysis 버튼 · 문법 오류·경고 실시간 표시', 'Analysis button in Script tab · live errors and warnings')),
+            (('Output · Command Bar', 'Output & Command Bar'),
+             ('Window 메뉴 또는 Script 탭에서 실행 로그·즉시 실행', 'Run logs and one-liners via Window menu or Script tab')),
+        ),
+        (
+            '[맥락] 이를 위해 Roblox Studio는 별도 프로그램 없이도 Script 탭, Script Editor, Explorer, Output, Script Analysis, Command Bar가 한곳에 통합된 스크립팅 환경을 기본 제공합니다.\n\n'
+            '15:06~15:11 · Studio 스크립팅 지도. 1일차에 익힌 4대 영역(상단 툴바·뷰포트·Explorer·Properties)에 오늘 Script Editor·Output·Script Analysis·Command Bar가 추가된다. 별도 IDE 설치 없이 Studio 안에서 바로 코딩하고 Play로 검증할 수 있음을 짚는다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 문서(Script Editor · Output · Debugging)의 실제 Studio 인터페이스 화면 결합'
+        ),
+        image=artwork(
+            'p1-studio-env.jpg',
+            ('Roblox Studio 공식 Script 탭, Script Editor, Output 창 통합 구성 화면', 'Official Roblox Studio Script tab, Script Editor, and Output window composite'),
+            ('Studio 스크립팅 3대 영역 · Roblox Creator Hub(2026.12)', 'Three Studio scripting areas · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-SCRIPT-EDITOR', 'R-STUDIO-OUTPUT', 'R-STUDIO-COMMAND', 'R-STUDIO-OVERVIEW'],
+        review='Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Studio interface 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-surfaces',
-        ('길과 출발 발판의 색과 재질을 달리하면 어디서 점프할지 보입니다.',
-         'A change in color and material shows where walking ends and jumping begins.'),
-        ('강사 시연 · 돌길을 따라 걷다가 파란 널빤지에 닿는 순간을 만듭니다.',
-         'Instructor demo · let a stone path bring the player onto a blue wooden pad.'),
+        'chapter-01-script-editor',
+        ('스크립트 편집기 핵심 기능', 'Script Editor Features'),
+        ('자동 완성·구문 검사·탐색 기능으로 오타와 실수 최소화', 'Autocomplete, linting, and navigation to cut typos'),
         points(
-            (('길 이어 붙이기', 'Connect the path'),
-             ('Village의 MainPath는 광장 길, CrossPath는 가로 길, ApproachA는 입구 쪽 짧은 길입니다. ApproachA의 긴 변을 늘려 가로 길과 만나게 합니다.',
-              'Under Village, MainPath leads out of the plaza, CrossPath runs across it, and ApproachA leads to the entrance. Lengthen ApproachA to meet the cross path.')),
-            (('걷는 면', 'A walking surface'),
-             ('세 길에 같은 Color와 Material을 적용합니다. 예시의 따뜻한 돌색과 Cobblestone 무늬는 갈림길을 지나서도 이어집니다.',
-              'Give the three path pieces the same Color and Material. In the example, a warm stone color and Cobblestone pattern continue around the turn.')),
-            (('점프를 시작할 면', 'A takeoff surface'),
-             ('Courses → A → Start에는 파란 Color와 WoodPlanks를 적용합니다. 색의 경계와 나뭇결이 첫 발판을 구분해 줍니다.',
-              'Apply a blue Color and WoodPlanks to Courses → A → Start. The color boundary and wood grain distinguish the first pad.'))),
-        '15:08~15:11 · 바닥 시연. 강사 화면에서 길을 이루는 세 Part를 차례로 가리킨다. ApproachA의 Size에서 X와 Y를 유지한 채 Z를 16에서 24로 바꾸면 가로 길의 끝과 이어진다. Properties의 Color로 색을 고르고 Material에서 재질을 바꾼다. 파란 발판 이름은 Start이다. 발판을 그대로 둔 채 옆 경계의 무늬가 어떻게 달라지는지 보여 준다. 색을 구분하기 어려운 플레이어도 돌과 나뭇결로 경계를 짚을 수 있는지 확인한다.',
-        image=artwork('entrance-surfaces.jpg', ('돌무늬 진입로가 파란 나뭇결 출발 발판과 만나는 모습', 'Cobblestone approach meeting the blue wood-grain start pad'),
-                      ('수업 예시 · Cobblestone 길과 WoodPlanks 발판', 'Class example · a Cobblestone path and a WoodPlanks pad')),
-        sources=['R-VILLAGE-MATERIALS', 'R-PART-COLOR', 'R-STUDIO-PROPERTIES'],
-        review='Part의 Color, 기본 재질 적용, Size 성분 편집을 원문과 대조했다. 주어진 경로와 Z 치수는 시작 파일 실측값이며 사진은 수정한 같은 장소에서 촬영했다.'),
+            (('자동 완성 (Autocomplete)', 'Autocomplete'),
+             ('데이터 모델·변수·API 제안 · Tab/Enter로 즉시 입력', 'Data model, variable, and API hints · accept with Tab/Enter')),
+            (('실시간 구문 검사', 'Real-time linting'),
+             ('오류·경고 밑줄 표시 · 마우스 올려 원인 진단 확인', 'Error/warning underlines · hover for diagnostic details')),
+            (('탐색 · 찾기 · 바꾸기', 'Navigate & find/replace'),
+             ('Ctrl+F(⌘F) 찾기·바꾸기 · Ctrl+Shift+F 전체 검색', 'Ctrl+F (⌘F) find/replace · Ctrl+Shift+F project search')),
+            (('다중 커서 · Code Assist', 'Multi-cursor & Code Assist'),
+             ('Alt(⌥)+클릭 동시 편집 · AI 코드 제안 참고 지원', 'Alt (⌥)+click multi-edit · optional AI code suggestions')),
+        ),
+        (
+            '[맥락] 그중 코드를 작성하는 Script Editor는 자동 완성(Autocomplete), 실시간 구문 검사(Linter), 코드 접기, 찾기·바꾸기 기능을 지원해 초심자도 오타와 문법 실수를 줄이며 빠르게 코드를 입력할 수 있습니다.\n\n'
+            '15:11~15:16 · 편집기 기능 안내. 비전공자가 가장 많이 겪는 문제는 철자 오타다. 끝까지 손으로 다 치려 하지 말고 자동 완성 목록에서 ↑/↓로 고른 뒤 Tab이나 Enter를 누르는 습관을 강조한다. Code Assist는 보조 도구이며 생성 코드를 반드시 직접 확인·테스트해야 함을 함께 안내한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Script Editor 문서의 Autocomplete·Script Analysis·Find/Replace 실제 화면 결합'
+        ),
+        image=artwork(
+            'p1-script-editor.jpg',
+            ('Roblox Studio 공식 Autocomplete, Script Analysis, Find/Replace 실제 화면', 'Official Roblox Studio Autocomplete, Script Analysis, and Find/Replace views'),
+            ('Script Editor 지원 기능 · Roblox Creator Hub(2026.12)', 'Script Editor features · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-SCRIPT-EDITOR'],
+        review='Autocomplete(데이터 모델·변수·API 제안 및 Tab/Enter 확정), Script Analysis 실시간 진단, Find/Replace 단축키, Multi-cursor, Code Assist 주의사항을 공식 Script Editor 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-light',
-        ('같은 길도 해가 기울면 눈에 띄는 단서가 달라집니다.',
-         'Different clues stand out along the same path as the sun goes down.'),
-        ('Lighting에서 Brightness는 2.5로 두고 ClockTime만 바꿉니다. 두 화면에서 입구와 길 가장자리를 찾아보세요.',
-         'In Lighting, keep Brightness at 2.5 and change only ClockTime. Find the entrance and the edge of the path in each view.'),
-        artwork('plaza-evening.jpg', ('같은 시점의 저녁 광장에서 타워의 불빛이 드러나고 진입로 가장자리가 어두워진다.', 'Evening from the same viewpoint, with the tower beacon visible and a darker approach'),
-                ('저녁 18:15 · ClockTime 18.25 · 타워 불빛과 길 경계 비교', 'Evening 18:15 · ClockTime 18.25 · compare the beacon and path edge')),
-        '15:11~15:15 · 시간대 비교. Explorer에서 Lighting 서비스를 고른다. 시작값 ClockTime 13.5와 Brightness 2.5를 읽는다. 카메라를 고정하고 ClockTime만 18.25로 바꾼다. 두 값은 13시 30분과 18시 15분이다. 타워 불빛은 눈에 띄어도 발밑 경계는 읽기 어려울 수 있음을 비교한다. 이어 저녁을 유지한 채 Brightness를 2.5에서 3으로 바꿔 조명의 강도가 달라지는지 본다. Brightness의 효과는 시간대와 주변광의 영향도 받는다. 이 예시에서는 다시 낮을 골랐지만 학생은 자기 화면에서 길이 보이는 이유를 말할 수 있는 값을 남긴다.',
-        image=artwork('plaza-day.jpg', ('광장에서 낮의 타워와 왼쪽 입구를 바라본 모습', 'Daytime view of the tower and left entrance from the plaza'),
-                      ('낮 13:30 · ClockTime 13.5 · 파란 발판과 갈림길 확인', 'Daytime 13:30 · ClockTime 13.5 · find the blue pad and the turn')),
-        sources=['R-GLOBAL-LIGHT'],
-        review='ClockTime과 TimeOfDay의 연동, Brightness의 조명 강도 조절을 공식 문서에서 확인했다. 두 캡처는 카메라 및 Brightness를 고정하고 시간만 바꾼 수업 예시다.'),
-    lecture_slide(
-        'chapter-01-props',
-        ('갈림길에 놓을 소품은 모양과 표면을 따로 살펴 고릅니다.',
-         'Choose a prop for the turn by looking at its shape and its surface separately.'),
-        ('비교 코너 · Workspace → JumpUpWorld → AssetExamples',
-         'Comparison area · Workspace → JumpUpWorld → AssetExamples'),
+        'chapter-01-output-debug',
+        ('실행 확인과 디버깅 도구', 'Output and Debugging Tools'),
+        ('Output 로그·Command Bar 즉시 실행·중단점 점검', 'Output logs, Command Bar tests, and breakpoints'),
         points(
-            (('블록 상자 · StudCrate', 'Block crate · StudCrate'),
-             ('Model을 펼치면 몸통과 모서리가 각각 Part입니다. 뚜껑 StudLid의 윗면에는 사각 스터드(Studs)가 반복됩니다.',
-              'Expand the Model to find separate Parts for the body and corners. The StudLid top repeats a square Studs pattern.')),
-            (('텍스처 상자 · TexturedCrate', 'Textured crate · TexturedCrate'),
-             ('Model 안의 MeshWithTexture는 MeshPart입니다. MeshId는 입체 모양을, TextureID는 그 위에 입힌 이미지를 가리킵니다.',
-              'MeshWithTexture inside the Model is a MeshPart. MeshId identifies its 3D shape, and TextureID identifies the image applied to it.')),
-            (('버섯 · TexturedMushroom', 'Mushroom · TexturedMushroom'),
-             ('갓의 윤곽과 흰 점무늬를 구분해 봅니다. 이 소품을 작게 복제해 길 옆에 두면 방향을 알려 주는 표식으로 쓸 수 있습니다.',
-              'Look at the cap outline and then the white spots. A smaller copy beside the path can mark the turn.'))),
-        '15:15~15:20 · 비교 코너 시연 5분. 첫 2분은 StudCrate를 펼쳐 CrateBody와 StudLid를 고르고 학생이 어느 조각을 보고 있는지 확인한다. 이 상자의 뚜껑은 Plastic 재질이고 윗면의 SurfaceType은 Studs다. 다음 2분은 TexturedCrate의 MeshWithTexture를 골라 MeshId와 TextureID를 나란히 읽는다. 강사는 상자 복사본의 TextureID 값을 잠시 보관했다 비우고, 윤곽은 같고 이미지가 사라지는 모습을 보인 뒤 복원한다. 마지막 1분은 버섯의 갓과 점무늬를 짚고 복사본을 길 가장자리에 놓을 위치를 예상하게 한다. [소품 제작자와 원본](../../../lecture-project/game/assets.md)은 강사 자료에 남겨 둔다.',
-        image=artwork('asset-examples.jpg', ('비교대에 왼쪽부터 스터드 블록 상자, 텍스처 나무 상자, 붉은 버섯이 놓여 있다.', 'Three exhibits from left to right: a studded block crate, a textured wooden crate, and a red mushroom'),
-                      ('왼쪽부터 블록 상자 · 메시 상자(FelinG0re) · 버섯(GibsonKid64)', 'From left: block crate · mesh crate by FelinG0re · mushroom by GibsonKid64')),
-        sources=['R-STUDS', 'R-MESH', 'R-MODEL-TOOLS', 'R-OBBY-DUPLICATE'],
-        review='공식 SurfaceType.Studs의 사각 표면, Model과 MeshPart의 역할, MeshId와 TextureID의 의미를 확인했다. 이 파일에서 두 MeshPart의 기하·텍스처 로드를 확인하고 복사본의 TextureID를 비웠다가 복원해 MeshId와 크기가 유지됨도 점검했다.'),
+            (('Output 창 필터 · 지우기', 'Output filters & clear'),
+             ('print·warn·오류 표시 · 유형/컨텍스트 필터 · Ctrl+K 지우기', 'Shows print, warn, errors · type/context filter · Ctrl+K clear')),
+            (('중단점 (Breakpoint)', 'Breakpoints'),
+             ('줄 번호 옆 여백 클릭 · 빨간 점 위치에서 실행 일시 정지', 'Click line gutter · pause execution at the red dot')),
+            (('단계 실행 · Watch', 'Stepping & Watch'),
+             ('F11(Step Into)·F10(Step Over)로 한 줄씩 변수 점검', 'Inspect variables line by line with F11 and F10')),
+            (('Command Bar', 'Command Bar'),
+             ('Window → Script → Command Bar · 한 줄 Luau 즉시 실행', 'Window → Script → Command Bar · run one-line Luau')),
+        ),
+        (
+            '[맥락] 작성한 코드가 의도대로 동작하는지는 Output 창에서 실행 로그와 오류 위치를 확인하고, Command Bar로 한 줄 명령을 즉시 시험하거나 중단점(Breakpoint)으로 실행 흐름을 멈춰 점검합니다.\n\n'
+            '15:16~15:21 · 디버깅 도구 안내. 오늘 입문 단계에서는 Output 창과 Command Bar를 주로 쓰고, 중단점(Breakpoint)과 Step Over(F10)·Watch는 코드가 길어질 때 쓰는 강력한 도구로 존재와 위치만 확실히 눈에 익혀 둔다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Output·Debugging 문서의 실제 창 도해 및 중단점·스텝 도구 화면 결합'
+        ),
+        image=artwork(
+            'p1-output-debug.jpg',
+            ('Roblox Studio 공식 Output 창 도해, 활성 Breakpoint, 단계 실행 도구 화면', 'Official Roblox Studio Output diagram, active Breakpoint, and stepping toolbar'),
+            ('Output · Breakpoint · Stepping · Roblox Creator Hub(2026.12)', 'Output, Breakpoint, Stepping · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-STUDIO-OUTPUT', 'R-STUDIO-DEBUGGING', 'R-STUDIO-COMMAND'],
+        review='Output 창의 유형·컨텍스트·검색 필터와 Ctrl+K(⌘K) 지우기, Breakpoint 여백 클릭 설정·노란 활성 화살표·F11/F10/Shift+F11 단계 실행, Command Bar 경로를 공식 Output·Debugging·Studio interface 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-build',
-        ('먼저 두 건물과 바닥을 배치해 광장에서 입구까지 길을 잇습니다.',
-         'First, arrange the two houses and the ground surfaces to connect the plaza to the entrance.'),
-        ('Studio 제작 ① · 10분 · 집 사이로 타워가 보이고 돌길이 파란 발판까지 이어지면 다음 단계로 갑니다.',
-         'Studio practice ① · 10 min · Look for the tower between the houses and a continuous stone path to the blue pad.'),
+        'chapter-01-hello-world',
+        ('실습 ① Hello World', 'Practice ① Hello World'),
+        ('첫 Script 생성 후 print 실행과 Output 출력 확인', 'Create first Script, run print, and check Output'),
         points(
-            (('두 건물 · 4분', 'Two houses · 4 min'),
-             ('JumpUpWorld → Scenery에서 WestHouse와 EastHouse를 하나씩 선택합니다. Move로 광장 양옆에 두고 현관 앞을 비웁니다.',
-              'Under JumpUpWorld → Scenery, select WestHouse and EastHouse one at a time. Use Move to place them on opposite sides of the plaza, leaving their porches clear.')),
-            (('길 세 조각 · 4분', 'Three path pieces · 4 min'),
-             ('Village → ApproachA의 Size를 13, 0.2, 24로 바꿉니다. MainPath·CrossPath·ApproachA에 같은 색과 Cobblestone을 적용합니다.',
-              'Set the Size of Village → ApproachA to 13, 0.2, 24. Give MainPath, CrossPath, and ApproachA the same color and the Cobblestone material.')),
-            (('출발 발판 · 2분', 'Start pad · 2 min'),
-             ('Courses → A → Start를 고릅니다. 길과 구분되는 색과 WoodPlanks를 적용하고, 위에서 길이 만나는 곳을 짚어 보세요.',
-              'Select Courses → A → Start. Give it a contrasting color and WoodPlanks, then trace where the path meets it from above.'))),
-        '15:20~15:30 · 개인 제작. 이 장을 10분간 띄운다. 학생마다 건물 위치와 색 선택에 여지를 둔다. 지붕만 움직였다면 방금 한 이동을 되돌리고 Explorer에서 집 Model을 다시 선택한다. 길을 찾지 못하면 Explorer에서 정확한 이름을 선택하고 F로 초점을 맞춘다. 입구 쪽에 풀밭이 끼어 있으면 위에서 CrossPath와 ApproachA가 만나는지 먼저 본다. 세 길과 입구의 재질을 선택한 후에는 색과 표면이 모두 달라졌는지 학생 화면에서 확인한다.',
-        sources=['R-MODEL-TOOLS', 'R-PART-TOOLS', 'R-STUDIO-PROPERTIES', 'R-PART-COLOR', 'R-VILLAGE-MATERIALS'],
-        review='Model 전체 이동, Part 크기·색·재질 편집과 초점 조작을 공식 문서로 확인했다. 강사 예제에서 ApproachA를 늘리고 세 길에 Cobblestone, Start에 WoodPlanks를 적용했다.'),
+            (('1. 파일 · Output 열기', '1. Open place & Output'),
+             ('1일차 타워 파일 열기 · Window → Output 창 활성화', 'Open Day 1 tower file · enable Window → Output')),
+            (('2. Script 추가', '2. Insert Script'),
+             ('ServerScriptService 옆 + 클릭 → Script 선택·이름 변경', 'Click + on ServerScriptService → add and rename Script')),
+            (('3. 코드 작성', '3. Write code'),
+             ('기본 줄 아래 내 타워 인사말 print() 한 줄 추가', 'Add a custom print() line below the default greeting')),
+            (('4. Play 확인 · Stop', '4. Play check & Stop'),
+             ('▶ Play 실행 → Output 두 줄 확인 후 ■ Stop 복귀', 'Press ▶ Play → verify two Output lines → press ■ Stop')),
+        ),
+        (
+            '[맥락] 이제 직접 내 1일차 타워 파일(또는 제공 예제 파일)의 ServerScriptService에 첫 Script를 추가하고 `print("Hello, World!")`를 실행해 Output 창에 인사말이 출력되는지 확인해 봅니다.\n\n'
+            '15:21~15:29 · 개인 실습 ① (8분). 1일차 타워 과제가 없는 수강생은 제공 예제 파일(ObbySample)로 바로 합류시킨다. Script를 추가하면 기본으로 print("Hello world!")가 들어 있음을 확인시키고, 직접 따옴표 안 문구를 수정하거나 두 번째 print() 줄을 추가해 Play → Output 확인 → Stop까지 전원 완주를 점검한다.\n\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=32,
+            label=('ServerScriptService / HelloScript', 'ServerScriptService / HelloScript'),
+            text=(HELLO_CODE, HELLO_CODE),
+        ),
+        sources=['R-SCRIPT-INTRO', 'R-STUDIO-OUTPUT', 'R-TEST-MODE', 'R-STUDIO-EXPLORER'],
+        review='ServerScriptService에 Script를 삽입해 print()를 작성하고 Play·Output·Stop으로 확인하는 절차를 공식 Create a script·Output·Testing modes·Explorer 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-dress',
-        ('그 길에 어울리는 시간대를 고르면 입구가 어떻게 보이는지 확인할 수 있습니다.',
-         'Choosing a time of day lets us check how the entrance looks from the path.'),
-        ('Studio 제작 ② · 10분 · 시간대를 먼저 고르고 여유가 있으면 표식을 더합니다.',
-         'Studio practice ② · 10 min · Choose the time of day first, then add a landmark if time allows.'),
+        'chapter-01-error-command',
+        ('실습 ② 오류 읽기와 실행', 'Practice ② Errors & Command Bar'),
+        ('Output 오류 추적과 Command Bar 한 줄 실행 체험', 'Trace Output errors and run one-liners in Command Bar'),
         points(
-            (('조명 비교 · 4분', 'Compare lighting · 4 min'),
-             ('광장에서 같은 곳을 보며 Lighting의 ClockTime을 13.5와 18.25로 바꿉니다. 한 시간대를 고른 뒤 Brightness 2.5와 3을 비교해 값을 정합니다.',
-              'Keep the same view from the plaza and compare ClockTime 13.5 and 18.25 in Lighting. Choose a time, then compare Brightness 2.5 and 3.')),
-            (('선택 · 소품 배치', 'Optional · place a prop'),
-             ('AssetExamples의 TexturedMushroom 또는 TexturedCrate Model을 Duplicate합니다. 복사본을 Move로 진입로 옆에 놓고 Rotate와 Scale로 방향과 크기를 조절합니다.',
-              'Duplicate the TexturedMushroom or TexturedCrate Model in AssetExamples. Move the copy beside the approach, then use Rotate and Scale to adjust its angle and size.')),
-            (('입구 확인 · 2분', 'Check the entrance · 2 min'),
-             ('광장에서 파란 발판이 보이는지 확인합니다. 소품을 놓았다면 발판을 가리지 않게 조정합니다.',
-              'Check that the blue pad is visible from the plaza. If you placed a prop, adjust it to keep the pad in view.'))),
-        '15:30~15:40 · 개인 제작. 같은 카메라에서 낮과 저녁을 비교하며 Brightness는 고정한다. 선택한 시간대에서 밝기도 확인하고 ClockTime 값을 적는다. 15:36까지 입구가 잘 보이는 시간대를 고른 학생은 선택으로 길 표식 하나를 배치한다. 시간이 밀리면 소품 작업을 줄이고 15:40에 보행 테스트를 시작한다.',
-        sources=['R-GLOBAL-LIGHT', 'R-OBBY-DUPLICATE', 'R-MODEL-TOOLS', 'R-INSTANCE-NAME'],
-        review='ClockTime과 Brightness, 같은 부모 아래 복제, Model 변형을 공식 원문과 대조했다. 시간대·밝기·소품 크기·회전량은 비교용 수업 값이다.'),
+            (('1. 의도적 오타 만들기', '1. Trigger a typo'),
+             ('HelloScript 1번 줄의 닫는 괄호 ) 삭제 후 Play 실행', 'Remove closing ) on line 1 of HelloScript and press Play')),
+            (('2. 빨간 오류 클릭 이동', '2. Click red error'),
+             ('Output 빨간 줄 클릭 → 오류가 난 스크립트·줄로 즉시 이동', 'Click red Output error → jump straight to script line')),
+            (('3. 수정 후 재확인', '3. Fix and re-verify'),
+             ('■ Stop → 괄호 복구 → 다시 Play해 정상 출력 확인', 'Press ■ Stop → restore ) → rerun Play to confirm')),
+            (('4. Command Bar 시험', '4. Try Command Bar'),
+             ('하단 Command Bar에 print("OK", 10 + 20) 입력·Enter', 'Run print("OK", 10 + 20) in Command Bar with Enter')),
+        ),
+        (
+            '[맥락] 이어 코드에 일부러 오타를 넣어 Output의 빨간 오류 메시지와 줄 번호 클릭 이동을 직접 익히고, Command Bar에서 간단한 출력 명령을 실행하며 오류를 두려워하지 않는 습관을 기릅니다.\n\n'
+            '15:29~15:37 · 개인 실습 ② (8분). 초심자는 빨간 오류가 뜨면 당황해 코드를 지워 버리곤 한다. 오류가 "어느 스크립트 몇 번째 줄이 문제인지 알려 주는 친절한 힌트"임을 직접 클릭 이동으로 체감시킨다. 마지막에 Command Bar를 열어 Play 없이도 한 줄 Luau를 즉시 시험할 수 있음을 확인한다.\n\n'
+            '이미지 출처: Roblox Studio 공식 Output 오류 추적 및 Command Bar 실행 흐름을 정리한 교육용 도식'
+        ),
+        image=artwork(
+            'p1-error-command.jpg',
+            ('닫는 괄호 누락 시 Output 빨간 오류 추적과 Command Bar 즉시 실행 흐름 도식', 'Diagram of missing parenthesis Output error traceback and Command Bar execution'),
+            ('오류 추적 · Command Bar 실행 흐름 · 수업 실습 도식', 'Error traceback and Command Bar flow · class diagram'),
+        ),
+        sources=['R-STUDIO-OUTPUT', 'R-SCRIPT-EDITOR', 'R-STUDIO-COMMAND', 'R-TEST-MODE'],
+        review='Script Editor 구문 오류 밑줄, Output의 오류 표시·줄 번호 확인, Command Bar의 Luau 즉시 실행 동작을 공식 Script Editor·Output·Studio interface 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-walk',
-        ('직접 걸어 보면 위에서 놓친 가림과 끊긴 길을 찾을 수 있습니다.',
-         'Walking the route reveals blocked views and gaps that were easy to miss from above.'),
-        ('플레이 테스트·수정 · 10분 · 광장 → 가로 길 → 왼쪽 진입로 → A 출발 발판',
-         'Playtest and revise · 10 min · plaza → cross path → left approach → course A start'),
-        points(
-            (('첫걸음', 'At spawn'),
-             ('Test → ▶ Play로 들어가 타워 쪽을 봅니다. 현관을 피해 빙 돌아가지 않고 두 집 사이로 걸어갈 수 있나요?',
-              'Choose Test and press ▶ Play. Face the tower. Can you walk between the houses without detouring around a porch?')),
-            (('갈림길', 'At the turn'),
-             ('WASD로 가로 길을 따라 왼쪽으로 갑니다. 소품 옆에서 다음 길을 보고, 풀밭으로 새지 않고 A 발판에 올라섭니다.',
-              'Use WASD to follow the cross path left. At the prop, find the approach and reach the A pad while staying on the path.')),
-            (('같은 자리에서 재확인', 'Repeat from the same spot'),
-             ('막힌 곳이 있으면 Stop을 누릅니다. 집 위치·길 끝·소품 크기 중 원인 하나를 고치고 Test로 같은 길을 다시 걷습니다.',
-              'If you find a problem, press Stop. Adjust the house position, path end, or prop size that caused it. Start a new Test and repeat the walk.'))),
-        '15:40~15:50 · 결과 확인. 첫 3분은 광장에서 A 입구까지 걷고 막혔거나 망설인 곳을 한 곳만 고른다. 4분은 Stop 뒤 수정한다. 벽이 앞을 가리면 집 전체를, 돌길이 끊기면 진입로 길이를, 발판을 찾기 어려우면 소품 위치나 바닥 대비를 고른다. 마지막 3분은 출발점에서 같은 길을 다시 걷는다. 처음부터 통과했다면 한 눈에 보였던 단서를 말하게 한다. 먼저 끝낸 학생은 길 밖에 숨은 쉼터 장식을 하나 더하고 기본 동선이 그대로 보이는지 확인한다. 완료 증거는 A의 Start 위에 선 캐릭터와 자신이 고른 시각적 단서 한 가지다.',
-        image=artwork('arrival.jpg', ('캐릭터가 돌길을 따라 A의 파란 발판 위에 도착했고 버섯 표식은 옆에 놓여 있다.', 'Character on the blue course A start pad with the mushroom to the side of the stone approach'),
-                      ('보행 테스트 · 입구 발판에 도착한 캐릭터', 'Walk test · the character reaches the course entrance')),
-        sources=['R-TEST-MODE', 'R-PLAYER-CONTROLS', 'R-MODEL-TOOLS', 'R-PART-TOOLS'],
-        review='공식 Test·Play·Stop과 기본 PC 이동을 대조했다. 배포용 시작 파일을 별도 Studio에서 열어 수정하고, 실제 캐릭터가 Plaza → CrossPath → ApproachA → Courses.A.Start를 걸어서 밟은 것을 확인했다. 캡처에서 수업용 HUD를 잠시 숨겼다.'),
+        'chapter-01-external-tools',
+        ('외부 도구 · Rokit과 Rojo', 'External Tools · Rokit & Rojo'),
+        ('VS Code·Git 환경에서 로블록스 코드를 작성하는 심화 방식', 'Workflow for coding Roblox in VS Code and Git'),
+        None,
+        (
+            '[맥락] 한편 VS Code나 Git 같은 외부 개발 도구에 이미 익숙한 수강생이라면, Studio 내장 편집기 대신 도구 관리자인 Rokit과 동기화 도구인 Rojo를 조합해 익숙한 에디터와 협업 환경을 그대로 활용할 수 있습니다.\n\n'
+            '15:37~15:42 · 심화 소개(개발 친숙자 대상). 비전공자는 "현업이나 전공 팀에서는 이런 도구도 쓰는구나" 수준으로 가볍게 듣고, 이미 VS Code와 Git을 쓰는 수강생은 2단계 팀 프로젝트·해커톤에서 훨씬 쾌적하게 협업할 수 있음을 강조한다.\n\n'
+            '이미지 출처: Studio 내장 편집기와 Rokit·Rojo 기반 외부 도구 워크플로우 비교 교육용 와이드 도식'
+        ),
+        image=artwork(
+            'p1-external-tools.jpg',
+            ('Roblox Studio 내장 편집기와 Rokit·Rojo 기반 외부 도구 워크플로우 비교', 'Comparison of built-in Studio editor and external Rokit + Rojo workflow'),
+        ),
+        sources=['R-ROKIT-DOCS', 'R-ROJO-INSTALL'],
+        review='Rokit의 Roblox 프로젝트 툴체인 관리 역할과 Rojo의 로컬 파일–Studio 동기화 역할을 Rokit 공식 README 및 Rojo v7 공식 Installation 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-01-save',
-        ('마을을 저장하고 고른 시간대를 다음 교시의 훈련 마을로 가져갑니다.',
-         'Save the village and carry your chosen time of day into the training place next period.'),
-        ('수업 결과 · 걸을 수 있는 길 하나와 그 길이 잘 보이는 이유 한 가지',
-         'What to keep · one walkable route and one reason the route is easy to see'),
+        'chapter-01-rokit-rojo-arch',
+        ('Rokit · Rojo 연동 구조', 'Rokit & Rojo Architecture'),
+        ('Rokit 버전 관리와 Rojo의 로컬–Studio 실시간 동기화', 'Rokit tool versions and live Rojo sync to Studio'),
+        None,
+        (
+            '[맥락] 이 워크플로우에서는 Rokit이 프로젝트별 도구 버전을 일관되게 관리하고, Rojo가 로컬의 `.luau` 파일과 `default.project.json` 설정을 Studio Rojo 플러그인으로 실시간 동기화합니다.\n\n'
+            '15:42~15:46 · 아키텍처 도식 설명. 4단계 화살표를 따라 ① Rokit(`rokit.toml`)이 팀원 간 도구 버전을 맞추고 ② 로컬 폴더(`src/`, `default.project.json`)에서 코드를 편집하면 ③ `rojo serve`(기본 `localhost:34872`)가 변경을 감지해 ④ Studio Rojo 플러그인(Connect)으로 Explorer에 실시간 반영하는 구조를 한눈에 짚는다.\n\n'
+            '이미지 출처: Rokit 공식 README와 Rojo v7 공식 문서(Installation · Creating a New Game)를 바탕으로 제작한 와이드 연동 아키텍처 도식'
+        ),
+        image=artwork(
+            'p1-rokit-rojo-arch.jpg',
+            ('Rokit rokit.toml, 로컬 Luau 파일과 default.project.json, rojo serve, Roblox Studio Rojo 플러그인 실시간 동기화 4단계 구조도', '4-step architecture diagram from Rokit and local Luau files through rojo serve to Roblox Studio Rojo plugin live sync'),
+        ),
+        sources=['R-ROKIT-DOCS', 'R-ROJO-INSTALL', 'R-ROJO-NEWGAME'],
+        review='Rokit의 프로젝트별 도구 관리(rokit.toml), Rojo의 default.project.json·src/ 구조, rojo serve(localhost:34872) 및 Studio 플러그인 Connect 실시간 동기화 흐름을 공식 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-01-rokit-rojo-setup',
+        ('Rojo 환경 구축 4단계', '4-Step Rojo Setup'),
+        ('Rokit 초기화부터 rojo serve·Studio 플러그인 연결까지', 'From Rokit init to rojo serve and Studio Connect'),
         points(
-            (('내가 바꾼 장면', 'Explain a design choice'),
-             ('“저녁에는 길 끝이 어두워서 낮을 골랐다”처럼 바꾼 값과 플레이어가 볼 수 있게 된 단서를 함께 말합니다.',
-              'Connect one edit to a cue the player can see, such as “I chose daylight because the end of the path was hard to see at dusk.”')),
-            (('다음 파일에 가져갈 값', 'The value to carry forward'),
-             ('Explorer에서 Lighting을 선택하고 Properties의 ClockTime을 적습니다. 다음 교시에 공통 훈련 파일에 이 값을 입력합니다.',
-              'Select Lighting in Explorer and note its ClockTime in Properties. You will enter that value in the shared training file next period.')),
-            (('저장과 다음 교시', 'Save for the next period'),
-             ('Stop 후 File → Save to File 또는 Download a Copy로 Village-Art.rbxl을 보관합니다.',
-              'After Stop, use File → Save to File or Download a Copy to keep Village-Art.rbxl.'))),
-        '15:50~15:55 · 저장과 인계. 편집 상태에서 최종 ClockTime을 적고 Village-Art.rbxl을 저장한다. 다음 교시는 훈련 시설과 코드가 있는 공통 사본에서 시작하며 학생은 기록한 ClockTime 한 가지를 옮긴다. 건물·길·소품을 편집한 원본은 Village-Art.rbxl에 보관한다.\n\n15:55~16:00 · 휴식.',
-        sources=['R-GLOBAL-LIGHT', 'R-STUDIO-PROPERTIES', 'R-TEST-MODE', 'R-PLACE-FILE'],
-        review='Properties의 ClockTime과 로컬 장소 저장을 공식 원문과 대조했다. 값을 공통 사본에 옮기고 원본을 보관하는 절차는 수업 설계다.'),
+            (('1. Rokit으로 Rojo 설치', '1. Install Rojo via Rokit'),
+             ('rokit init → rokit add rojo-rbx/rojo → rokit install', 'Run rokit init, rokit add rojo-rbx/rojo, rokit install')),
+            (('2. Studio 플러그인 설치', '2. Install Studio plugin'),
+             ('rojo plugin install 실행 또는 Creator Marketplace 설치', 'Run rojo plugin install or install from Marketplace')),
+            (('3. 프로젝트 생성 · 실행', '3. Init & serve project'),
+             ('rojo init으로 Hello World 생성 → rojo serve 서버 실행', 'Create Hello World with rojo init, then run rojo serve')),
+            (('4. Studio Connect 연결', '4. Connect in Studio'),
+             ('Studio Plugins 탭 → Rojo → Connect 클릭 시 실시간 반영', 'Studio Plugins tab → Rojo → Connect for live sync')),
+        ),
+        (
+            '[맥락] 실제 구축은 `rokit init`과 `rokit add rojo-rbx/rojo`로 도구를 준비한 뒤 `rojo init`으로 Hello World 프로젝트를 만들고, `rojo serve`와 Studio 플러그인의 Connect를 눌러 로컬 코드를 Studio에 반영하는 4단계로 이루어집니다.\n\n'
+            '15:46~15:52 · 구축 절차 안내(강사 시연 또는 명령 흐름 설명). Rokit 자체 설치는 공식 README의 macOS/Linux(`install.sh`)·Windows(`install.ps1` 또는 `rokit.exe`) 안내를 따른다. VS Code 사용자는 Rojo VS Code 확장(`Rojo: Open Menu`)으로도 동일 흐름을 실행할 수 있음을 덧붙인다.\n\n'
+            '참고 문서: Rokit 공식 README, Rojo v7 공식 Installation · Creating a New Game'
+        ),
+        code=dict(
+            kind='code',
+            language='bash',
+            width=36,
+            label=('Terminal · Rokit + Rojo 구축 명령', 'Terminal · Rokit + Rojo setup'),
+            text=(ROJO_SETUP_CODE, ROJO_SETUP_CODE),
+        ),
+        sources=['R-ROKIT-DOCS', 'R-ROJO-INSTALL', 'R-ROJO-NEWGAME'],
+        review='rokit init, rokit add rojo-rbx/rojo, rokit install, rojo plugin install, rojo init, rojo serve 및 Studio Plugins 탭 Rojo Connect 절차를 Rokit·Rojo v7 공식 원문과 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-01-studio-mcp',
+        ('Studio MCP 연동 방법', 'Connecting Studio MCP'),
+        ('내장 MCP 서버로 AI 코딩 도구와 Studio를 직접 연결', 'Link AI coding tools directly to Studio\'s built-in MCP server'),
+        None,
+        (
+            '[맥락] 더 나아가 Roblox Studio 내장 MCP(Model Context Protocol) 서버를 켜고 Quick connect로 Antigravity·Cursor·Claude Code·VS Code 같은 AI 코딩 도구를 연결하면, AI가 열린 Studio의 스크립트 편집·Luau 실행·플레이 테스트까지 직접 도울 수 있습니다.\n\n'
+            '15:48~15:52 · 심화 소개 · Studio MCP 연동(개발·AI 친숙자 선택). 별도 외부 서버를 컴파일하지 않고 Studio에 기본 내장된 MCP 서버를 켜는 3단계와 Quick connect 지원 도구(Antigravity·Cursor·Claude Code·VS Code·Codex CLI·Gemini CLI)를 안내한다. 연결 후에는 AI가 열린 Place를 직접 수정할 수 있으므로 반드시 신뢰하는 클라이언트만 연결하고 중요한 작업 전 저장하는 습관을 강조한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 문서(Connect to the Roblox Studio MCP server, 2026.12) 기반 와이드 연동 흐름 도식'
+        ),
+        image=artwork(
+            'p1-studio-mcp.jpg',
+            ('Roblox Studio 내장 MCP 서버 활성화, Quick Connect 지원 AI 클라이언트, 수동 JSON/CLI 경로 및 보안 주의 도식', 'Diagram of enabling Roblox Studio MCP server, Quick Connect AI clients, manual JSON/CLI paths, and security note'),
+        ),
+        sources=['R-STUDIO-MCP'],
+        review='Studio 내장 MCP 서버(stdio), Assistant → … → Manage MCP Servers → Enable Studio as MCP server, Quick connect 지원 7종 클라이언트, macOS/Windows 수동 경로, 녹색 표시등 및 보안 경고를 공식 Connect to the Roblox Studio MCP server 문서(2026-12-07 갱신)와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-01-wrapup',
+        ('개발환경 선택 가이드', 'Choosing Your Setup'),
+        ('Studio 공통 실습 기준과 Rojo·MCP 선택 병행 안내', 'Studio baseline for class and optional Rojo/MCP setup'),
+        None,
+        (
+            '[맥락] 이처럼 수업의 공통 실습은 누구나 바로 따라올 수 있는 Studio 내장 환경으로 진행하되 개발·AI 친숙자는 Rojo와 Studio MCP를 병행할 수 있으며, 잠시 뒤 2교시에서는 이 환경 위에서 세 가지 스크립트 구조와 Luau 언어의 특징·문법을 본격적으로 배워 봅니다.\n\n'
+            '15:52~15:55 · 1교시 정리. Rojo와 MCP는 심화 선택 도구이므로 설치 때문에 막힐 필요가 전혀 없으며, 수업 중에는 Studio 내장 환경으로 함께 나아감을 안심시키며 마무리한다.\n\n'
+            '15:55~16:00 · 휴식.\n\n'
+            '이미지 출처: 수업 공통 Studio 트랙과 개발 친숙자 Rojo·MCP 트랙 선택 가이드 교육용 와이드 도식\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p1-env-choice.jpg',
+            ('수업 공통 Studio 내장 편집기 트랙과 개발 친숙자 Rokit·Rojo·Studio MCP 병행 트랙 선택 가이드 도식', 'Guide comparing the default Studio editor track and optional Rokit, Rojo, and Studio MCP track'),
+        ),
+        review='수업 공통 실습 기준(Studio)과 개발·AI 친숙자 선택 병행(Rojo·MCP) 운영 방침을 안내하는 교수 설계 슬라이드다.',
+    ),
 ]
-
-TRAINING_MATH = 'local coins = 0\nlocal reward = 5\ncoins = coins + reward\nprint("TrainingMath", coins)'
-
 
 SECOND_HOUR = [
     dict(
-        chapter(2, ('이번에는 훈련장에서 행동을 코인 보상으로 연결합니다.',
-                    'Now one action at the village training station earns coins.'),
-                [('코인 0에서 시작해 훈련할 때마다 잔액이 얼마나 늘어날지 예측합니다.',
-                  'Start at zero coins and predict how much the balance grows with each training action.'),
-                 ('훈련 보상을 5에서 10으로 바꾸고, 세 번 훈련해 잔액과 안내가 모두 맞는지 확인합니다.',
-                  'Change the reward from 5 to 10, then train three times and compare the balance with the signs.')]),
-        note='16:00~16:02 · 도입. 강사 화면에서 초록 훈련장까지 걸어가 보상 한 번으로 0코인이 5로 바뀌는 모습을 보인다. 세 번 성공하면 얼마가 되는지 묻는다. 강사용 Test는 끝내고 학생은 다음 장에서 훈련 사본을 연다.',
+        chapter(
+            2,
+            TOPICS[1],
+            [
+                ('서버·클라이언트와 Script 3종 구분', 'Server/client roles and three Script types'),
+                ('Luau 언어 특징과 핵심 문법 6종', 'Luau language traits and core syntax'),
+                ('실제 게임 상황 가정 Studio 실습', 'Hands-on Studio practice in game context'),
+            ],
+        ),
+        note=(
+            '[맥락] 2교시에서는 Script·LocalScript·ModuleScript의 역할과 실행 위치를 구분하고, 실제 게임 상황을 가정해 Luau 언어의 특징과 핵심 문법을 실습합니다.\n\n'
+            '16:00~16:02 · 2교시 도입. 1교시에 준비한 개발환경 위에서 이제 로블록스 코드의 세 가지 그릇(Script·LocalScript·ModuleScript)과 공식 언어 Luau의 핵심 문법을 타워 게임 상황에 맞춰 익힌다.\n\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
     ),
     lecture_slide(
-        'chapter-02-training-place',
-        ('훈련이 성공했는지는 화면의 코인 잔액으로 확인합니다.',
-         'The on-screen coin balance shows whether training succeeded.'),
-        ('Village-Training-Start.rbxlx를 열고 광장 왼쪽의 초록색 훈련장을 찾습니다.',
-         'Open Village-Training-Start.rbxlx and find the green training station left of the plaza.'),
+        'chapter-02-client-server',
+        ('서버와 클라이언트의 역할', 'Server and Client Roles'),
+        ('멀티플레이 게임의 공용 규칙(서버)과 개별 화면(클라이언트)', 'Shared rules on the server and personal views on each client'),
         points(
-            (('시간대 가져오기', 'Carry over the time of day'), ('Lighting → Properties에서 지난 교시에 적은 ClockTime을 입력합니다.',
-                                                        'Find Lighting in Explorer and enter your previous ClockTime in Properties.')),
-            (('입력', 'Input'), ('훈련 기구 가까이 가서 E를 누르고 원이 찰 때까지 유지합니다.',
-                              'Walk up to the device and hold E until the progress ring fills.')),
-            (('결과', 'Result'), ('훈련 한 번이 성공하면 화면의 잔액이 0에서 5로 바뀝니다.',
-                               'After one successful training action, the balance on screen rises from 0 to 5.'))),
-        '16:02~16:05 · 시작 파일 확인. [훈련 실습 시작 파일](Village-Training-Start.rbxlx)을 열어 편집 상태에서 Lighting → Properties의 ClockTime에 기록한 값을 입력한다. 먼저 1교시 값을 입력하게 하고, 값이 없는 학생은 파일에 들어 있는 시간대로 시작하게 한다. 개인 아트 사본은 Village-Art.rbxl에 있다. 학생의 첫 Test는 18장에서 진행한다.',
-        image=artwork('training-station.jpg', ('광장 왼쪽 초록 훈련장과 세 번 훈련한 뒤의 잔액 30이 보이는 Studio 화면', 'Studio playtest showing the green training station and a balance of 30 after three actions'),
-                      ('수정 후 예시 · 훈련 3회로 30코인', 'After the edit · three actions earn 30 coins')),
-        sources=['R-LOCAL-OPEN', 'R-TEST-MODE', 'R-PROMPT-TRAINING', 'R-GLOBAL-LIGHT', 'R-STUDIO-PROPERTIES'],
-        review='로컬 파일 열기, ClockTime 편집과 누르고 유지하는 입력은 공식 원문에 근거한다. E·기본 보상 5·시작 잔액 0은 실습 파일 기준이다.'),
+            (('기본 멀티플레이 구조', 'Multiplayer by default'),
+             ('모든 로블록스 게임은 1개 서버와 다수 클라이언트로 동작', 'Every Roblox experience runs on one server and many clients')),
+            (('서버 (Server)', 'Server'),
+             ('게임 상태의 최종 권한 · 변경 사항을 복제(Replication)', 'Final authority on game state · replicates updates to all')),
+            (('클라이언트 (Client)', 'Client'),
+             ('각 플레이어 기기에서 3D 렌더링 · 입력 · 로컬 UI 처리', 'Renders 3D world, handles input, and runs local UI')),
+        ),
+        (
+            '[맥락] 로블록스 멀티플레이 게임은 모든 플레이어가 공유하는 규칙을 처리하는 ‘서버’와 각 플레이어의 화면·입력을 다루는 ‘클라이언트’로 나뉘어 동작합니다.\n\n'
+            '16:02~16:06 · 서버–클라이언트 개념. Script와 LocalScript를 왜 나누는지 이해하려면 먼저 “모두가 함께 보는 공용 규칙 = 서버”, “내 화면과 입력 = 클라이언트” 구분이 필요하다. 공식 도해의 1대다 연결 구조를 짚어 준다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Client-server runtime 문서 도해(Client-Server-Model.png)와 역할 요약 결합'
+        ),
+        image=artwork(
+            'p2-client-server.jpg',
+            ('Roblox 공식 Client-Server 연결 도해와 서버·클라이언트 역할 비교', 'Official Roblox Client-Server diagram and role comparison'),
+            ('Client-Server 모델 · Roblox Creator Hub(2026.12)', 'Client-Server model · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-CLIENT-SERVER'],
+        review='Roblox의 기본 멀티플레이 클라이언트–서버 구조, 서버 최종 권한과 Replication, 클라이언트의 3D 렌더링·로컬 UI 실행을 공식 Client-server runtime 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-math',
-        ('잔액을 변수에 담으면 보상을 더한 결과를 다시 저장할 수 있습니다.',
-         'A variable lets us store the balance, add the reward, and save the result.'),
-        ('오른쪽의 덧셈을 먼저 계산하고 왼쪽 이름에 결과를 넣습니다.',
-         'Evaluate the sum on the right, then store it under the name on the left.'),
-        points(
-            (('이름과 값', 'Names and values'), ('local로 잔액 coins와 보상 reward를 만듭니다.', 'Use local to declare the balance coins and the amount reward.')),
-            (('계산과 대입', 'Addition and assignment'), ('오른쪽에서 0 + 5를 계산한 뒤 왼쪽 coins에 5를 저장합니다.', 'Compute 0 + 5 on the right and store 5 in coins on the left.')),
-            (('결과 확인', 'Check the result'), ('Output에서 print가 남긴 TrainingMath 5를 찾습니다.', 'In Output, find TrainingMath 5 from the print call.'))),
-        '16:05~16:11 · 변수·출력 시연 6분. ServerScriptService → TrainingMath를 두 번 클릭한다. Script를 선택해 Properties의 Enabled를 켜고 Window → Output을 연다. 3번째 줄을 0 + 5로 읽고 어디에 5가 남는지 먼저 묻는다. Test → Play로 실행해서 TrainingMath의 출력 5를 보여 주고 Stop한다. 연습 스크립트의 잔액이 화면 속 실제 플레이어 잔액에 연결되어 있지 않다는 점은 두 숫자를 동시에 보여 준다.',
-        sources=['R-VARIABLES', 'R-OPERATORS', 'R-SCRIPT-INTRO', 'R-STUDIO-OUTPUT', 'R-SCRIPT-ENABLED', 'R-TEST-MODE'],
-        code=dict(kind='code', language='luau', width=32,
-                  label=('TrainingMath · 실습 Script', 'TrainingMath · practice Script'),
-                  text=(TRAINING_MATH, TRAINING_MATH)),
-        review='변수 선언, 덧셈·대입, Script 실행과 print를 공식 문서와 대조했다. 0과 5는 실습 값이다.'),
+        'chapter-02-script-types',
+        ('Script 3종의 역할 비교', 'Three Script Types'),
+        ('서버·클라이언트·공용 모듈 3종 스크립트 역할 구분', 'Distinguishing server, client, and shared module scripts'),
+        None,
+        (
+            '[맥락] 서버 규칙은 `Script`, 플레이어 개별 화면·입력은 `LocalScript`, 여러 스크립트가 함께 쓰는 공용 코드는 `ModuleScript`에 나누어 작성합니다.\n\n'
+            '16:06~16:10 · Script 3종 비교. 3교시 타워맵에서 파트 기믹(킬파트·사라지는 발판)은 `Script`로, 화면 HUD와 버튼은 `LocalScript`로 작성하게 됨을 미리 연결해 목적 의식을 분명히 한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Script types and locations 문서 기반 3종 스크립트 역할 비교 와이드 도식'
+        ),
+        image=artwork(
+            'p2-script-types.jpg',
+            ('Script, LocalScript, ModuleScript 3종의 실행 주체와 용도 비교 도식', 'Comparison diagram of Script, LocalScript, and ModuleScript roles'),
+        ),
+        sources=['R-SCRIPT-LOCATIONS'],
+        review='Script(Legacy 기본 서버 실행 및 RunContext), LocalScript(클라이언트 전용), ModuleScript(require() 재사용)의 정의를 공식 Script types and locations 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-event',
-        ('마을에서는 훈련 이벤트가 그 계산을 실행할 때를 알려 줍니다.',
-         'In the village, the training event tells the game when to run that calculation.'),
-        ('ServerScriptService → JumpUpServer에서 Bootstrap과 Economy를 열어 흐름을 읽습니다.',
-         'Open Bootstrap and Economy under ServerScriptService → JumpUpServer to trace the flow.'),
-        points(
-            (('언제 · Triggered', 'When · Triggered'), ('E 입력을 마치면 ProximityPrompt.Triggered가 발생하고 입력한 Player가 전달됩니다.', 'When the E interaction completes, ProximityPrompt.Triggered fires and supplies the Player who interacted.')),
-            (('무슨 일 · Economy.Train', 'What · Economy.Train'), ('Bootstrap의 Connect가 훈련 함수를 연결합니다. 훈련 함수는 그 플레이어의 상태와 지급 간격을 확인합니다.', 'Connect in Bootstrap links the event to the training function. The function checks the player’s state and the time since the last reward.')),
-            (('얼마나 · TrainingReward', 'How much · TrainingReward'), ('조건을 통과하면 s.Coins += Config.TrainingReward로 현재 잔액에 보상을 더하고 화면에 반영합니다.', 'When the checks pass, s.Coins += Config.TrainingReward adds the reward to the balance and the display updates.'))),
-        '16:11~16:16 · 이벤트 읽기. Bootstrap에서 Training.ProximityPrompt.Triggered:Connect(Economy.Train)을 찾는다. Triggered는 실행 계기, Economy.Train은 그때 할 일이라고 부른다. 이벤트가 넘겨준 Player를 Economy.Train(player)가 받는 것을 짚는다. Economy에서 s.Coins += Config.TrainingReward를 찾고 이 예에서는 “잔액 = 잔액 + 보상”으로 읽는다. 실제 화면은 State.Sync(player) 뒤 갱신된다. 함수·조건을 직접 쓰는 실습은 뒤 교시의 범위다.',
-        sources=['R-PROMPT-TRAINING', 'R-EVENT-CONNECT', 'R-OPERATORS'],
-        review='이벤트·함수 연결과 Player 인수는 공식 문서에서, 연결·판정·보상·화면 갱신은 수업용 Bootstrap, Economy, State에서 확인했다.'),
+        'chapter-02-script-locations',
+        ('스크립트 실행 위치 규칙', 'Script Execution Locations'),
+        ('배치 컨테이너와 RunContext에 따른 실행·미실행 차이', 'How Explorer containers and RunContext govern execution'),
+        None,
+        (
+            '[맥락] `Script`는 `ServerScriptService`나 `Workspace`에서, `LocalScript`는 `StarterPlayerScripts`·`StarterGui` 등 클라이언트 컨테이너에서, `ModuleScript`는 `ReplicatedStorage` 등에서 `require()`로 실행됩니다.\n\n'
+            '16:10~16:14 · 실행 위치 규칙. 초심자가 가장 자주 겪는 "코드는 맞는데 왜 아무 일도 안 일어나죠?"의 1순위 원인이 잘못된 폴더 배치다. `ReplicatedStorage`에 일반 `Script`를 넣으면 실행되지 않음을 표로 강조한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Script types and locations 문서 기반 컨테이너별 실행 규칙 와이드 표'
+        ),
+        image=artwork(
+            'p2-script-locations.jpg',
+            ('Explorer 5대 컨테이너별 Script와 LocalScript 실행 가능 여부 비교표', 'Table of Script and LocalScript execution across five Explorer containers'),
+        ),
+        sources=['R-SCRIPT-LOCATIONS', 'R-DATA-MODEL'],
+        review='ServerScriptService·Workspace·StarterPlayerScripts·StarterGui·ReplicatedStorage별 Script(Legacy)와 LocalScript 실행 여부를 공식 Script types and locations·Data model 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-amount-and-copy',
-        ('보상 숫자와 화면 문구를 함께 맞춰야 안내한 만큼 코인이 들어옵니다.',
-         'The reward amount and the on-screen wording need to agree.'),
-        ('훈련장 경로는 Workspace → JumpUpWorld에서 시작합니다. 안내와 지급량을 모두 +10으로 맞춥니다.',
-         'Start the training station paths at Workspace → JumpUpWorld. Set both the wording and the payout to +10.'),
+        'chapter-02-luau-features',
+        ('Luau 언어의 핵심 특징', 'Core Traits of Luau'),
+        ('Lua 5.1 기반의 빠른 성능·점진적 타입·엔진 통합 언어', 'Fast, gradually typed Lua 5.1 derivative built for Roblox'),
+        None,
+        (
+            '[맥락] Luau는 Lua 5.1을 기반으로 Roblox가 자체 개발한 언어로, 빠른 실행 성능, 점진적 타입 검사, `task` 라이브러리 등 실제 게임 개발에 최적화된 기능을 제공합니다.\n\n'
+            '16:14~16:18 · Luau 언어 특징. Python·JavaScript를 조금 아는 수강생은 특히 "목록(배열)이 1부터 시작한다", "같지 않음은 `!=`이 아니라 `~=`", "숫자 `0`도 참(`true`)으로 평가된다"는 세 가지를 꼭 짚어 준다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Luau 및 Scripting 문서 기반 Luau 4대 특징 요약 와이드 도식'
+        ),
+        image=artwork(
+            'p2-luau-features.jpg',
+            ('Luau의 Lua 5.1 기반, 자료형 표기 생략 가능, 엔진 최적화, 타 언어 대비 주의점 4대 특징 카드', 'Four key traits of Luau: Lua 5.1 base, gradual typing, optimization, and syntax quirks'),
+        ),
+        sources=['R-LUAU-OVERVIEW', 'R-SCRIPT-LOCATIONS'],
+        review='Luau의 Lua 5.1 파생, 점진적 타입, 1-based 배열, ~= 연산자, nil/false 거짓 평가, 복합 대입 및 일반화 반복을 공식 Luau·Scripting 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-02-variables',
+        ('변수와 기본 자료형', 'Variables and Data Types'),
+        ('게임 데이터를 담는 local 변수와 4대 기본 자료형', 'Storing game values with local variables and core data types'),
         points(
-            (('지급량 · TrainingReward', 'Reward · TrainingReward'),
-             ('ReplicatedStorage → JumpUp → Config를 열어 5를 10으로 바꿉니다.',
-              'Open ReplicatedStorage → JumpUp → Config and change 5 to 10.')),
-            (('E 옆 안내 · ActionText', 'Prompt wording · ActionText'),
-             ('Village → Training → ProximityPrompt를 고르고 Properties의 ActionText를 “훈련하기 · +10코인”으로 바꿉니다.',
-              'Select Village → Training → ProximityPrompt. Set ActionText in Properties to “훈련하기 · +10코인” (+10 coins).')),
-            (('훈련장 표지 · Text', 'Training sign · Text'),
-             ('Village → TrainingSignBoard → SurfaceGui → RewardText를 골라 Properties의 Text를 “E · +10코인 / 2초 간격”으로 바꿉니다.',
-              'Select Village → TrainingSignBoard → SurfaceGui → RewardText. Set Text to “E · +10코인 / 2초 간격” (+10 coins every 2 seconds).'))),
-        '16:16~16:20 · 강사 시연. 훈련장의 두 경로는 모두 Workspace → JumpUpWorld 안의 Village에서 시작한다. 강사는 보상 5를 두고 안내 숫자만 10으로 바꿔도 지급량은 5임을 짧게 보여 준 뒤 복원한다. 학생에게 5와 10 각각으로 세 번 성공하면 얼마가 늘어날지 적게 한다. 이어 훈련 기구 앞에서 E 입력을 떼고 잔액이 바뀐 뒤 약 3초를 기다리는 동작을 보여 준다. 다음 입력까지 기다리는 3초는 수업 게임의 2초 지급 간격을 넘기기 위한 실습 여유다.',
-        sources=['R-PROMPT-TRAINING', 'R-TRAINING-SIGN'],
-        review='ActionText와 Text의 표시 용도는 공식 API와 대조했다. 보상은 Config를 읽으며 안내와 표지는 시작 파일에서 별도 속성으로 보관된다.'),
+            (('local 변수 선언', 'local variables'),
+             ('값에 이름을 붙여 보관 · 항상 local 키워드 사용 권장', 'Name and store values · prefer local scope by default')),
+            (('number · string', 'number & string'),
+             ('점프 높이·체력 같은 숫자(number) · 이름·문구(string)', 'Numbers for jump/health · strings for names and labels')),
+            (('boolean · nil', 'boolean & nil'),
+             ('켜짐/꺼짐(true·false) · 값이 비어 있음(nil)', 'On/off toggles (true/false) · absence of value (nil)')),
+        ),
+        (
+            '[맥락] 실제 게임에서 플레이어 체력(`number`), 안내 문구(`string`), 발판 고정 여부(`boolean`)처럼 바뀌는 데이터를 이름 붙여 보관하는 것이 `local` 변수입니다.\n\n'
+            '16:18~16:22 · 변수와 자료형. 1일차 Properties 창에서 보았던 `Name`(string), `Transparency`(number), `Anchored` 체크박스(boolean)가 바로 Luau의 기본 자료형임을 먼저 짚고, 이어지는 장에서 오브젝트 자체도 `local` 변수에 담아 제어한다.\n\n'
+            '참고 문서: Roblox Creator Hub Luau · Variables'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=36,
+            label=('타워 게임 데이터 변수 예시', 'Tower game variable example'),
+            text=(VARS_CODE, VARS_CODE),
+        ),
+        sources=['R-LUAU-OVERVIEW', 'R-VARIABLES'],
+        review='local 범위 선언 권장, string·number·boolean·nil 기본 자료형을 공식 Luau·Scripting·Variables 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-02-hierarchy-props',
+        ('계층 경로와 속성 제어', 'Hierarchy Paths & Properties'),
+        ('점(.) 표기법과 script.Parent로 타워 발판 속성 변경', 'Use dot notation and script.Parent to edit tower part properties'),
+        points(
+            (('점(.) 계층 경로', 'Dot hierarchy path'),
+             ('Explorer 부모→자식 구조를 점(.)으로 연결해 대상 지정', 'Chain parent-to-child Explorer hierarchy with dots')),
+            (('local pad = script.Parent', 'local pad = script.Parent'),
+             ('방금 배운 local 변수에 현재 스크립트의 부모 파트를 저장', 'Store the script\'s parent part in a local variable')),
+            (('속성(Properties) 대입', 'Property assignment'),
+             ('마우스로 바꾸던 Color·Transparency·CanCollide를 코드로 변경', 'Change Color, Transparency, and CanCollide at runtime')),
+        ),
+        (
+            '[맥락] 1일차에 본 Explorer의 부모–자식 구조는 코드에서 `game.Workspace`나 `script.Parent`처럼 점(`.`)으로 연결해 타워 발판의 `Color`·`Transparency`·`CanCollide`를 제어합니다.\n\n'
+            '16:22~16:26 · 계층과 속성 제어. 방금 배운 `local` 변수에 `script.Parent`를 담아 두면 발판 이름을 바꾸더라도 스크립트가 깨지지 않으며, `Color3.fromRGB(빨강, 초록, 파랑)`과 `Enum.Material`로 색·재질까지 바꿀 수 있음을 설명한다.\n\n'
+            '참고 문서: Roblox Creator Hub Explorer · BasePart · Parts'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=36,
+            label=('Workspace / Pad01 / StyleScript', 'Workspace / Pad01 / StyleScript'),
+            text=(HIERARCHY_CODE, HIERARCHY_CODE),
+        ),
+        sources=['R-STUDIO-EXPLORER', 'R-PART-PHYSICS', 'R-PART-COLOR'],
+        review='Explorer 부모–자식 계층, script.Parent 참조, BasePart의 Color·Transparency·CanCollide·Material 속성 대입을 공식 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-02-conditionals',
+        ('연산자와 if 조건문', 'Operators and If Statements'),
+        ('비교·논리 연산과 if 분기로 캐릭터·상태 조건 판별', 'Branching on character and state checks with operators and if'),
+        points(
+            (('대입(=) vs 비교(==, ~=)', 'Assign (=) vs compare'),
+             ('=는 값 저장 · ==(같음)·~=(다름)·<·<=로 참/거짓 판별', '= stores values · ==, ~=, <, <= evaluate true/false')),
+            (('논리 연산자', 'Logical operators'),
+             ('and(모두 참) · or(하나 이상 참) · not(참/거짓 반전)', 'and (both true), or (either true), not (invert)')),
+            (('if ~ elseif ~ else ~ end', 'if–elseif–else–end'),
+             ('위에서부터 첫 참 조건만 실행 · 끝은 반드시 end로 닫기', 'Runs first true branch from top to bottom · closes with end')),
+        ),
+        (
+            '[맥락] 산술·비교·논리 연산자와 `if` 조건문을 사용하면 “닿은 대상이 플레이어(`Humanoid`)인가?”처럼 게임 상황에 따라 다른 동작을 실행할 수 있습니다.\n\n'
+            '16:26~16:30 · 연산자와 조건문. 입문자가 가장 자주 헷갈리는 `=`(대입)와 `==`(비교), 그리고 `then`과 `end` 짝 맞추기를 코드 9줄로 명확히 짚는다.\n\n'
+            '참고 문서: Roblox Creator Hub Operators · Control structures'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=34,
+            label=('타워 체력 판정 조건문 예시', 'Tower health check conditional'),
+            text=(IF_CODE_KO, IF_CODE_EN),
+        ),
+        sources=['R-OPERATORS', 'R-LUAU-IF'],
+        review='대입(=), 비교(==, ~=, <=, <), 논리(and, or, not) 연산자와 if–elseif–else–end 위에서 아래 평가 규칙을 공식 Operators·Control structures 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-02-loops',
+        ('반복문과 task.wait()', 'Loops and task.wait()'),
+        ('while·for 반복 실행과 무한 루프 멈춤 방지 규칙', 'Repeating actions with while/for and preventing Studio freezes'),
+        points(
+            (('for 반복문', 'Numeric for loop'),
+             ('시작·끝·증감값으로 정해진 횟수 실행 (예: 3→1 카운트)', 'Runs a fixed count with start, end, and step values')),
+            (('while true do 무한 반복', 'Infinite while loop'),
+             ('조건이 참인 동안 계속 실행 · 깜빡이는 장애물·HUD 갱신', 'Repeats while true · drives blinking hazards and live HUD')),
+            (('필수 안전 규칙 · task.wait()', 'Safety rule · task.wait()'),
+             ('무한 반복 안 task.wait() 누락 시 게임·Studio 멈춤 발생', 'Omitting task.wait() in infinite loops freezes Studio')),
+        ),
+        (
+            '[맥락] 깜빡이는 장애물이나 카운트다운처럼 반복되는 게임 동작은 `while`·`for` 반복문으로 작성하며, 무한 반복 안에는 반드시 `task.wait()`를 넣어 스튜디오 멈춤을 방지합니다.\n\n'
+            '16:30~16:34 · 반복문과 안전 규칙. 공식 문서에서도 경고(Error)로 강조하듯 `while true do` 안에 `task.wait()`를 빠뜨리면 Studio가 멈춘다. 작성 습관으로 `while true do`를 쓰자마자 `task.wait()`부터 먼저 적도록 안내한다.\n\n'
+            '참고 문서: Roblox Creator Hub Control structures · task library'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=36,
+            label=('카운트다운 for · 무한 while 예시', 'Countdown for & infinite while'),
+            text=(LOOP_CODE_KO, LOOP_CODE_EN),
+        ),
+        sources=['R-LUAU-IF', 'R-TASK-LIB'],
+        review='숫자 for 루프(시작·끝·증감), while true do 무한 루프, 무한 루프 내 task.wait() 필수 경고를 공식 Control structures·task 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-02-events-debounce',
+        ('함수와 Touched 이벤트', 'Functions & Touched Event'),
+        ('이벤트 연결(Connect)과 debounce 중복 실행 방지', 'Connecting Touched events with debounce protection'),
+        points(
+            (('함수 (local function)', 'Functions'),
+             ('반복 동작을 이름으로 묶어 호출하거나 이벤트에 전달', 'Group reusable steps by name or pass to an event')),
+            (('Touched:Connect(함수)', 'Touched:Connect'),
+             ('파트 접촉 시 자동 실행 · 닿은 부위(hit)를 매개변수로 전달', 'Fires on part contact · passes touching part as hit')),
+            (('Humanoid 판별 · debounce', 'Humanoid check & debounce'),
+             ('발(hit)의 부모 캐릭터에서 Humanoid 확인 · busy로 중복 차단', 'Find Humanoid in hit.Parent character · block repeats via busy')),
+        ),
+        (
+            '[맥락] `local function`으로 동작을 묶고 1일차 28장에서 예고한 `BasePart.Touched:Connect`에 연결하면 접촉 시 실행되며, `debounce` 변수로 중복 실행을 제어합니다.\n\n'
+            '16:34~16:38 · 함수·이벤트·debounce. 캐릭터가 발판에 닿으면 왼발·오른발·몸통이 동시에 닿아 `Touched`가 순식간에 여러 번 실행된다. `busy` boolean 잠금(debounce) 패턴이 3교시 모든 타워 기믹의 뼈대가 됨을 강조한다. 제공 예제 `ObbySample`의 `Rest_1.SfxPart.Script`도 똑같은 `onTouch(hit)` + `Humanoid` + `debounce` 뼈대로 작성되어 있음을 함께 짚어 줄 수 있다.\n\n'
+            '참고 문서: Roblox Creator Hub Functions · Events · BasePart.Touched'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=38,
+            label=('Touched + Humanoid + debounce 패턴', 'Touched + Humanoid + debounce'),
+            text=(EVENT_CODE_KO, EVENT_CODE_EN),
+        ),
+        sources=['R-LUAU-FUNCTIONS', 'R-EVENT-CONNECT', 'R-PART-TOUCHED', 'R-TASK-LIB'],
+        review='local function 선언, BasePart.Touched:Connect(함수)와 hit 매개변수 전달, task.wait()를 이용한 중복 방지 흐름을 공식 Functions·Events·BasePart·task 문서와 대조했다.',
+    ),
     lecture_slide(
         'chapter-02-practice',
-        ('먼저 짧은 스크립트에서 보상을 두 배로 바꿔 결과를 예측합니다.',
-         'First double the reward in the short script and predict the result.'),
-        ('Studio 실습 ① · 6분 · Output에서 5와 10을 한 차례씩 확인합니다.',
-         'Studio practice ① · 6 min · Check 5 and 10 in Output on separate runs.'),
+        ('실습 ① 실행 위치 비교', 'Practice ① Script Contexts'),
+        ('Server·Client 실행 주체와 Output 컨텍스트 비교', 'Comparing Server and Client execution in Output'),
         points(
-            (('첫 실행', 'First run'), ('Window → Output을 엽니다. ServerScriptService → TrainingMath를 선택하고 Properties에서 Enabled를 켠 뒤 Test → Play를 눌러 5를 확인합니다.', 'Open Window → Output. Select ServerScriptService → TrainingMath, turn on Enabled in Properties, then use Test → Play and look for 5.')),
-            (('예측하고 다시 실행', 'Predict and run again'), ('Stop 뒤 TrainingMath를 열고 local reward = 5의 숫자를 10으로 바꿉니다. 예상값을 적고 다시 실행해 최신 TrainingMath 줄을 확인합니다.', 'After Stop, open TrainingMath and change the 5 in local reward = 5 to 10. Write a prediction and rerun to check the latest TrainingMath line.')),
-            (('훈련장으로 돌아가기', 'Return to the village'), ('10이 맞으면 Stop을 누르고 TrainingMath의 Enabled를 끕니다.', 'Once you see 10, press Stop and turn off Enabled on TrainingMath.'))),
-        '16:20~16:26 · 개인 실습 6분. 첫 2분은 Script와 Output 찾기, 다음 3분은 5와 10을 차례로 출력, 마지막 1분은 Stop과 Enabled 정리. 출력이 없으면 Explorer에서 정해진 Script를 골랐는지와 Enabled를 먼저 확인한다. 창에 이전 메시지가 남으면 최신 TrainingMath 줄을 읽는다. 문법 오류가 있으면 14장의 네 줄과 대조한다.',
-        sources=['R-VARIABLES', 'R-STUDIO-OUTPUT', 'R-SCRIPT-ENABLED', 'R-TEST-MODE'],
-        review='Enabled, print, Play와 Stop의 역할을 공식 원문과 대조했다. 연습 파일에 제공하는 Script의 출력은 실제 Studio 실행 결과를 확인했다.'),
+            (('1. Server Script 추가', '1. Add Server Script'),
+             ('ServerScriptService에 ServerTest 추가 후 print() 작성', 'Add ServerTest in ServerScriptService with print()')),
+            (('2. LocalScript 추가', '2. Add LocalScript'),
+             ('StarterPlayer → StarterPlayerScripts에 ClientTest 추가', 'Add ClientTest under StarterPlayer → StarterPlayerScripts')),
+            (('3. Show Context 확인', '3. Check Show Context'),
+             ('Output ⋯ 메뉴 → Show Context 켜고 Play로 Server/Client 확인', 'Enable Show Context in Output ⋯ menu and Play to compare')),
+            (('4. 보너스 실험', '4. Bonus check'),
+             ('ReplicatedStorage에 Script 추가 시 미실행 여부 직접 확인', 'Verify a default Script in ReplicatedStorage does not run')),
+        ),
+        (
+            '[맥락] `ServerScriptService`의 `Script`와 `StarterPlayerScripts`의 `LocalScript`에 각각 `print()`를 넣어 `Output`에서 실행 주체(Server/Client) 차이를 직접 확인합니다.\n\n'
+            '16:38~16:44 · 개인 실습 ① (6분). Output 오른쪽 ⋯ 메뉴에서 `Show Context`를 켜면 각 줄 오른쪽에 `Server`와 `Client`가 표시된다. 공식 문서의 “Your second script” 예제처럼 `ReplicatedStorage` 미실행까지 확인하면 위치 규칙이 확실히 각인된다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 도식'
+        ),
+        image=artwork(
+            'p2-practice-context.jpg',
+            ('ServerScriptService Script와 StarterPlayerScripts LocalScript의 Output Server/Client 컨텍스트 비교', 'Output comparison of ServerScriptService Script and StarterPlayerScripts LocalScript'),
+            ('실습 ① Server · Client 로그 비교 · 수업 실습 도식', 'Practice ① Server vs Client logs · class diagram'),
+        ),
+        sources=['R-SCRIPT-LOCATIONS', 'R-STUDIO-OUTPUT', 'R-TEST-MODE'],
+        review='Output 창의 Show Context 옵션, ServerScriptService/StarterPlayerScripts 실행과 ReplicatedStorage 미실행 동작을 공식 Output·Script types and locations 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-baseline',
-        ('그다음 기본 보상으로 세 번 훈련해 비교 기준을 잡습니다.',
-         'Next, train three times at the original rate to establish a baseline.'),
-        ('Studio 실습 ② · 5분 · 시작 잔액과 성공할 때마다 바뀐 잔액을 적습니다.',
-         'Studio practice ② · 5 min · Record the starting balance and the amount after each success.'),
+        'chapter-02-practice-loop',
+        ('실습 ② 깜빡이는 발판', 'Practice ② Blinking Pad'),
+        ('while·task.wait()로 1초마다 깜빡이는 발판 구현', 'Building a pad that blinks every second with while and task.wait'),
         points(
-            (('조건 맞추기', 'Start from the same conditions'), ('Test → Play로 들어가 잔액 0과 초록 훈련장의 +5 안내를 확인합니다.', 'Enter with Test → Play. Check for a zero balance and a +5 prompt at the green station.')),
-            (('성공 세 번', 'Count three successes'), ('E를 길게 눌러 잔액이 바뀌면 손을 뗍니다. 약 3초를 기다렸다가 다시 입력합니다. 화면에서 0 → 5 → 10 → 15가 되는지 봅니다.', 'Hold E until the balance updates, release it, and wait about three seconds before trying again. Check for 0 → 5 → 10 → 15.')),
-            (('증가량 남기기', 'Record the gain'), ('끝 잔액 15에서 시작 잔액 0을 빼면 총 15코인입니다. 값을 기록하고 Stop을 누릅니다.', 'Subtract the starting balance of 0 from the final balance of 15 to get a gain of 15. Record it and press Stop.'))),
-        '16:26~16:31 · 기준 측정 5분. 자원 숫자는 화면의 코인 잔액으로 읽는다. E를 세 번 누르는 것보다 보상이 세 번 들어왔는지를 센다. 짧게 눌러 원이 도중에 끊겼거나 2초 지급 간격이 지나지 않았다면 확인하고 다시 누른다. 잔액을 적는 동안 공방 이용은 뒤 교시로 미룬다.',
-        sources=['R-PROMPT-TRAINING', 'R-TEST-MODE'],
-        review='길게 눌러 Triggered를 일으키는 동작을 공식 문서와 확인했다. 수업용 장소의 기본값에서 세 번의 지급으로 0 → 5 → 10 → 15가 되는 것을 실제 Studio에서 확인했다.'),
+            (('1. 연습 발판 준비', '1. Place test pad'),
+             ('타워 옆에 BlinkPad 파트 생성 · Anchored ☑ 확인', 'Create BlinkPad near tower · confirm Anchored is checked')),
+            (('2. Script 삽입', '2. Insert Script'),
+             ('BlinkPad 아래 + 클릭 → Script 추가 후 왼쪽 10줄 작성', 'Click + on BlinkPad → add Script and enter the 10 lines')),
+            (('3. Play 동작 확인', '3. Verify in Play'),
+             ('1초마다 초록(불투명) ↔ 빨강(반투명) 전환 관찰', 'Watch green (opaque) alternate with red (translucent)')),
+            (('4. 변형 실험', '4. Tune timing'),
+             ('■ Stop 후 task.wait(0.3)으로 바꿔 속도 변화 체감', 'Press ■ Stop and change delay to task.wait(0.3)')),
+        ),
+        (
+            '[맥락] 타워 옆 연습 발판에 `script.Parent`와 `while true do`·`task.wait(1)`을 작성해 1초마다 색과 투명도가 바뀌는 동작을 Studio에서 확인합니다.\n\n'
+            '16:44~16:50 · 개인 실습 ② (6분). `script.Parent`가 방금 만든 `BlinkPad`를 가리킨다는 점과, `task.wait()` 숫자를 줄이면 깜빡임 주기가 빨라진다는 점을 직접 바꿔 보며 체감한다.\n\n'
+            '참고 문서: Roblox Creator Hub Control structures · task · BasePart'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=36,
+            label=('Workspace / BlinkPad / BlinkScript', 'Workspace / BlinkPad / BlinkScript'),
+            text=(BLINK_CODE, BLINK_CODE),
+        ),
+        sources=['R-LUAU-IF', 'R-TASK-LIB', 'R-PART-COLOR', 'R-TEST-MODE'],
+        review='while true do, task.wait(), BasePart.Transparency·Color3.fromRGB 변경 및 Play/Stop 검증 절차를 공식 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-adjust',
-        ('보상과 안내를 10으로 맞추고 같은 훈련을 세 번 반복합니다.',
-         'Set the reward and wording to 10, then repeat the same three actions.'),
-        ('Studio 실습 ③ · 9분 · 숫자 하나와 안내 두 곳을 편집한 뒤, 새 Test를 시작합니다.',
-         'Studio practice ③ · 9 min · Edit one number and two labels, then start a fresh Test.'),
+        'chapter-02-practice-touch',
+        ('실습 ③ 밟으면 반응하는 발판', 'Practice ③ Reactive Pad'),
+        ('Touched·if·debounce 조합 반응형 발판 구현', 'Building a reactive pad using Touched, if, and debounce'),
         points(
-            (('지급량 · 3분', 'Reward · 3 min'), ('Stop 상태에서 ReplicatedStorage → JumpUp → Config를 엽니다. TrainingReward = 5의 5를 10으로 바꿉니다.', 'With the test stopped, open ReplicatedStorage → JumpUp → Config. Change the 5 in TrainingReward = 5 to 10.')),
-            (('화면 안내 · 3분', 'On-screen wording · 3 min'), ('16장의 경로로 들어가 ProximityPrompt의 ActionText와 표지 RewardText의 Text에 있는 +5를 +10으로 바꿉니다.', 'Follow the paths on slide 16. Replace +5 with +10 in the prompt’s ActionText and in the sign’s RewardText.Text.')),
-            (('재시험 · 3분', 'Retest · 3 min'), ('0코인에서 다시 시작해 안내 두 곳이 +10인지 확인합니다. 지급 사이에 약 3초를 두고 세 번 성공한 뒤 증가량을 적습니다.', 'Start at zero again and check that both labels say +10. Wait about three seconds between successful actions and record the gain after three.'))),
-        '16:31~16:40 · 개인 수정과 재시험 9분. 처음 6분 동안 학생이 각자 Config와 두 문구를 수정한다. 문구 경로를 놓친 학생은 16장의 경로를 다시 본다. 숫자를 10으로 입력하고 기존 쉼표는 유지한다. 새 Test에서는 실제 훈련 기구까지 걸어가고 변경한 안내를 읽은 뒤 잔액을 0 → 10 → 20 → 30 순서로 기록한다. 수정 전의 15와 비교하도록 20장으로 넘어간다.',
-        sources=['R-TEST-MODE', 'R-PROMPT-TRAINING', 'R-TRAINING-SIGN'],
-        review='Stop 후 편집과 새 Test, ActionText·Text의 속성 의미를 확인했다. 경로와 두 문구는 제공 파일의 실제 이름이며 10코인 설정에서 세 번의 지급을 확인했다.'),
+            (('1. 반응 발판 생성', '1. Create reactive pad'),
+             ('TouchPad 생성 · Anchored ☑ · 밟을 높이 배치', 'Create TouchPad · Anchored on · place at walkable height')),
+            (('2. 이벤트 코드 작성', '2. Write event script'),
+             ('TouchPad Script에 Touched·Humanoid·busy 작성', 'Add Script under TouchPad with Touched, Humanoid, and busy')),
+            (('3. Play 접촉 검증', '3. Playtest contact'),
+             ('발판을 밟으면 노란색으로 바뀌고 1초 뒤 파란색 복구 확인', 'Step on pad to turn yellow, then reset to blue after 1s')),
+            (('4. 원리 확인', '4. Check debounce'),
+             ('연속으로 밟아도 1초 동안 중복 실행되지 않음을 확인', 'Confirm rapid stepping does not re-trigger during 1s wait')),
+        ),
+        (
+            '[맥락] 연습 발판에 `Touched:Connect`, `Humanoid` 판별(`if`), `debounce`를 조합해 플레이어가 밟을 때만 색이 바뀌고 1초 뒤 복구되는 발판을 완성합니다.\n\n'
+            '16:50~16:56 · 개인 실습 ③ (6분). 이 12줄 코드가 3교시 킬파트·사라지는 발판·부스트 패드의 공통 뼈대다. 전원 발판 색이 바뀌는지 순회 확인한다. 여유가 있는 수강생은 `ObbySample`의 `Rest_1.SfxPart.Script`를 열어 색 변경 자리에 `sfx:Play()`만 바뀐 실전 사운드 트리거와 비교해 보게 한다. 배포 스크립트: `lectures/02/materials/scripts/05-ReactScript.server.luau`.\n\n'
+            '참고 문서: Roblox Creator Hub BasePart.Touched · Events · task'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=38,
+            label=('Workspace / TouchPad / ReactScript', 'Workspace / TouchPad / ReactScript'),
+            text=(TOUCH_PRACTICE_CODE, TOUCH_PRACTICE_CODE),
+        ),
+        sources=['R-PART-TOUCHED', 'R-EVENT-CONNECT', 'R-LUAU-IF', 'R-TASK-LIB'],
+        review='BasePart.Touched:Connect, FindFirstChild("Humanoid") 분기, boolean debounce와 task.wait() 복구 흐름을 공식 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-02-verify',
-        ('두 번의 실습에서 늘어난 코인을 비교해 바뀐 보상을 확인합니다.',
-         'Comparing the gains after three actions shows whether the edit took effect.'),
-        ('확인·수정 · 10분 · 세 번 성공 후 기준은 +15, 수정 후 기대값은 +30입니다.',
-         'Check and fix · 10 min · Expect +15 before the edit and +30 after three successful actions at the new rate.'),
-        comparison([('관찰한 결과', 'What you see'), ('먼저 볼 곳', 'What to check first'), ('다시 확인할 것', 'What to verify')],
-                   [('안내는 +10인데 5만 늘어납니다.', 'The prompt shows +10 but you gain 5.'), ('Stop 뒤 Config.TrainingReward가 10인지 확인합니다.', 'Press Stop and check that Config.TrainingReward is 10.'), ('새 Test에서 성공 1회가 +10', 'One success awards +10 in a new Test')],
-                   [('10이 늘어나지만 안내가 +5입니다.', 'You gain 10 but a label still says +5.'), ('보이는 위치를 보고 ActionText 또는 표지 RewardText.Text를 확인합니다.', 'Check ActionText or the sign’s RewardText.Text, depending on where +5 appears.'), ('두 문구 모두 +10', 'Both labels show +10')],
-                   [('어떤 입력에서는 잔액이 그대로입니다.', 'Some inputs leave the balance unchanged.'), ('기구 가까이서 원이 찰 때까지 E를 누르고, 다음 입력 전에 약 3초를 기다립니다.', 'Stand near the device, hold E until the ring fills, and wait about three seconds before the next action.'), ('세 번 성공하면 0 → 10 → 20 → 30', 'Three successes give 0 → 10 → 20 → 30')]),
-        '16:40~16:50 · 검증과 수정. 학생은 +15와 +30의 차이를 설명한다. 한 번의 지급량이 5 증가해 성공 3회에서 차이가 15가 되었다. 한 항목만 수정해 다시 실행하도록 돕는다. 먼저 끝난 학생은 추가 과제로 보상을 7로 바꾸면 세 번에 21이 되는지 예측·검증하고 화면 안내도 맞춘다. 모든 학생이 자신의 결과를 기록한 뒤 21장에서 기본 보상 5를 복원한다.',
-        sources=['R-PROMPT-TRAINING', 'R-TRAINING-SIGN', 'R-TEST-MODE'],
-        review='화면 속성과 입력 동작은 공식 원문, 지급량·간격·검증 사례는 이 수업의 Script와 로컬 플레이 테스트에 근거한다.'),
-    lecture_slide(
-        'chapter-02-handoff',
-        ('훈련 기능을 저장하고 다음 교시에는 코인을 다시 모아 점프를 강화합니다.',
-         'Save the training feature and earn fresh coins next period to upgrade the jump.'),
-        ('저장·정리 · 5분 · 숫자와 안내를 기본값 5로 맞춰 다음 교시를 준비합니다.',
-         'Save and wrap up · 5 min · Return the reward and both labels to 5 for the next period.'),
-        points(
-            (('확인 질문', 'Check your understanding'), ('대입의 오른쪽 숫자를 바꾸면 무엇이 달라지고, 안내의 숫자를 바꾸면 무엇이 달라지나요?', 'What changes when you edit the value on the right of an assignment? What changes when you edit the number in a label?')),
-            (('복원과 저장', 'Restore and save'), ('Stop 뒤 TrainingReward와 두 안내를 5로 되돌립니다. File에서 Save to File 또는 Download a Copy로 Village-Training.rbxl에 저장합니다.', 'After Stop, restore TrainingReward and both labels to 5. In File, use Save to File or Download a Copy to save Village-Training.rbxl.')),
-            (('다음 교시의 질문', 'The next question'), ('새 Test는 0코인으로 시작합니다. 한 번에 5코인이라면 첫 강화 가격 20코인까지 몇 번 훈련해야 할까요?', 'A new Test starts at zero coins. At 5 coins per action, how many actions pay for a 20-coin upgrade?'))),
-        '16:50~16:55 · 저장. 변화 15 → 30을 먼저 기록한다. Stop 후 지급량과 프롬프트·표지 두 곳을 5로 복원하고 TrainingMath의 Enabled가 꺼졌는지 확인한다. Village-Training.rbxl에 저장한다. 장소에 훈련 설정과 조명은 남고 새 Test에서는 0코인부터 다시 모은다.\n\n16:55~17:00 · 휴식.',
-        sources=['R-VARIABLES', 'R-PLACE-FILE', 'R-TEST-MODE'],
-        review='대입, Stop과 로컬 사본 저장 방법은 공식 원문에 근거한다. 보상 5와 첫 가격 20은 수업 프로젝트에 사용하는 기본값이다.'),
+        'chapter-02-summary',
+        ('Luau 핵심 문법 요약', 'Luau Core Syntax Summary'),
+        ('2교시 스크립트 구조·문법과 실전 타워 기믹 1:1 매핑', 'Mapping Period 2 script types and syntax to tower gimmicks'),
+        None,
+        (
+            '[맥락] 2교시에서 익힌 스크립트 구조와 Luau 핵심 문법이 3교시 타워맵 기믹과 UI에 어떻게 그대로 쓰이는지 정리하고 휴식 후 실전 적용으로 넘어갑니다.\n\n'
+            '16:56~16:58 · 2교시 정리. 6가지 핵심 문법이 3교시 파트 기믹(Script)과 화면 UI(LocalScript)에 각각 어떻게 연결되는지 한눈에 짚는다.\n\n'
+            '16:58~17:00 · 짧은 휴식 후 3교시 타워맵 실전 적용 시작.\n\n'
+            '이미지 출처: 2교시 Luau 핵심 문법 6종과 3교시 타워 기믹·UI 매핑 교육용 와이드 치트시트\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p2-cheat-sheet.jpg',
+            ('2교시 Luau 핵심 문법 6종과 3교시 타워 기믹·인터페이스 1:1 매핑 치트시트', 'Cheat sheet mapping 6 Period 2 Luau concepts to Period 3 tower gimmicks and UI'),
+        ),
+        review='2교시 학습 문법을 3교시 타워맵 기믹과 인터페이스 실습으로 연결하는 교수 설계 정리 슬라이드다.',
+    ),
 ]
-
 
 THIRD_HOUR = [
     dict(
-        chapter(3, ('이제 훈련으로 모은 코인으로 점프를 강화합니다.',
-                    'Now the coins earned through training will help the player jump higher.'),
-                [('코인이 부족한 경우와 가격만큼 모은 경우를 각각 시험합니다.',
-                  'Try a purchase with too few coins and another with exactly enough.'),
-                 ('공방의 가격과 첫 강화 높이를 바꾼 뒤 같은 체험대에 다시 도전합니다.',
-                  'Change the workshop price and first upgrade height, then try the same practice platform again.')]),
-        note='17:00~17:02 · 도입. 2교시에는 보상을 더했다. 이제 모은 값을 가격과 비교하고 쓸 차례다. 20코인이 있으면 첫 강화를 살 수 있는지 먼저 묻는다. 학생은 2교시에 저장한 Village-Training.rbxl을 연다. 저장본이 없으면 [공통 훈련 시작 파일](Village-Training-Start.rbxlx)을 사용한다.',
+        chapter(
+            3,
+            TOPICS[2],
+            [
+                ('1일차 타워맵 파트 기믹 적용 (Script)', 'Tower part gimmicks with Server Scripts'),
+                ('ScreenGui · SurfaceGui · Decal · Texture', 'ScreenGui, SurfaceGui, Decal, and Texture'),
+                ('이미지 · 텍스처 · 폰트 · LocalScript UI 실습', 'Images, textures, fonts, and LocalScript UI'),
+            ],
+        ),
+        note=(
+            '[맥락] 3교시에서는 타워 파트에 서버 Script 기믹을 적용하고, ScreenGui·SurfaceGui·Decal과 이미지·텍스처·폰트로 게임 인터페이스를 완성합니다.\n\n'
+            '17:00~17:02 · 3교시 도입. 이제 1·2교시에서 익힌 개발환경과 Script/LocalScript·Luau 문법을 어제 만든 80×80 타워맵에 직접 적용해 파트 기믹과 게임 인터페이스를 모두 완성한다.\n\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
     ),
     lecture_slide(
-        'chapter-03-workshop',
-        ('점프 공방에서 강화를 누르면 게임이 잔액과 가격을 확인합니다.',
-         'An upgrade request at the workshop makes the game check the balance against the price.'),
-        ('초록 훈련장이 코인을 주고, 광장 오른쪽 노란 점프 공방이 코인을 받아 점프 단계를 올립니다.',
-         'The green station awards coins, and the yellow workshop right of the plaza takes coins for a jump upgrade.'),
+        'chapter-03-tower-map',
+        ('타워 적용 지도', 'Tower Upgrade Map'),
+        ('파트 기믹(Script)과 인터페이스(UI·Decal) 역할 분담', 'Splitting tower work into part Scripts and UI/Decals'),
+        None,
+        (
+            '[맥락] 게임의 물리 규칙은 `Workspace`의 `Script`로, 시각 안내와 조작은 `Decal`·`Texture`·`SurfaceGui`·`ScreenGui`(`LocalScript`)로 나누어 구현합니다.\n\n'
+            '17:02~17:05 · 적용 지도. 3교시가 두 부분(파트 스크립트 20분 + 인터페이스·이미지·폰트 30분 + 전체 완주 저장 10분)으로 나뉨을 한눈에 안내한다.\n\n'
+            '이미지 출처: 1일차 80×80 타워 예제(ObbySample)와 3교시 Part A·Part B 적용 구성을 정리한 교육용 와이드 도식\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p3-tower-map.jpg',
+            ('1일차 타워맵에 파트 기믹(Script)과 인터페이스(Decal·SurfaceGui·ScreenGui)를 적용하는 구성 지도', 'Diagram mapping Server Script part gimmicks and UI/Decal interfaces onto the Day 1 tower'),
+        ),
+        review='2교시에서 배운 Script(서버)와 LocalScript(클라이언트)를 1일차 타워맵에 적용하는 교수 설계 지도다.',
+    ),
+    lecture_slide(
+        'chapter-03-killpart',
+        ('파트 예제 ① 킬파트', 'Part Example ① Kill Part'),
+        ('Touched와 Health = 0으로 닿으면 리스폰되는 함정 구현', 'Instant respawn hazard using Touched and Health = 0'),
         points(
-            (('새 플레이 시작', 'Start a fresh test'),
-             ('저장한 마을을 열고 Test → Play를 눌러 코인 0, 점프 0단계, 높이 7을 확인합니다.',
-              'Open the saved village. Choose Test → Play and check for zero coins, jump level 0, and height 7.')),
-            (('첫 강화 요청', 'Request the first upgrade'),
-             ('노란 기구 가까이에서 E를 길게 누릅니다. 가진 코인이 0이면 부족 안내가 나오고 잔액과 점프 단계가 그대로입니다.',
-              'Stand near the yellow device and hold E. With zero coins, the game shows the insufficient funds message and leaves the balance and level unchanged.')),
-            (('나중에 비교할 장소', 'Find the comparison platform'),
-             ('공방 바깥쪽의 노란 성장 체험대는 높이 8스터드입니다. 잠시 뒤 같은 곳에서 강화 전후를 비교합니다.',
-              'The yellow practice platform beyond the workshop is 8 studs high. You will use it to compare jumps before and after the upgrade.'))),
-        '17:02~17:05 · 시작 상태 확인. 새 Test는 0코인과 0단계에서 시작한다. 저장한 것은 장소와 Script 설정이다. 광장 오른쪽의 노란 공방을 찾아 E를 누르고 부족 안내를 보여 준 뒤 체험대를 가리킨다. 2교시 실습에서 바꾼 훈련 보상이 남아 있으면 편집 모드에서 5로 되돌려 이후의 예시와 맞춘다.',
-        sources=['R-LOCAL-OPEN', 'R-TEST-MODE', 'R-PROMPT-TRAINING', 'R-JUMP-HEIGHT'],
-        review='로컬 파일 열기, Test 및 Prompt 입력을 공식 원문과 대조했다. 공방 위치, 시작 코인과 점프 단계, 체험대 높이는 제공 파일과 State 초기값에서 확인했다.'),
+            (('접촉 감지 (Touched)', 'Detect contact'),
+             ('용암·레이저 파트 아래 Script 삽입 후 Touched:Connect', 'Insert Script inside lava/laser part with Touched:Connect')),
+            (('캐릭터 판별 (Humanoid)', 'Find Humanoid'),
+             ('hit.Parent:FindFirstChild("Humanoid")로 플레이어 확인', 'Check hit.Parent:FindFirstChild("Humanoid") for characters')),
+            (('즉시 리스폰 처리', 'Trigger respawn'),
+             ('hum.Health = 0으로 사망 후 SpawnLocation 복귀', 'Setting hum.Health = 0 respawns at SpawnLocation')),
+            (('ObbySample 비교 · DamageBrick', 'ObbySample · DamageBrick'),
+             ('Preview.Damage는 TakeDamage(20)로 일부 체력만 감소', 'Preview.Damage uses TakeDamage(20) for partial damage')),
+        ),
+        (
+            '[맥락] `Touched` 이벤트로 닿은 대상의 `Humanoid`를 찾아 `Health = 0`으로 설정하면 닿는 즉시 리스폰되는 킬파트를 만들 수 있습니다.\n\n'
+            '17:05~17:08 · 파트 예제 ① 킬파트. 2교시에서 배운 `Touched:Connect`와 `if` 조건문을 딱 8줄로 응용한 첫 실전 기믹이다. 빨간 `Neon` 재질을 주면 플레이어가 위험 구역임을 즉시 알아본다. 제공 예제 `ObbySample`의 `Preview.Damage.DamageBrick`을 열어 비교하면 즉시 사망(`Health = 0`) 대신 `TakeDamage(20)` + 1초 debounce로 체력만 깎는 변형을 보여 줄 수 있으며, 구버전 `wait(1)`→`task.wait(1)`·`hit.parent`→`hit.Parent` 개선 포인트도 함께 짚는다.\n\n'
+            '참고 문서: Roblox Creator Hub BasePart.Touched · Humanoid'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=36,
+            label=('Workspace / KillPart / KillScript', 'Workspace / KillPart / KillScript'),
+            text=(KILLPART_CODE, KILLPART_CODE),
+        ),
+        sources=['R-PART-TOUCHED', 'R-EVENT-CONNECT', 'R-LUAU-IF', 'R-JUMP-HEIGHT'],
+        review='BasePart.Touched, FindFirstChild("Humanoid"), Humanoid.Health = 0 사망·리스폰 동작을 공식 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-03-condition',
-        ('Luau의 조건문은 비교 결과에 따라 실행할 줄을 고릅니다.',
-         'A Luau conditional uses a comparison to choose which lines to run.'),
-        ('연습 예제 · 가격이 15일 때 coins에 10과 15를 넣어 어떤 줄이 출력될지 예측합니다.',
-         'Practice example · with a price of 15, predict what prints when coins is 10 and when it is 15.'),
+        'chapter-03-fadepad',
+        ('파트 예제 ② 사라지는 발판', 'Part Example ② Fading Pad'),
+        ('debounce와 투명도·충돌 제어로 사라지는 발판 구현', 'Timed disappearing platform with debounce and collision toggle'),
         points(
-            (('값을 넣기 · =', 'Assign a value · ='),
-             ('coins에 숫자 10을 대입합니다.', 'Assign the value 10 to coins.')),
-            (('값을 비교하기 · <와 ==', 'Compare values · < and =='),
-             ('10 < 15는 참이고 15 < 15는 거짓입니다. 같은 값을 비교하는 기호는 ==입니다.',
-              '10 < 15 is true, and 15 < 15 is false. Use == to compare two values for equality.')),
-            (('실행할 줄 고르기', 'Choose a branch'),
-             ('조건이 참이면 then 쪽이, 거짓이면 else 쪽이 실행됩니다.',
-              'The then branch runs if the condition is true. The else branch runs if it is false.'))),
-        '17:05~17:10 · 비교식과 조건문. 가격 15에서 10 < 15, 15 < 15를 차례로 물어본다. 앞서 배운 =는 왼쪽 이름에 값을 저장하고, <와 ==는 참 또는 거짓을 만든다. 강사는 Script 탭의 Command Bar에서 편집 모드로 코드 블록을 실행해 첫 출력이 부족, coins를 15로 바꿨을 때 구매 가능임을 Output으로 본다. 이 코드는 분기를 읽기 위한 독립 예제다.',
-        code=dict(kind='code', language='luau', width=32,
-                  label=('조건문 연습 · Command Bar', 'Conditional exercise · Command Bar'),
-                  text=('local coins = 10\nlocal price = 15\n\nif coins < price then\n    print("부족")\nelse\n    print("구매 가능")\nend',
-                        'local coins = 10\nlocal price = 15\n\nif coins < price then\n    print("Insufficient")\nelse\n    print("Can buy")\nend')),
-        sources=['R-LUAU-IF', 'R-VARIABLES', 'R-OPERATORS', 'R-STUDIO-OUTPUT', 'R-STUDIO-COMMAND'],
-        review='공식 문서의 if·else, 비교 연산자와 대입을 대조했다. 10과 15의 비교 결과를 Studio에서 실행해 확인했다.'),
+            (('중복 실행 잠금 (busy)', 'Debounce lock'),
+             ('밟는 순간 busy = true로 설정해 복구 전 재실행 차단', 'Set busy = true on contact to block repeats until reset')),
+            (('0.5초 후 소멸', 'Disappear after 0.5s'),
+             ('Transparency = 1 · CanCollide = false로 발판 통과 처리', 'Set Transparency = 1 and CanCollide = false to drop through')),
+            (('2초 후 자동 복구', 'Restore after 2s'),
+             ('task.wait(2) 뒤 투명도 0·충돌 true 복구 후 잠금 해제', 'Restore Transparency = 0, CanCollide = true, then unlock')),
+            (('ObbySample 심화 · DisappearPart', 'ObbySample · DisappearPart'),
+             ('Test_3.Sphere는 TweenService로 1초간 서서히 투명 전환', 'Test_3.Sphere uses TweenService for a smooth 1s fade')),
+        ),
+        (
+            '[맥락] `Touched`와 `debounce`를 결합해 밟은 뒤 잠시 후 `Transparency = 1`·`CanCollide = false`로 사라지고 `task.wait()` 후 복구되는 발판을 구현합니다.\n\n'
+            '17:08~17:11 · 파트 예제 ② 사라지는 발판. 1일차 28장의 `Transparency`·`CanCollide`와 2교시 `debounce`·`task.wait()`가 그대로 결합된다. 0.5초·2초 숫자를 바꾸면 난이도를 자유롭게 조절할 수 있다. 제공 예제 `ObbySample`의 `Test_3.Sphere.DisappearPart`를 열어 보면 같은 구조에 `TweenService`만 더해 1초 동안 서서히 투명해지고 복구되는 연출로 확장할 수 있음을 보여 준다.\n\n'
+            '참고 문서: Roblox Creator Hub BasePart · task'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=40,
+            label=('Workspace / FadePad / FadeScript', 'Workspace / FadePad / FadeScript'),
+            text=(FADEPAD_CODE, FADEPAD_CODE),
+        ),
+        sources=['R-PART-PHYSICS', 'R-PART-TOUCHED', 'R-TASK-LIB', 'R-LUAU-IF'],
+        review='BasePart.Transparency(0~1), BasePart.CanCollide, Touched, task.wait() 조합을 공식 BasePart·task 문서와 대조했다. 0.5초·2초는 수업용 밸런스 값이다.',
+    ),
     lecture_slide(
-        'chapter-03-buy',
-        ('공방은 코인이 부족하면 구매를 끝내고 충분하면 비용을 차감합니다.',
-         'The workshop ends a purchase when coins are short and deducts the price when they are sufficient.'),
-        ('ServerScriptService → JumpUpServer → Economy에서 Economy.Buy를 찾아 읽습니다.',
-         'Find Economy.Buy under ServerScriptService → JumpUpServer → Economy.'),
+        'chapter-03-boostpad',
+        ('파트 예제 ③ 부스트 패드', 'Part Example ③ Boost Pad'),
+        ('Humanoid 점프·이동속도 일시 강화와 자동 복구 구현', 'Temporary jump or speed boost on Humanoid with auto-reset'),
         points(
-            (('부족하면 종료', 'End the request when short'),
-             ('잔액이 가격보다 작으면 부족 안내를 띄우고 return false에서 구매 처리를 끝냅니다.',
-              'If the balance is below the price, the game shows a notice and ends the purchase at return false.')),
-            (('충분하면 차감과 적용', 'Deduct and apply when affordable'),
-             ('잔액이 가격과 같거나 더 많으면 비용을 빼고 단계를 1 올립니다. 이어 새 단계의 점프 높이를 적용합니다.',
-              'With a balance equal to or greater than the price, deduct the cost, add one level, and apply the new jump height.'))),
-        '17:10~17:15 · 실제 코드 읽기. Economy.Buy에서 local price = Config.UpgradeCosts[s.Level + 1] 아래의 잔액 비교를 찾는다. 가격이 15일 때 잔액 10은 return에 이르고, 잔액 15는 그 줄을 건너뛴다. 실제 소스의 긴 안내 문구와 화면 갱신은 발췌에서 생략했다. State.ApplyJump(player)는 캐릭터의 Humanoid에 UseJumpPower=false와 현재 단계의 JumpHeight를 적용한다. 학생이 읽을 순서는 확인 → 차감 → 적용이다.',
-        code=dict(kind='code', language='luau', width=32,
-                  label=('Economy.Buy · 핵심 발췌', 'Economy.Buy · excerpt'),
-                  text=('if s.Coins < price then\n    -- 부족 안내\n    return false\nend\n\ns.Coins -= price\ns.Level += 1\nState.ApplyJump(player)',
-                        'if s.Coins < price then\n    -- Show a notice\n    return false\nend\n\ns.Coins -= price\ns.Level += 1\nState.ApplyJump(player)')),
-        sources=['R-LUAU-IF', 'R-LUAU-FUNCTIONS', 'R-OPERATORS', 'R-JUMP-HEIGHT'],
-        review='분기와 함수 반환, 복합 대입, Humanoid의 두 속성을 공식 문서와 대조했다. 코드 발췌는 Economy.Buy와 State.ApplyJump의 수업용 경로이며 안내와 화면 갱신을 생략했다.'),
+            (('UseJumpPower = false', 'UseJumpPower = false'),
+             ('스터드 단위 JumpHeight 적용을 위해 먼저 false로 설정', 'Set false first so JumpHeight works in stud units')),
+            (('점프 높이 일시 상승', 'Temporary jump boost'),
+             ('JumpHeight = 14 적용 · 기본값(약 7.2)의 2배 높이 도약', 'Raise JumpHeight to 14 (about 2x default 7.2) for 3s')),
+            (('스피드 패드 응용', 'Speed pad variant'),
+             ('같은 구조에서 WalkSpeed = 32 → 16으로 바꾸면 가속 패드', 'Swap to WalkSpeed = 32 → 16 for a speed boost pad')),
+        ),
+        (
+            '[맥락] `Humanoid`의 `JumpHeight`(`UseJumpPower = false`)나 `WalkSpeed`를 잠시 높였다가 되돌려 높은 구간을 넘는 부스트 패드를 만듭니다.\n\n'
+            '17:11~17:14 · 파트 예제 ③ 부스트 패드. `Humanoid` 속성 이름만 바꾸면 점프 패드와 스피드 패드를 똑같은 코드 구조로 만들 수 있음을 강조한다.\n\n'
+            '참고 문서: Roblox Creator Hub Humanoid · BasePart.Touched · task'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=38,
+            label=('Workspace / BoostPad / BoostScript', 'Workspace / BoostPad / BoostScript'),
+            text=(BOOSTPAD_CODE, BOOSTPAD_CODE),
+        ),
+        sources=['R-JUMP-HEIGHT', 'R-PART-TOUCHED', 'R-TASK-LIB'],
+        review='Humanoid.UseJumpPower=false 및 JumpHeight(스터드 단위) 제어를 공식 Humanoid 문서와 대조했다. 14·7.2·3초는 수업용 체험 값이다.',
+    ),
     lecture_slide(
-        'chapter-03-prediction',
-        ('가격은 필요한 훈련 횟수를, 강화 높이는 닿을 수 있는 곳을 바꿉니다.',
-         'Changing the first price and upgrade height changes how much training it takes and how high you can reach.'),
-        ('훈련 한 번에 5코인을 받습니다. 가격과 높이에서 첫 강화에 해당하는 값만 찾습니다.',
-         'Each training action gives 5 coins. Find the values for the first upgrade in the price and height lists.'),
-        comparison([('확인할 값', 'Value'), ('기본 설정', 'Default'), ('실습 설정과 예측', 'Practice setting and prediction')],
-                   [('첫 강화 가격', 'First upgrade price'), ('20코인 · 훈련 4회', '20 coins · 4 training actions'), ('15코인 · 훈련 3회', '15 coins · 3 training actions')],
-                   [('0단계의 점프 높이', 'Level 0 jump height'), ('7스터드', '7 studs'), ('7스터드 · 체험대에 닿지 않음', '7 studs · falls short of the platform top')],
-                   [('1단계의 점프 높이', 'Level 1 jump height'), ('9스터드', '9 studs'), ('10스터드 · 같은 체험대에 착지', '10 studs · lands on the same platform')]),
-        '17:15~17:20 · 설정 시연과 가설. 기본값으로 15코인에서 거절, 20코인에서 0코인과 높이 9가 되는 것을 보여 준다. 이 장의 가격 배열 첫 값이 0단계에서 1단계로 가는 비용이다. 높이 배열은 0단계 높이부터 시작하므로 1단계 높이는 두 번째 값이다. Config를 열어 값 두 곳을 가리킨다. 체험대의 이름 Practice8과 높이 8을 보여 준다. 체험대의 타워 쪽 잔디에서 가장자리와 약 3스터드 떨어진 자리를 보여 준다. Space로 제자리에서 먼저 뛰고 거의 정점에서 앞으로 움직인다. 수강생이 0단계와 1단계에서 각각 무슨 일이 일어날지 말한 뒤 다음 장에서 편집한다.',
-        sources=['R-JUMP-HEIGHT', 'R-OPERATORS', 'R-PLAYER-CONTROLS'],
-        review='JumpHeight의 의미와 기본 점프 입력을 원문과 대조했다. 기본·실습 수치는 수업 파일의 설정이다. 같은 체험대에서의 외형상 결과와 높이 변화는 별도 Studio 플레이 테스트로 확인했다.'),
+        'chapter-03-practice-parts',
+        ('실습 ① 타워 파트 기믹', 'Practice ① Tower Gimmicks'),
+        ('내 타워맵에 킬파트·사라지는 발판·부스트 패드 직접 배치', 'Place kill parts, fading pads, and boosts in your tower'),
+        None,
+        (
+            '[맥락] 내 80×80 타워맵에 킬파트 1구간과 사라지는 발판(또는 부스트 패드)을 직접 배치·연결하고 `Play`로 동작을 검증합니다.\n\n'
+            '17:14~17:24 · 개인 실습 ① (10분). 하나를 제대로 만들고 테스트한 뒤 `Duplicate`하면 스크립트까지 함께 복사되는 효율적인 제작 습관을 익힌다. 여유 있는 수강생은 `ObbySample` 안의 `DamageBrick`·`DisappearPart`·`SfxPart`·`RotatePart`·`CelebrationTrigger` 스크립트를 직접 열어 보거나 파트를 복제해 응용해 볼 수 있다. 전체 실습 스크립트와 `ObbySample` 경로표는 `lectures/02/materials/scripts/README.md`에 정리되어 있다.\n\n'
+            '이미지 출처: 3교시 파트 기믹 3종 적용 체크리스트 교육용 와이드 도식\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p3-practice-parts.jpg',
+            ('킬파트, 사라지는 발판, 부스트 패드 3종 적용 및 테스트 체크리스트 도식', 'Checklist diagram for placing and testing KillPart, FadePad, and BoostPad'),
+        ),
+        sources=['R-PART-TOUCHED', 'R-OBBY-DUPLICATE', 'R-TEST-MODE'],
+        review='Explorer Duplicate(자식 Script 포함 복제)와 Play/Stop 검증 절차를 공식 Explorer·Testing modes 문서와 대조했다. 기믹 배치는 수업 설계다.',
+    ),
     lecture_slide(
-        'chapter-03-practice',
-        ('실습에서는 바꾼 가격과 높이를 공방 표지에도 표시합니다.',
-         'In the exercise, show the new price and height on the workshop sign as well.'),
-        ('Studio 실습 ① · 7분 · Stop 상태에서 설정 두 값과 공방의 표시를 바꿉니다.',
-         'Studio practice ① · 7 min · With the test stopped, edit two values and update the workshop appearance.'),
+        'chapter-03-ui-concepts',
+        ('게임 인터페이스 3대 유형', 'Three UI Container Types'),
+        ('2D 화면 HUD와 3D 월드 UI 컨테이너 3종 역할 구분', 'Distinguishing 2D screen HUD and 3D world UI containers'),
         points(
-            (('설정값 · 3분', 'Settings · 3 min'),
-             ('ReplicatedStorage → JumpUp → Config를 엽니다. UpgradeCosts의 첫 20을 15로, JumpHeights의 두 번째 값 9를 10으로 바꿉니다.',
-              'Open ReplicatedStorage → JumpUp → Config. Change the first UpgradeCosts value from 20 to 15 and the second JumpHeights value from 9 to 10.')),
-            (('공방 표지 · 4분', 'Workshop sign · 4 min'),
-             ('Workspace → JumpUpWorld → Village에서 UpgradeSignBoard → SurfaceGui를 펼칩니다. 두 TextLabel 중 아랫줄의 Text를 “15코인 / 1단계 높이 10”으로 바꿉니다.',
-              'Under Workspace → JumpUpWorld → Village, expand UpgradeSignBoard → SurfaceGui. Set the subtitle TextLabel’s Text to “15코인 / 1단계 높이 10” (15 coins / level 1 height 10).')),
-            (('선택 · 공방 색', 'Optional · workshop color'),
-             ('Village → UpgradeMat의 Color를 밝은 금색으로 조정해 초록 훈련장과 구분합니다.',
-              'Set Color on Village → UpgradeMat to a lighter gold so it stands apart from the green training station.'))),
-        '17:20~17:27 · 개인 편집. 설정 두 값에 3분, 공방 표지에 4분을 쓴다. Config는 UpgradeCosts = {15, 40, 80}, JumpHeights = {7, 10, 11, 13}으로 바꾼다. 두 TextLabel의 이름이 같으면 Text가 “1단계부터 B 코스 해금”인 아랫줄을 고른다. 색 변경은 구매와 착지 확인을 모두 마친 경우에 선택으로 진행한다.',
-        image=artwork('upgrade-workshop.jpg', ('밝은 금색 바닥에 놓인 점프 공방과 왼쪽 가격 표지, 뒤쪽에 있는 노란 체험대', 'A workshop on light gold flooring with its price sign on the left and the larger yellow practice platform behind it'),
-                      ('수업 예제 · 수정한 공방 표지와 바닥', 'Class example · the updated workshop sign and floor')),
-        sources=['R-TEST-MODE', 'R-TRAINING-SIGN', 'R-PART-COLOR', 'R-STUDIO-PROPERTIES', 'R-JUMP-HEIGHT'],
-        review='Stop 뒤 편집, TextLabel.Text, Part.Color와 JumpHeight는 공식 문서에서 확인했다. 이름이 같은 표지 두 항목, Config 항목과 색 수정 대상은 배포용 실습 파일의 실제 경로다.'),
+            (('ScreenGui (2D 화면 고정)', 'ScreenGui (2D screen)'),
+             ('StarterGui 배치 → 입장 시 PlayerGui 복제 · HUD·메뉴·버튼', 'Placed in StarterGui → clones to PlayerGui · HUD and menus')),
+            (('SurfaceGui (3D 파트 면)', 'SurfaceGui (3D face)'),
+             ('BasePart 면(Face)에 평면 표시 · 층수 표지판·경고판', 'Flat UI on a BasePart Face · floor signs and warning boards')),
+            (('BillboardGui (카메라 추적)', 'BillboardGui (3D float)'),
+             ('3D 공간에서 항상 카메라를 바라봄 · 머리 위 이름표·마커', 'Always faces camera in 3D space · name tags and markers')),
+        ),
+        (
+            '[맥락] 플레이어 화면에 고정되는 `ScreenGui`, 3D 파트 면에 UI를 띄우는 `SurfaceGui`, 파트 면에 이미지를 입히는 `Decal`·`Texture`의 역할과 차이를 구분합니다.\n\n'
+            '17:24~17:29 · UI 컨테이너 3종 비교. 공식 문서 실제 화면 3종을 나란히 보며 "화면 고정 = ScreenGui", "벽·기둥 표지판 = SurfaceGui", "항상 나를 보는 3D 표시 = BillboardGui"로 직관적으로 구분한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 문서(On-screen / In-game UI containers)의 ScreenGui·SurfaceGui·BillboardGui 실제 예시 결합'
+        ),
+        image=artwork(
+            'p3-ui-concepts.jpg',
+            ('Roblox 공식 ScreenGui, SurfaceGui, BillboardGui 3종 실제 화면 비교', 'Official Roblox examples of ScreenGui, SurfaceGui, and BillboardGui'),
+            ('UI 컨테이너 3종 · Roblox Creator Hub(2026.12)', 'Three UI containers · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-UI-SCREENGUI', 'R-UI-SURFACEGUI'],
+        review='ScreenGui(StarterGui→PlayerGui 복제), SurfaceGui(BasePart Face 평면 표시), BillboardGui(항상 카메라 방향 표시)의 정의와 공식 이미지를 Creator Hub 원문과 대조했다.',
+    ),
     lecture_slide(
-        'chapter-03-purchase-test',
-        ('잔액 10과 15에서 각각 요청해 구매 조건의 경계를 확인합니다.',
-         'Try at balances of 10 and 15 to check exactly where the purchase starts succeeding.'),
-        ('Studio 실습 ② · 8분 · Test → Play에서 시작해 중간에 Stop을 누르지 않고 두 경우를 비교합니다.',
-         'Studio practice ② · 8 min · Start with Test → Play and check both balances in the same test.'),
+        'chapter-03-decal-texture',
+        ('Decal과 Texture 적용', 'Applying Decals & Textures'),
+        ('단일 맞춤(Decal)과 반복 타일(Texture) 이미지 적용법', 'Single-stretch Decals vs repeating-tile Textures on parts'),
         points(
-            (('두 번 훈련 → 10코인', 'Train twice → 10 coins'),
-             ('초록 훈련장에서 E를 눌러 두 번 성공합니다. 성공 사이에 약 3초를 두고 잔액 10을 확인합니다.',
-              'Hold E at the green station for two successful actions. Wait about three seconds between rewards and check for a balance of 10.')),
-            (('가격보다 부족 → 거절', 'Below the price → declined'),
-             ('노란 공방에서 E를 길게 누릅니다. 부족 안내와 잔액 10·0단계·높이 7을 적습니다.',
-              'Hold E at the yellow workshop. Record the notice, balance 10, level 0, and height 7.')),
-            (('가격과 같음 → 성공', 'Exactly the price → purchased'),
-             ('먼저 29장에서 살펴볼 체험대에 0단계로 한 번 뛰어 봅니다. 훈련 한 번을 더 해 15코인을 만든 뒤 공방에서 15 → 0, 0 → 1단계, 높이 7 → 10을 확인합니다.',
-              'First try the platform described on slide 29 at level 0. Train once more to reach 15 coins, then buy the upgrade. Check balance 15 → 0, level 0 → 1, and height 7 → 10.'))),
-        '17:27~17:35 · 두 구매 시도. 3분은 훈련 두 번과 첫 요청, 2분은 체험대 0단계 시도, 3분은 세 번째 훈련과 구매에 사용한다. 체험대는 공방 오른쪽의 동쪽 잔디 위에 있다. 타워 쪽 잔디에서 체험대의 옆면까지 약 3스터드 떨어진 자리를 짚어 둔다. 시간에 맞춰 체험대의 기준 사진이 있는 29장을 잠시 보여 준다. 성공 후 같은 Test를 유지한 채 29장으로 진행한다. 확실한 비교를 위해 구매는 15코인에서 한 번만 한다.',
-        sources=['R-TEST-MODE', 'R-PROMPT-TRAINING', 'R-JUMP-HEIGHT'],
-        review='Play와 상호작용은 공식 문서와 대조했다. 수정된 실습 파일에서 코인 10은 거절되어 잔액과 단계가 유지되고, 코인 15는 구매되어 0코인·1단계·JumpHeight 10이 되는 것을 실제 검증했다.'),
+            (('Decal (이미지 1장 맞춤)', 'Decal (Stretch to fit)'),
+             ('지정 Face에 이미지 1장을 늘려 표시 · 포스터·스폰 마크', 'Stretches one image across a Face · posters and emblems')),
+            (('Texture (반복 타일링)', 'Texture (Repeating tile)'),
+             ('StudsPerTileU/V 크기로 가로·세로 반복 · 격자·벽돌 패턴', 'Repeats by StudsPerTileU/V size · grids and brick patterns')),
+            (('적용 핵심 속성', 'Key properties'),
+             ('Face(면 방향) · ColorMapContent(Asset ID) · Color3 · Transparency', 'Face direction, ColorMapContent (Asset ID), Color3, Transparency')),
+        ),
+        (
+            '[맥락] 1일차 `SpawnLocation`(`Decal`)과 `Baseplate`(`Texture`)을 확장해 `Face` 방향과 Asset ID(`rbxassetid://`)·`StudsPerTileU/V`로 타워 벽·발판에 이미지와 패턴을 입힙니다.\n\n'
+            '17:29~17:33 · Decal과 Texture. 1일차에 본 SpawnLocation 태양 마크가 Decal이고, Baseplate 4×4 격자가 Texture였음을 상기시킨다. 면 방향이 헷갈릴 때는 파트 우클릭 → `Show Orientation Indicator`로 Front(파란 F)·Top(초록 화살표)을 확인하는 팁을 알려 준다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Textures and decals 문서의 Decal·Texture 비교 화면 결합'
+        ),
+        image=artwork(
+            'p3-decal-texture.jpg',
+            ('Roblox 공식 Decal 단일 맞춤과 Texture 반복 타일링 비교 화면', 'Official Roblox comparison of stretched Decal and repeating Texture'),
+            ('Decal vs Texture · Roblox Creator Hub(2026.12)', 'Decal vs Texture · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-TEXTURES-DECALS', 'R-DECAL', 'R-TEXTURE'],
+        review='Decal(면 맞춤 스트레치)과 Texture(StudsPerTileU/V 반복), Face·ColorMapContent·Color3·Transparency 속성 및 Show Orientation Indicator를 공식 Textures and decals 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-03-practice-eight',
-        ('같은 체험대에서 강화 전후의 착지를 비교하고 적용된 높이는 HUD에서 확인합니다.',
-         'Compare landings before and after the upgrade and check the applied height in the HUD.'),
-        ('Studio 실습 ③ · 5분 · 공방 오른쪽의 Practice8에서 방향과 출발 위치를 맞춥니다.',
-         'Studio practice ③ · 5 min · Use the same starting spot and direction at Practice8, beyond the workshop.'),
+        'chapter-03-ui-styling',
+        ('이미지 · 폰트 UI 디자인', 'Styling Images & Fonts'),
+        ('FontFace·Image·UICorner로 표지판과 화면 HUD 꾸미기', 'Styling signs and HUDs with FontFace, Image, and UICorner'),
         points(
-            (('같은 곳', 'Same platform'),
-             ('체험대의 타워 쪽 잔디에서 옆면과 약 3스터드 떨어져 섭니다. 0단계와 같은 자리입니다.',
-              'Stand about 3 studs from the platform on the grass on its tower side. Use the same spot as at level 0.')),
-            (('같은 동작', 'Same move'),
-             ('Space로 먼저 뛰고 점프가 가장 높아질 때 발판 쪽으로 움직입니다. 윗면 위로 들어오면 키를 놓습니다.',
-              'Press Space first and move toward the platform near the top of the jump. Release the key once you are over it.')),
-            (('같은 기준으로 비교', 'Compare the landings'),
-             ('0단계와 1단계의 착지 결과를 적습니다. HUD에서 1단계의 높이가 10인지 확인합니다.',
-              'Record the landings at levels 0 and 1. Check that the HUD shows height 10 at level 1.'))),
-        '17:35~17:40 · 개인 점프 테스트. 강화 전과 같은 출발 자리에서 다시 뛰어 0단계와 1단계의 착지를 비교한다. 너무 일찍 앞으로 움직이면 벽에 닿으므로 살짝 떨어진 자리에서 먼저 뛴다. 체험대는 강화 전후(높이 7과 10)를 비교하는 곳이다. 설정이 실제로 높이 10을 적용했는지는 HUD에서 읽는다. 해당 시험은 같은 Test를 유지한다.',
-        image=artwork('upgrade-practice8.jpg', ('높이 8의 노란 성장 체험대 윗면에 1단계 캐릭터가 착지한 Studio 화면', 'Studio playtest showing a level 1 character on top of the yellow eight-stud practice platform'),
-                      ('수업 예제 · 높이 10으로 강화한 뒤 Practice8 착지', 'Class example · landing on Practice8 after upgrading to height 10')),
-        sources=['R-JUMP-HEIGHT', 'R-PLAYER-CONTROLS', 'R-TEST-MODE'],
-        review='공식 문서의 Humanoid 속성과 기본 조작을 바탕으로 했다. 로컬 Studio 검증에서 Practice8의 타워 쪽 잔디에서 약 2.6스터드 떨어져 뛰었을 때, 높이 7은 잔디에, 높이 10은 윗면에 착지하는 것을 각각 세 번 확인했다. 사진에서는 캐릭터와 발판이 보이도록 HUD를 숨겼다.'),
+            (('TextLabel · 폰트 지정', 'TextLabel & FontFace'),
+             ('FontFace로 글꼴·굵기 선택 · TextScaled로 자동 크기 맞춤', 'Pick font and weight via FontFace · auto-fit with TextScaled')),
+            (('ImageLabel · 배경 숨김', 'ImageLabel & transparency'),
+             ('Image 속성에 Asset ID 입력 · BackgroundTransparency = 1', 'Set Asset ID in Image · set BackgroundTransparency = 1')),
+            (('TextButton · 외형 보정', 'TextButton & modifiers'),
+             ('UICorner(둥근 모서리)·UIStroke(테두리)로 깔끔한 카드 연출', 'Add UICorner and UIStroke for polished HUD cards')),
+        ),
+        (
+            '[맥락] `TextLabel`·`ImageLabel`·`TextButton`의 `FontFace`·`TextScaled`·`Image`·`UICorner` 속성을 다뤄 타워 표지판(`SurfaceGui`)과 화면 HUD(`ScreenGui`)를 디자인합니다.\n\n'
+            '17:33~17:37 · 이미지·폰트 스타일링. `SurfaceGui`와 `ScreenGui` 안에 들어가는 `TextLabel`·`ImageLabel`·`TextButton`의 속성은 완전히 동일하므로 한 번 익히면 3D 표지판과 2D HUD를 모두 꾸밀 수 있다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 StarterGui→PlayerGui 복제 도해와 UI 요소 스타일링 정리'
+        ),
+        image=artwork(
+            'p3-ui-styling.jpg',
+            ('Roblox 공식 StarterGui에서 PlayerGui 복제 도해 및 TextLabel·ImageLabel·TextButton 핵심 속성 카드', 'Official StarterGui to PlayerGui diagram with TextLabel, ImageLabel, and TextButton styling cards'),
+            ('StarterGui 복제 · UI 스타일링 · Roblox Creator Hub(2026.12)', 'StarterGui cloning & UI styling · Roblox Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-UI-SCREENGUI', 'R-UI-LABELS', 'R-UI-BUTTONS'],
+        review='StarterGui→PlayerGui 복제 구조, TextLabel(FontFace·TextScaled·TextColor3), ImageLabel(Image·BackgroundTransparency=1), TextButton(Activated) 속성을 공식 UI 문서와 대조했다.',
+    ),
     lecture_slide(
-        'chapter-03-verify',
-        ('잔액·단계·착지를 함께 보면 어느 부분을 고칠지 알 수 있습니다.',
-         'The balance, level, and landing tell us where to look when the result differs.'),
-        ('검증·수정 · 10분 · 예측과 달라진 숫자나 착지 위치를 하나 골라 다시 시험합니다.',
-         'Check and fix · 10 min · Pick one value or landing that differed from your prediction and retest it.'),
-        comparison([('관찰한 결과', 'What you see'), ('먼저 볼 곳', 'What to check first'), ('다시 확인할 것', 'What to verify')],
-                   [('15코인인데 구매가 거절됩니다.', 'A balance of 15 is declined.'), ('새 Test에서 화면 가격이 15인지 봅니다. 20이면 Config의 첫 값을 고칩니다.', 'Check the price in a new Test. If it is 20, correct the first Config price.'), ('15 → 0코인, 0 → 1단계', 'Balance 15 → 0 and level 0 → 1')],
-                   [('1단계인데 높이가 9입니다.', 'Level 1 shows height 9.'), ('Stop 뒤 JumpHeights의 두 번째 값이 10인지 확인합니다.', 'Press Stop and check for 10 in the second JumpHeights entry.'), ('재구매 뒤 높이 10', 'Height 10 after buying again')],
-                   [('높이 10인데 발판에 못 섭니다.', 'Height 10 still misses the platform.'), ('타워 쪽 잔디에서 먼저 뛰고, 가장 높이 올라갈 때 윗면 쪽으로 움직입니다.', 'Jump from the grass on the tower side, then move toward the top near the peak of the jump.'), ('윗면에 착지', 'A landing on top')]),
-        '17:40~17:50 · 결과 확인과 재시험. 잔액 10에서 거절, 15에서 차감과 1단계 높이 10을 먼저 확인한다. 값과 표시가 다르면 27장으로 돌아가 수정하고 새 Test로 다시 측정한다. 모두 마친 학생은 선택으로 금색을 조정하거나, 가격 12에서 15코인으로 구매한 뒤 3코인이 남는지 확인한다. 가격을 바꾼 경우 표지와 함께 15로 복원한다.',
-        sources=['R-JUMP-HEIGHT', 'R-TEST-MODE', 'R-PLAYER-CONTROLS', 'R-OPERATORS'],
-        review='설정 이후 새 Test, 점프 입력, 비교·차감 연산을 공식 원문과 대조했다. 공방 가격과 배열 위치는 현재 수업 게임 구현에 근거한다.'),
-    lecture_slide(
-        'chapter-03-handoff',
-        ('강화 결과를 저장하고 다음 회차에는 공통 설정에서 코스 도전을 시작합니다.',
-         'Save the upgrade results, then begin the course challenge next session with the shared settings.'),
-        ('정리 · 5분 · 거절과 성공의 차이를 한 문장으로 남긴 뒤 저장합니다.',
-         'Wrap-up · 5 min · Record one sentence about the difference between rejection and success, then save.'),
+        'chapter-03-ui-script',
+        ('화면 UI 스크립트 연동', 'Scripting Screen UI'),
+        ('Activated 클릭 토글과 버튼 문구 전환 코드 패턴', 'Toggle panels and update button text with Activated'),
         points(
-            (('검증 결과 한 줄', 'One line of evidence'),
-             ('“10코인에서는 거절됐고, 15코인에서는 15를 내고 1단계가 됐다”처럼 조건과 결과를 함께 씁니다.',
-              'Include the condition and outcome, for example “10 coins was declined, and paying 15 coins raised me to level 1.”')),
-            (('장소 저장', 'Save the place'),
-             ('Stop 뒤 File → Save to File 또는 Download a Copy에서 Village-Upgrade.rbxl로 저장합니다.',
-              'After Stop, save as Village-Upgrade.rbxl through File → Save to File or Download a Copy.')),
-            (('다음 회차 준비', 'Prepare for the next session'),
-             ('다음 회차의 공통 코스 파일은 첫 가격 20·강화 높이 9에서 시작합니다. 내 마을의 ClockTime을 다음 파일에도 가져갑니다.',
-              'The shared course file starts with a first price of 20 and an upgraded jump height of 9. Carry your village’s ClockTime into that file.'))),
-        '17:50~17:55 · 정리와 저장. 구매 거절과 성공 결과를 적고 실습 설정 15·10이 든 Village-Upgrade.rbxl을 보관한다. 오늘 고른 ClockTime을 다시 확인한다. 다음 회차에는 판정 코드가 준비된 공통 사본의 가격 20·높이 9를 사용하며, 학생은 기록한 시간대를 가져간다. 새 Test의 코인과 단계는 초기 상태에서 시작한다.\n\n17:55~18:00 · 저장 위치를 확인하고 퇴실을 준비한다.',
-        sources=['R-VARIABLES', 'R-OPERATORS', 'R-TEST-MODE', 'R-PLACE-FILE', 'R-GLOBAL-LIGHT'],
-        review='Stop 복귀, 장소 파일 저장과 ClockTime은 공식 원문에 근거한다. 실습용 15·10과 다음 회차 기준 20·9는 수업 파일에 맞춘 값이다.'),
+            (('클라이언트 LocalScript', 'Client LocalScript'),
+             ('개인 기기 화면 반응 → TextButton에 LocalScript 배치', 'Screen UI runs per client · place LocalScript in TextButton')),
+            (('Activated 이벤트 연결', 'Activated event'),
+             ('PC 클릭·모바일 탭 모두 지원하는 Activated:Connect() 사용', 'Use Activated:Connect() for both PC clicks and mobile taps')),
+            (('Visible 반전 · if 문구 전환', 'Toggle Visible & text'),
+             ('not으로 창을 열고 닫으며 if~else로 버튼 글자까지 전환', 'Invert Visible with not and update button label with if–else')),
+        ),
+        (
+            '[맥락] `ScreenGui` 아래 `LocalScript`를 붙여 실시간 타워 높이/타이머를 표시(`while` + `task.wait`)하거나 `Activated` 이벤트로 안내 창을 열고 닫습니다.\n\n'
+            '17:37~17:41 · UI와 LocalScript 연동. 2교시에서 배운 `not` 논리 연산자가 `panel.Visible = not panel.Visible` 토글 한 줄로 쓰이는 순간을 짚어 준다. `Activated`가 PC 클릭과 모바일 터치를 모두 지원하는 공식 권장 이벤트임을 안내한다.\n\n'
+            '참고 문서: Roblox Creator Hub Text & image buttons · On-screen UI containers'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=40,
+            label=('StarterGui / TowerHud / HelpBtn / ToggleUI', 'StarterGui / TowerHud / HelpBtn / ToggleUI'),
+            text=(UI_BUTTON_CODE_KO, UI_BUTTON_CODE_EN),
+        ),
+        sources=['R-UI-BUTTONS', 'R-UI-SCREENGUI', 'R-OPERATORS'],
+        review='LocalScript에서 GuiButton.Activated:Connect() 연결과 GuiObject.Visible 반전 토글 동작을 공식 Text & image buttons·On-screen UI containers 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-03-practice-ui',
+        ('실습 ② 이미지·폰트·UI', 'Practice ② Images, Fonts & UI'),
+        ('Decal·SurfaceGui 표지판과 ScreenGui HUD 직접 구현', 'Build Decal/SurfaceGui signs and a ScreenGui HUD'),
+        None,
+        (
+            '[맥락] 타워에 `Decal`/`Texture`와 `SurfaceGui` 표지판(폰트 적용)을 붙이고, `StarterGui`에 `ScreenGui`(이미지·폰트·`LocalScript` 연동)를 직접 구성해 확인합니다.\n\n'
+            '17:41~17:52 · 개인 실습 ② (11분). Toolbox(Creator Store) → Images에서 원하는 이미지를 찾아 우클릭 `Copy Asset ID`로 바로 붙여 보는 실습을 진행한다. 표지판 글자가 안 보이면 `SurfaceGui.Face` 방향을 먼저 확인하도록 안내한다.\n\n'
+            '이미지 출처: 3교시 이미지·텍스처·폰트 및 SurfaceGui·ScreenGui 실습 미션 안내 와이드 도식'
+        ),
+        image=artwork(
+            'p3-practice-ui.jpg',
+            ('Decal·Texture·SurfaceGui 3D 표지판과 ScreenGui·ImageLabel·TextButton 2D HUD 실습 미션 도식', 'Mission guide for Decal/Texture/SurfaceGui signs and ScreenGui HUD practice'),
+        ),
+        sources=['R-TEXTURES-DECALS', 'R-UI-SURFACEGUI', 'R-UI-SCREENGUI', 'R-UI-LABELS', 'R-UI-BUTTONS'],
+        review='Decal/Texture Asset ID 적용, SurfaceGui.Face 방향 확인, StarterGui 내 ScreenGui·ImageLabel·TextLabel(FontFace)·TextButton(Activated) 실습 절차를 공식 UI·Decal 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-03-final-wrapup',
+        ('완주 검증과 2일차 정리', 'Final Playtest & Wrap-up'),
+        ('파트 기믹·UI 통합 테스트와 MyTowerDay2.rbxl 최종 저장', 'Full gimmick/UI playtest and saving MyTowerDay2.rbxl'),
+        None,
+        (
+            '[맥락] 출발부터 꼭대기까지 파트 기믹·표지판·화면 UI·`Output`을 함께 검증하고 `MyTowerDay2.rbxl`로 저장·재열기하며 2일차를 마무리합니다.\n\n'
+            '17:52~18:00 · 통합 검증 및 마무리 (8분). 1일차 정적 블록 타워가 오늘 3시간 만에 살아 움직이는 게임으로 변모한 성취를 함께 확인하고, 저장한 `MyTowerDay2.rbxl`을 바탕으로 3일차 게임 시스템 확장으로 이어감을 안내하며 마친다.\n\n'
+            '이미지 출처: 1일차→2일차→3일차 타워 프로젝트 누적 성장 로드맵 및 최종 저장 체크 와이드 도식\n'
+            '참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md'
+        ),
+        image=artwork(
+            'p3-final-tower.jpg',
+            ('1일차 정적 타워에서 2일차 MyTowerDay2.rbxl 완성 및 3일차 확장 로드맵 도식', 'Roadmap from Day 1 static tower to Day 2 MyTowerDay2.rbxl and Day 3 expansion'),
+        ),
+        sources=['R-TEST-MODE', 'R-STUDIO-OUTPUT', 'R-PLACE-FILE', 'R-LOCAL-OPEN'],
+        review='Play/Stop 검증, Output 오류 확인, .rbxl 로컬 저장과 재열기 절차를 공식 Testing modes·Output·Place files 문서와 대조했다. 파일명 MyTowerDay2.rbxl은 수업 설계다.',
+    ),
 ]
-
 
 NOTE_GROUPS = [
     ('first-hour-notes.md', '2회차 1교시 강사 노트',
-     '15:00~16:00 · 도입 5분 · 시연 15분 · 마을 제작 20분 · 보행 테스트·수정 10분 · 저장·정리 5분 · 휴식 5분', FIRST_HOUR),
+     '15:00~16:00 · 도입 2분 · Studio 스크립팅 환경 19분 · Hello World·오류·Command Bar 실습 16분 · Rokit·Rojo 소개 15분 · 정리·휴식 8분', FIRST_HOUR),
     ('second-hour-notes.md', '2회차 2교시 강사 노트',
-     '16:00~17:00 · 도입 5분 · 시연 15분 · Studio 실습 20분 · 검증·수정 10분 · 저장 5분 · 휴식 5분', SECOND_HOUR),
+     '16:00~17:00 · 도입 2분 · 서버·클라이언트·Script 3종 12분 · Luau 특징·핵심 문법 24분 · Studio 실습 ①~③ 18분 · 정리·휴식 4분', SECOND_HOUR),
     ('third-hour-notes.md', '2회차 3교시 강사 노트',
-     '17:00~18:00 · 도입 5분 · 시연 15분 · Studio 실습 20분 · 검증·수정 10분 · 저장 5분 · 퇴실 준비 5분', THIRD_HOUR),
+     '17:00~18:00 · 도입 2분 · 파트 기믹 3종·실습 ① 22분 · ScreenGui·SurfaceGui·Decal·이미지·폰트·실습 ② 28분 · 통합 검증·저장 8분', THIRD_HOUR),
 ]
 
 SLIDES = [

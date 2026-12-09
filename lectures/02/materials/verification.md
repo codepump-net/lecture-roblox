@@ -4,37 +4,66 @@
 
 | 화면 | 제목 | 상태 | 공식 근거 |
 |---|---|---|---|
-| 1 | 로블록스 개발의 핵심 개념 배우기 | curriculum | — |
-| 2 | 타워 입구를 쉽게 찾을 수 있는 마을을 만듭니다. | curriculum | — |
-| 3 | 광장에서 길을 찾으려면 타워와 첫 갈림길이 함께 보여야 합니다. | verified | [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md) |
-| 4 | 두 집을 길 양옆으로 옮기면 광장에서 갈림길이 드러납니다. | verified | [R-MODEL-TOOLS](https://create.roblox.com/docs/parts/models.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
-| 5 | 길과 출발 발판의 색과 재질을 달리하면 어디서 점프할지 보입니다. | verified | [R-VILLAGE-MATERIALS](https://create.roblox.com/docs/parts/materials.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
-| 6 | 같은 길도 해가 기울면 눈에 띄는 단서가 달라집니다. | verified | [R-GLOBAL-LIGHT](https://create.roblox.com/docs/environment/lighting.md) |
-| 7 | 갈림길에 놓을 소품은 모양과 표면을 따로 살펴 고릅니다. | verified | [R-STUDS](https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md), [R-MESH](https://create.roblox.com/docs/reference/engine/classes/MeshPart.md), [R-MODEL-TOOLS](https://create.roblox.com/docs/parts/models.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md) |
-| 8 | 먼저 두 건물과 바닥을 배치해 광장에서 입구까지 길을 잇습니다. | verified | [R-MODEL-TOOLS](https://create.roblox.com/docs/parts/models.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-VILLAGE-MATERIALS](https://create.roblox.com/docs/parts/materials.md) |
-| 9 | 그 길에 어울리는 시간대를 고르면 입구가 어떻게 보이는지 확인할 수 있습니다. | verified | [R-GLOBAL-LIGHT](https://create.roblox.com/docs/environment/lighting.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-MODEL-TOOLS](https://create.roblox.com/docs/parts/models.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
-| 10 | 직접 걸어 보면 위에서 놓친 가림과 끊긴 길을 찾을 수 있습니다. | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-MODEL-TOOLS](https://create.roblox.com/docs/parts/models.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) |
-| 11 | 마을을 저장하고 고른 시간대를 다음 교시의 훈련 마을로 가져갑니다. | verified | [R-GLOBAL-LIGHT](https://create.roblox.com/docs/environment/lighting.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md) |
-| 12 | 이번에는 훈련장에서 행동을 코인 보상으로 연결합니다. | curriculum | — |
-| 13 | 훈련이 성공했는지는 화면의 코인 잔액으로 확인합니다. | verified | [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-GLOBAL-LIGHT](https://create.roblox.com/docs/environment/lighting.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
-| 14 | 잔액을 변수에 담으면 보상을 더한 결과를 다시 저장할 수 있습니다. | verified | [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-SCRIPT-INTRO](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-SCRIPT-ENABLED](https://create.roblox.com/docs/reference/engine/classes/BaseScript.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 15 | 마을에서는 훈련 이벤트가 그 계산을 실행할 때를 알려 줍니다. | verified | [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md) |
-| 16 | 보상 숫자와 화면 문구를 함께 맞춰야 안내한 만큼 코인이 들어옵니다. | verified | [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-TRAINING-SIGN](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) |
-| 17 | 먼저 짧은 스크립트에서 보상을 두 배로 바꿔 결과를 예측합니다. | verified | [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-SCRIPT-ENABLED](https://create.roblox.com/docs/reference/engine/classes/BaseScript.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 18 | 그다음 기본 보상으로 세 번 훈련해 비교 기준을 잡습니다. | verified | [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 19 | 보상과 안내를 10으로 맞추고 같은 훈련을 세 번 반복합니다. | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-TRAINING-SIGN](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) |
-| 20 | 두 번의 실습에서 늘어난 코인을 비교해 바뀐 보상을 확인합니다. | verified | [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-TRAINING-SIGN](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 21 | 훈련 기능을 저장하고 다음 교시에는 코인을 다시 모아 점프를 강화합니다. | verified | [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 22 | 이제 훈련으로 모은 코인으로 점프를 강화합니다. | curriculum | — |
-| 23 | 점프 공방에서 강화를 누르면 게임이 잔액과 가격을 확인합니다. | verified | [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 24 | Luau의 조건문은 비교 결과에 따라 실행할 줄을 고릅니다. | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md) |
-| 25 | 공방은 코인이 부족하면 구매를 끝내고 충분하면 비용을 차감합니다. | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-LUAU-FUNCTIONS](https://create.roblox.com/docs/luau/functions.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 26 | 가격은 필요한 훈련 횟수를, 강화 높이는 닿을 수 있는 곳을 바꿉니다. | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md) |
-| 27 | 실습에서는 바꾼 가격과 높이를 공방 표지에도 표시합니다. | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-TRAINING-SIGN](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 28 | 잔액 10과 15에서 각각 요청해 구매 조건의 경계를 확인합니다. | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PROMPT-TRAINING](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 29 | 같은 체험대에서 강화 전후의 착지를 비교하고 적용된 높이는 HUD에서 확인합니다. | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 30 | 잔액·단계·착지를 함께 보면 어느 부분을 고칠지 알 수 있습니다. | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md) |
-| 31 | 강화 결과를 저장하고 다음 회차에는 공통 설정에서 코스 도전을 시작합니다. | verified | [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-GLOBAL-LIGHT](https://create.roblox.com/docs/environment/lighting.md) |
+| 1 | 로블록스 스크립팅 입문 | curriculum | — |
+| 2 | 로블록스 스크립팅 환경 | curriculum | — |
+| 3 | 스크립팅이 필요한 이유 | curriculum | — |
+| 4 | Studio 스크립팅 환경 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
+| 5 | 스크립트 편집기 핵심 기능 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md) |
+| 6 | 실행 확인과 디버깅 도구 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-DEBUGGING](https://create.roblox.com/docs/studio/debugging.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md) |
+| 7 | 실습 ① Hello World | verified | [R-SCRIPT-INTRO](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 8 | 실습 ② 오류 읽기와 실행 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 9 | 외부 도구 · Rokit과 Rojo | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/) |
+| 10 | Rokit · Rojo 연동 구조 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
+| 11 | Rojo 환경 구축 4단계 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
+| 12 | Studio MCP 연동 방법 | verified | [R-STUDIO-MCP](https://create.roblox.com/docs/studio/mcp.md) |
+| 13 | 개발환경 선택 가이드 | curriculum | — |
+| 14 | 스크립트 구조와 Luau | curriculum | — |
+| 15 | 서버와 클라이언트의 역할 | verified | [R-CLIENT-SERVER](https://create.roblox.com/docs/projects/client-server.md) |
+| 16 | Script 3종의 역할 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
+| 17 | 스크립트 실행 위치 규칙 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model) |
+| 18 | Luau 언어의 핵심 특징 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
+| 19 | 변수와 기본 자료형 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md) |
+| 20 | 계층 경로와 속성 제어 | verified | [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md) |
+| 21 | 연산자와 if 조건문 | verified | [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
+| 22 | 반복문과 task.wait() | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 23 | 함수와 Touched 이벤트 | verified | [R-LUAU-FUNCTIONS](https://create.roblox.com/docs/luau/functions.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 24 | 실습 ① 실행 위치 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 25 | 실습 ② 깜빡이는 발판 | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 26 | 실습 ③ 밟으면 반응하는 발판 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 27 | Luau 핵심 문법 요약 | curriculum | — |
+| 28 | 타워맵 기믹과 인터페이스 | curriculum | — |
+| 29 | 타워 적용 지도 | curriculum | — |
+| 30 | 파트 예제 ① 킬파트 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
+| 31 | 파트 예제 ② 사라지는 발판 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
+| 32 | 파트 예제 ③ 부스트 패드 | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 33 | 실습 ① 타워 파트 기믹 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 34 | 게임 인터페이스 3대 유형 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md) |
+| 35 | Decal과 Texture 적용 | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-DECAL](https://create.roblox.com/docs/reference/engine/classes/Decal.md), [R-TEXTURE](https://create.roblox.com/docs/reference/engine/classes/Texture.md) |
+| 36 | 이미지 · 폰트 UI 디자인 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
+| 37 | 화면 UI 스크립트 연동 | verified | [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md) |
+| 38 | 실습 ② 이미지·폰트·UI | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
+| 39 | 완주 검증과 2일차 정리 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
+
+## R-CLIENT-SERVER · Client-server runtime
+확인일: 2026-12-09 / 확인 범위: Server / Client / Replication
+
+Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다.
+
+[공식 문서](https://create.roblox.com/docs/projects/client-server.md)
+
+## R-DATA-MODEL · Data model
+확인일: 2026-12-02 / 확인 범위: Objects / Object organization: Workspace, Environment, Replication, Server, Client / Folders and models
+
+모든 장소는 Instance 계층인 데이터 모델로 구성되며 역할별 컨테이너 서비스로 나뉜다. 3D 월드는 Workspace, 전역 조명·하늘은 Lighting, 공유 리소스는 ReplicatedStorage, 서버 전용 스크립트는 ServerScriptService, 클라이언트 화면 UI는 StarterGui, 플레이어 스크립트는 StarterPlayer에 둔다. Folder와 Model로 객체를 묶어 정리한다.
+
+[공식 문서](https://create.roblox.com/docs/projects/data-model)
+
+## R-DECAL · Decal
+확인일: 2026-12-08 / 확인 범위: Description
+
+Decal은 부모 BasePart의 지정 면(Face)에 단일 이미지를 적용하며 크기는 해당 면 크기에 맞춰진다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Decal.md)
 
 ## R-EVENT-CONNECT · Use parameters and events
 확인일: 2026-12-02 / 확인 범위: Connect to an event / 이벤트 예제
@@ -42,20 +71,6 @@
 Connect로 이벤트에 실행할 함수를 연결한다. 이벤트에서 전달하는 인수를 함수 매개변수에서 사용할 수 있다.
 
 [공식 문서](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md)
-
-## R-GLOBAL-LIGHT · Global lighting
-확인일: 2026-12-02 / 확인 범위: Intensity / Brightness, Environment / ClockTime and TimeOfDay
-
-Lighting.Brightness는 햇빛·달빛의 조명 강도에 영향을 준다. ClockTime은 시간을 숫자로 나타내며 TimeOfDay와 연동된다. 비교를 위해 시점·밝기를 고정하고 13.5와 18.25를 적용한 것은 수업 설계다.
-
-[공식 문서](https://create.roblox.com/docs/environment/lighting.md)
-
-## R-INSTANCE-NAME · Instance
-확인일: 2026-12-01 / 확인 범위: Property: Instance.Name
-
-Name은 객체를 가리키는 읽기·쓰기 가능한 이름이며 고유할 필요가 없다. 수업에서는 삽입한 블록 하나를 다시 찾기 위한 이름으로 사용한다.
-
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Instance.md)
 
 ## R-JUMP-HEIGHT · Humanoid
 확인일: 2026-12-02 / 확인 범위: Properties: JumpHeight / UseJumpPower
@@ -85,19 +100,12 @@ if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else
 
 [공식 문서](https://create.roblox.com/docs/luau/control-structures.md)
 
-## R-MESH · MeshPart
-확인일: 2026-12-02 / 확인 범위: Description / MeshId / TextureID
+## R-LUAU-OVERVIEW · Luau
+확인일: 2026-12-09 / 확인 범위: 개요 / Support in Studio / Types / Features
 
-MeshPart는 사용자 정의 형태의 BasePart다. MeshId는 메시 형상을 가리키고 TextureID는 메시 표면 이미지의 참조다. TextureID를 비우면 해당 텍스처가 적용되지 않는다. 이 예제는 제공된 MeshPart를 사용하며 MeshId는 읽어서 비교한다.
+Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다.
 
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/MeshPart.md)
-
-## R-MODEL-TOOLS · Models
-확인일: 2026-12-02 / 확인 범위: Create models / Select models / Transform models
-
-Model로 여러 부품을 묶을 수 있고 선택한 Model 전체에 이동·회전·크기 조절 도구를 적용할 수 있다. 두 건물을 한 채씩 편집하도록 묶은 것은 시작 파일의 구성이다.
-
-[공식 문서](https://create.roblox.com/docs/parts/models.md)
+[공식 문서](https://create.roblox.com/docs/luau.md)
 
 ## R-OBBY-DUPLICATE · Explorer window
 확인일: 2026-12-01 / 확인 범위: Duplicate and paste / Contextual options
@@ -120,12 +128,19 @@ Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있
 
 [공식 문서](https://create.roblox.com/docs/parts.md)
 
-## R-PART-TOOLS · Work with parts
-확인일: 2026-12-01 / 확인 범위: Insert parts / Customize course / Anchor platforms
+## R-PART-PHYSICS · BasePart
+확인일: 2026-12-08 / 확인 범위: Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched
 
-Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다.
+Anchored는 중력과 물리적 힘에 의한 이동을 막고(스크립트의 CFrame·Position 변경은 별도), CanCollide는 다른 물체와의 물리 충돌을 정한다. Anchored=false이고 CanCollide=false이면 바닥을 통과해 떨어져 FallenPartsDestroyHeight에서 제거될 수 있다. CanCollide=false여도 CanTouch=true이면 물리 이동하는 대상(아바타 등)과 닿을 때 Touched 이벤트가 발생할 수 있으며, Transparency(0~1)로 가시성을 조절한다.
 
-[공식 문서](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md)
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/BasePart.md)
+
+## R-PART-TOUCHED · BasePart
+확인일: 2026-12-02 / 확인 범위: Event: Touched / Property: CanTouch
+
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/BasePart.md)
 
 ## R-PLACE-FILE · Place files
 확인일: 2026-12-01 / 확인 범위: 로컬 사본 내보내기 / .rbxl 형식
@@ -134,26 +149,33 @@ File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 �
 
 [공식 문서](https://create.roblox.com/docs/projects/place-files.md)
 
-## R-PLAYER-CONTROLS · Input
-확인일: 2026-12-01 / 확인 범위: Default bindings / Character
+## R-ROJO-INSTALL · Rojo v7 — Installation
+확인일: 2026-12-09 / 확인 범위: Installing the Server (With Rokit) / Installing the Plugin (Using the CLI)
 
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
+Rojo는 서버 CLI와 Roblox Studio 플러그인 두 부분으로 구성된다. Rokit으로 rokit add rojo-rbx/rojo 및 rokit install로 CLI를 설치하고, rojo plugin install 또는 Creator Marketplace로 Studio 플러그인을 설치한다.
 
-[공식 문서](https://create.roblox.com/docs/input.md)
+[공식 문서](https://rojo.space/docs/v7/getting-started/installation/)
 
-## R-PROMPT-TRAINING · ProximityPrompt
-확인일: 2026-12-02 / 확인 범위: ActionText / KeyboardKeyCode / HoldDuration / Triggered
+## R-ROJO-NEWGAME · Rojo v7 — Creating a New Game
+확인일: 2026-12-09 / 확인 범위: Creating the Rojo Project / Building Your Place / Live-Syncing into Studio
 
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
+rojo init으로 default.project.json과 src/ 폴더 기반 새 프로젝트를 생성하고, rojo serve(기본 localhost:34872) 실행 후 Roblox Studio의 Rojo 플러그인에서 Connect를 누르면 로컬 파일이 Studio와 실시간 동기화된다.
 
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md)
+[공식 문서](https://rojo.space/docs/v7/getting-started/new-game/)
 
-## R-SCRIPT-ENABLED · BaseScript
-확인일: 2026-12-02 / 확인 범위: Property: Enabled
+## R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects
+확인일: 2026-12-09 / 확인 범위: Features / Installation / Usage
 
-Enabled로 해당 Script의 실행 여부를 정한다. 연습 Script만 켜고 끄는 절차에 적용한다.
+Rokit은 Roblox 프로젝트용 차세대 툴체인 관리자로 rokit init, rokit add, rokit install, rokit update 명령으로 프로젝트별 도구 버전을 rokit.toml에서 일관되게 관리하며 Foreman·Aftman 설정과도 호환된다.
 
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/BaseScript.md)
+[공식 문서](https://github.com/rojo-rbx/rokit)
+
+## R-SCRIPT-EDITOR · Script Editor
+확인일: 2026-12-09 / 확인 범위: Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor
+
+Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다.
+
+[공식 문서](https://create.roblox.com/docs/studio/script-editor.md)
 
 ## R-SCRIPT-INTRO · Create a script
 확인일: 2026-12-02 / 확인 범위: Create a script / Test output / Create variables
@@ -162,12 +184,26 @@ ServerScriptService의 Script를 편집하고 테스트하여 Output에서 print
 
 [공식 문서](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md)
 
+## R-SCRIPT-LOCATIONS · Script types and locations
+확인일: 2026-12-02 / 확인 범위: Script locations
+
+ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
+
+[공식 문서](https://create.roblox.com/docs/scripting/locations.md)
+
 ## R-STUDIO-COMMAND · Studio interface
 확인일: 2026-12-02 / 확인 범위: Command Bar
 
 Script 탭 또는 Window → Script 메뉴에서 Command Bar를 열어 Luau를 바로 실행할 수 있다. 실습 예제에서는 출력만 확인한다.
 
 [공식 문서](https://create.roblox.com/docs/studio/overview.md)
+
+## R-STUDIO-DEBUGGING · Debugging
+확인일: 2026-12-09 / 확인 범위: Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console)
+
+Script Editor 여백 클릭으로 중단점(Standard·Conditional·Logpoint)을 설정해 실행을 멈추고, Resume·Step Into(F11)·Step Over(F10)·Step Out(Shift+F11)과 Watch·Call Stack·Command Bar로 변수와 실행 흐름을 점검할 수 있다.
+
+[공식 문서](https://create.roblox.com/docs/studio/debugging.md)
 
 ## R-STUDIO-EXPLORER · Explorer window
 확인일: 2026-12-01 / 확인 범위: 소개 / Parent-child hierarchy / Object insertion
@@ -176,6 +212,13 @@ Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래�
 
 [공식 문서](https://create.roblox.com/docs/studio/explorer.md)
 
+## R-STUDIO-MCP · Connect to the Roblox Studio MCP server
+확인일: 2026-12-09 / 확인 범위: How the Studio MCP server works / Enable the MCP server in Studio / Connect your client (Quick connect, JSON, CLI) / Verify your connection
+
+Roblox Studio에 내장된 MCP 서버는 로컬 stdio 방식으로 AI 클라이언트와 연결된다. Assistant → … → Manage MCP Servers → Enable Studio as MCP server를 켜고 Quick connect(Antigravity·Claude Code·Claude Desktop·Codex CLI·Cursor·Gemini CLI·VS Code) 또는 JSON/CLI 설정으로 연동하며, 녹색 표시등으로 연결을 확인한다.
+
+[공식 문서](https://create.roblox.com/docs/studio/mcp.md)
+
 ## R-STUDIO-OUTPUT · Output window
 확인일: 2026-12-02 / 확인 범위: 소개 / Toolbar
 
@@ -183,26 +226,19 @@ Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류�
 
 [공식 문서](https://create.roblox.com/docs/studio/output.md)
 
-## R-STUDIO-PROPERTIES · Properties window
-확인일: 2026-12-01 / 확인 범위: 선택 대상과 창 제목 / 좌표 입력 / Property filter
+## R-STUDIO-OVERVIEW · Studio interface
+확인일: 2026-12-02 / 확인 범위: Toolbar and mezzanine / 3D viewport & Camera controls / Frequently-used tools
 
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
+상단 메자닌·툴바(Home·Model·Avatar·UI·Script·Plugins 탭과 왼쪽 테스트 컨트롤), 중앙 3D 뷰포트(WASD·Q/E·Shift·F·우클릭 드래그·휠 카메라 조작), Explorer·Properties 창을 하나의 작업 환경에 통합해 제공한다. 공식 UI 이미지(Editor-Window.jpg, Editor-Window-Object-Selection.jpg, Toolbar-Mezzanine.png, Mezzanine-Default-Tabs.png, Mezzanine-Testing-Controls.png, Parent-Child-Hierarchy.png)를 확인했다.
 
-[공식 문서](https://create.roblox.com/docs/studio/properties.md)
+[공식 문서](https://create.roblox.com/docs/studio/overview)
 
-## R-STUDIO-WINDOWS · Explore Studio UI
-확인일: 2026-12-01 / 확인 범위: Toolbar / 3D viewport / Explorer / Properties
+## R-TASK-LIB · task
+확인일: 2026-12-09 / 확인 범위: Description / task.wait / task.spawn / task.defer
 
-Home의 Part 도구, F로 선택 대상에 초점 맞추기, 카메라 회전, Explorer 계층과 선택 대상에 따라 바뀌는 Properties의 역할을 확인했다. 공식 예시 이미지 assets/tutorials/studio-lesson/Explorer.jpg에서 격자 바닥의 출발 패드와 오른쪽 Explorer 위치를 보여준다.
+task 라이브러리는 엔진 스케줄러와 함수·스레드를 조율한다. 무한 반복(while true do) 안에 task.wait()를 반드시 포함해야 게임 멈춤과 Studio 정지를 방지할 수 있다.
 
-[공식 문서](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md)
-
-## R-STUDS · SurfaceType
-확인일: 2026-12-02 / 확인 범위: Items: Smooth / Studs / Inlet
-
-Studs는 표면에 사각 스터드를 표시한다. Smooth는 표면 세부 무늬를 추가하지 않는다. Inlet은 스터드 위치에 대응하는 사각 홈을 표시한다.
-
-[공식 문서](https://create.roblox.com/docs/reference/engine/enums/SurfaceType.md)
+[공식 문서](https://create.roblox.com/docs/reference/engine/libraries/task.md)
 
 ## R-TEST-MODE · Studio testing modes
 확인일: 2026-12-01 / 확인 범위: Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
@@ -211,12 +247,47 @@ Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬�
 
 [공식 문서](https://create.roblox.com/docs/studio/testing-modes.md)
 
-## R-TRAINING-SIGN · TextLabel
-확인일: 2026-12-02 / 확인 범위: Property: Text
+## R-TEXTURE · Texture
+확인일: 2026-12-08 / 확인 범위: Description
 
-Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의 RewardText를 바꾸는 경로를 시작 파일에서 확인했다.
+Texture는 부모 BasePart의 지정 면(Face)에 반복되는 이미지를 적용한다. Decal과 달리 부모 BasePart 크기를 조절해도 StudsPerTileU·StudsPerTileV 단위로 타일이 반복된다.
 
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md)
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Texture.md)
+
+## R-TEXTURES-DECALS · Textures and decals
+확인일: 2026-12-09 / 확인 범위: 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V)
+
+Decal은 Part의 지정 면(Face)에 이미지 1장을 늘려 맞추고, Texture는 StudsPerTileU/V 크기로 가로·세로 반복 타일링한다. Asset ID·Color3·Transparency로 외형을 조정한다.
+
+[공식 문서](https://create.roblox.com/docs/parts/textures-decals.md)
+
+## R-UI-BUTTONS · Text & image buttons
+확인일: 2026-12-09 / 확인 범위: Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated)
+
+TextButton과 ImageButton은 FontFace·Text·TextColor3·Image 속성으로 스타일을 정하며, LocalScript에서 크로스플랫폼 클릭/탭 이벤트인 Activated:Connect()로 동작을 연결한다.
+
+[공식 문서](https://create.roblox.com/docs/ui/buttons.md)
+
+## R-UI-LABELS · Text & image labels
+확인일: 2026-12-09 / 확인 범위: Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties
+
+TextLabel은 스타일 가능한 텍스트를, ImageLabel은 업로드된 이미지 에셋을 ScreenGui 또는 SurfaceGui에 표시한다. BackgroundTransparency=1로 이미지 배경 사각형을 숨길 수 있다.
+
+[공식 문서](https://create.roblox.com/docs/ui/labels.md)
+
+## R-UI-SCREENGUI · On-screen UI containers
+확인일: 2026-12-09 / 확인 범위: 개요 / StarterGui to PlayerGui / Enabled / Access player UI
+
+ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시하는 컨테이너다. StarterGui에 배치하면 플레이어 입장 시 PlayerGui로 복제되며 클라이언트 LocalScript로 제어한다.
+
+[공식 문서](https://create.roblox.com/docs/ui/on-screen-containers.md)
+
+## R-UI-SURFACEGUI · In-game UI containers
+확인일: 2026-12-09 / 확인 범위: Surface UI (Face, Size) / Billboard UI
+
+SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다.
+
+[공식 문서](https://create.roblox.com/docs/ui/in-experience-containers.md)
 
 ## R-VARIABLES · Variables
 확인일: 2026-12-02 / 확인 범위: Assign values / Change values
@@ -224,10 +295,3 @@ Text는 TextLabel에 표시하는 문자열이다. 연결된 수업용 표지의
 local로 만든 이름에 값을 대입하고, 같은 이름에 새 값을 저장할 수 있다. 변수는 숫자나 문자열을 담을 수 있다.
 
 [공식 문서](https://create.roblox.com/docs/luau/variables.md)
-
-## R-VILLAGE-MATERIALS · Materials
-확인일: 2026-12-02 / 확인 범위: 소개 / Apply materials / Material widget / Base materials
-
-Part에 기본 재질을 적용하면 표면 외형과 재질에 따른 물리적 성질이 정해진다. 길의 Cobblestone과 입구의 WoodPlanks는 수업에서 비교할 선택이다.
-
-[공식 문서](https://create.roblox.com/docs/parts/materials.md)

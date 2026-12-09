@@ -56,14 +56,40 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             return '<table class="wd-lesson-table"><thead><tr>' + head + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
         if kind == 'steps':
             return '<ol class="wd-lesson-steps">' + ''.join('<li>' + tr(f'{key}_{i}_title', step['title'], 'strong') + tr(f'{key}_{i}_body', step['body']) + '</li>' for i, step in enumerate(item['items'])) + '</ol>'
+        if kind == 'profile':
+            src = html.escape(item['src'], quote=True)
+            assert (root / item['src']).is_file(), item['src']
+            alt_key = key + '_alt'
+            messages['ko'][alt_key], messages['en'][alt_key] = item['alt']
+            img_tag = '<img class="wd-profile-avatar" src="' + src + '" alt="' + html.escape(item['alt'][0], quote=True) + '" data-wd-i18n-alt="' + alt_key + '">'
+            name_tag = tr(key + '_name', item['name'], 'strong', 'wd-profile-name')
+            sub_tag = tr(key + '_sub', item['sub'], 'span', 'wd-profile-sub') if item.get('sub') else ''
+            return f'<div class="wd-profile">{img_tag}<div class="wd-profile-meta">{name_tag}{sub_tag}</div></div>'
         if kind == 'figure':
             src = html.escape(item['src'], quote=True)
             assert (root / item['src']).is_file(), item['src']
             alt_key = key + '_alt'
             messages['ko'][alt_key], messages['en'][alt_key] = item['alt']
             caption = tr(key + '_caption', item['caption'], 'figcaption') if item.get('caption') else ''
-            return ('<figure class="wd-lesson-figure"><img src="' + src + '" alt="' + html.escape(item['alt'][0], quote=True) + '" data-wd-i18n-alt="' + alt_key + '">' +
-                    caption + '</figure>')
+            img_tag = '<img src="' + src + '" alt="' + html.escape(item['alt'][0], quote=True) + '" data-wd-i18n-alt="' + alt_key + '">'
+            if item.get('links'):
+                cols, rows = item.get('grid', (len(item['links']), 1))
+                anchors = []
+                for idx, link in enumerate(item['links']):
+                    href = html.escape(link['href'], quote=True)
+                    label_key = f'{key}_link_{idx}'
+                    label = link['label']
+                    assert len(label) == 2 and all(isinstance(v, str) and v.strip() for v in label), label_key
+                    messages['ko'][label_key], messages['en'][label_key] = label
+                    esc_label = html.escape(label[0], quote=True)
+                    anchors.append(
+                        f'<a class="wd-figure-link" href="{href}" target="_blank" rel="noopener noreferrer" '
+                        f'aria-label="{esc_label}" title="{esc_label}" '
+                        f'data-wd-i18n-aria-label="{label_key}" data-wd-i18n-title="{label_key}"></a>'
+                    )
+                overlay = f'<div class="wd-figure-links" style="grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({rows},1fr)">' + ''.join(anchors) + '</div>'
+                return f'<figure class="wd-lesson-figure wd-lesson-figure--linked"><div class="wd-figure-stage">{img_tag}{overlay}</div>{caption}</figure>'
+            return '<figure class="wd-lesson-figure">' + img_tag + caption + '</figure>'
         if render_extra is not None:
             rendered = render_extra(item, key, tr)
             if rendered is not None:
@@ -111,7 +137,8 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             roblox_site = url.hostname in ('create.roblox.com', 'www.roblox.com', 'en.help.roblox.com',
                                            'about.roblox.com', 'ir.roblox.com')
             ir_document = url.hostname == 's27.q4cdn.com' and url.path.startswith('/984876518/')
-            assert url.scheme == 'https' and (roblox_site or ir_document), source_id
+            ecosystem_docs = url.hostname == 'rojo.space' or (url.hostname == 'github.com' and url.path.startswith('/rojo-rbx/'))
+            assert url.scheme == 'https' and (roblox_site or ir_document or ecosystem_docs), source_id
             assert evidence['checked_on'] and evidence['section'] and evidence['finding'], source_id
             sources.append(evidence['url'])
         cls = 'wd-lesson-chapter' if kind == 'chapter' else 'wd-slide--content'
@@ -142,7 +169,7 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             note += f"\n{source_id} · {evidence['checked_on']} · {evidence['section']}\n{evidence['finding']}"
         parts.append('<aside hidden class="wd-lesson-notes">' + html.escape(note + '\n[Sources]\n' + '\n'.join(sources) + '\n[/Sources]') + '</aside>')
         sections.append('\n'.join(parts + ['</section>']))
-        slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=slide.get('lead', ('', ''))[0], status=status, source_ids=source_ids, sources=sources, review_note=slide.get('review_note', '')))
+        slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=(slide.get('lead') or ('', ''))[0], status=status, source_ids=source_ids, sources=sources, review_note=slide.get('review_note', '')))
 
     page_title = (f'{week:02} | {title[0]}', f'{week:02} | {title[1]}')
     for key in ('page_title', 'ui_deck_label', 'lecture_title'):

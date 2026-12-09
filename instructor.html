@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>강사 소개 · 경희대 로블록스 크리에이터 양성 기술교육</title>
+<link rel="stylesheet" href="packages/web-deck/fonts/noto-sans-kr.css">
+<style>
+  :root {
+    --bg: #eef2ef;
+    --paper: #ffffff;
+    --surface: #f5f8f6;
+    --ink: #16211d;
+    --muted: #52615a;
+    --line: #d6dfd9;
+    --accent: #256747;
+    --accent-dark: #1b4d35;
+    --accent-soft: #e7f3ec;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR Variable', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .slide {
+    width: 100vw;
+    height: 100dvh;
+    padding: clamp(1.2rem, 2.8vh, 2.4rem) clamp(1.6rem, 4vw, 4rem) clamp(1rem, 2.2vh, 1.8rem);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: clamp(0.75rem, 1.8vh, 1.4rem);
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  /* Top Meta Bar */
+  .slide__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(0.5rem, 1vh, 0.85rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .slide__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: clamp(0.74rem, 1.05vw, 0.9rem);
+    font-weight: 750;
+    letter-spacing: 0.03em;
+    color: var(--accent-dark);
+  }
+  .slide__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: rotate(14deg);
+    flex: 0 0 auto;
+  }
+  .slide__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+  .ctrl {
+    padding: 0.3rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .ctrl:hover,
+  .ctrl:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    outline: none;
+  }
+
+  /* Slide Header */
+  .slide__head {
+    display: grid;
+    gap: clamp(0.25rem, 0.7vh, 0.55rem);
+  }
+  .slide__title {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .slide__lead {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+    line-height: 1.4;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Slide Body (2-column, fits strictly inside remaining viewport height) */
+  .slide__body {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(1.4rem, 3vw, 2.8rem);
+    align-items: center;
+  }
+
+  /* Left: Portfolio Visual */
+  .visual {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.45rem, 1vh, 0.75rem);
+  }
+  .visual__frame {
+    min-height: 0;
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.5rem, 1vw, 0.85rem);
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    max-height: 100%;
+  }
+  .visual__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: clamp(14rem, 52vh, 34rem);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .visual__caption {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: clamp(0.76rem, 1vw, 0.88rem);
+    color: var(--muted);
+    font-weight: 550;
+  }
+
+  /* Right: Structured Career */
+  .career {
+    min-height: 0;
+    display: grid;
+    gap: clamp(0.75rem, 1.6vh, 1.2rem);
+    align-content: center;
+  }
+  .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: clamp(0.7rem, 1.4vh, 1rem) clamp(0.9rem, 1.6vw, 1.3rem);
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .profile-card__avatar {
+    width: clamp(3.4rem, 5.2vw, 4.4rem);
+    height: clamp(3.4rem, 5.2vw, 4.4rem);
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+  .profile-card__name {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .career-group {
+    padding: clamp(0.9rem, 1.9vh, 1.4rem) clamp(1rem, 1.8vw, 1.5rem);
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .career-group--current {
+    background: linear-gradient(135deg, #ffffff 0%, #eef6f1 100%);
+    border-color: #bfd6c8;
+  }
+  .career-group__head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 clamp(0.55rem, 1.2vh, 0.9rem);
+  }
+  .career-group__kicker {
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    font-size: clamp(0.66rem, 0.85vw, 0.74rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .career-group__kicker--past {
+    background: #dbe3de;
+    color: var(--muted);
+  }
+  .career-group__title {
+    margin: 0;
+    font-size: clamp(0.92rem, 1.25vw, 1.12rem);
+    font-weight: 780;
+    color: var(--ink);
+  }
+  .career-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(0.45rem, 1vh, 0.7rem);
+  }
+  .career-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: clamp(0.9rem, 1.22vw, 1.12rem);
+    line-height: 1.4;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .tag {
+    flex: 0 0 auto;
+    padding: 0.08rem 0.42rem;
+    border-radius: 6px;
+    font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+  }
+  .tag--past {
+    background: #e3e9e5;
+    color: var(--muted);
+  }
+
+  /* Bottom Footer */
+  .slide__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: clamp(0.45rem, 0.9vh, 0.75rem);
+    border-top: 1px solid var(--line);
+    font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* Compact / Portrait viewport fallback — still fits in 1 screen without scroll */
+  @media (max-width: 820px) {
+    .slide {
+      padding: 0.9rem 1rem 0.8rem;
+      gap: 0.65rem;
+    }
+    .slide__body {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+    .visual__frame img {
+      max-height: 34vh;
+    }
+    .career {
+      gap: 0.55rem;
+    }
+    .career-group {
+      padding: 0.65rem 0.85rem;
+    }
+    .career-list {
+      gap: 0.3rem;
+    }
+    .career-list li {
+      font-size: 0.84rem;
+    }
+    .slide__foot span:last-child {
+      display: none;
+    }
+  }
+
+  @media print {
+    @page { size: landscape; margin: 0; }
+    .slide__controls { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="slide" role="region" aria-labelledby="slide-title">
+  <header class="slide__top">
+    <p class="slide__eyebrow">
+      <span class="slide__dot" aria-hidden="true"></span>
+      <span data-i18n="eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</span>
+    </p>
+    <div class="slide__controls">
+      <a class="ctrl" href="index.html" data-i18n="btn_home">강의 목록</a>
+      <button type="button" class="ctrl" id="fs-btn" data-i18n="btn_fs">전체화면</button>
+      <button type="button" class="ctrl" id="lang-btn" aria-label="언어 전환">EN</button>
+    </div>
+  </header>
+
+  <section class="slide__head">
+    <h1 class="slide__title" id="slide-title" data-i18n="title">강사 소개</h1>
+    <p class="slide__lead" data-i18n="lead">현업 게임 개발과 대학 강의를 겸하는 로블록스 크리에이터</p>
+  </section>
+
+  <section class="slide__body">
+    <figure class="visual" style="margin:0;">
+      <div class="visual__frame">
+        <img
+          src="lectures/01/materials/images/instructor-games.jpg"
+          alt="Tomato Splatter, Enchant a Weapon, Hunt a Slime, ASMR UGC Town, Loppy ASMR Tower, Archer Simulator, Tower Flood Race, Free UGC RNG 등 강사의 Roblox 게임 포트폴리오 8종"
+          data-i18n-alt="img_alt">
+      </div>
+    </figure>
+
+    <div class="career">
+      <div class="profile-card">
+        <img
+          class="profile-card__avatar"
+          src="lectures/01/materials/images/instructor-avatar.jpg"
+          alt="오현석 강사 Roblox 아바타 (Jeff)"
+          data-i18n-alt="avatar_alt">
+        <p class="profile-card__name" data-i18n="instructor_name">오현석 (Jeff)</p>
+      </div>
+
+      <article class="career-group career-group--current">
+        <div class="career-group__head">
+          <span class="career-group__kicker" data-i18n="kicker_now">CURRENT</span>
+          <h2 class="career-group__title" data-i18n="group_now">현재 활동</h2>
+        </div>
+        <ul class="career-list">
+          <li><span class="tag" data-i18n="t_now1">現</span><span data-i18n="c_prof">아주대학교 디지털미디어학과 겸임교수</span></li>
+          <li><span class="tag" data-i18n="t_now2">現</span><span data-i18n="c_ceo">(주)트리플엔게임즈 대표</span></li>
+        </ul>
+      </article>
+
+      <article class="career-group">
+        <div class="career-group__head">
+          <span class="career-group__kicker career-group__kicker--past" data-i18n="kicker_past">BACKGROUND</span>
+          <h2 class="career-group__title" data-i18n="group_past">주요 경력</h2>
+        </div>
+        <ul class="career-list">
+          <li><span class="tag tag--past" data-i18n="t_past1">前</span><span data-i18n="c_1m">(주)원밀리언 CTO</span></li>
+          <li><span class="tag tag--past" data-i18n="t_past2">前</span><span data-i18n="c_woowa">(주)우아한형제들 시니어 엔지니어</span></li>
+          <li><span class="tag tag--past" data-i18n="t_past3">前</span><span data-i18n="c_snow">스노우(주) 시니어 엔지니어</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="slide__foot">
+    <span>KYUNG HEE UNIVERSITY · ROBLOX CREATOR TRAINING · 2026</span>
+    <span data-i18n="foot_hint">F 전체화면 · KO / EN · INSTRUCTOR</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const dict = {
+    ko: {
+      page_title: '강사 소개 · 경희대 로블록스 크리에이터 양성 기술교육',
+      eyebrow: '경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육',
+      btn_home: '강의 목록',
+      btn_fs: '전체화면',
+      title: '강사 소개',
+      lead: '현업 게임 개발과 대학 강의를 겸하는 로블록스 크리에이터',
+      img_alt: 'Tomato Splatter, Enchant a Weapon, Hunt a Slime, ASMR UGC Town, Loppy ASMR Tower, Archer Simulator, Tower Flood Race, Free UGC RNG 등 강사의 Roblox 게임 포트폴리오 8종',
+      avatar_alt: '오현석 강사 Roblox 아바타 (Jeff)',
+      instructor_name: '오현석 (Jeff)',
+      kicker_now: 'CURRENT',
+      group_now: '현재 활동',
+      t_now1: '現',
+      t_now2: '現',
+      c_prof: '아주대학교 디지털미디어학과 겸임교수',
+      c_ceo: '(주)트리플엔게임즈 대표',
+      kicker_past: 'BACKGROUND',
+      group_past: '주요 경력',
+      t_past1: '前',
+      t_past2: '前',
+      t_past3: '前',
+      c_1m: '(주)원밀리언 CTO',
+      c_woowa: '(주)우아한형제들 시니어 엔지니어',
+      c_snow: '스노우(주) 시니어 엔지니어',
+      foot_hint: 'F 전체화면 · KO / EN · INSTRUCTOR',
+    },
+    en: {
+      page_title: 'Instructor Introduction · Kyung Hee Roblox Creator Training',
+      eyebrow: 'Kyung Hee Future Technology School · Roblox Creator Training',
+      btn_home: 'Lectures',
+      btn_fs: 'Fullscreen',
+      title: 'Instructor Introduction',
+      lead: 'Game studio CEO, university adjunct professor, and Roblox creator',
+      img_alt: 'Portfolio of eight Roblox games: Tomato Splatter, Enchant a Weapon, Hunt a Slime, ASMR UGC Town, Loppy ASMR Tower, Archer Simulator, Tower Flood Race, and Free UGC RNG',
+      avatar_alt: 'Roblox avatar of instructor Hyunseok Oh (Jeff)',
+      instructor_name: 'Hyunseok Oh (Jeff)',
+      kicker_now: 'CURRENT',
+      group_now: 'Current Roles',
+      t_now1: 'NOW',
+      t_now2: 'NOW',
+      c_prof: 'Adjunct Professor, Digital Media, Ajou University',
+      c_ceo: 'CEO, TripleN Games Inc.',
+      kicker_past: 'BACKGROUND',
+      group_past: 'Career History',
+      t_past1: 'PREV',
+      t_past2: 'PREV',
+      t_past3: 'PREV',
+      c_1m: 'Former CTO, 1MILLION Inc.',
+      c_woowa: 'Former Senior Engineer, Woowa Brothers',
+      c_snow: 'Former Senior Engineer, SNOW Corp.',
+      foot_hint: 'F Fullscreen · KO / EN · INSTRUCTOR',
+    },
+  };
+
+  let lang = 'ko';
+  const langBtn = document.getElementById('lang-btn');
+  const fsBtn = document.getElementById('fs-btn');
+
+  function apply(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.title = dict[lang].page_title;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const val = dict[lang][el.dataset.i18n];
+      if (val) el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const val = dict[lang][el.dataset.i18nAlt];
+      if (val) el.setAttribute('alt', val);
+    });
+    langBtn.textContent = lang === 'ko' ? 'EN' : 'KO';
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  langBtn.addEventListener('click', () => apply(lang === 'ko' ? 'en' : 'ko'));
+  fsBtn.addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      toggleFullscreen();
+    }
+  });
+})();
+</script>
+</body>
+</html>

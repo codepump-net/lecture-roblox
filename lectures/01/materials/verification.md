@@ -5,40 +5,57 @@
 | 화면 | 제목 | 상태 | 공식 근거 |
 |---|---|---|---|
 | 1 | 로블록스 개발의 시작 | curriculum | — |
-| 2 | 로블록스란? | curriculum | — |
-| 3 | 로블록스(Roblox) | verified | [R-IR-OVERVIEW](https://ir.roblox.com/overview/default.aspx), [R-ABOUT-HOME](https://about.roblox.com/), [R-HOW-DIFFERENT](https://create.roblox.com/docs/get-started/how-is-roblox-different) |
-| 4 | 20년의 시작과 성장 | verified | [R-BLOXY-2026](https://about.roblox.com/newsroom/2026/11/david-baszucki-sits-down-with-bloxy-news), [R-ROBLOX-20TH](https://about.roblox.com/newsroom/2026/09/join-the-hunt-roblox-20), [R-RDC-2026](https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play) |
-| 5 | 글로벌 플랫폼 규모 | verified | [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) |
-| 6 | 공존하는 다양한 장르 | verified | [R-GENRES](https://create.roblox.com/docs/production/publishing/experience-genres), [R-GAME-ADOPT-ME](https://www.roblox.com/games/920587237/Adopt-Me), [R-GAME-BLOX-FRUITS](https://www.roblox.com/games/2753915549/Blox-Fruits), [R-GAME-99-NIGHTS](https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest), [R-GAME-RIVALS](https://www.roblox.com/games/17625359962/RIVALS), [R-INNOVATION-2026](https://about.roblox.com/newsroom/2026/09/2026-roblox-innovation-awards) |
-| 7 | 아이디어 중심 인기작 | verified | [R-GAME-STEAL-EGG](https://www.roblox.com/games/107778070777162/Steal-An-Egg), [R-GAME-GROW-GARDEN](https://www.roblox.com/games/126884695634066/Grow-a-Garden), [R-GAME-SPEED-KB](https://www.roblox.com/games/95082159892680/1-Speed-Keyboard-Escape-Candy-Chocolate), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) |
-| 8 | 개인·소규모 크리에이터 | verified | [R-GLOBAL-IMPACT-2026](https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox), [R-GDC-2026](https://about.roblox.com/newsroom/2026/03/roblox-gdc-2026), [R-STANDOUT-NOV-2026](https://about.roblox.com/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month), [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf) |
-| 9 | 무료 도구와 클라우드 지원 | verified | [R-STUDIO-SETUP](https://create.roblox.com/docs/studio/setup), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games), [R-CROSS-PLATFORM](https://create.roblox.com/docs/projects/cross-platform) |
-| 10 | 크리에이터 경제와 기회 | verified | [R-RDC-2026](https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play), [R-GLOBAL-IMPACT-2026](https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox), [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf), [R-MONETIZATION](https://create.roblox.com/docs/production/monetization), [R-DEVEX-HELP](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements) |
-| 11 | 전체 교육 여정 | curriculum | — |
-| 12 | 4일간 만들 게임 | curriculum | — |
-| 13 | 오늘의 첫걸음 | curriculum | — |
-| 14 | 로블록스 스튜디오 다루기 | curriculum | — |
-| 15 | 로블록스 스튜디오 | verified | [R-STUDIO-SETUP](https://create.roblox.com/docs/studio/setup), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 16 | 게임엔진 | verified | [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
-| 17 | Roblox Studio의 특징 | verified | [R-HOW-DIFFERENT](https://create.roblox.com/docs/get-started/how-is-roblox-different), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games), [R-CROSS-PLATFORM](https://create.roblox.com/docs/projects/cross-platform) |
-| 18 | Studio 화면 영역 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md) |
-| 19 | 3D 뷰포트와 카메라 조작 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) |
-| 20 | 탐색기와 속성 창 | verified | [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
-| 21 | 탐색기 핵심 폴더 구조 | verified | [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
-| 22 | 상단 툴바와 핵심 탭 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 23 | 실습 ① Baseplate 열기 | verified | [R-STUDIO-START](https://create.roblox.com/docs/tutorials/curriculums/studio.md), [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
-| 24 | 실습 ② Part 추가와 변형 | verified | [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md) |
-| 25 | 실습 ③ Anchored · CanCollide | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
-| 26 | 실습 ④ 테스트와 파일 저장 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
-| 27 | 로블록스 나의 첫 번째 게임 | curriculum | — |
-| 28 | 출발점에서 첫 착지면을 찾으면 코스의 방향이 보입니다. | verified | [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
-| 29 | 첫 발판을 복제하면 같은 모양의 착지면을 이어 놓을 수 있습니다. | verified | [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
-| 30 | 발판 사이의 빈틈과 높이 차가 다음 점프의 난이도를 바꿉니다. | verified | [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
-| 31 | 이제 다섯 발판을 잇고 그 끝에 넓은 도착판을 놓습니다. | verified | [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
-| 32 | 처음부터 뛰어 보면 어느 점프에서 발이 빗나가는지 알 수 있습니다. | verified | [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md) |
-| 33 | 그 구간의 간격이나 높이 하나만 바꾸고 같은 자리에서 다시 뜁니다. | verified | [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 34 | 고친 점프를 확인했으면 코스를 저장하고 다시 열어 발판 위치를 확인합니다. | verified | [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
-| 35 | 다시 연 파일에서 출발점부터 도착판까지 이어 뛰면 첫 Obby가 완성됩니다. | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
+| 2 | 강사 소개 | curriculum | — |
+| 3 | 로블록스란? | curriculum | — |
+| 4 | 로블록스(Roblox) | verified | [R-IR-OVERVIEW](https://ir.roblox.com/overview/default.aspx), [R-ABOUT-HOME](https://about.roblox.com/), [R-HOW-DIFFERENT](https://create.roblox.com/docs/get-started/how-is-roblox-different) |
+| 5 | 20년의 시작과 성장 | verified | [R-BLOXY-2026](https://about.roblox.com/newsroom/2026/11/david-baszucki-sits-down-with-bloxy-news), [R-ROBLOX-20TH](https://about.roblox.com/newsroom/2026/09/join-the-hunt-roblox-20), [R-RDC-2026](https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play) |
+| 6 | 글로벌 플랫폼 규모 | verified | [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) |
+| 7 | 공존하는 다양한 장르 | verified | [R-GENRES](https://create.roblox.com/docs/production/publishing/experience-genres), [R-GAME-ADOPT-ME](https://www.roblox.com/games/920587237/Adopt-Me), [R-GAME-BLOX-FRUITS](https://www.roblox.com/games/2753915549/Blox-Fruits), [R-GAME-99-NIGHTS](https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest), [R-GAME-RIVALS](https://www.roblox.com/games/17625359962/RIVALS), [R-INNOVATION-2026](https://about.roblox.com/newsroom/2026/09/2026-roblox-innovation-awards) |
+| 8 | 아이디어 중심 인기작 | verified | [R-GAME-STEAL-EGG](https://www.roblox.com/games/107778070777162/Steal-An-Egg), [R-GAME-GROW-GARDEN](https://www.roblox.com/games/126884695634066/Grow-a-Garden), [R-GAME-SPEED-KB](https://www.roblox.com/games/95082159892680/1-Speed-Keyboard-Escape-Candy-Chocolate), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games) |
+| 9 | 개인·소규모 크리에이터 | verified | [R-GLOBAL-IMPACT-2026](https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox), [R-GDC-2026](https://about.roblox.com/newsroom/2026/03/roblox-gdc-2026), [R-STANDOUT-NOV-2026](https://about.roblox.com/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month), [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf) |
+| 10 | 무료 도구와 클라우드 지원 | verified | [R-STUDIO-SETUP](https://create.roblox.com/docs/studio/setup), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games), [R-CROSS-PLATFORM](https://create.roblox.com/docs/projects/cross-platform) |
+| 11 | 크리에이터 경제와 기회 | verified | [R-RDC-2026](https://about.roblox.com/newsroom/2026/09/rdc-2026-the-world-needs-more-play), [R-GLOBAL-IMPACT-2026](https://about.roblox.com/newsroom/2026/09/global-impact-of-creation-on-roblox), [R-Q3-2026](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf), [R-MONETIZATION](https://create.roblox.com/docs/production/monetization), [R-DEVEX-HELP](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements) |
+| 12 | 전체 교육 여정 | curriculum | — |
+| 13 | 4일간 만들 게임 | curriculum | — |
+| 14 | 오늘의 첫걸음 | curriculum | — |
+| 15 | 로블록스 스튜디오 다루기 | curriculum | — |
+| 16 | 로블록스 스튜디오 | verified | [R-STUDIO-SETUP](https://create.roblox.com/docs/studio/setup), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 17 | 게임엔진 | verified | [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
+| 18 | Roblox Studio의 특징 | verified | [R-HOW-DIFFERENT](https://create.roblox.com/docs/get-started/how-is-roblox-different), [R-INFRA-2025](https://about.roblox.com/newsroom/2025/06/roblox-infrastructure-supporting-record-breaking-games), [R-CROSS-PLATFORM](https://create.roblox.com/docs/projects/cross-platform) |
+| 19 | Studio 화면 영역 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md) |
+| 20 | 3D 뷰포트와 카메라 조작 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md) |
+| 21 | 탐색기와 속성 창 | verified | [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
+| 22 | 탐색기 핵심 폴더 구조 | verified | [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 23 | 상단 툴바와 핵심 탭 | verified | [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 24 | 실습 ① Baseplate 열기 | verified | [R-STUDIO-START](https://create.roblox.com/docs/tutorials/curriculums/studio.md), [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-STUDIO-WINDOWS](https://create.roblox.com/docs/tutorials/curriculums/studio/explore-ui.md), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
+| 25 | Baseplate의 구조와 기능 | verified | [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-LOCKED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TEXTURE](https://create.roblox.com/docs/reference/engine/classes/Texture.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 26 | SpawnLocation의 구조와 기능 | verified | [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-SPAWNLOCATION](https://create.roblox.com/docs/reference/engine/classes/SpawnLocation.md), [R-DECAL](https://create.roblox.com/docs/reference/engine/classes/Decal.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 27 | 실습 ② Part 추가와 변형 | verified | [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md) |
+| 28 | 실습 ③ Anchored · CanCollide | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
+| 29 | 실습 ④ 테스트와 파일 저장 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 30 | 로블록스 첫 번째 게임 | curriculum | — |
+| 31 | 로블록스 Obby | verified | [R-GAME-TOH](https://www.roblox.com/games/1962086868/Tower-of-Hell), [R-GAME-CRONG-TROLL2](https://www.roblox.com/games/83312952548612/Troll-is-a-pinning-tower-2), [R-GAME-TROLL-HUG](https://www.roblox.com/games/103037106396302/TROLL-Hug-Tower), [R-GAME-WAX-ASMR](https://www.roblox.com/games/107894105055312/UPDATE-Wax-ASMR-Tower), [R-GAME-JAMMIN](https://www.roblox.com/games/12476971095/Tower-that-cant-be-broken), [R-GAME-TFR](https://www.roblox.com/games/77732766603333/Tower-Flood-Race) |
+| 32 | Obby가 재미있는 이유 | curriculum | — |
+| 33 | Obby의 기본 장애물 도형 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 34 | 장애물 ① 랩어라운드 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 35 | 랩어라운드 · Studio 구현 예제 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 36 | 장애물 ② 헤드히터 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 37 | 헤드히터 · Studio 구현 예제 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 38 | 장애물 ③ 평균대 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 39 | 평균대 · Studio 구현 예제 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 40 | 장애물 ④ 월홉 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 41 | 월홉 · Studio 구현 예제 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 42 | 장애물 ⑤ 가짜 발판 갈림길 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
+| 43 | 가짜 발판 · Studio 구현 예제 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
+| 44 | 장애물 ⑥ 밀기 장애물 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
+| 45 | 밀기 장애물 · Studio 구현 예제 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-STUDIO-PROPERTIES](https://create.roblox.com/docs/studio/properties.md) |
+| 46 | 장애물 ⑦ 구체 · 경사로 점프 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 47 | 구체·경사로 · Studio 구현 예제 | verified | [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 48 | 실습 ① 기본 점프 코스 만들기 | verified | [R-BASEPLATE](https://create.roblox.com/docs/resources/templates.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-TYPES](https://create.roblox.com/docs/parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
+| 49 | 실습 ② 장애물과 도착판 배치 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-INSTANCE-NAME](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
+| 50 | 실습 ③ 플레이 테스트와 밸런싱 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-PART-TOOLS](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) |
+| 51 | 실습 ④ 저장과 최종 완주 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-PLAYER-CONTROLS](https://create.roblox.com/docs/input.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
+| 52 | 실습 과제 · 타워 Obby | curriculum | — |
 
 ## R-ABOUT-HOME · About Roblox
 확인일: 2026-12-02 / 확인 범위: 메인 소개 및 공식 대표 이미지(og:image)
@@ -48,9 +65,9 @@ Roblox를 게임이 발견·제작·경험되는 글로벌 플랫폼으로 소�
 [공식 문서](https://about.roblox.com/)
 
 ## R-BASEPLATE · Templates
-확인일: 2026-12-01 / 확인 범위: Templates 소개 / Baseplate
+확인일: 2026-12-08 / 확인 범위: Baseplate
 
-Studio 시작 화면에서 템플릿을 선택한다. Baseplate에는 격자 바닥과 캐릭터가 등장하는 SpawnLocation이 있다.
+Baseplate 템플릿에는 기본 오브젝트 2개만 포함된다: 플레이어 입장·체력 0 리스폰 지점인 SpawnLocation과 스터드 단위에 맞춰 4x4 격자 텍스처가 적용된 바닥 Baseplate.
 
 [공식 문서](https://create.roblox.com/docs/resources/templates.md)
 
@@ -74,6 +91,13 @@ Roblox는 본질적으로 크로스플랫폼을 지원해 모바일·태블릿·
 모든 장소는 Instance 계층인 데이터 모델로 구성되며 역할별 컨테이너 서비스로 나뉜다. 3D 월드는 Workspace, 전역 조명·하늘은 Lighting, 공유 리소스는 ReplicatedStorage, 서버 전용 스크립트는 ServerScriptService, 클라이언트 화면 UI는 StarterGui, 플레이어 스크립트는 StarterPlayer에 둔다. Folder와 Model로 객체를 묶어 정리한다.
 
 [공식 문서](https://create.roblox.com/docs/projects/data-model)
+
+## R-DECAL · Decal
+확인일: 2026-12-08 / 확인 범위: Description
+
+Decal은 부모 BasePart의 지정 면(Face)에 단일 이미지를 적용하며 크기는 해당 면 크기에 맞춰진다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Decal.md)
 
 ## R-DEVEX-HELP · Developer Exchange (DevEx) Overview, How to Submit, Requirements
 확인일: 2026-12-02 / 확인 범위: Overview / Requirements
@@ -103,12 +127,26 @@ Gamer Robot Inc 제작, 2019-01-16 출시, RPG / Action RPG. 2026-12-02 기준 �
 
 [공식 문서](https://www.roblox.com/games/2753915549/Blox-Fruits)
 
+## R-GAME-CRONG-TROLL2 · Troll is a pinning tower 2 (Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+크롱 스튜디오(C_rongg) 제작 게임 중 최고 지표 작품. Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 누적 방문 약 5.23억 회(523,506,027), 실시간 동시접속 350명.
+
+[공식 문서](https://www.roblox.com/games/83312952548612/Troll-is-a-pinning-tower-2)
+
 ## R-GAME-GROW-GARDEN · Grow a Garden (Roblox 공식 게임 페이지)
 확인일: 2026-12-02 / 확인 범위: 공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회
 
 The Garden Game 제작, 2025-03-25 출시, Simulation / Tycoon. 2026-12-02 기준 누적 방문 약 360.4억 회. 2025년 단일 게임 최고 동시접속 2,160만 명 기록.
 
 [공식 문서](https://www.roblox.com/games/126884695634066/Grow-a-Garden)
+
+## R-GAME-JAMMIN · 잼민이는 못 깨는 타워 (Tower that can't be broken · Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+수린 커뮤니티(surin0410) 제작, Obby & Platformer / Tower Obby. 한국에서 '잼못타'로 널리 알려진 대표 타워 점프맵 원작. 2026-12-08 조회 기준 누적 방문 약 1.55억 회(155,164,414).
+
+[공식 문서](https://www.roblox.com/games/12476971095/Tower-that-cant-be-broken)
 
 ## R-GAME-RIVALS · RIVALS (Roblox 공식 게임 페이지)
 확인일: 2026-12-02 / 확인 범위: 공식 게임 페이지·대표 이미지(og:image) 및 Games API 실시간 조회
@@ -130,6 +168,34 @@ SecretVerse Studio 제작, 2026-01-18 출시, Simulation / Incremental Simulator
 and Collect Rare Pets 제작, 2026-07-25 출시, Simulation / Tycoon. 2026-12-02 기준 출시 4개월 만에 누적 방문 약 123.5억 회, 실시간 동시접속 약 40.3만 명(Top Playing Now 2위).
 
 [공식 문서](https://www.roblox.com/games/107778070777162/Steal-An-Egg)
+
+## R-GAME-TFR · Tower Flood Race (Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+NNN PLAY 제작, Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 누적 방문 약 1,152만 회(11,521,162). 차오르는 홍수를 피해 타워 장애물 코스를 오르는 경쟁형 Obby 게임.
+
+[공식 문서](https://www.roblox.com/games/77732766603333/Tower-Flood-Race)
+
+## R-GAME-TOH · Tower of Hell (Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+YXceptional Studios 제작, Obby & Platformer / Tower Obby. 2026-12-08 조회 기준 실시간 동시접속 약 2.7만 명(26,987명), 누적 방문 약 295.7억 회(29,574,669,860).
+
+[공식 문서](https://www.roblox.com/games/1962086868/Tower-of-Hell)
+
+## R-GAME-TROLL-HUG · TROLL Hug Tower (Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+Trash Container 제작, Obby & Platformer / Tower Obby. 한국에서 인기 있는 트롤 타워 계열 대표작. 2026-12-08 조회 기준 실시간 동시접속 약 7,000명(6,968명), 누적 방문 약 3.05억 회(305,098,847).
+
+[공식 문서](https://www.roblox.com/games/103037106396302/TROLL-Hug-Tower)
+
+## R-GAME-WAX-ASMR · Wax ASMR Tower (Roblox 공식 게임 페이지)
+확인일: 2026-12-08 / 확인 범위: 공식 게임 페이지·썸네일 및 Games API 실시간 조회
+
+solarstone314 제작, Obby & Platformer / Tower Obby. 한국에서 인기 있는 ASMR 콘셉트 타워 Obby. 2026-12-08 조회 기준 실시간 동시접속 약 5,200명(5,243명), 누적 방문 약 1.57억 회(156,799,029).
+
+[공식 문서](https://www.roblox.com/games/107894105055312/UPDATE-Wax-ASMR-Tower)
 
 ## R-GDC-2026 · Roblox at GDC 2026
 확인일: 2026-12-02 / 확인 범위: The Next Wave of Game Development Is Small, Agile, Social, and Live
@@ -215,10 +281,17 @@ Properties의 Color 옆 색상 칸에서 선택한 Part의 색을 바꿀 수 있
 
 [공식 문서](https://create.roblox.com/docs/parts.md)
 
-## R-PART-PHYSICS · BasePart
-확인일: 2026-12-01 / 확인 범위: Properties: Anchored / CanCollide
+## R-PART-LOCKED · BasePart (Locked)
+확인일: 2026-12-08 / 확인 범위: Property: BasePart.Locked
 
-Anchored는 중력과 물리적 힘에 의한 이동을 막고 CanCollide는 다른 물체와의 물리 충돌을 정한다. 고정·충돌을 독립적으로 바꾸는 실험은 기본 충돌 그룹·단일 블록·충돌 가능한 바닥에서 설명한다.
+Locked는 Studio 3D 뷰포트에서 클릭해 해당 Part(또는 포함 Model)를 선택할 수 있는지 정한다. 편집하지 않는 환경 바닥·배경에 켜 두어 실수 선택·이동을 막는다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/BasePart.md)
+
+## R-PART-PHYSICS · BasePart
+확인일: 2026-12-08 / 확인 범위: Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched
+
+Anchored는 중력과 물리적 힘에 의한 이동을 막고(스크립트의 CFrame·Position 변경은 별도), CanCollide는 다른 물체와의 물리 충돌을 정한다. Anchored=false이고 CanCollide=false이면 바닥을 통과해 떨어져 FallenPartsDestroyHeight에서 제거될 수 있다. CanCollide=false여도 CanTouch=true이면 물리 이동하는 대상(아바타 등)과 닿을 때 Touched 이벤트가 발생할 수 있으며, Transparency(0~1)로 가시성을 조절한다.
 
 [공식 문서](https://create.roblox.com/docs/reference/engine/classes/BasePart.md)
 
@@ -228,6 +301,20 @@ Anchored는 중력과 물리적 힘에 의한 이동을 막고 CanCollide는 다
 Home의 Part 메뉴에서 블록을 넣고 축 손잡이로 위치·크기·방향을 바꾼다. F로 초점, 우클릭 드래그로 카메라 회전, 여러 각도에서 점프 거리 확인을 설명한다. 공식 그림 assets/modeling/parts/Transform-Rotate-SM.png의 고리와 축 표기를 사용한다.
 
 [공식 문서](https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md)
+
+## R-PART-TOUCHED · BasePart
+확인일: 2026-12-02 / 확인 범위: Event: Touched / Property: CanTouch
+
+물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/BasePart.md)
+
+## R-PART-TYPES · Parts & PartType Enum
+확인일: 2026-12-08 / 확인 범위: Basic part types / Insert parts / Transform snapping
+
+Part는 Block(기본값), Sphere(PartType.Ball), Cylinder(X축 정렬), Wedge(한쪽 경사면), CornerWedge(양쪽 경사면) 5가지 기본 도형을 제공하며 Home/Model 탭의 Part 드롭다운에서 삽입한다. 추가로 사다리처럼 기어오를 수 있는 TrussPart는 Explorer에서 삽입한다. 이동·크기 조절의 스냅 단위는 Studs, 회전 스냅은 각도(°)로 조절할 수 있다.
+
+[공식 문서](https://create.roblox.com/docs/parts.md)
 
 ## R-PLACE-FILE · Place files
 확인일: 2026-12-01 / 확인 범위: 로컬 사본 내보내기 / .rbxl 형식
@@ -263,6 +350,13 @@ File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 �
 2026년 9월 로블록스 공식 출시 20주년을 기념해 20년의 게임 역사를 돌아보는 플랫폼 이벤트(The Hunt: Roblox 20)를 진행했다.
 
 [공식 문서](https://about.roblox.com/newsroom/2026/09/join-the-hunt-roblox-20)
+
+## R-SPAWNLOCATION · SpawnLocation
+확인일: 2026-12-08 / 확인 범위: Description / Spawning Rules / Enabled / Duration / Neutral / TeamColor / AllowTeamChangeOnTouch
+
+SpawnLocation은 Part를 상속하며 플레이어 입장·리스폰 위치를 지정한다. Enabled로 스폰 및 팀 전환 활성 여부를 제어하고, Duration(기본 10초, 0이면 미생성)으로 스폰 직후 ForceField 보호막 시간을 설정한다. Neutral이 true면 공용, false면 TeamColor 일치 팀만 스폰되며, AllowTeamChangeOnTouch를 true로 두어 밟을 때 팀을 전환하는 Obby 체크포인트로 활용할 수 있다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/SpawnLocation.md)
 
 ## R-STANDOUT-NOV-2026 · New Standout Games to Check Out on Roblox This Month
 확인일: 2026-12-02 / 확인 범위: Cat Battles / Evermore
@@ -319,3 +413,10 @@ Home의 Part 도구, F로 선택 대상에 초점 맞추기, 카메라 회전, E
 Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 
 [공식 문서](https://create.roblox.com/docs/studio/testing-modes.md)
+
+## R-TEXTURE · Texture
+확인일: 2026-12-08 / 확인 범위: Description
+
+Texture는 부모 BasePart의 지정 면(Face)에 반복되는 이미지를 적용한다. Decal과 달리 부모 BasePart 크기를 조절해도 StudsPerTileU·StudsPerTileV 단위로 타일이 반복된다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Texture.md)

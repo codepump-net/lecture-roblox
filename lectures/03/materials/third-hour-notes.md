@@ -1,111 +1,108 @@
 # 3회차 3교시 강사 노트
 
-17:00~18:00 · 도입 5분 · 시연 15분 · Studio 실습 20분 · 수정·재시험 10분 · 저장 5분 · 퇴실 준비 5분 · [강의 슬라이드](../index.html)
+17:00~18:00 · 도입 2분 · 핵심 개념 15분 · Studio 실습·QA 35분 · 정리·퇴실 8분 · [강의 슬라이드](../index.html)
 
-## [22장](../index.html#/22) · 플레이어가 실패해도 다시 도전할 수 있게 만듭니다.
+## [21장](../index.html#/21) · 사운드·연출과 게임 완성
 
-17:00~17:02 · 도입. 2교시에 B의 입장과 주행을 시험했다. 이제 떨어졌거나 스스로 도전을 그만둔 플레이어가 어디로 돌아가고 무엇을 가지고 다시 시작할지 묻는다.
+[맥락] 3교시에서는 사운드·파티클·부드러운 애니메이션·조명 연출로 게임의 손맛(Game Feel)을 높이고, 전체 플레이 QA를 거쳐 완성본 MyTowerDay3.rbxl을 마무리합니다.
 
-## [23장](../index.html#/23) · 먼저 플레이어가 발을 딛기 전에 위험 구역을 알아야 합니다.
+17:00~17:02 · 3교시 도입. 1·2교시로 진행·보상·강화 시스템이 모두 완성되었다. 마지막 교시에서는 소리·이펙트·모션·분위기를 입혀 플레이하고 싶은 게임으로 마감하고 6대 QA로 완성도를 점검한다.
 
-17:02~17:05 · 시작 파일 확인. 2교시에서 저장한 Village-Course-AB.rbxl을 연다. B 제작을 마치지 못했다면 [공통 재도전 시작 파일](Village-Retry-Start.rbxlx)을 사용한다. 이 사본에는 A와 B, 보상 10·20, B의 Pad1 높이 8, A의 용암이 들어 있다. B 용암과 경고 표지는 학생이 배치한다. 예시 사진에서 보라색 Start, 주황색 바닥, 입구 옆 표지를 짚는다.
+참고 문서(수업 설계): docs/phase-1/session-03-gameplay-logic/README.md
+
+## [22장](../index.html#/22) · Game Feel 3요소
+
+[맥락] 같은 점프와 완주라도 청각(BGM·효과음), 시각(파티클·색 변화), 움직임(TweenService 모션) 피드백이 어우러지면 플레이어의 몰입감과 성취감이 크게 달라집니다.
+
+17:02~17:06 · 개념 강의. 게임 개발에서는 시스템이 동작하는 단계에서 한 발 더 나아가 즉각적 감각 피드백을 입히는 과정을 폴리싱(Polishing) 또는 Game Feel 설계라고 부른다. 체크포인트·상점 구매·정상 완주 세 순간에 소리·이펙트·모션을 짝짓는 것만으로도 게임의 완성도가 눈에 띄게 달라진다.
+
+이미지 출처: Game Feel 3요소와 타워 이벤트별 피드백 매핑을 정리한 교육용 와이드 도식
+참고 문서(수업 설계): docs/phase-1/session-03-gameplay-logic/README.md
+
+## [23장](../index.html#/23) · 사운드 배치와 재생 범위
+
+[맥락] SoundService나 LocalScript에서 재생하는 효과음은 해당 플레이어에게만 깔끔하게 들리고, Workspace 파트 안에 둔 사운드는 거리에 따라 크기가 달라지는 3D 공간음으로 동작합니다.
+
+17:06~17:10 · 개념 설명. 상점 구매음이나 체크포인트 알림음을 Workspace에 두면 다른 플레이어가 구매할 때도 소리가 들릴 수 있다. 배경음악과 개인 알림음은 SoundService·LocalScript에서 재생하고, 부스트 패드처럼 현장에서 울리는 소리만 BasePart 자식으로 구분한다.
+
+이미지 출처: Roblox 공식 Sound 문서 기반 2D 사운드와 3D 위치 기반 오디오 비교 도식
 
 ### 참고 자료
-- [R-LOCAL-OPEN · MicroProfiler walkthrough](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) *(확인일: 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계)*
-- [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
-- [R-VILLAGE-MATERIALS · Materials](https://create.roblox.com/docs/parts/materials.md) *(확인일: 2026-12-02 · 소개 / Apply materials / Material widget / Base materials)*
-- [R-LAVA-TOUCH · Deadly lava](https://create.roblox.com/docs/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md) *(확인일: 2026-12-02 · Connect to an event / Check the humanoid / Set character health)*
+- [R-SOUND-AUDIO · Sound](https://create.roblox.com/docs/reference/engine/classes/Sound.md) *(확인일: 2026-12-09 · Properties: SoundId / Volume / Looped / Playing · Methods: Play / Stop · 3D Positional Audio)*
 
-## [24장](../index.html#/24) · 용암에 닿으면 접촉 이벤트가 캐릭터의 체력을 0으로 만듭니다.
+## [24장](../index.html#/24) · 파티클과 Tween 연출
 
-17:05~17:10 · 원리 시연. Bootstrap에서 World.Hazards:GetChildren() 아래의 Touched 연결과 playerFromHit, State.AliveNear, Health = 0을 가리킨다. 공식 용암 예제와 같은 접촉→체력 처리의 흐름을 설명한다. 파일의 임의 Part나 장식용 표지가 닿아도 이 루프에 들어가려면 Hazards 아래여야 한다. 27장에서 새로 배치하는 부품은 Play 전에 이 폴더에 둔다.
+[맥락] ParticleEmitter로 체크포인트와 정상 완주에 축하 폭죽을 터뜨리고, TweenService를 사용하면 코드 몇 줄만으로 부드럽게 움직이는 발판이나 자연스러운 알림 배너를 만들 수 있습니다.
+
+17:10~17:14 · 개념 설명. ParticleEmitter의 Enabled를 켜 두면 계속 뿜어져 나오지만, Enabled=false 상태에서 emitter:Emit(40)을 호출하면 정상 완주 순간에만 딱 40개의 폭죽이 터진다. TweenService는 반복문으로 좌표를 쪼개 옮길 필요 없이 목표 속성만 넘기면 엔진이 부드럽게 보간해 준다.
+
+참고: 코드는 TweenService로 발판을 왕복 이동시키는 핵심 발췌.
 
 ### 참고 자료
-- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
-- [R-LAVA-TOUCH · Deadly lava](https://create.roblox.com/docs/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md) *(확인일: 2026-12-02 · Connect to an event / Check the humanoid / Set character health)*
-- [R-HUMANOID-DEATH · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Property: Health / Event: Died)*
+- [R-PARTICLE-EMITTER · ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md) *(확인일: 2026-12-09 · Properties: Rate / Lifetime / Enabled · Method: Emit)*
+- [R-TWEEN-SERVICE · TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService.md) *(확인일: 2026-12-09 · Method: Create / TweenInfo.new / Play)*
+
+## [25장](../index.html#/25) · 조명과 분위기 마감
+
+[맥락] Lighting의 ClockTime·Brightness와 Sky·Atmosphere를 타워 테마에 맞게 조정하면, 같은 블록 맵도 낮·노을·야경 등 뚜렷한 개성을 가진 월드로 완성됩니다.
+
+17:14~17:17 · 개념 설명. 분위기가 멋져도 발판 간격이 어두워 보이지 않으면 플레이가 불편해진다. 맑은 낮·황혼 노을·네온 야경 중 타워 콘셉트에 맞는 테마를 고르되, Play 시점에서 다음 발판이 또렷하게 보이는지 꼭 확인한다.
+
+이미지 출처: Lighting·Sky·Atmosphere 조합별 3종 타워 테마 프리셋 비교 도식
+
+### 참고 자료
+- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
+- [R-SKY-ATMOSPHERE · Atmospheric effects & Skyboxes](https://create.roblox.com/docs/environment/atmosphere.md) *(확인일: 2026-12-09 · Lighting / Atmosphere (Density, Offset, Color) / Sky)*
+
+## [26장](../index.html#/26) · 실습 ① 사운드와 파티클
+
+[맥락] 이제 타워 BGM과 체크포인트·구매 성공·정상 완주 효과음을 연결하고, 정상 패드에 ParticleEmitter 축하 연출을 추가해 이벤트마다 즉각적인 피드백이 오는지 확인합니다.
+
+17:17~17:29 · 개인 실습 ① (12분). Toolbox의 Audio 탭에서 무료 오디오 Asset ID를 골라 SoundId에 붙여 넣는다. BGM Volume은 효과음을 가리지 않도록 0.3~0.4 수준으로 낮추고, 정상 Finish 완주 시 ClearSFX:Play()와 ClearParticles:Emit(40)이 동시에 터지는지 Test로 확인한다.
+
+이미지 출처: 실습 ① SoundService 오디오 4종 및 Finish ParticleEmitter 배치·트리거 안내 도식
+
+### 참고 자료
+- [R-SOUND-AUDIO · Sound](https://create.roblox.com/docs/reference/engine/classes/Sound.md) *(확인일: 2026-12-09 · Properties: SoundId / Volume / Looped / Playing · Methods: Play / Stop · 3D Positional Audio)*
+- [R-PARTICLE-EMITTER · ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md) *(확인일: 2026-12-09 · Properties: Rate / Lifetime / Enabled · Method: Emit)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [25장](../index.html#/25) · 사망과 취소는 모두 이번 도전의 진행을 초기화합니다.
+## [27장](../index.html#/27) · 실습 ② Tween과 조명 마감
 
-17:10~17:15 · 예외 비교. State.ClearRun의 Course, Started, Checkpoint, Progress를 가리킨다. 사망은 Humanoid.Died를 거쳐 진행을 지우고 Player.CharacterAdded에서 새 캐릭터에 현재 점프 높이를 적용한다. 마을 Spawn으로 부활한다. 취소는 화면의 버튼에서 서버에 요청을 보내 Challenge.Cancel에서 도전을 정리하고 현재 캐릭터를 마을로 돌려보낸다. 실패와 취소 모두 완주 수와 코인 잔액은 그대로다.
+[맥락] 다음으로 알림 배너의 부드러운 등장·퇴장(또는 왕복 이동 발판 1종)에 TweenService를 적용하고, Lighting과 Sky로 나만의 타워 분위기를 마감합니다.
 
-### 참고 자료
-- [R-HUMANOID-DEATH · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Property: Health / Event: Died)*
-- [R-CHARACTER-RESPAWN · Player](https://create.roblox.com/docs/reference/engine/classes/Player.md) *(확인일: 2026-12-02 · Event: CharacterAdded / Property: RespawnLocation)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-GUI-ACTIVATED · GuiButton](https://create.roblox.com/docs/reference/engine/classes/GuiButton.md) *(확인일: 2026-12-02 · Event: Activated)*
-- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
+17:29~17:39 · 개인 실습 ② (10분). 2교시 알림 배너가 뚝 끊기며 나타나던 부분을 TweenService로 0.25초 만에 위에서 아래로 내려오게 바꾸면 UI 완성도가 확연히 올라간다. 조명 테마를 바꾼 뒤에는 반드시 Play로 들어가 발판 시야를 확인한다.
 
-## [26장](../index.html#/26) · 낙하와 취소를 먼저 검증한 뒤 발판 간격을 바꿔 착지를 비교할 수 있습니다.
-
-17:15~17:20 · 검증 순서 확인. 낙하와 취소에서 타이머·코인·단계가 어떻게 바뀔지 묻는다. 간격 비교는 두 경로를 검증한 학생의 선택 과제로 안내한다. 짧게 시연한다면 X만 바꾸고 새 Test에서 다시 1단계를 구매해 같은 조건에서 뛰는 이유를 말한다.
+참고: 코드는 알림 배너의 부드러운 등장·퇴장 Tween LocalScript 발췌.
 
 ### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
+- [R-TWEEN-SERVICE · TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService.md) *(확인일: 2026-12-09 · Method: Create / TweenInfo.new / Play)*
+- [R-UI-UDIM2 · UI positioning and sizing](https://create.roblox.com/docs/ui/position-and-size.md) *(확인일: 2026-12-09 · UDim2 / Scale vs Offset)*
+- [R-GLOBAL-LIGHT · Global lighting](https://create.roblox.com/docs/environment/lighting.md) *(확인일: 2026-12-02 · Intensity / Brightness, Environment / ClockTime and TimeOfDay)*
+- [R-SKY-ATMOSPHERE · Atmospheric effects & Skyboxes](https://create.roblox.com/docs/environment/atmosphere.md) *(확인일: 2026-12-09 · Lighting / Atmosphere (Density, Offset, Color) / Sky)*
 
-## [27장](../index.html#/27) · A의 용암과 경고를 복제해 B의 위험 구역을 만듭니다.
+## [28장](../index.html#/28) · 실습 ③ 6대 QA 체크리스트
 
-17:20~17:26 · 개인 제작. 첫 3분은 용암을 복제하고 위치 변경에, 다음 2분은 경고 표지와 기둥을 옮기는 데, 마지막 1분은 폴더와 속성을 확인하는 데 쓴다. Position은 Properties에서 화살표를 펼치고 X만 수정한다. 기준 LavaB는 (33, 0.3, -27), 크기 (36, 0.4, 60)이다. 표지 제목이 깨진 기존 개인 파일을 쓰는 학생은 DangerBBoard의 SurfaceGui 아래 TextLabel을 골라 Text를 “! 낙하 주의”, 보조 문구를 “실패해도 성장 유지”로 입력한다.
+[맥락] 마지막으로 처음 입장부터 기믹·체크포인트·완주 보상·상점 구매·사망 후 능력 유지·UI 화면 비율(Scale)까지 6대 QA 항목을 실제 플레이로 점검하고 발견한 오류를 수정합니다.
 
-### 참고 자료
-- [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
-- [R-PART-PHYSICS · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-01 · Properties: Anchored / CanCollide)*
-- [R-TRAINING-SIGN · TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel.md) *(확인일: 2026-12-02 · Property: Text)*
+17:39~17:52 · 최종 QA 및 버그 수정 (13분). 개발자 본인이 아니라 처음 접속한 플레이어 시선으로 1~6번을 순서대로 밟아 본다. 특히 UI를 Offset 픽셀로만 배치하면 작은 노트북이나 모바일 화면에서 버튼이 화면 밖으로 잘리므로 Scale 비율과 Device Emulator 확인을 강조한다.
 
-## [28장](../index.html#/28) · 용암에 떨어져도 얻어 둔 코인과 강화는 남습니다.
-
-17:26~17:33 · 낙하 시험 7분. 성공 사이에 약 3초를 두고 훈련 다섯 번 후 1단계를 산다. B의 첫 발판에서 주황색 용암 쪽으로 떨어지고, 부활하면 타이머가 사라졌는지와 코인 5·1단계·높이 9가 남았는지 확인한다. 같은 Test를 유지한다. 접촉해도 살아 있으면 편집 상태에서 Hazards와 CanTouch를 확인한다.
-
-### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
-- [R-HUMANOID-DEATH · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Property: Health / Event: Died)*
-- [R-CHARACTER-RESPAWN · Player](https://create.roblox.com/docs/reference/engine/classes/Player.md) *(확인일: 2026-12-02 · Event: CharacterAdded / Property: RespawnLocation)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-
-## [29장](../index.html#/29) · 도전 중에는 시설을 잠그고 취소를 누르면 마을로 돌아갑니다.
-
-17:33~17:40 · 취소와 재출발 7분. 부활 후 같은 세션에서 B를 시작하고 훈련장으로 돌아온다. E로 도전 중 안내를 확인하고 취소 버튼을 누른다. 코인과 단계가 남고 타이머가 사라지는지 확인한 뒤 B Start에서 새 타이머를 띄운다. 시간이 빠듯한 학생은 시설 확인을 줄이고 취소와 재출발을 먼저 확인한다.
-
-### 참고 자료
-- [R-GUI-ACTIVATED · GuiButton](https://create.roblox.com/docs/reference/engine/classes/GuiButton.md) *(확인일: 2026-12-02 · Event: Activated)*
-- [R-REMOTE-FIRE-SERVER · RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md) *(확인일: 2026-12-02 · Method: FireServer / Event: OnServerEvent)*
-- [R-PROMPT-TRAINING · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered)*
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-
-## [30장](../index.html#/30) · 두 가지 재도전을 확인했으면 ①에서 ②로 뛰는 기준을 잡을 수 있습니다.
-
-17:40~17:43 · 핵심 결과 확인. 낙하 뒤와 취소 뒤에 코인·점프 단계가 유지되고 이전 타이머가 사라지는지 확인한다. 이어서 새 Start의 타이머를 확인한다. 모두 마친 학생만 선택으로 X=40에서 ①→②를 뛰고 높이 9와 착지 결과를 적는다. 늦어진 학생은 낙하와 취소를 다시 확인한다.
-
-### 참고 자료
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-
-## [31장](../index.html#/31) · ②번을 한 스터드 옮긴 뒤 같은 조건에서 다시 뜁니다.
-
-17:43~17:50 · 핵심 검증을 끝내지 못한 학생은 같은 세션에서 낙하·취소와 새 출발을 재확인한다. 이미 기준을 기록한 학생은 선택으로 Pad2와 Edge2의 X를 39로 옮긴 뒤 새 Test에서 같은 단계로 맞추고 착지 위치를 비교한다. 17:50에는 모두 저장 단계로 넘어간다.
+이미지 출처: 완성 게임 품질 점검용 6대 QA 체크리스트 교육용 도식
 
 ### 참고 자료
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
-- [R-PART-POSITION · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Property: Position)*
-- [R-STUDIO-PROPERTIES · Properties window](https://create.roblox.com/docs/studio/properties.md) *(확인일: 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter)*
-- [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
-- [R-PLAYER-CONTROLS · Input](https://create.roblox.com/docs/input.md) *(확인일: 2026-12-01 · Default bindings / Character)*
+- [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
+- [R-UI-UDIM2 · UI positioning and sizing](https://create.roblox.com/docs/ui/position-and-size.md) *(확인일: 2026-12-09 · UDim2 / Scale vs Offset)*
 
-## [32장](../index.html#/32) · 다음 회차에는 다시 도전한 결과를 기록으로 비교합니다.
+## [29장](../index.html#/29) · 3일차 완성과 4일차 로드맵
 
-17:50~17:55 · 정리와 저장. 낙하·취소 때 유지된 값, 초기화된 타이머, 다시 시작한 증거를 적는다. 선택 간격 비교가 끝났다면 결과도 함께 적는다. Village-Retry.rbxl에 장애물과 현재 발판 배치를 저장한다. 다음 회차는 같은 장소에서 완주 기록 기능을 켠다.
+[맥락] 모든 점검을 마친 완성본 MyTowerDay3.rbxl을 저장하고, 4일차에는 DataStoreService 영구 저장·2인 멀티플레이 검증·Roblox 출시와 운영으로 이어짐을 확인합니다.
 
-17:55~18:00 · 저장 위치와 기록을 확인하고 퇴실을 준비한다.
+17:52~17:56 · 최종 저장 및 회고. 1일차 빈 80×80 타워에서 시작해 3일 만에 하나의 완성된 게임을 만든 성취를 격려한다. 17:56~18:00 · 저장 위치 확인 및 4일차(영구 저장·멀티플레이·대시보드 공개·판매·운영) 안내 후 퇴실.
+
+이미지 출처: 3일차 완성 항목과 4일차 출시·운영 로드맵을 연결한 교육용 도식
+참고 문서(수업 설계): docs/phase-1/session-03-gameplay-logic/README.md
 
 ### 참고 자료
-- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 - [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
+- [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*

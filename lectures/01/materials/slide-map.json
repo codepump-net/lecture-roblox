@@ -10,6 +10,17 @@
   },
   {
     "number": 2,
+    "id": "instructor-intro",
+    "kind": "content",
+    "title": "강사 소개",
+    "subtitle": "",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 3,
     "id": "chapter-01",
     "kind": "chapter",
     "title": "로블록스란?",
@@ -20,7 +31,7 @@
     "review_note": ""
   },
   {
-    "number": 3,
+    "number": 4,
     "id": "chapter-01-what-is-roblox",
     "kind": "content",
     "title": "로블록스(Roblox)",
@@ -39,7 +50,7 @@
     "review_note": "Roblox IR Overview, About Roblox 공식 메인 소개 및 대표 이미지, Creator Hub의 클라우드 즉시 접속·자동 매치메이킹·UGC 협업 설명을 대조했다."
   },
   {
-    "number": 4,
+    "number": 5,
     "id": "chapter-01-history",
     "kind": "content",
     "title": "20년의 시작과 성장",
@@ -58,7 +69,7 @@
     "review_note": "창업자 Bloxy News 인터뷰(2026.11)의 Interactive Physics·2006년 출시·Studio 공개 회고와 2026년 9월 20주년 공식 행사·대표 이미지·RDC 2026 기조문을 대조했다."
   },
   {
-    "number": 5,
+    "number": 6,
     "id": "chapter-01-scale",
     "kind": "content",
     "title": "글로벌 플랫폼 규모",
@@ -75,7 +86,7 @@
     "review_note": "2026년 10월 29일 발표된 Q3 2026 Shareholder Letter(p.2, 4~5, 11)의 공식 차트 및 DAU·이용 시간·매출·MUP·연령 확인 분포와 2025년 6월 인프라 기사의 플랫폼 동시접속 3,000만+ 수치를 직접 대조했다."
   },
   {
-    "number": 6,
+    "number": 7,
     "id": "chapter-01-genres",
     "kind": "content",
     "title": "공존하는 다양한 장르",
@@ -100,7 +111,7 @@
     "review_note": "Creator Hub 공식 장르 분류(2026.12.01 갱신), 2026-12-02 실시간 Roblox Explore Charts·Games API 조회 수치, 각 게임 공식 대표 이미지, 2026 Innovation Awards 수상 내역을 대조했다."
   },
   {
-    "number": 7,
+    "number": 8,
     "id": "chapter-01-hit-ideas",
     "kind": "content",
     "title": "아이디어 중심 인기작",
@@ -121,7 +132,7 @@
     "review_note": "2026-12-02 실시간 Roblox Games API 및 공식 게임 페이지에서 세 작품의 출시일·누적 방문·동시접속·좋아요 비율과 공식 대표 이미지를 확인했고, Grow a Garden 2,160만 동시접속은 2025년 6월 Roblox 공식 인프라 기사로 확인했다."
   },
   {
-    "number": 8,
+    "number": 9,
     "id": "chapter-01-creators",
     "kind": "content",
     "title": "개인·소규모 크리에이터",
@@ -142,7 +153,7 @@
     "review_note": "2026년 9월 Global Impact 보고서(83% 개인, 66% 비-IT 지역), GDC 2026(Small Team, Big Impact), 2026년 11월 Standout Games(3일 프로토타입·공식 대표 이미지), Q3 2026 주주서한(일일 수십만 크리에이터, RFY 상위 100 중 약 40% 3개월 신작)을 직접 확인했다."
   },
   {
-    "number": 9,
+    "number": 10,
     "id": "chapter-01-studio-infra",
     "kind": "content",
     "title": "무료 도구와 클라우드 지원",
@@ -165,7 +176,7 @@
     "review_note": "Creator Hub의 Studio Setup(무료 Windows/Mac 앱), Studio Interface, Cross-platform Development와 2025년 6월 인프라 기사(24개 엣지·2개 코어 데이터센터)를 대조했다."
   },
   {
-    "number": 10,
+    "number": 11,
     "id": "chapter-01-economy",
     "kind": "content",
     "title": "크리에이터 경제와 기회",
@@ -188,7 +199,7 @@
     "review_note": "RDC 2026(누적 $50억+, 최근 12개월 약 $17억), Global Impact 2026(2025년 $15억+, 12,000 FTE, 미국 $7.52억 GDP·공식 보고서 대표 이미지), Q3 2026 주주서한(1~3분기 DevEx $11.89억), Monetization·DevEx 공식 문서를 직접 대조했다."
   },
   {
-    "number": 11,
+    "number": 12,
     "id": "chapter-01-program",
     "kind": "content",
     "title": "전체 교육 여정",
@@ -199,7 +210,7 @@
     "review_note": "이 슬라이드는 경희대 미래기술학교 교육 운영 계획(docs/project-overview.md)에 기반한 교수 설계다."
   },
   {
-    "number": 12,
+    "number": 13,
     "id": "chapter-01-four-day-game",
     "kind": "content",
     "title": "4일간 만들 게임",
@@ -210,7 +221,7 @@
     "review_note": "이 슬라이드는 4일 실습 게임 스펙(docs/phase-1/game-spec.md)과 1단계 설계(docs/phase-1/README.md)에 기반한 교수 설계다."
   },
   {
-    "number": 13,
+    "number": 14,
     "id": "chapter-01-next-hour",
     "kind": "content",
     "title": "오늘의 첫걸음",
@@ -221,7 +232,7 @@
     "review_note": "이 슬라이드는 1회차 2·3교시 실습 설계(docs/phase-1/session-01-studio-building/README.md)로 연결하는 교수 설계다."
   },
   {
-    "number": 14,
+    "number": 15,
     "id": "chapter-02",
     "kind": "chapter",
     "title": "로블록스 스튜디오 다루기",
@@ -232,7 +243,7 @@
     "review_note": ""
   },
   {
-    "number": 15,
+    "number": 16,
     "id": "chapter-02-studio-workspace",
     "kind": "content",
     "title": "로블록스 스튜디오",
@@ -251,7 +262,7 @@
     "review_note": "Studio의 Windows·Mac 무료 설치, 자동 업데이트, 3D 편집·스크립팅·플레이 테스트 통합 구성과 공식 화면 이미지를 원문과 대조했다."
   },
   {
-    "number": 16,
+    "number": 17,
     "id": "chapter-02-game-engine",
     "kind": "content",
     "title": "게임엔진",
@@ -268,7 +279,7 @@
     "review_note": "Roblox 엔진의 3D 렌더링·물리·오디오·Luau 스크립팅 역할은 공식 Data Model 문서와 대조했다. Unity·Unreal과의 일반 비교 설명은 입문 이해용 교수 설계다."
   },
   {
-    "number": 17,
+    "number": 18,
     "id": "chapter-02-studio-advantage",
     "kind": "content",
     "title": "Roblox Studio의 특징",
@@ -287,7 +298,7 @@
     "review_note": "Roblox의 클라우드 즉시 접속, 자동 매치메이킹·글로벌 서버 확장, 크로스플랫폼 배포는 공식 문서와 대조했다. 일반 엔진과의 비교 구도는 입문 교수 설계다."
   },
   {
-    "number": 18,
+    "number": 19,
     "id": "chapter-02-four-areas",
     "kind": "content",
     "title": "Studio 화면 영역",
@@ -304,7 +315,7 @@
     "review_note": "상단 툴바·중앙 3D 뷰포트·Explorer·Properties의 역할과 Window 메뉴 복구 경로 및 공식 Explore Studio UI 실제 화면 캡처를 원문과 대조했다."
   },
   {
-    "number": 19,
+    "number": 20,
     "id": "chapter-02-viewport-camera",
     "kind": "content",
     "title": "3D 뷰포트와 카메라 조작",
@@ -323,7 +334,7 @@
     "review_note": "3D 뷰포트의 WASD·Q/E·Shift·F·우클릭 회전·마우스 휠 카메라 조작을 공식 Studio 인터페이스 문서의 Camera controls 표와 대조했다."
   },
   {
-    "number": 20,
+    "number": 21,
     "id": "chapter-02-explorer-properties",
     "kind": "content",
     "title": "탐색기와 속성 창",
@@ -342,7 +353,7 @@
     "review_note": "Explorer의 부모-자식 계층과 Properties의 선택 대상 연동, Name·Size·물리 속성 편집 방식을 공식 Explorer·Properties·Instance 문서와 대조했다."
   },
   {
-    "number": 21,
+    "number": 22,
     "id": "chapter-02-explorer-folders",
     "kind": "content",
     "title": "탐색기 핵심 폴더 구조",
@@ -359,7 +370,7 @@
     "review_note": "Workspace·Lighting·StarterGui·ServerScriptService·ReplicatedStorage의 역할과 컨테이너 동작을 공식 Data Model 문서와 대조했다. 일차별 연결 표기는 수업 일정 설계다."
   },
   {
-    "number": 22,
+    "number": 23,
     "id": "chapter-02-toolbar-tabs",
     "kind": "content",
     "title": "상단 툴바와 핵심 탭",
@@ -378,7 +389,7 @@
     "review_note": "상단 메뉴 바(테스트 버튼·6개 기본 탭: Home·Model·Avatar·UI·Script·Plugins)와 Home 탭 도구 모음의 구성 및 공식 실제 캡처를 Studio interface·Explore Studio UI 문서와 대조했다."
   },
   {
-    "number": 23,
+    "number": 24,
     "id": "chapter-02-open-baseplate",
     "kind": "content",
     "title": "실습 ① Baseplate 열기",
@@ -399,7 +410,51 @@
     "review_note": "Roblox 계정 로그인, Baseplate 템플릿(격자 바닥·SpawnLocation), Window 메뉴 복구 및 공식 Explorer.jpg 화면을 원문과 대조했다."
   },
   {
-    "number": 24,
+    "number": 25,
+    "id": "chapter-02-baseplate-anatomy",
+    "kind": "content",
+    "title": "Baseplate의 구조와 기능",
+    "subtitle": "Workspace 기본 바닥 Part · 4×4 격자 Texture와 고정·잠금 속성 내장",
+    "status": "verified",
+    "source_ids": [
+      "R-BASEPLATE",
+      "R-PART-PHYSICS",
+      "R-PART-LOCKED",
+      "R-TEXTURE",
+      "R-STUDIO-EXPLORER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/resources/templates.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Texture.md",
+      "https://create.roblox.com/docs/studio/explorer.md"
+    ],
+    "review_note": "Templates(Baseplate 4×4 격자 바닥), BasePart(Anchored·CanCollide·Locked), Texture(StudsPerTileU/V 반복 이미지) 공식 원문과 대조했다."
+  },
+  {
+    "number": 26,
+    "id": "chapter-02-spawnlocation-anatomy",
+    "kind": "content",
+    "title": "SpawnLocation의 구조와 기능",
+    "subtitle": "입장·리스폰 위치 지정 · 보호막·활성화·팀 체크포인트 기능 내장",
+    "status": "verified",
+    "source_ids": [
+      "R-BASEPLATE",
+      "R-SPAWNLOCATION",
+      "R-DECAL",
+      "R-STUDIO-EXPLORER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/resources/templates.md",
+      "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Decal.md",
+      "https://create.roblox.com/docs/studio/explorer.md"
+    ],
+    "review_note": "SpawnLocation(Part 상속, 입장·리스폰, Enabled, Duration 기본 10초 ForceField, Neutral/TeamColor, AllowTeamChangeOnTouch 체크포인트)과 Decal(단일 면 이미지) 공식 원문과 대조했다."
+  },
+  {
+    "number": 27,
     "id": "chapter-02-part-transform",
     "kind": "content",
     "title": "실습 ② Part 추가와 변형",
@@ -420,24 +475,26 @@
     "review_note": "Home 탭 Part 추가, Move·Scale·Rotate 축 손잡이와 공식 회전 도해, Instance.Name 변경을 원문과 대조했다. PracticePlatform 이름과 Size(8, 1, 4)는 수업 예시다."
   },
   {
-    "number": 25,
+    "number": 28,
     "id": "chapter-02-physics-props",
     "kind": "content",
     "title": "실습 ③ Anchored · CanCollide",
-    "subtitle": "중력과 충돌이 자동 작동하는 엔진에서 공중 발판이 버티는 두 필수 속성",
+    "subtitle": "Anchored·CanCollide 조합으로 벽·움직이는 파트·트리거 구현",
     "status": "verified",
     "source_ids": [
       "R-PART-PHYSICS",
+      "R-PART-TOUCHED",
       "R-STUDIO-PROPERTIES"
     ],
     "sources": [
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
       "https://create.roblox.com/docs/studio/properties.md"
     ],
-    "review_note": "BasePart.Anchored(중력·물리 이동 차단)와 BasePart.CanCollide(물체 충돌 여부)의 정의를 공식 BasePart API 문서와 대조했다. 3가지 비교 시나리오는 수업 실험 설계다."
+    "review_note": "BasePart.Anchored(중력·물리 이동 차단, 스크립트 CFrame 이동과 구분), BasePart.CanCollide(충돌 여부 및 둘 다 OFF 시 FallenPartsDestroyHeight 낙하), BasePart.CanTouch(CanCollide OFF에서도 Touched 감지), BasePart.Transparency(0~1)를 공식 BasePart 문서와 대조했다. 벽·움직이는 파트·트리거 3역할 체험 구성은 입문 교수 설계다."
   },
   {
-    "number": 26,
+    "number": 29,
     "id": "chapter-02-playtest-save",
     "kind": "content",
     "title": "실습 ④ 테스트와 파일 저장",
@@ -458,10 +515,10 @@
     "review_note": "Test·Play·Stop 전환, 캐릭터 WASD·Space 입력, File → Save to File / Download a Copy의 .rbxl 저장 절차를 공식 문서와 대조했다. 파일명 PracticeObby.rbxl은 수업 설계다."
   },
   {
-    "number": 27,
+    "number": 30,
     "id": "chapter-03",
     "kind": "chapter",
-    "title": "로블록스 나의 첫 번째 게임",
+    "title": "로블록스 첫 번째 게임",
     "subtitle": "17:00–18:00",
     "status": "curriculum",
     "source_ids": [],
@@ -469,167 +526,421 @@
     "review_note": ""
   },
   {
-    "number": 28,
-    "id": "chapter-03-route",
+    "number": 31,
+    "id": "chapter-03-popular-obbies",
     "kind": "content",
-    "title": "출발점에서 첫 착지면을 찾으면 코스의 방향이 보입니다.",
-    "subtitle": "흰 출발 패드에서 노란 도착판까지, 어느 면에 몇 번 착지할지 눈으로 따라가 봅니다.",
+    "title": "로블록스 Obby",
+    "subtitle": "로블록스 대표 인기 장르",
     "status": "verified",
     "source_ids": [
-      "R-BASEPLATE",
+      "R-GAME-TOH",
+      "R-GAME-CRONG-TROLL2",
+      "R-GAME-TROLL-HUG",
+      "R-GAME-WAX-ASMR",
+      "R-GAME-JAMMIN",
+      "R-GAME-TFR"
+    ],
+    "sources": [
+      "https://www.roblox.com/games/1962086868/Tower-of-Hell",
+      "https://www.roblox.com/games/83312952548612/Troll-is-a-pinning-tower-2",
+      "https://www.roblox.com/games/103037106396302/TROLL-Hug-Tower",
+      "https://www.roblox.com/games/107894105055312/UPDATE-Wax-ASMR-Tower",
+      "https://www.roblox.com/games/12476971095/Tower-that-cant-be-broken",
+      "https://www.roblox.com/games/77732766603333/Tower-Flood-Race"
+    ],
+    "review_note": "여섯 작품 모두 2026-12-08 Roblox 공식 게임 페이지 및 Games API·Thumbnails API로 제작자·장르·동시접속·누적 방문·공식 썸네일을 직접 확인했다."
+  },
+  {
+    "number": 32,
+    "id": "chapter-03-obby-fun",
+    "kind": "content",
+    "title": "Obby가 재미있는 이유",
+    "subtitle": "간단한 장애물 배치만으로 완성하는 점프의 긴장감과 재미",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
+  },
+  {
+    "number": 33,
+    "id": "chapter-03-part-shapes",
+    "kind": "content",
+    "title": "Obby의 기본 장애물 도형",
+    "subtitle": "Studio 기본 Part 5종과 TrussPart 조합으로 모든 장애물 제작",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-STUDIO-EXPLORER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/studio/explorer.md"
+    ],
+    "review_note": "Home/Model 탭 Part 드롭다운의 5종 기본 PartType(Block, Ball/Sphere, Cylinder, Wedge, CornerWedge)과 Explorer 삽입 TrussPart의 사다리 등반 동작을 공식 Parts·PartType 문서에서 확인했다."
+  },
+  {
+    "number": 34,
+    "id": "chapter-03-obstacle-01-wrap",
+    "kind": "content",
+    "title": "장애물 ① 랩어라운드",
+    "subtitle": "발판 사이에 벽을 세워 바깥으로 돌아 점프하는 대표 공간 장애물",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
       "R-PART-TOOLS",
       "R-PART-PHYSICS"
     ],
     "sources": [
-      "https://create.roblox.com/docs/resources/templates.md",
+      "https://create.roblox.com/docs/parts.md",
       "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
     ],
-    "review_note": "Baseplate의 출발 패드와 첫 발판을 놓는 과정은 공식 원문과 대조했다. 코스 수량과 완료 기준은 수업 설계이며 사진은 강사용 로컬 예제에서 캡처했다."
+    "review_note": "Block/Wall의 Scale·Move 배치와 Anchored 속성을 공식 Parts·BasePart 문서와 대조했다. 벽 두께 2→4→5 스터드 단계는 수업용 레벨 디자인 설계다."
   },
   {
-    "number": 29,
-    "id": "chapter-03-duplicate",
+    "number": 35,
+    "id": "chapter-03-obstacle-01-wrap-demo",
     "kind": "content",
-    "title": "첫 발판을 복제하면 같은 모양의 착지면을 이어 놓을 수 있습니다.",
-    "subtitle": "강사 시연 · 두 발판을 나란히 놓고, 사이에 생긴 빈틈을 살펴봅니다.",
+    "title": "랩어라운드 · Studio 구현 예제",
+    "subtitle": "벽 두께 2 → 4 → 5 스터드로 단계가 올라가는 단독 랩어라운드 코스",
     "status": "verified",
     "source_ids": [
-      "R-OBBY-DUPLICATE",
+      "R-PART-TYPES",
       "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "정수 크기 6면 스터드 블럭으로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 36,
+    "id": "chapter-03-obstacle-02-head",
+    "kind": "content",
+    "title": "장애물 ② 헤드히터",
+    "subtitle": "출발 발판 위 천장 블록으로 점프 타이밍과 도약 위치를 제한하는 장애물",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "천장 Block의 위치·높이 배치와 Anchored·CanCollide 동작을 공식 문서와 대조했다. 8→7→6 스터드 틈 기준은 수업 설계다."
+  },
+  {
+    "number": 37,
+    "id": "chapter-03-obstacle-02-head-demo",
+    "kind": "content",
+    "title": "헤드히터 · Studio 구현 예제",
+    "subtitle": "머리 위 틈 8 → 7 → 6 스터드로 좁아지는 단독 헤드히터 코스",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "정수 크기 6면 스터드 블럭으로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 38,
+    "id": "chapter-03-obstacle-03-beam",
+    "kind": "content",
+    "title": "장애물 ③ 평균대",
+    "subtitle": "좁은 직선과 꺾인 다리 위에서 균형 이동을 요구하는 장애물",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "Block·Cylinder의 Scale·Rotate 배치와 Anchored 속성을 공식 문서와 대조했다. 폭 2→1 스터드와 30° 꺾임 구성은 수업 설계다."
+  },
+  {
+    "number": 39,
+    "id": "chapter-03-obstacle-03-beam-demo",
+    "kind": "content",
+    "title": "평균대 · Studio 구현 예제",
+    "subtitle": "폭 2 스터드 직선에서 1 스터드 꺾임으로 이어지는 단독 평균대 코스",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "정수 크기 6면 스터드 블럭으로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 40,
+    "id": "chapter-03-obstacle-04-wallhop",
+    "kind": "content",
+    "title": "장애물 ④ 월홉",
+    "subtitle": "틈 없이 밀착된 별도 파트의 경계면에서 플릭 점프로 오르는 상급 장애물",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "별도 BasePart의 수직 밀착 배치와 Anchored 속성을 공식 문서와 대조했다. 월홉 이음새 교차 색 띠와 3구간 단계는 수업 설계다."
+  },
+  {
+    "number": 41,
+    "id": "chapter-03-obstacle-04-wallhop-demo",
+    "kind": "content",
+    "title": "월홉 · Studio 구현 예제",
+    "subtitle": "정면 3단·측면 횡단·수직 5단 밀착 벽으로 구성한 단독 월홉 코스",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "0 스터드 밀착 6면 스터드 블럭으로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 42,
+    "id": "chapter-03-obstacle-05-fakepath",
+    "kind": "content",
+    "title": "장애물 ⑤ 가짜 발판 갈림길",
+    "subtitle": "Anchored와 CanCollide 조합만으로 진짜·가짜 길을 나누는 선택 장애물",
+    "status": "verified",
+    "source_ids": [
       "R-PART-PHYSICS",
-      "R-INSTANCE-NAME",
       "R-STUDIO-PROPERTIES"
     ],
     "sources": [
-      "https://create.roblox.com/docs/studio/explorer.md",
-      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
       "https://create.roblox.com/docs/studio/properties.md"
     ],
-    "review_note": "Explorer의 Duplicate 메뉴와 운영체제별 단축키, 선택한 Part의 이동, Name·고정·충돌 속성을 공식 문서와 비교했다. Pad01 등의 이름은 실습 예시다."
+    "review_note": "BasePart.Anchored·CanCollide·Transparency 속성을 공식 BasePart 문서와 대조했다. 2갈래 힌트→3갈래 동일 구성은 수업 설계다."
   },
   {
-    "number": 30,
-    "id": "chapter-03-gap-rise",
+    "number": 43,
+    "id": "chapter-03-obstacle-05-fakepath-demo",
     "kind": "content",
-    "title": "발판 사이의 빈틈과 높이 차가 다음 점프의 난이도를 바꿉니다.",
-    "subtitle": "강사 시연 · 3번과 4번 사이의 빈틈은 2스터드인데 왜 4번에 닿지 않을까요?",
+    "title": "가짜 발판 · Studio 구현 예제",
+    "subtitle": "2갈래 힌트에서 3갈래 동일 색상까지 5단으로 이어지는 단독 코스",
     "status": "verified",
     "source_ids": [
-      "R-PART-TOOLS",
       "R-PART-PHYSICS",
-      "R-TEST-MODE",
       "R-STUDIO-PROPERTIES"
     ],
     "sources": [
-      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
       "https://create.roblox.com/docs/studio/properties.md"
     ],
-    "review_note": "거리·높이 확인과 Move, Test는 공식 제작 과정과 대조했다. 8·10·2스터드는 이 예제의 수평 치수다. 로컬 Studio에서 기본 캐릭터가 1~3번을 밟은 뒤 높은 4번에 닿지 못하고 Baseplate에 착지한 것을 확인했다."
+    "review_note": "정수 크기 6면 스터드 블럭과 CanCollide·Transparency 조합으로 구현한 실제 Studio 단독 촬영 화면이다."
   },
   {
-    "number": 31,
-    "id": "chapter-03-build-course",
+    "number": 44,
+    "id": "chapter-03-obstacle-06-push",
     "kind": "content",
-    "title": "이제 다섯 발판을 잇고 그 끝에 넓은 도착판을 놓습니다.",
-    "subtitle": "Studio 제작 · 12분 · 출발 패드 → Pad01 → Pad02 → Pad03 → Pad04 → Pad05 → Finish",
+    "title": "장애물 ⑥ 밀기 장애물",
+    "subtitle": "고정된 다리 위에 Anchored를 끈 상자·공을 올려 물리 상호작용 구현",
     "status": "verified",
     "source_ids": [
+      "R-PART-PHYSICS",
+      "R-PART-TYPES",
+      "R-STUDIO-PROPERTIES"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/studio/properties.md"
+    ],
+    "review_note": "BasePart.Anchored=false의 중력·충돌 물리 반응을 공식 BasePart 문서와 대조했다. 다리 폭 9→7→6 스터드 단계는 수업 설계다."
+  },
+  {
+    "number": 45,
+    "id": "chapter-03-obstacle-06-push-demo",
+    "kind": "content",
+    "title": "밀기 장애물 · Studio 구현 예제",
+    "subtitle": "다리 폭 9 → 7 → 6 스터드 위에 상자·공을 배치한 단독 물리 코스",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-PHYSICS",
+      "R-PART-TYPES",
+      "R-STUDIO-PROPERTIES"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/studio/properties.md"
+    ],
+    "review_note": "정수 크기 6면 스터드 블럭과 Anchored OFF 물리 장애물로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 46,
+    "id": "chapter-03-obstacle-07-sphere",
+    "kind": "content",
+    "title": "장애물 ⑦ 구체 · 경사로 점프",
+    "subtitle": "구체 곡면과 경사로 각도를 활용해 착지 정밀도를 높이는 도형 장애물",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "PartType.Ball(Sphere)과 WedgePart의 크기·배치·Anchored 속성을 공식 Parts·PartType 문서와 대조했다. 6→5→4→3 스터드 축소는 수업 설계다."
+  },
+  {
+    "number": 47,
+    "id": "chapter-03-obstacle-07-sphere-demo",
+    "kind": "content",
+    "title": "구체·경사로 · Studio 구현 예제",
+    "subtitle": "구체 4단계 축소(6→3 스터드)와 3단 경사로를 이은 단독 도형 코스",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TYPES",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/parts.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "정수 크기 6면 스터드 Sphere·WedgePart로 구현한 실제 Studio 단독 촬영 화면이다."
+  },
+  {
+    "number": 48,
+    "id": "chapter-03-practice-basic",
+    "kind": "content",
+    "title": "실습 ① 기본 점프 코스 만들기",
+    "subtitle": "PracticeObby.rbxl에서 발판 복제와 도형·간격 배치로 5구간 연결",
+    "status": "verified",
+    "source_ids": [
+      "R-BASEPLATE",
       "R-OBBY-DUPLICATE",
       "R-PART-TOOLS",
-      "R-PART-COLOR",
+      "R-PART-TYPES",
       "R-PART-PHYSICS",
       "R-INSTANCE-NAME"
     ],
     "sources": [
+      "https://create.roblox.com/docs/resources/templates.md",
       "https://create.roblox.com/docs/studio/explorer.md",
       "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
       "https://create.roblox.com/docs/parts.md",
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
       "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
     ],
-    "review_note": "복제·이름·Move·Scale·Color 및 물리 속성을 원문과 대조했다. 발판 수, 분량과 이름, 색으로 끝을 표시하는 방식은 이 강의의 설계다."
+    "review_note": "Explorer Duplicate(Ctrl+D/⌘D), Move·Scale·Rotate, Part 5종 삽입, Instance.Name, BasePart.Anchored를 공식 문서와 대조했다. 발판 5개 구성과 도형 1종 이상 적용은 수업 설계다."
   },
   {
-    "number": 32,
-    "id": "chapter-03-first-run",
+    "number": 49,
+    "id": "chapter-03-practice-obstacle",
     "kind": "content",
-    "title": "처음부터 뛰어 보면 어느 점프에서 발이 빗나가는지 알 수 있습니다.",
-    "subtitle": "첫 플레이 테스트 · 8분 · 발판을 하나씩 밟으며 고칠 구간 하나를 고릅니다.",
+    "title": "실습 ② 장애물과 도착판 배치",
+    "subtitle": "배운 장애물 1~2종을 코스에 적용하고 색·크기로 구분된 도착판 완성",
     "status": "verified",
     "source_ids": [
-      "R-BASEPLATE",
-      "R-TEST-MODE",
-      "R-PLAYER-CONTROLS"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/resources/templates.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/input.md"
-    ],
-    "review_note": "Test의 출현 위치와 Play·Stop 및 기본 PC 이동·점프 입력을 확인했다. 관찰 기록과 발판을 모두 밟는 완주 기준은 수업용이다."
-  },
-  {
-    "number": 33,
-    "id": "chapter-03-adjust",
-    "kind": "content",
-    "title": "그 구간의 간격이나 높이 하나만 바꾸고 같은 자리에서 다시 뜁니다.",
-    "subtitle": "수정·재시험 · 5분 · Stop 뒤 편집하고 다시 Test를 실행합니다.",
-    "status": "verified",
-    "source_ids": [
-      "R-PART-TOOLS",
       "R-PART-PHYSICS",
-      "R-TEST-MODE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
-      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "Stop 뒤 편집하고 다시 Test하는 절차와 Move를 대조했다. 실습용 예제에서 Pad04의 중심 Y만 14.5에서 3.5로 낮췄고, 수정 후 실제 캐릭터가 3번에서 4번 윗면으로 착지한 것을 확인했다."
-  },
-  {
-    "number": 34,
-    "id": "chapter-03-full-run",
-    "kind": "content",
-    "title": "고친 점프를 확인했으면 코스를 저장하고 다시 열어 발판 위치를 확인합니다.",
-    "subtitle": "저장·다시 열기 · 5분 · FirstObby.rbxl을 다음 최종 주행에 사용합니다.",
-    "status": "verified",
-    "source_ids": [
+      "R-PART-COLOR",
       "R-PART-TOOLS",
-      "R-TEST-MODE",
-      "R-PLACE-FILE",
-      "R-LOCAL-OPEN"
+      "R-OBBY-DUPLICATE",
+      "R-INSTANCE-NAME"
     ],
     "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/parts.md",
       "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md"
+      "https://create.roblox.com/docs/studio/explorer.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
     ],
-    "review_note": "로컬 저장·재열기와 Stop은 공식 절차를 따른다. 중앙 발판을 옮기면 양옆 간격이 바뀌는 예시는 수업 코스에 해당한다."
+    "review_note": "Anchored·CanCollide 조합, Scale, Color, Duplicate, Instance.Name 절차를 공식 문서와 대조했다. 장애물 선택 기준과 Finish 도착판 규격은 수업 설계다."
   },
   {
-    "number": 35,
-    "id": "chapter-03-save",
+    "number": 50,
+    "id": "chapter-03-practice-tune",
     "kind": "content",
-    "title": "다시 연 파일에서 출발점부터 도착판까지 이어 뛰면 첫 Obby가 완성됩니다.",
-    "subtitle": "최종 주행 · 5분 · 저장된 장소에서 바닥에 내려서지 않고 도착합니다.",
+    "title": "실습 ③ 플레이 테스트와 밸런싱",
+    "subtitle": "직접 뛰어 막히는 구간을 찾고 한 번에 한 요소씩 수정해 밸런스 확보",
     "status": "verified",
     "source_ids": [
       "R-TEST-MODE",
       "R-PLAYER-CONTROLS",
+      "R-PART-TOOLS",
+      "R-PART-PHYSICS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/studio/testing-modes.md",
+      "https://create.roblox.com/docs/input.md",
+      "https://create.roblox.com/docs/tutorials/curriculums/building/work-with-parts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md"
+    ],
+    "review_note": "Test·Play·Stop 전환, WASD·Space 캐릭터 조작, Stop 후 편집 반영 절차를 공식 Testing modes·Input 문서와 대조했다. 1요소 수정 원칙과 수정 전·후 비교 구성은 수업 설계다."
+  },
+  {
+    "number": 51,
+    "id": "chapter-03-finish-next",
+    "kind": "content",
+    "title": "실습 ④ 저장과 최종 완주",
+    "subtitle": "FirstObby.rbxl 저장·재열기 후 출발부터 도착까지 최종 완주 검증",
+    "status": "verified",
+    "source_ids": [
+      "R-TEST-MODE",
+      "R-PLAYER-CONTROLS",
+      "R-PLACE-FILE",
       "R-LOCAL-OPEN"
     ],
     "sources": [
       "https://create.roblox.com/docs/studio/testing-modes.md",
       "https://create.roblox.com/docs/input.md",
+      "https://create.roblox.com/docs/projects/place-files.md",
       "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md"
     ],
-    "review_note": "Test와 Stop, 기본 조작은 공식 원문에서 확인했다. 로컬 완성 예제의 재열기와 전체 주행을 앞서 검증했으며, 이 장에서 그 한 번의 주행으로 저장본을 점검한다."
+    "review_note": "File → Save to File / Download a Copy의 .rbxl 로컬 저장과 Open from File 재열기·Test 완주 절차를 공식 Place files·MicroProfiler·Testing modes 문서와 대조했다."
+  },
+  {
+    "number": 52,
+    "id": "chapter-03-homework-tower",
+    "kind": "content",
+    "title": "실습 과제 · 타워 Obby",
+    "subtitle": "80×80 스터드 공간 안에 배운 장애물을 쌓아 나만의 타워 코스 제작",
+    "status": "curriculum",
+    "source_ids": [],
+    "sources": [],
+    "review_note": ""
   }
 ]

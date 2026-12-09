@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title data-wd-i18n="page_title">04 | 로블록스 게임의 출시</title>
+<title data-wd-i18n="page_title">04 | 로블록스 게임 출시와 운영</title>
 <link rel="stylesheet" href="../../packages/web-deck/web-deck.css">
 <link rel="stylesheet" href="../../packages/web-deck/authoring.css">
 <link rel="stylesheet" href="../shared/lecture.css">
@@ -13,14 +13,14 @@
 <main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
 <div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
 <section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">
-<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 게임의 출시</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">두 플레이어의 기록을 검증하고 게시한 게임에 다른 계정으로 접속할 수 있는지 확인한다.</p></div><div class="cover-schedule"><h2 data-wd-i18n="cover_schedule_heading">2026-12-11 · 오늘의 시간표</h2><ol><li><b>15:00–16:00</b><span data-wd-i18n="cover_topic_0">서버·클라이언트와 코스별 기록</span></li><li><b>16:00–17:00</b><span data-wd-i18n="cover_topic_1">두 클라이언트의 기록 비교</span></li><li><b>17:00–18:00</b><span data-wd-i18n="cover_topic_2">게시·접속 확인과 회고</span></li></ol></div><p class="wd-lesson-source">LECTURE 04</p></section>
+<div class="wd-lesson-cover__content"><p class="wd-lesson-cover__eyebrow" data-wd-i18n="cover_eyebrow">경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육</p><h1 class="wd-lesson-title" data-wd-i18n="cover_title">로블록스 게임 출시와 운영</h1><p class="wd-lesson-cover__subtitle" data-wd-i18n="cover_subtitle">영구 저장·멀티 검증부터 대시보드 공개·판매·분석·운영·홍보까지</p></div><div class="cover-schedule"><h2 data-wd-i18n="cover_schedule_heading">2026-12-11 · 오늘의 시간표</h2><ol><li><b>15:00–16:00</b><span data-wd-i18n="cover_topic_0">출시 준비와 영구 저장</span></li><li><b>16:00–17:00</b><span data-wd-i18n="cover_topic_1">대시보드 공개와 판매</span></li><li><b>17:00–18:00</b><span data-wd-i18n="cover_topic_2">분석·운영·홍보와 2단계</span></li></ol></div><p class="wd-lesson-source">LECTURE 04</p></section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-01" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_01_number">01</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">A 코스에서 받은 보상과 기록이 내 화면에 어떻게 나타나는지 따라갑니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_01_title">출시 준비와 영구 저장</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_01_lead">15:00–16:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_01_summary_0">규칙·기록을 맡는 서버와 화면·입력을 맡는 클라이언트의 역할을 구분한다.</li><li data-wd-i18n="chapter_01_summary_1">서버가 특정 플레이어에게 완주 알림을 보내는 RemoteEvent 흐름을 따라간다.</li><li data-wd-i18n="chapter_01_summary_2">HUD 문구를 수정하고 Client·Server를 전환하며 A·B의 개인 기록을 비교한다.</li></ul>
-<aside hidden class="wd-lesson-notes">15:00~15:02 · 도입. A를 완주했을 때 코인은 늘고 결과 카드가 뜬다는 3회차 장면을 떠올린다. “누가 완주 시간과 보상을 정하고, 누가 그 결과를 보여 주나요?”를 묻는다. 오늘은 각자 한 클라이언트로 완주하고 A와 B 기록을 함께 확인한다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_01_summary_0">클라우드 첫 게시와 Studio API 권한 설정</li><li data-wd-i18n="chapter_01_summary_1">DataStoreService 저장 원리와 재접속 검증</li><li data-wd-i18n="chapter_01_summary_2">Server &amp; Clients 2인 멀티플레이 독립 검증</li></ul>
+<aside hidden class="wd-lesson-notes">15:00~15:02 · 1교시 도입. 3일차까지 만든 MyTowerDay3.rbxl을 실제 출시 가능한 게임으로 넘기기 위해 영구 저장과 2인 멀티플레이 검증을 순서대로 마무리한다.
 Status: curriculum
 
 [Sources]
@@ -28,277 +28,221 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="open-records-place" data-wd-status="verified" data-wd-concept="open-records-place" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="open_records_place_title">기록 기능을 켜면 지난 시간에 만든 두 코스를 그대로 사용할 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="open_records_place_lead">저장한 마을을 열고 이 수업 파일의 기록 기능을 활성화합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="open_records_place_b0_0_0_title">시작 장소</strong><p data-wd-i18n="open_records_place_b0_0_0_body">File → Open from File로 Village-Retry.rbxl을 엽니다. 없으면 제공된 Village-Records-Start.rbxlx를 엽니다.</p></li><li><strong data-wd-i18n="open_records_place_b0_0_1_title">기록 기능</strong><p data-wd-i18n="open_records_place_b0_0_1_body">ReplicatedStorage → JumpUp → Config에서 Day = 4를 확인합니다. 개인 장소에 Day = 3이 보이면 4로 바꿉니다.</p></li><li><strong data-wd-i18n="open_records_place_b0_0_2_title">확인 시점</strong><p data-wd-i18n="open_records_place_b0_0_2_body">편집 상태에서 준비를 마칩니다. 문구를 고친 뒤 첫 Test에서 “서버 기록” 버튼을 확인합니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="launch-gaps" data-wd-status="curriculum" data-wd-concept="launch-gaps" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="launch_gaps_title">로컬 완성작의 두 가지 한계</h2>
+<p class="wd-slide-lead" data-wd-i18n="launch_gaps_lead">재접속 시 데이터 초기화와 1인 테스트의 한계 점검</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-01-launch-gaps.jpg" alt="로컬 완성작 MyTowerDay3의 두 가지 한계와 MyTowerDay4의 해결 목표를 비교한 도식" data-wd-i18n-alt="launch_gaps_b0_0_alt"><figcaption data-wd-i18n="launch_gaps_b0_0_caption">수업 설계 · 로컬 완성작 vs 출시 준비본</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="launch_gaps_b1_0_0_title">데이터 초기화</strong><p data-wd-i18n="launch_gaps_b1_0_0_body">로컬 서버 메모리만 사용 · 퇴장 시 코인·클리어·강화 소실</p></li><li><strong data-wd-i18n="launch_gaps_b1_0_1_title">1인 테스트 한계</strong><p data-wd-i18n="launch_gaps_b1_0_1_body">혼자 실행하면 플레이어 간 기록 섞임·중복 보상 오류 누락</p></li><li><strong data-wd-i18n="launch_gaps_b1_0_2_title">1교시 해결 목표</strong><p data-wd-i18n="launch_gaps_b1_0_2_body">DataStoreService 영구 저장 · 2인 검증 완료본 MyTowerDay4 제작</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:02~15:05 · 시작 파일 확인. Village-Retry.rbxl의 코스와 장애물 배치를 이어 쓴다. 파일이 없거나 완주 연결에 문제가 있으면 [공통 기록 시작 파일](Village-Records-Start.rbxlx)을 연다. 개인 파일에서 Config.Day를 4로 바꾼 뒤 편집 상태에 머문다. 첫 학생 Test는 HUD 문구를 고친 뒤 한 번만 시작한다.
+<aside hidden class="wd-lesson-notes">[맥락] 3일차에 완성한 MyTowerDay3.rbxl은 코어 게임 루프와 상점·연출을 모두 갖추었지만, 로컬 파일 상태에서는 재접속할 때마다 코인과 업그레이드가 초기화되고 혼자서만 테스트할 수 있다는 두 가지 출시 전 한계가 남아 있습니다.
+
+15:02~15:07 · 발표 가이드. 3일차 완성작의 6대 QA 통과 성과를 짚은 뒤, &quot;지금 게임을 껐다 다시 켜면 내 코인과 점프 강화는 어떻게 될까요?&quot;라고 질문하며 영구 저장과 2인 멀티 검증의 필요성을 자연스럽게 꺼낸다.
+
+이미지 출처: 자체 제작 도식 · MyTowerDay3 로컬 완성작과 MyTowerDay4 출시 준비본 비교 구조
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+Status: curriculum
+
+[Sources]
+
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="first-publish-api" data-wd-status="verified" data-wd-concept="first-publish-api" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="first_publish_api_title">첫 게시와 API 권한 설정</h2>
+<p class="wd-slide-lead" data-wd-i18n="first_publish_api_lead">클라우드 게시 후 Studio API 서비스 접근 활성화</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-02-publish-api.jpg" alt="Publish to Roblox 후 Experience Settings Security에서 Enable Studio Access to API Services를 켜는 3단계 도식" data-wd-i18n-alt="first_publish_api_b0_0_alt"><figcaption data-wd-i18n="first_publish_api_b0_0_caption">Roblox 공식 문서 기반 · Studio API 권한 활성화</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="first_publish_api_b1_0_0_title">1단계 · 클라우드 게시</strong><p data-wd-i18n="first_publish_api_b1_0_0_body">File &gt; Publish to Roblox 실행 · 클라우드 경험과 Place ID 생성</p></li><li><strong data-wd-i18n="first_publish_api_b1_0_1_title">2단계 · 보안 메뉴</strong><p data-wd-i18n="first_publish_api_b1_0_1_body">File &gt; Experience Settings &gt; Security 진입 · 게시 후 활성화</p></li><li><strong data-wd-i18n="first_publish_api_b1_0_2_title">3단계 · API 접근 켜기</strong><p data-wd-i18n="first_publish_api_b1_0_2_body">Enable Studio Access to API Services 켜고 Save · 미설정 시 HTTP 403</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 이러한 한계를 해결하려면 먼저 File &gt; Publish to Roblox로 내 타워를 클라우드에 게시하고, Experience Settings &gt; Security에서 Enable Studio Access to API Services를 활성화해야 Studio 테스트 환경에서 Roblox 클라우드 데이터 서비스와 통신할 수 있습니다.
+
+15:07~15:14 · 발표 가이드. 왜 로컬 파일에서 바로 DataStoreService를 쓰면 HTTP 403 오류가 나는지 설명한다. 라이브 데이터 보호를 위해 기본값이 꺼져 있으며, 클라우드 게시 → Security 탭 → API 접근 켜기 → Save 순서를 강사 화면으로 먼저 보여 주고 따라 하게 한다.
+
+이미지 출처: 자체 제작 도식 · Roblox 공식 Data Stores 문서 기반 3단계 API 설정 흐름
 Status: verified
-로컬 장소 열기, Explorer 계층, Test와 Stop은 공식 원문에서 확인했다. Config.Day가 켜는 기능과 버튼의 위치는 수업 파일에서 확인했다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
-Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
+미게시 상태에서의 DataStore 차단(HTTP 403), Publish to Roblox 후 Experience Settings &gt; Security의 Enable Studio Access to API Services 활성화 절차를 공식 원문과 대조했다.
+R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
+첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
+R-DATASTORE-BASICS · 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices
+DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings &gt; Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다.
+[Sources]
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
+https://create.roblox.com/docs/cloud-services/data-stores
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="datastore-key-value" data-wd-status="verified" data-wd-concept="datastore-key-value" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="datastore_key_value_title">DataStore 저장 원리</h2>
+<p class="wd-slide-lead" data-wd-i18n="datastore_key_value_lead">UserId 키로 코인·클리어·강화 단계를 클라우드 보관</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-03-datastore-kv.jpg" alt="Player.UserId를 문자열 키로 변환해 클라우드 DataStore에 Coins·Clears·JumpLv·SpeedLv 테이블을 저장하는 구조도" data-wd-i18n-alt="datastore_key_value_b0_0_alt"><figcaption data-wd-i18n="datastore_key_value_b0_0_caption">Roblox DataStoreService · UserId 기반 Key–Value 구조</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="datastore_key_value_b1_0_0_title">서버 전용 서비스</strong><p data-wd-i18n="datastore_key_value_b1_0_0_body">ServerScriptService에서 DataStoreService:GetDataStore로 호출</p></li><li><strong data-wd-i18n="datastore_key_value_b1_0_1_title">고유 키 · UserId</strong><p data-wd-i18n="datastore_key_value_b1_0_1_body">닉네임 변경에도 유지되는 Player.UserId로 &quot;Player_12345&quot; 키 생성</p></li><li><strong data-wd-i18n="datastore_key_value_b1_0_2_title">테이블 단위 저장</strong><p data-wd-i18n="datastore_key_value_b1_0_2_body">Coins·Clears·JumpLv·SpeedLv를 한 테이블로 묶어 읽기·쓰기 절약</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.
+
+15:14~15:21 · 발표 가이드. 사물함 번호(Key)와 사물함 내용물(Value) 비유로 Key–Value 구조를 설명한다. 특히 &quot;왜 플레이어 이름 대신 UserId를 키로 쓰는가?&quot;를 묻고, 닉네임을 바꾸면 기록이 사라지는 문제를 짚어 준다.
+
+이미지 출처: 자체 제작 도식 · Player.UserId 키와 Luau 프로필 테이블 매핑 구조
+Status: verified
+DataStoreService의 서버 전용 Key-Value 저장 방식과 변경되지 않는 Player.UserId 식별자 사용 근거를 공식 원문에서 확인했다.
+R-DATASTORE-BASICS · 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices
+DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings &gt; Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다.
+R-PLAYERS-LIFECYCLE · 2026-12-09 · Events: PlayerAdded / PlayerRemoving · Player.UserId
+Players.PlayerAdded는 플레이어 입장 시, Players.PlayerRemoving은 퇴장 직전 발생한다. 닉네임은 바뀔 수 있으므로 플레이어 영구 저장 키에는 변하지 않는 고유 정수 Player.UserId를 사용한다.
+[Sources]
+https://create.roblox.com/docs/cloud-services/data-stores
+https://create.roblox.com/docs/reference/engine/classes/Players
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="pcall-safety" data-wd-status="verified" data-wd-concept="pcall-safety" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="pcall_safety_title">pcall 안전 호출</h2>
+<p class="wd-slide-lead" data-wd-i18n="pcall_safety_lead">외부 네트워크 실패에도 게임 중단을 막는 오류 방어</p>
+<div class="wd-lesson-body wd-lesson-body--code">
+<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="pcall_safety_b0_0_label">pcall 기반 안전한 DataStore 읽기 패턴</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="54" data-wd-i18n="pcall_safety_b0_0_code">local key = &quot;Player_&quot; .. player.UserId
+local success, data = pcall(function()
+    return store:GetAsync(key)
+end)
+
+if success and data then
+    coins.Value = data.Coins or 0
+elseif not success then
+    warn(&quot;불러오기 실패:&quot;, data)
+end</pre></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="pcall_safety_b1_0_0_title">실패 가능성 전제</strong><p data-wd-i18n="pcall_safety_b1_0_0_body">클라우드 통신은 일시적 장애·요청 제한 발생</p></li><li><strong data-wd-i18n="pcall_safety_b1_0_1_title">보호 호출 반환값</strong><p data-wd-i18n="pcall_safety_b1_0_1_body">pcall은 (성공 여부 boolean, 결과 또는 오류 메시지) 쌍 반환</p></li><li><strong data-wd-i18n="pcall_safety_b1_0_2_title">안전한 예외 처리</strong><p data-wd-i18n="pcall_safety_b1_0_2_body">실패 시 스크립트 중단 대신 warn 출력 후 재시도·기본값 처리</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.
+
+15:21~15:27 · 발표 가이드. 일반 함수 호출에서 오류가 나면 그 아래 줄이 전부 멈추지만, pcall로 감싸면 success가 false로 돌아올 뿐 서버 스크립트가 죽지 않는다. 입문자 단계에서는 pcall 문법 자체를 외우기보다 &quot;외부 클라우드 호출은 항상 pcall로 감싼다&quot;는 원칙만 확실히 잡는다.
+Status: verified
+pcall의 (success, result/error) 반환 구조와 DataStoreService의 GetAsync를 보호 호출로 감싸는 권장 패턴을 공식 문서에서 확인했다.
+R-LUAU-PCALL · 2026-12-09 · pcall
+pcall(f, ...)은 함수를 보호 모드에서 호출해 (성공 여부 boolean, 반환값 또는 오류 메시지)를 돌려준다. DataStoreService의 GetAsync·SetAsync 같은 네트워크 호출을 pcall로 감싸면 일시적 장애 시 스크립트 전체가 중단되는 것을 막을 수 있다.
+R-DATASTORE-BASICS · 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices
+DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings &gt; Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다.
+[Sources]
+https://create.roblox.com/docs/reference/engine/globals/LuaGlobals
+https://create.roblox.com/docs/cloud-services/data-stores
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="load-save-lifecycle" data-wd-status="verified" data-wd-concept="load-save-lifecycle" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="load_save_lifecycle_title">불러오기와 저장 시점</h2>
+<p class="wd-slide-lead" data-wd-i18n="load_save_lifecycle_lead">입장 시 GetAsync 복원 · 퇴장·종료 시 SetAsync 저장</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-05-load-save-lifecycle.jpg" alt="PlayerAdded GetAsync 로드, 플레이 중 서버 메모리 캐시, PlayerRemoving 및 BindToClose SetAsync 저장의 3단계 타임라인 도식" data-wd-i18n-alt="load_save_lifecycle_b0_0_alt"><figcaption data-wd-i18n="load_save_lifecycle_b0_0_caption">Roblox 공식 패턴 · 영구 저장 수명 주기</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="load_save_lifecycle_b1_0_0_title">입장 · PlayerAdded</strong><p data-wd-i18n="load_save_lifecycle_b1_0_0_body">GetAsync로 이전 기록 조회 · leaderstats와 강화 단계 복원</p></li><li><strong data-wd-i18n="load_save_lifecycle_b1_0_1_title">플레이 중 · 메모리 캐시</strong><p data-wd-i18n="load_save_lifecycle_b1_0_1_body">실시간 코인·클리어는 서버 메모리에서 갱신 · 과도한 API 호출 방지</p></li><li><strong data-wd-i18n="load_save_lifecycle_b1_0_2_title">퇴장 · BindToClose</strong><p data-wd-i18n="load_save_lifecycle_b1_0_2_body">PlayerRemoving·BindToClose에서 SetAsync 저장</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 실제 게임에서는 플레이어가 입장하는 PlayerAdded 시점에 GetAsync로 기존 기록을 불러와 leaderstats와 캐릭터 능력에 복원하고, 퇴장하는 PlayerRemoving과 서버 종료 직전 game:BindToClose 시점에 SetAsync로 최신 상태를 저장하는 흐름으로 영구 저장을 완성합니다.
+
+15:27~15:35 · 발표 가이드. &quot;코인을 1개 먹을 때마다 클라우드에 저장하면 안 되나요?&quot;라는 질문으로 API 요청 제한(Throttling)을 직관적으로 설명한다. 입장 시 1회 읽기 → 메모리에서 빠르게 갱신 → 퇴장·종료 시 저장하는 3단계 주기를 강조하며, 제공 스크립트에서 세 이벤트 연결 지점을 함께 확인한다.
+
+이미지 출처: 자체 제작 도식 · PlayerAdded·메모리 캐시·PlayerRemoving/BindToClose 수명 주기
+Status: verified
+PlayerAdded·PlayerRemoving 이벤트, 인메모리 캐시로 호출 빈도를 줄이는 권장 관행, 서버 종료 유예(BindToClose)를 공식 원문과 대조했다.
+R-DATASTORE-BASICS · 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices
+DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings &gt; Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다.
+R-PLAYERS-LIFECYCLE · 2026-12-09 · Events: PlayerAdded / PlayerRemoving · Player.UserId
+Players.PlayerAdded는 플레이어 입장 시, Players.PlayerRemoving은 퇴장 직전 발생한다. 닉네임은 바뀔 수 있으므로 플레이어 영구 저장 키에는 변하지 않는 고유 정수 Player.UserId를 사용한다.
+R-DATAMODEL-BINDTOCLOSE · 2026-12-09 · Methods: BindToClose
+game:BindToClose(callback)은 게임 서버가 종료되기 직전에 실행할 정리 함수를 등록해 최대 약 30초 유예 시간 동안 남은 플레이어 데이터 저장을 마무리할 수 있게 한다. Studio 테스트 시 RunService:IsStudio() 분기를 함께 고려한다.
+[Sources]
+https://create.roblox.com/docs/cloud-services/data-stores
+https://create.roblox.com/docs/reference/engine/classes/Players
+https://create.roblox.com/docs/reference/engine/classes/DataModel
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="rejoin-verify-env" data-wd-status="verified" data-wd-concept="rejoin-verify-env" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="rejoin_verify_env_title">재접속 검증과 환경 분리</h2>
+<p class="wd-slide-lead" data-wd-i18n="rejoin_verify_env_lead">Test 재실행 데이터 유지 확인과 라이브·테스트 장소 분리</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-06-rejoin-env.jpg" alt="Play 1 → Stop(Save) → Play 2 재접속 검증 루프와 Test Place vs Live Place 환경 분리 비교 도식" data-wd-i18n-alt="rejoin_verify_env_b0_0_alt"><figcaption data-wd-i18n="rejoin_verify_env_b0_0_caption">검증 및 운영 원칙 · 재접속 테스트와 환경 분리</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="rejoin_verify_env_b1_0_0_title">1차 실행 · 기록 생성</strong><p data-wd-i18n="rejoin_verify_env_b1_0_0_body">Test에서 코인·강화 구매 후 Stop · Output 저장 확인</p></li><li><strong data-wd-i18n="rejoin_verify_env_b1_0_1_title">2차 실행 · 복원 확인</strong><p data-wd-i18n="rejoin_verify_env_b1_0_1_body">새 Test 실행 시 이전 코인·강화 단계·점프 높이가 그대로 유지</p></li><li><strong data-wd-i18n="rejoin_verify_env_b1_0_2_title">라이브·테스트 분리</strong><p data-wd-i18n="rejoin_verify_env_b1_0_2_body">실서비스 장소는 Studio API 접근 해제 · 테스트 전용 장소에서 실험</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 제공된 저장 스크립트의 핵심 연결을 마친 뒤 Studio Test에서 코인을 얻고 업그레이드한 다음 재실행해 데이터가 그대로 유지되는지 Output 로그와 함께 확인하며, 실제 서비스 단계에서는 라이브 데이터 오염을 막기 위해 테스트용 장소를 분리해 운영하는 원칙도 함께 익힙니다.
+
+15:35~15:43 · 발표 가이드. 제공된 DataStore 스크립트 연결 후 1차 실행 → Stop → 2차 실행으로 데이터가 살아 돌아오는 장면을 함께 확인한다. 마지막으로 실무에서 Studio API를 라이브 게임에 켜 둔 채 테스트하다 실제 유저 데이터를 덮어쓰는 사고를 경고하며 테스트 장소 분리 원칙을 짚는다.
+
+이미지 출처: 자체 제작 도식 · 재접속 3단계 검증 루프와 테스트/라이브 환경 분리 비교
+Status: verified
+Studio Output 창 확인, Test/Stop 재실행 검증, 라이브와 테스트 환경 분리 권장 사항을 공식 원문에서 확인했다.
+R-DATASTORE-BASICS · 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices
+DataStoreService는 서버 스크립트에서 Key-Value 형태로 플레이어 데이터를 클라우드에 영구 저장한다. Studio 테스트에는 게임이 클라우드에 게시되어 있고 Experience Settings &gt; Security의 Enable Studio Access to API Services가 켜져 있어야 하며, 라이브 데이터 오염을 막기 위해 테스트 장소 분리를 권장한다.
+R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
+Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
 R-TEST-MODE · 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode
 Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬레이션을 끝내고 편집 상태로 복귀한다. 첫 테스트의 도구 화면은 공식 문서의 Mezzanine-Testing-Mode-Test.png를 그대로 사용해 Test와 Play 위치를 보여준다.
 [Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/studio/testing-modes.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="server-decides-client-displays" data-wd-status="verified" data-wd-concept="server-decides-client-displays" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="server_decides_client_displays_title">플레이 중 서버는 완주와 보상을 확정하고 클라이언트는 결과를 표시합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="server_decides_client_displays_lead">하나의 완주를 규칙 처리와 화면 표시로 나누어 봅니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="server_decides_client_displays_b0_0_h0">실행 위치</th><th scope="col" data-wd-i18n="server_decides_client_displays_b0_0_h1">점프업 타워 마을에서 하는 일</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="server_decides_client_displays_b0_0_r0_0">서버</th><td data-wd-i18n="server_decides_client_displays_b0_0_r0_1">Challenge가 도착과 ③ 통과를 확인하고 시간을 계산합니다. 완주 보상을 더한 뒤 Records가 코스별 개인 최단 기록을 비교합니다.</td></tr><tr><th scope="row" data-wd-i18n="server_decides_client_displays_b0_0_r1_0">내 클라이언트</th><td data-wd-i18n="server_decides_client_displays_b0_0_r1_1">이동과 점프 입력을 받아 3D 월드를 보여 줍니다. JumpUpClient는 서버가 보낸 시간·보상을 내 화면의 결과 카드에 그립니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:05~15:09 · 역할 설명. 훈련 코인과 공방 구매도 2회차부터 서버에서 처리했다는 점을 회수한다. 3회차의 ③ 통과와 정상 판정을 가리키며 서버가 확인한 결과가 여러 플레이어에게 일관된 기준이 되는 이유를 묻는다. 한 플레이어의 카드 문구만 고쳐도 서버의 보상액과 기록 계산은 같은 코드를 실행한다는 예측을 받는다.
-Status: verified
-서버의 상태 권한, 클라이언트의 렌더링, 서버 검증의 목적과 서버 기준 시각을 확인했다. ③ 통과, 보상과 기록 처리는 Challenge의 프로젝트 규칙이다.
-R-CLIENT-SERVER · 2026-12-02 · Server / Client / Replication
-서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-CLIENT-SERVER-VALIDATION · 2026-12-02 · Validating remote inputs / Context/permission validation
-서버는 클라이언트 입력을 사용하기 전에 검증한다. 보상이나 진행 상태에 영향을 주는 요청의 검증이 필요한 이유를 설명하는 데 사용하며, 시간·보상 규칙은 수업 구현을 따른다.
-R-SERVER-TIME · 2026-12-02 · Method: GetServerTimeNow
-서버 기준 시각을 얻을 수 있다. 수업의 도전 로직은 출발·중간 확인 때의 시각으로 경과 시간을 비교한다. 최소 시간은 수업 게임 설정이다.
-[Sources]
-https://create.roblox.com/docs/projects/client-server.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/scripting/security/client-server-boundary.md
-https://create.roblox.com/docs/reference/engine/classes/Workspace.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="finish-message" data-wd-status="verified" data-wd-concept="finish-message" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="finish_message_title">서버가 보낸 완주 메시지는 해당 플레이어의 결과 카드를 엽니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="finish_message_lead">제공 코드에서 보내는 줄과 받는 줄을 찾아 짝지어 읽습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--code">
-<div class="wd-lesson-block"><p class="wd-lesson-code-label" data-wd-i18n="finish_message_b0_0_label">완주 메시지 연결부 발췌</p><pre class="wd-code" data-wd-code="luau" data-wd-code-width="60" data-wd-i18n="finish_message_b0_0_code">-- 서버 · Challenge
-Event:FireClient(player, &quot;Finish&quot;, {
-    Course = course,
-    Ticks = ticks,
-    Reward =
-        Config.Courses[course].Reward,
-})
-
--- 클라이언트 · 수신 분기
-elseif kind == &quot;Finish&quot; then
-    resultTitle.Text =
-        data.Course .. &quot; 코스 완주!&quot;</pre></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="finish_message_b1_0_0_title">보내기</strong><p data-wd-i18n="finish_message_b1_0_0_body">Challenge의 player는 완주한 플레이어입니다. Finish와 함께 코스, 기록 단위, 보상, 갱신 여부 등을 전달합니다.</p></li><li><strong data-wd-i18n="finish_message_b1_0_1_title">받기</strong><p data-wd-i18n="finish_message_b1_0_1_body">JumpUpClient는 OnClientEvent에서 Finish를 골라 코스 이름으로 제목을 만들고 시간과 코인을 표시합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:09~15:13 · 발췌 코드 읽기. 같은 ReplicatedStorage → JumpUp → Event를 양쪽에서 사용한다. RemoteEvent 한 번의 호출은 한 방향으로 메시지를 보내고 응답을 기다리지 않는다. 발췌는 설명을 위해 전달 값 일부만 보여 준다. 실습에서는 이벤트를 새로 만들 필요 없이 JumpUpClient의 문구 두 곳을 찾아 쓴다. result.Visible이 true가 되는 줄도 함께 찾는다.
-Status: verified
-RemoteEvent의 비동기 단방향 전달과 FireClient의 수신자, OnClientEvent의 인자 및 Text 속성에 근거한다. Finish의 인자와 분기는 제공 코드에서 확인했다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
-[Sources]
-https://create.roblox.com/docs/scripting/events/remote.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="compare-tenths" data-wd-status="verified" data-wd-concept="compare-tenths" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="compare_tenths_title">서버는 0.1초 단위로 같은 코스의 시간을 비교해 가장 빠른 기록을 남깁니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="compare_tenths_lead">첫 기록이 12.34초였을 때 각 시도의 결과를 예측합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="compare_tenths_b0_0_h0">후속 시도</th><th scope="col" data-wd-i18n="compare_tenths_b0_0_h1">화면에 표시할 A 최단 시간</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="compare_tenths_b0_0_r0_0">12.44초 완주 → 12.4초</th><td data-wd-i18n="compare_tenths_b0_0_r0_1">12.3초를 유지합니다.</td></tr><tr><th scope="row" data-wd-i18n="compare_tenths_b0_0_r1_0">12.29초 완주 → 12.3초</th><td data-wd-i18n="compare_tenths_b0_0_r1_1">같은 123 단위이므로 기존 기록과 당시 단계를 유지합니다.</td></tr><tr><th scope="row" data-wd-i18n="compare_tenths_b0_0_r2_0">12.21초 완주 → 12.2초</th><td data-wd-i18n="compare_tenths_b0_0_r2_1">더 빠른 12.2초로 갱신합니다.</td></tr><tr><th scope="row" data-wd-i18n="compare_tenths_b0_0_r3_0">B에 입장한 뒤 취소</th><td data-wd-i18n="compare_tenths_b0_0_r3_1">B는 미완주로 남고 A 기록은 그대로 표시됩니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:13~15:16 · 예상값 계산. 12.34에 10을 곱한 뒤 0.5를 더하고 math.floor로 내리면 정수 123을 얻는다. 화면에는 10으로 나눈 12.3초가 보인다. ServerScriptService → JumpUpServer → Records의 Update에서 s.Best[course]와 ticks &lt; old.Ticks를 연결해 읽는다. 각 행은 같은 첫 기록과 독립적으로 비교하는 예시다. 같은 시간이면 당시 단계도 그대로 남는다. 이 교시에서 동점은 개인 기록의 갱신 여부만 다루고 다음 교시에서 플레이어 간 순위를 비교한다.
-Status: verified
-math.floor의 내림 의미를 공식 문서에서 확인했다. 정수 0.1초 저장, 더 작은 값만 채택, 코스별 기록과 미완주 처리는 Records와 Challenge의 프로젝트 규칙이다.
-R-RECORDS-ROUNDING · 2026-12-02 · math.floor
-math.floor(x)는 x 이하 중 가장 큰 정수를 돌려준다. 수업의 양수 완주 시간을 정수 0.1초 단위로 비교하는 식과 빠른 값만 채택하는 규칙은 Records에 정의되어 있다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/libraries/math.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="inspect-studio-client-server" data-wd-status="verified" data-wd-concept="inspect-studio-client-server" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="inspect_studio_client_server_title">Studio의 Client와 Server 보기를 전환하면 표시와 처리 위치를 함께 확인할 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="inspect_studio_client_server_lead">같은 Test를 실행한 상태에서 상단의 Client·Server 전환을 사용합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="inspect_studio_client_server_b0_0_0_title">Client 보기</strong><p data-wd-i18n="inspect_studio_client_server_b0_0_0_body">캐릭터를 조작합니다. 오른쪽 위 “서버 기록”을 눌러 A와 B 탭에 무엇이 표시되는지 봅니다.</p></li><li><strong data-wd-i18n="inspect_studio_client_server_b0_0_1_title">Server 보기</strong><p data-wd-i18n="inspect_studio_client_server_b0_0_1_body">Explorer에서 ServerScriptService → JumpUpServer → Records를 찾습니다. Players 아래 내 플레이어의 Properties에서 BestA·BestB 속성을 확인합니다.</p></li><li><strong data-wd-i18n="inspect_studio_client_server_b0_0_2_title">시작 값</strong><p data-wd-i18n="inspect_studio_client_server_b0_0_2_body">완주 전에는 BestA와 BestB가 0입니다. Client로 돌아가면 두 탭에 “미완주”가 표시됩니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:16~15:20 · 시연. Test 중 Client에서는 플레이어 화면을 보여 주고 Server에서는 Explorer와 Properties를 열어 실행 위치와 BestA·BestB를 확인한다. 기록 버튼은 서버에 목록을 요청하고, 서버는 A·B 목록을 요청한 플레이어에게 보낸다. 탭을 바꾸면 받은 목록 중 선택한 코스를 그린다. Properties의 Attributes가 아래쪽에 있으면 스크롤한다. 작은 화면에서 기록 창이 잘리면 Explorer·Properties를 접어 뷰포트를 넓힌다. 편집 시연 전 Stop을 누른다.
-Status: verified
-Studio 단일 플레이의 보기 전환, Explorer 차이, Properties의 Attributes와 창 접기를 원문에서 확인했다. 요청과 응답의 각 방향은 RemoteEvent에 근거한다. 값과 탭 표시는 수업의 State, Bootstrap, JumpUpClient에서 확인했다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
-Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
-R-STUDIO-ATTRIBUTES · 2026-12-02 · Property filter / Instance attributes
-Studio Properties에 선택한 객체의 Attributes가 별도 영역으로 표시된다. Server 보기에서는 Players 아래 현재 플레이어의 런타임 속성을 관찰한다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-R-STUDIO-DOCKS · 2026-12-02 · Layout customization / Pin windows
-패널 또는 패널 묶음의 접기 버튼으로 패널을 가장자리에 고정해 3D 뷰포트를 넓힌다. 수업에서는 기록 창이 화면보다 넓을 때 쓴다.
-R-REMOTE-FIRE-SERVER · 2026-12-02 · Method: FireServer / Event: OnServerEvent
-FireServer는 클라이언트에서 서버의 OnServerEvent를 일으키고 서버에서는 호출한 Player를 함께 받는다. 수업의 취소 요청에서 서버가 해당 플레이어의 도전 상태를 초기화한다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/studio/properties.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-https://create.roblox.com/docs/studio/overview.md
-https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md
-https://create.roblox.com/docs/scripting/events/remote.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="edit-two-hud-messages" data-wd-status="verified" data-wd-concept="edit-two-hud-messages" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="edit_two_hud_messages_title">클라이언트의 목표와 완주 문구를 고쳐 플레이할 때 읽을 안내를 만듭니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="edit_two_hud_messages_lead">Stop 상태에서 StarterPlayer → StarterPlayerScripts → JumpUpClient를 엽니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="edit_two_hud_messages_b0_0_0_title">목표 문구</strong><p data-wd-i18n="edit_two_hud_messages_b0_0_0_body">“훈련하거나 A를 완주해”를 찾아 첫 줄의 문구만 바꿉니다. 줄바꿈 \n과 보상·강화에 쓰는 숫자 연결은 둡니다.</p></li><li><strong data-wd-i18n="edit_two_hud_messages_b0_0_1_title">완주 제목</strong><p data-wd-i18n="edit_two_hud_messages_b0_0_1_body">“ 코스 완주!”를 찾아 따옴표 속 문구를 바꿉니다. data.Course와 앞의 공백을 유지하면 A 또는 B가 붙습니다.</p></li><li><strong data-wd-i18n="edit_two_hud_messages_b0_0_2_title">첫 Test</strong><p data-wd-i18n="edit_two_hud_messages_b0_0_2_body">Test를 시작해 첫 목표 문구와 오른쪽 위의 “서버 기록” 버튼을 확인합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:20~15:27 · 개인 편집 7분. 2분에 경로를 열고, 4분에 목표와 완주 제목을 바꾼다. 예시 목표는 “A 기록에 도전하거나 훈련해”, 예시 완주 문구는 “ 코스 시간 기록 완료!”다. 마지막 1분에 첫 Test를 열어 문구와 “서버 기록” 버튼을 함께 확인한다. 버튼이 없으면 Stop 후 Day = 4를 확인한다.
-Status: verified
-StarterPlayerScripts의 LocalScript 위치와 TextLabel.Text의 역할, Stop 뒤 재실행을 원문에서 확인했다. 검색 문자열과 수정 예시는 수업용 JumpUpClient에 해당한다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
-Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="finish-a-compare-b" data-wd-status="verified" data-wd-concept="finish-a-compare-b" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="finish_a_compare_b_title">A를 완주한 뒤 두 탭을 열어 같은 플레이어의 A와 B 기록을 비교합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="finish_a_compare_b_lead">이번 Test에서 A는 한 번 완주하고 B는 비워 둡니다.</p>
-<div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/records-a-b.jpg" alt="같은 Studio Test의 기록 화면에서 A에는 플레이어 행이 하나 있고 B에는 미완주 빈 목록이 있다." data-wd-i18n-alt="finish_a_compare_b_b0_0_alt"><figcaption data-wd-i18n="finish_a_compare_b_b0_0_caption">Studio 실습 예시 · A 완주 직후의 A·B 탭</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="finish_a_compare_b_b1_0_0_title">A 완주</strong><p data-wd-i18n="finish_a_compare_b_b1_0_0_body">파란 Start → ③ → 별 정상까지 올라갑니다. 결과 카드가 뜨면 새 제목과 시간·보상을 읽은 뒤 “마을에서 다시 도전”을 누릅니다.</p></li><li><strong data-wd-i18n="finish_a_compare_b_b1_0_1_title">두 탭 비교</strong><p data-wd-i18n="finish_a_compare_b_b1_0_1_body">“서버 기록”의 A 탭에서 내 시간과 순위 행을, B 탭에서 “미완주”와 빈 목록을 확인합니다.</p></li><li><strong data-wd-i18n="finish_a_compare_b_b1_0_2_title">서버 값 확인</strong><p data-wd-i18n="finish_a_compare_b_b1_0_2_body">Server 보기에서 같은 플레이어의 BestA와 BestB를 적고 Client의 두 탭 결과와 나란히 비교합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:27~15:40 · 개인 실행. 8분은 A 완주와 필요 시 재시도, 3분은 기록 패널의 A·B 탭 비교, 2분은 Server 보기의 값 확인에 배정한다. 결과 카드는 잠시 뒤 닫히므로 먼저 제목·시간을 읽는다. 같은 Test에서 탭만 바꿔 본다. 실습 중 이미 B까지 완주했다면 새 Test에서 A만 완주해 B의 미완주 표시를 확인한다. 슬라이드 그림은 공통 시작 사본을 1인 Test로 실행해 같은 세션에서 찍은 A·B 탭이다. 플레이어 이름은 “테스트 플레이어”로 표시했다.
-Status: verified
-Studio 전환, 속성 읽기, 시간 단위, 조작과 결과 통지는 공식 문서를 대조했다. 사진과 A·B 비교는 4회차 파일의 같은 1인 Test에서 확인했다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-R-RECORDS-ROUNDING · 2026-12-02 · math.floor
-math.floor(x)는 x 이하 중 가장 큰 정수를 돌려준다. 수업의 양수 완주 시간을 정수 0.1초 단위로 비교하는 식과 빠른 값만 채택하는 규칙은 Records에 정의되어 있다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/input.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-https://create.roblox.com/docs/reference/engine/libraries/math.md
-https://create.roblox.com/docs/scripting/events/remote.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="verify-records-flow" data-wd-status="verified" data-wd-concept="verify-records-flow" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="verify_records_flow_title">서버가 계산한 값과 화면의 결과를 맞춰 보면 어느 단계가 동작했는지 설명할 수 있습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="verify_records_flow_lead">내가 적은 값으로 세 가지 기준을 확인합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="verify_records_flow_b0_0_h0">확인할 대상</th><th scope="col" data-wd-i18n="verify_records_flow_b0_0_h1">일치해야 하는 결과</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="verify_records_flow_b0_0_r0_0">완주 직후 카드</th><td data-wd-i18n="verify_records_flow_b0_0_r0_1">바꾼 제목, A의 완주 시간, 지급된 보상이 보입니다. 이 카드는 이번 시도의 결과를 보여 줍니다.</td></tr><tr><th scope="row" data-wd-i18n="verify_records_flow_b0_0_r1_0">A 최단 기록</th><td data-wd-i18n="verify_records_flow_b0_0_r1_1">서버 BestA가 123이면 A 탭은 12.3초를 표시합니다. 숫자 대신 내 실행에서 나온 값을 사용합니다.</td></tr><tr><th scope="row" data-wd-i18n="verify_records_flow_b0_0_r2_0">B 미완주</th><td data-wd-i18n="verify_records_flow_b0_0_r2_1">같은 Test에서 B를 완주하지 않았다면 BestB가 0이고 B 탭에는 시간과 순위 행이 생기지 않습니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:40~15:46 · 확인. 입장 문구가 달라졌는지와 실제로 바꾼 완주 제목을 먼저 확인한다. 결과 카드의 이번 시간과 A 탭의 최단 시간은 첫 완주에서 같다. 시간이 남으면 같은 Test에서 A를 다시 완주해 이번 시간이 더 길 때 카드만 새 시간을 보여 주고 A 탭의 최단은 유지되는지 확인한다. 한 번의 추가 완주 시 10코인과 완주 횟수는 정상적으로 늘어난다. 기록 동점은 위 예시 계산으로 판단한다.
-Status: verified
-속성, 텍스트 표시와 반올림에 쓰는 내림을 공식 문서에서 확인했다. 기록값과 카드·탭의 대조는 수업 구현 기준이며 123은 계산 예시다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
-R-RECORDS-ROUNDING · 2026-12-02 · math.floor
-math.floor(x)는 x 이하 중 가장 큰 정수를 돌려준다. 수업의 양수 완주 시간을 정수 0.1초 단위로 비교하는 식과 빠른 값만 채택하는 규칙은 Records에 정의되어 있다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-https://create.roblox.com/docs/reference/engine/libraries/math.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="locate-display-issue" data-wd-status="verified" data-wd-concept="locate-display-issue" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="locate_display_issue_title">값과 표시가 어긋나면 서버 기록에서 클라이언트 표시까지 차례로 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="locate_display_issue_lead">증상에 해당하는 곳 한 군데를 확인하고 새 Test로 다시 실행합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="locate_display_issue_b0_0_0_title">서버 기록 버튼이 안 보임</strong><p data-wd-i18n="locate_display_issue_b0_0_0_body">Stop을 누르고 Config의 Day = 4를 확인합니다.</p></li><li><strong data-wd-i18n="locate_display_issue_b0_0_1_title">완주 시간과 보상이 모두 안 보임</strong><p data-wd-i18n="locate_display_issue_b0_0_1_body">A에서 Start와 ③을 순서대로 지나 별 정상에 도착했는지 봅니다. 서버 BestA의 값도 확인합니다.</p></li><li><strong data-wd-i18n="locate_display_issue_b0_0_2_title">문구가 그대로이거나 HUD가 안 뜸</strong><p data-wd-i18n="locate_display_issue_b0_0_2_body">JumpUpClient의 목표 줄과 완주 분기를 확인합니다. HUD 전체가 안 뜨면 Output에서 오류가 가리키는 줄과 따옴표를 확인합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">15:46~15:50 · 수정 시간. 여러 변경을 동시에 하기보다 증상에 맞는 한 곳을 찾게 한다. 서버 BestA가 정상인데 카드의 제목만 예상과 다르면 메시지 처리 지점의 resultTitle.Text를 봐야 한다. 실제 완주에 시간이 필요한 학생은 이전 시도의 결과와 비교하고 새 Test에서 문구를 확인한다. 새 Test는 초기 상태에서 시작하므로 A 기록을 다시 만들려면 완주가 필요하다.
-Status: verified
-Output의 오류 위치 확인, LocalScript UI 표시 및 Studio 실행 경계를 공식 문서에서 확인했다. 증상과 점검 대상의 대응은 수업 장소의 동작을 따른다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
-Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
+https://create.roblox.com/docs/cloud-services/data-stores
 https://create.roblox.com/docs/studio/output.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
+https://create.roblox.com/docs/studio/testing-modes.md
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="save-records-place" data-wd-status="verified" data-wd-concept="save-records-place" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="save_records_place_title">확인한 기록 화면을 저장본에 담고 다음 교시에 두 클라이언트로 비교 범위를 넓힙니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="save_records_place_lead">수정한 장소 파일과 이번 테스트에서 적은 결과를 남깁니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="save_records_place_b0_0_0_title">결과 기록</strong><p data-wd-i18n="save_records_place_b0_0_0_body">“서버 BestA __ → A 탭 __초, BestB 0 → B 탭 미완주”를 적습니다. 보상과 시간을 서버에서 확정하는 이유를 한 문장으로 설명합니다.</p></li><li><strong data-wd-i18n="save_records_place_b0_0_1_title">장소 파일 저장</strong><p data-wd-i18n="save_records_place_b0_0_1_body">Stop 후 File → Save to File 또는 Download a Copy로 Village-Records.rbxl을 저장합니다.</p></li><li><strong data-wd-i18n="save_records_place_b0_0_2_title">다음 교시</strong><p data-wd-i18n="save_records_place_b0_0_2_body">다시 시작하면 기록은 비어 있습니다. 두 클라이언트에서 새 완주 기록이 어떻게 집계되는지 확인합니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="two-client-verify" data-wd-status="verified" data-wd-concept="two-client-verify" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="two_client_verify_title">2인 멀티플레이 검증</h2>
+<p class="wd-slide-lead" data-wd-i18n="two_client_verify_lead">Server &amp; Clients로 두 플레이어 독립 동작 확인</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-07-two-client-verify.jpg" alt="Studio Server &amp; Clients에서 P1과 P2 클라이언트가 서버 권한 아래 독립된 Stage·Coins·JumpLv를 유지하는 도식" data-wd-i18n-alt="two_client_verify_b0_0_alt"><figcaption data-wd-i18n="two_client_verify_b0_0_caption">Roblox Studio · Server &amp; Clients 2인 검증 구조</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="two_client_verify_b1_0_0_title">2인 시뮬레이션 실행</strong><p data-wd-i18n="two_client_verify_b1_0_0_body">Test 메뉴 &gt; Server &amp; Clients &gt; 2 Players 선택 후 Play 실행</p></li><li><strong data-wd-i18n="two_client_verify_b1_0_1_title">독립 상태 대조</strong><p data-wd-i18n="two_client_verify_b1_0_1_body">P1만 체크포인트·완주·상점 구매 · P2 코인·단계 무변화 확인</p></li><li><strong data-wd-i18n="two_client_verify_b1_0_2_title">안전한 세션 종료</strong><p data-wd-i18n="two_client_verify_b1_0_2_body">검증 완료 후 End Session으로 서버와 두 클라이언트 동시 종료</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">15:50~15:55 · 저장 및 설명. 4일차 설정과 문구는 장소 파일에 남고, 실제 완주 결과는 관찰 기록으로 남긴다. 수업 게임은 현재 서버 세션의 기록을 메모리에 보관한다. “서버가 같은 규칙으로 시간과 보상을 계산하고 내 클라이언트는 이를 받아 보여 준다” 정도의 자기 문장을 확인한다. 다음 교시에는 같은 장소 파일에서 두 클라이언트를 띄운다.
+<aside hidden class="wd-lesson-notes">[맥락] 이어 혼자 플레이할 때는 놓치기 쉬운 데이터 섞임이나 중복 보상 문제를 잡아내기 위해 Studio의 Server &amp; Clients 모드로 2인 클라이언트를 동시에 실행하고, 두 플레이어의 leaderstats·체크포인트·상점 구매가 서로 간섭 없이 독립적으로 동작하는지 검증합니다.
+
+15:43~15:51 · 발표 가이드. 1인 테스트에서는 전역 변수 실수가 숨겨지지만, 2인 창을 띄우면 P1의 코인이나 강화가 P2에게 번지는 버그가 즉시 드러난다. 강사 시연 또는 각자 2인 실행으로 P1만 행동했을 때 P2 화면이 흔들리지 않는지 확인하고 End Session으로 깔끔하게 닫는다.
+
+이미지 출처: 자체 제작 도식 · Studio Server &amp; Clients 2인 독립 상태 검증 구조
+Status: verified
+Studio의 Server &amp; Clients 2인 실행·End Session 절차와 서버 권한 아래 플레이어별 leaderstats 독립 동기화를 공식 원문에서 확인했다.
+R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
+Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
+R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
+기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
+R-CLIENT-SERVER · 2026-12-09 · Server / Client / Replication
+Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다.
+[Sources]
+https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
+https://create.roblox.com/docs/players/leaderboards.md
+https://create.roblox.com/docs/projects/client-server.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="publish-dashboard-ready" data-wd-status="verified" data-wd-concept="publish-dashboard-ready" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="publish_dashboard_ready_title">최종 게시와 대시보드 확인</h2>
+<p class="wd-slide-lead" data-wd-i18n="publish_dashboard_ready_lead">MyTowerDay4 업데이트와 대시보드 등록 확인</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-08-publish-dashboard.jpg" alt="검증된 MyTowerDay4.rbxl을 클라우드에 업데이트하고 Creator Dashboard로 이어지는 3단계 연결 도식" data-wd-i18n-alt="publish_dashboard_ready_b0_0_alt"><figcaption data-wd-i18n="publish_dashboard_ready_b0_0_caption">1교시 완료 · Creator Dashboard 2교시 연결</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="publish_dashboard_ready_b1_0_0_title">로컬 백업 · 클라우드 반영</strong><p data-wd-i18n="publish_dashboard_ready_b1_0_0_body">MyTowerDay4.rbxl 저장 후 Publish to Roblox 반영</p></li><li><strong data-wd-i18n="publish_dashboard_ready_b1_0_1_title">대시보드 등록 확인</strong><p data-wd-i18n="publish_dashboard_ready_b1_0_1_body">create.roblox.com 접속 · 내 게임 타일과 시작 장소 연결 확인</p></li><li><strong data-wd-i18n="publish_dashboard_ready_b1_0_2_title">2교시 연결</strong><p data-wd-i18n="publish_dashboard_ready_b1_0_2_body">게시된 게임을 바탕으로 공개 티어·등급 설문·수익화 구조 학습</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 마지막으로 영구 저장과 2인 멀티플레이 검증을 모두 통과한 최종본 MyTowerDay4.rbxl을 클라우드에 업데이트하고 Creator Dashboard에 내 게임이 정상 등록된 것을 확인함으로써, 2교시 대시보드 기반 공개 설정과 수익화 단계로 나아갈 준비를 마칩니다.
+
+15:51~15:55 · 발표 가이드. 1교시 완료 체크(영구 저장 재접속 OK · 2인 독립 동작 OK · 클라우드 업데이트 OK)를 함께 점검한다. 이제 Studio 안에서의 제작을 넘어, 2교시부터는 Creator Dashboard라는 &quot;게임 운영 관제실&quot;로 시야를 넓힌다고 예고한다.
 
 15:55~16:00 · 휴식.
+
+이미지 출처: 자체 제작 도식 · MyTowerDay4 최종 업데이트 및 Creator Dashboard 연결 흐름
 Status: verified
-Stop 후 편집 복귀, 로컬 장소 저장과 서버·클라이언트 역할을 공식 문서에서 확인했다. 기록의 세션 범위는 수업용 State의 저장 방식에 따른다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
+로컬 파일 백업 저장, Publish to Roblox 업데이트 반영 및 Creator Dashboard 등록 확인 절차를 공식 문서와 대조했다.
 R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
 File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-CLIENT-SERVER · 2026-12-02 · Server / Client / Replication
-서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다.
+R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
+첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
+R-PUBLISH-UPDATES · 2026-12-02 · 소개 / Restart servers
+새 버전을 게시해도 이전 버전의 서버와 접속자가 즉시 교체되지 않는다. 수업에서는 버전 내역을 먼저 확인하고 접근 가능한 새 버전의 세션에서 변경점을 점검한다.
 [Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
 https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/projects/client-server.md
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
+https://create.roblox.com/docs/projects/update-games
 [/Sources]</aside>
 </section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-02" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_02_number">02</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">한 서버에 두 플레이어를 접속시켜 보상과 기록이 각 화면에 어떻게 보이는지 비교합니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_02_title">대시보드 공개와 판매</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_02_lead">16:00–17:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_02_summary_0">현재 세션의 완주 횟수 표시와 코스별 최단 시간 순위 규칙의 차이를 익힌다.</li><li data-wd-i18n="chapter_02_summary_1">Server &amp; Clients에서 두 창을 번갈아 조작해 플레이어별 자원·보상·기록 분리를 확인한다.</li><li data-wd-i18n="chapter_02_summary_2">같은 코스를 두 창에서 차례로 완주하고 각 기록과 순위를 비교한다.</li></ul>
-<aside hidden class="wd-lesson-notes">16:00~16:02 · 도입. 1교시에 한 플레이어가 A를 완주했을 때 서버에서 보상과 기록을 결정하고 자신의 화면에 결과가 표시된 것을 짚는다. “한 명만 훈련하거나 완주하면 두 화면에서 무엇이 달라지고 무엇이 같을까요?”라고 묻는다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_02_summary_0">로컬 저장·클라우드 게시·이용자 공개 3단계와 등급 요건</li><li data-wd-i18n="chapter_02_summary_1">Passes·Developer Products·Creator Rewards 최신 수익화 구조</li><li data-wd-i18n="chapter_02_summary_2">대시보드 상품 등록·MarketplaceService 연동 원리와 설계 기준</li></ul>
+<aside hidden class="wd-lesson-notes">16:00~16:02 · 2교시 도입. 1교시에서 클라우드에 올린 게임을 실제 이용자에게 공개하는 절차와 Roblox의 최신 수익화 구조를 Creator Dashboard 중심으로 살펴본다.
 Status: curriculum
 
 [Sources]
@@ -306,264 +250,211 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="open-multiclient-place" data-wd-status="verified" data-wd-concept="open-multiclient-place" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="open_multiclient_place_title">1교시 저장본을 열어 두 플레이어가 같은 시작 조건에서 출발하도록 준비합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="open_multiclient_place_lead">앞에서 수정한 HUD가 있는 장소를 사용합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="open_multiclient_place_b0_0_0_title">장소 열기</strong><p data-wd-i18n="open_multiclient_place_b0_0_0_body">File → Open from File로 Village-Records.rbxl을 엽니다. 저장본이 없으면 제공된 Village-Records-Start.rbxlx를 엽니다.</p></li><li><strong data-wd-i18n="open_multiclient_place_b0_0_1_title">기록 기능 확인</strong><p data-wd-i18n="open_multiclient_place_b0_0_1_body">ReplicatedStorage → JumpUp → Config에서 Day = 4인지 확인합니다.</p></li><li><strong data-wd-i18n="open_multiclient_place_b0_0_2_title">출발 상태 예측</strong><p data-wd-i18n="open_multiclient_place_b0_0_2_body">새 테스트 세션에서는 두 플레이어 모두 코인과 완주 횟수가 0이고 A·B의 최단 기록은 비어 있습니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:02~16:05 · 준비. 1교시 저장본이 없으면 [공통 기록 시작 파일](Village-Records-Start.rbxlx)을 쓴다. 이전 Test가 진행 중이라면 Stop으로 편집 상태에 돌아간다. 자리마다 장소가 열렸는지 확인하고 학생 창의 실행은 16:20에 시작한다. 예시 수치는 공통 파일의 훈련 5코인과 A 완주 10코인이다. 학습자가 만든 장소에서 수치가 다르면 Config 값을 기준으로 기대값을 적는다.
-Status: verified
-로컬 파일 열기와 Explorer, 테스트 전환은 공식 문서를 확인했다. 장소 파일명, Day와 접속별 초기 상태는 수업 프로젝트 구현에 따른다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
-Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
-[Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="distinguish-rewards-and-records" data-wd-status="verified" data-wd-concept="distinguish-rewards-and-records" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="distinguish_rewards_and_records_title">비교할 값은 개인 코인, 총 완주 횟수, 코스별 최단 시간입니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="distinguish_rewards_and_records_lead">같은 서버에 접속해도 화면마다 개인 값과 함께 보는 값이 있습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="distinguish_rewards_and_records_b0_0_h0">값과 확인 위치</th><th scope="col" data-wd-i18n="distinguish_rewards_and_records_b0_0_h1">읽는 방법</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="distinguish_rewards_and_records_b0_0_r0_0">개인 코인 · 왼쪽 HUD</th><td data-wd-i18n="distinguish_rewards_and_records_b0_0_r0_1">이 창에서 조작하는 플레이어의 현재 잔액입니다. 보상과 구매에 따라 바뀝니다.</td></tr><tr><th scope="row" data-wd-i18n="distinguish_rewards_and_records_b0_0_r1_0">총 완주 횟수 · 기본 플레이어 목록</th><td data-wd-i18n="distinguish_rewards_and_records_b0_0_r1_1">현재 서버의 플레이어별 “완주” 수치입니다. A나 B를 한 번 완주할 때마다 해당 플레이어의 횟수가 1 늘어납니다.</td></tr><tr><th scope="row" data-wd-i18n="distinguish_rewards_and_records_b0_0_r2_0">최단 시간 · “서버 기록”</th><td data-wd-i18n="distinguish_rewards_and_records_b0_0_r2_1">A·B 탭에서 코스별 순위를 봅니다. 위의 “내 기록”은 현재 창의 플레이어, 아래 목록은 같은 서버의 완주 기록입니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:05~16:08 · 개념 설명. 각자의 코인, 기본 플레이어 목록의 완주 횟수, 별도 A·B 순위가 어디에 있는지 짚는다. 기본 목록이 접혔으면 서버 창의 Players → 해당 플레이어 → leaderstats → 완주의 Value를 본다.
-Status: verified
-기본 PlayerList의 Here, leaderstats 값 갱신과 별도 영구 목록을 공식 원문에서 확인했다. “완주”, 코인, 코스별 기록 UI는 State와 JumpUpClient에 근거한다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
-R-CLIENT-SERVER · 2026-12-02 · Server / Client / Replication
-서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다.
-R-STUDIO-EXPLORER · 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion
-Window 메뉴 또는 Home에서 Explorer를 열 수 있으며, Workspace 아래에 3D 물체가 놓인다. 부모 행 옆의 화살표로 자식 항목을 펼친다.
-R-STUDIO-PROPERTIES · 2026-12-01 · 선택 대상과 창 제목 / 좌표 입력 / Property filter
-Window 또는 Home에서 여는 Properties는 선택한 대상의 이름·클래스를 표시한다. 속성 필드에서 값을 편집하며 Size의 X·Y·Z 성분을 한꺼번에 또는 따로 입력할 수 있다.
-[Sources]
-https://create.roblox.com/docs/players/leaderboards.md
-https://create.roblox.com/docs/projects/client-server.md
-https://create.roblox.com/docs/studio/explorer.md
-https://create.roblox.com/docs/studio/properties.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="read-course-rankings" data-wd-status="verified" data-wd-concept="read-course-rankings" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="read_course_rankings_title">코스 순위는 0.1초 단위의 최단 기록을 빠른 순서로 표시합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="read_course_rankings_lead">A 코스의 예시 기록으로 순위가 어떻게 매겨지는지 판단합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="read_course_rankings_b0_0_h0">예시 플레이어</th><th scope="col" data-wd-i18n="read_course_rankings_b0_0_h1">A 최단 시간과 순위</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="read_course_rankings_b0_0_r0_0">하늘 · 10.04초</th><td data-wd-i18n="read_course_rankings_b0_0_r0_1">10.0초 · 공동 1위</td></tr><tr><th scope="row" data-wd-i18n="read_course_rankings_b0_0_r1_0">유진 · 10.02초</th><td data-wd-i18n="read_course_rankings_b0_0_r1_1">10.0초 · 공동 1위</td></tr><tr><th scope="row" data-wd-i18n="read_course_rankings_b0_0_r2_0">지민 · 12.20초</th><td data-wd-i18n="read_course_rankings_b0_0_r2_1">12.2초 · 3위</td></tr><tr><th scope="row" data-wd-i18n="read_course_rankings_b0_0_r3_0">민서 · 아직 미완주</th><td data-wd-i18n="read_course_rankings_b0_0_r3_1">A 탭의 순위 행 없음</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:08~16:11 · 순위 예측. 두 기록이 모두 10.0초가 되면 순위 예시는 1위·1위·3위다. 미완주·퇴장이 목록에 미치는 효과는 [제품 검증 P11·P12](../../../lecture-project/game/verification.md#두-클라이언트-통합-검증)에서 확인한다.
-Status: verified
-math.floor, table.sort의 비교 기준과 PlayerRemoving의 발생 시점을 공식 문서에서 확인했다. 0.1초 반올림, 공동 순위, 미완주·퇴장자 제외와 당시 단계는 프로젝트 규칙이다.
-R-RECORDS-ROUNDING · 2026-12-02 · math.floor
-math.floor(x)는 x 이하 중 가장 큰 정수를 돌려준다. 수업의 양수 완주 시간을 정수 0.1초 단위로 비교하는 식과 빠른 값만 채택하는 규칙은 Records에 정의되어 있다.
-R-RECORDS-SORT · 2026-12-02 · table.sort
-비교 함수가 true를 돌려주는 첫 원소를 두 번째 원소보다 앞에 둔다. 수업의 Records는 시간 단위가 작은 기록을 앞에 두며, 같은 시간에는 UserId로 목록 순서를 정하고 같은 순위 숫자를 부여한다.
-R-RECORDS-DEPARTURE · 2026-12-02 · Event: Players.PlayerRemoving
-PlayerRemoving은 플레이어가 게임을 떠나기 직전에 발생한다. 수업의 Bootstrap은 이때 State에서 해당 플레이어를 제거하며 이후 계산되는 A·B 순위에도 포함하지 않는다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/libraries/math.md
-https://create.roblox.com/docs/reference/engine/libraries/table.md
-https://create.roblox.com/docs/reference/engine/classes/Players.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="predict-two-client-results" data-wd-status="verified" data-wd-concept="predict-two-client-results" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="predict_two_client_results_title">한 사람씩 행동을 바꿔 두 화면에서 달라질 값을 먼저 예측합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="predict_two_client_results_lead">아래 예측을 강사 시연에서 확인한 뒤 자기 장소에서 재현합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="predict_two_client_results_b0_0_h0">행동 순서</th><th scope="col" data-wd-i18n="predict_two_client_results_b0_0_h1">예상 코인 · P1 / P2</th><th scope="col" data-wd-i18n="predict_two_client_results_b0_0_h2">A 코스 순위 목록</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="predict_two_client_results_b0_0_r0_0">P1만 훈련 1회</th><td data-wd-i18n="predict_two_client_results_b0_0_r0_1">5 / 0</td><td data-wd-i18n="predict_two_client_results_b0_0_r0_2">두 창 모두 비어 있음</td></tr><tr><th scope="row" data-wd-i18n="predict_two_client_results_b0_0_r1_0">P1이 A 처음 완주</th><td data-wd-i18n="predict_two_client_results_b0_0_r1_1">15 / 0</td><td data-wd-i18n="predict_two_client_results_b0_0_r1_2">두 창 모두 P1만 표시</td></tr><tr><th scope="row" data-wd-i18n="predict_two_client_results_b0_0_r2_0">P2도 A 처음 완주</th><td data-wd-i18n="predict_two_client_results_b0_0_r2_1">15 / 10</td><td data-wd-i18n="predict_two_client_results_b0_0_r2_2">두 창 모두 P1·P2가 같은 순서로 표시</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:11~16:15 · 강사 시연. 수업 전에 실행해 둔 두 클라이언트에서 P1만 훈련한 상태의 잔액 차이와 A를 먼저 완주한 P1의 순위 행을 보여 준다. 두 플레이어가 완주한 결과는 표 또는 미리 확보한 화면으로 읽는다. 학생이 자기 두 창에서 차례로 완주할 시간을 확보한다.
-Status: verified
-여러 클라이언트 실행, Triggered의 플레이어 전달, FireClient의 수신 범위를 공식 원문에서 확인했다. 표는 공통 장소의 훈련 보상 5와 A 완주 보상 10을 기준으로 한 예측이다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
-R-CLIENT-SERVER · 2026-12-02 · Server / Client / Replication
-서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
-https://create.roblox.com/docs/projects/client-server.md
-https://create.roblox.com/docs/scripting/events/remote.md
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="launch-two-clients" data-wd-status="verified" data-wd-concept="launch-two-clients" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="launch_two_clients_title">Studio에서 서버 하나와 클라이언트 두 개를 실행해 같은 시험을 준비합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="launch_two_clients_lead">개인 실습 ① · 5분 · 같은 컴퓨터의 두 플레이어 창을 준비합니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="publish-vs-release" data-wd-status="verified" data-wd-concept="publish-vs-release" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="publish_vs_release_title">게시와 공개의 3단계</h2>
+<p class="wd-slide-lead" data-wd-i18n="publish_vs_release_lead">로컬 저장 · 클라우드 게시 · 이용자 공개의 증거 구분</p>
 <div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/studio-server-clients.png" alt="Studio 상단의 Server &amp; Clients 메뉴, Play 버튼과 2로 설정한 클라이언트 수" data-wd-i18n-alt="launch_two_clients_b0_0_alt"><figcaption data-wd-i18n="launch_two_clients_b0_0_caption">Roblox Creator Hub · Server &amp; Clients 실행 조작부</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="launch_two_clients_b1_0_0_title">모드와 인원</strong><p data-wd-i18n="launch_two_clients_b1_0_0_body">Studio 상단 테스트 메뉴에서 Server &amp; Clients를 고르고 클라이언트 수를 2로 맞춥니다. Play를 누릅니다.</p></li><li><strong data-wd-i18n="launch_two_clients_b1_0_1_title">창 이름 확인</strong><p data-wd-i18n="launch_two_clients_b1_0_1_body">캐릭터를 조작할 수 있는 창 두 개를 찾고 플레이어 이름을 확인합니다. 실습 기록에는 각각 P1과 P2로 적습니다.</p></li><li><strong data-wd-i18n="launch_two_clients_b1_0_2_title">시작값 기록</strong><p data-wd-i18n="launch_two_clients_b1_0_2_body">두 창의 코인과 완주 횟수가 0이고 “서버 기록”의 A 탭이 비어 있는지 확인합니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-09-publish-stages.jpg" alt="로컬 저장, 클라우드 게시, 이용자 공개의 3단계와 단계별 확인 증거를 정리한 파이프라인 도식" data-wd-i18n-alt="publish_vs_release_b0_0_alt"><figcaption data-wd-i18n="publish_vs_release_b0_0_caption">Roblox 공식 게시 흐름 · 저장·게시·공개 3단계</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="publish_vs_release_b1_0_0_title">1단계 · 로컬 저장</strong><p data-wd-i18n="publish_vs_release_b1_0_0_body">PC에 .rbxl 파일 보관 · Studio 단독 편집용 사본</p></li><li><strong data-wd-i18n="publish_vs_release_b1_0_1_title">2단계 · 클라우드 게시</strong><p data-wd-i18n="publish_vs_release_b1_0_1_body">Publish 실행 시 대시보드 생성 · 기본은 비공개</p></li><li><strong data-wd-i18n="publish_vs_release_b1_0_2_title">3단계 · 이용자 공개</strong><p data-wd-i18n="publish_vs_release_b1_0_2_body">Manage Audience 설정 후 Play 버튼 접속으로 확인</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">16:15~16:20 · 개인 실행 5분. Server &amp; Clients에서 2를 고르고 Play를 누른다. 서버 창과 조작할 두 클라이언트를 구분하고 각자의 시작값을 본다. 기록 패널이 잘리면 Explorer·Properties를 접는다. 그림은 Creator Hub의 Multi-client simulation 절을 발췌했다.
+<aside hidden class="wd-lesson-notes">[맥락] 1교시에서 클라우드에 게임을 게시했다고 해서 곧바로 전 세계 이용자에게 열리는 것은 아니며, 로컬 파일 저장(.rbxl), 클라우드 게시(Publish), 그리고 이용자 접근 권한을 여는 공개(Manage Audience)는 확인 증거가 서로 다른 별개 단계입니다.
+
+16:02~16:08 · 발표 가이드. 입문자가 가장 자주 헷갈리는 지점이 &quot;Publish 눌렀는데 왜 친구가 못 들어오나요?&quot;다. 클라우드 업로드는 창고에 올린 상태이고, Manage Audience에서 문을 열어야 외부 플레이어가 입장할 수 있음을 3단계로 명확히 구분해 준다.
+
+이미지 출처: 자체 제작 도식 · 로컬 저장·클라우드 게시·이용자 공개 3단계 파이프라인
 Status: verified
-공식 Multi-client simulation의 모드·인원·Play와 Layout customization의 패널 접기를 확인했다. 그림은 공식 문서의 메뉴와 인원 조작부를 발췌한 것이다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
-R-STUDIO-DOCKS · 2026-12-02 · Layout customization / Pin windows
-패널 또는 패널 묶음의 접기 버튼으로 패널을 가장자리에 고정해 3D 뷰포트를 넓힌다. 수업에서는 기록 창이 화면보다 넓을 때 쓴다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
-https://create.roblox.com/docs/studio/overview.md
-https://create.roblox.com/docs/players/leaderboards.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="compare-training-reward" data-wd-status="verified" data-wd-concept="compare-training-reward" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="compare_training_reward_title">첫 번째 창에서만 훈련해 코인이 해당 플레이어에게 들어오는지 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="compare_training_reward_lead">개인 실습 ② · 3분 · P2는 마을에 두고 P1만 훈련합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="compare_training_reward_b0_0_0_title">P1 훈련 1회</strong><p data-wd-i18n="compare_training_reward_b0_0_0_body">P1 창에서 초록 훈련장에 접근합니다. E를 한 번 길게 눌러 “훈련 성공”과 코인 증가를 확인합니다.</p></li><li><strong data-wd-i18n="compare_training_reward_b0_0_1_title">P2 잔액 대조</strong><p data-wd-i18n="compare_training_reward_b0_0_1_body">P2 창으로 옮겨 훈련 보상 안내와 잔액을 확인합니다. 공통 시작 파일의 기대 잔액은 P1 5코인, P2 0코인입니다.</p></li><li><strong data-wd-i18n="compare_training_reward_b0_0_2_title">다음 비교의 기준</strong><p data-wd-i18n="compare_training_reward_b0_0_2_body">두 창의 잔액을 적어 둡니다. 훈련 후에도 두 플레이어의 완주 횟수는 0입니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:20~16:23 · 훈련 비교 3분. P1에서 E를 약 0.2초 눌러 한 번 보상을 받은 뒤 P2로 전환한다. 안내 문구가 사라져도 두 잔액을 비교한다. 여러 번 성공했다면 실제 잔액을 기록하고 다음 장의 완주 보상은 증가량으로 비교한다.
-Status: verified
-ProximityPrompt의 입력과 대상 플레이어 전달, RemoteEvent의 개인 수신, leaderstats의 세션 통계 표시를 근거로 한다. 보상 수치와 훈련 시 완주 불변은 Economy.Train의 프로젝트 동작이다.
-R-PROMPT-TRAINING · 2026-12-02 · ActionText / KeyboardKeyCode / HoldDuration / Triggered
-ActionText는 표시되는 행동 문구다. 키 입력과 HoldDuration 조건을 충족하면 Triggered가 발생하고 해당 Player가 전달된다. 2초의 지급 간격은 수업 게임의 별도 규칙이다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md
-https://create.roblox.com/docs/scripting/events/remote.md
-https://create.roblox.com/docs/players/leaderboards.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="clear-a-in-each-client" data-wd-status="verified" data-wd-concept="clear-a-in-each-client" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="clear_a_in_each_client_title">같은 A 코스를 두 창에서 차례로 완주해 보상과 횟수를 대조합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="clear_a_in_each_client_lead">개인 실습 ③ · 13분 · 완주할 때마다 결과 카드와 두 창의 잔액을 적습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="clear_a_in_each_client_b0_0_0_title">P1의 A 완주</strong><p data-wd-i18n="clear_a_in_each_client_b0_0_0_body">파란 Start → ③ → 별 정상까지 올라갑니다. P1에만 결과 카드가 뜨고 코인은 10, 완주 횟수는 1 늘어납니다.</p></li><li><strong data-wd-i18n="clear_a_in_each_client_b0_0_1_title">P2의 미완주 상태</strong><p data-wd-i18n="clear_a_in_each_client_b0_0_1_body">P2의 코인과 완주 횟수는 그대로입니다. 이때 P2의 A 탭에는 P1의 기록 한 줄과 내 기록 “미완주”가 보입니다.</p></li><li><strong data-wd-i18n="clear_a_in_each_client_b0_0_2_title">P2의 A 완주</strong><p data-wd-i18n="clear_a_in_each_client_b0_0_2_body">기록 창을 닫고 P2도 같은 경로로 올라갑니다. 이번에는 P2의 코인이 10, 완주 횟수가 1 늘어나고 P1의 값은 그대로입니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:23~16:36 · 순서대로 A 완주 13분. 처음 6분은 P1 완주와 P2의 미완주 확인에, 다음 7분은 P2의 주행에 쓴다. 결과 카드와 잔액을 읽고 기록 창을 닫은 뒤 코스에 들어간다. 16:36까지 P2 미완주라면 A의 현재 목록과 P2의 내 기록을 남긴 뒤 검증 시간에 다시 시도한다. P1도 미완주라면 확인한 단계와 빈 목록을 기록한다.
-Status: verified
-캐릭터 입력, 물리 접촉, 개인 통지, 플레이어의 통계와 속성은 공식 문서에 근거한다. Start·③·정상 판정과 각 플레이어별 보상·기록 반영은 수업 장소의 Challenge와 State에서 확인했다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
-R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
-물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-[Sources]
-https://create.roblox.com/docs/input.md
-https://create.roblox.com/docs/reference/engine/classes/BasePart.md
-https://create.roblox.com/docs/scripting/events/remote.md
-https://create.roblox.com/docs/players/leaderboards.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="compare-a-and-b-tabs" data-wd-status="verified" data-wd-concept="compare-a-and-b-tabs" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="compare_a_and_b_tabs_title">두 창에서 같은 코스 탭을 열어 서버 순위가 일치하는지 비교합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="compare_a_and_b_tabs_lead">개인 실습 ④ · 4분 · 두 창에서 A 탭을 비교하고 B 탭도 확인합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="compare_a_and_b_tabs_b0_0_h0">확인 화면</th><th scope="col" data-wd-i18n="compare_a_and_b_tabs_b0_0_h1">두 창에서 비교할 값</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="compare_a_and_b_tabs_b0_0_r0_0">A 탭 · 내 기록</th><td data-wd-i18n="compare_a_and_b_tabs_b0_0_r0_1">P1에는 P1의 최단 시간, P2에는 P2의 최단 시간이 보입니다. 첫 완주라면 각 결과 카드의 시간과 같습니다.</td></tr><tr><th scope="row" data-wd-i18n="compare_a_and_b_tabs_b0_0_r1_0">A 탭 · 순위 목록</th><td data-wd-i18n="compare_a_and_b_tabs_b0_0_r1_1">두 창의 순서·시간·단계가 일치합니다. P1만 완주했다면 한 줄과 P2의 “미완주”를 먼저 기록합니다.</td></tr><tr><th scope="row" data-wd-i18n="compare_a_and_b_tabs_b0_0_r2_0">B 탭 · 미완주</th><td data-wd-i18n="compare_a_and_b_tabs_b0_0_r2_1">이 테스트에서 B를 완주한 사람이 없으므로 두 창 모두 내 기록은 “미완주”이고 순위 목록은 비어 있습니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:36~16:40 · 코스 탭 비교 4분. 같은 코스 탭에서 순위·시간·당시 단계를 읽는다. 목록이 늦으면 새 요청이 도착할 때까지 잠시 기다린다. 두 명이 완주했다면 두 기록을 쓰고, P1만 완주했다면 두 창의 한 줄과 P2 미완주를 적는다. B로 바꿔 A 기록이 섞이지 않았는지 본다.
-Status: verified
-서버 요청, 개인 응답과 플레이어 속성 읽기, 배열 정렬은 공식 원문에 근거한다. Bootstrap이 같은 코스별 목록을 만들며, 내 기록과 탭별 표시는 수업 HUD의 동작이다.
-R-REMOTE-FINISH · 2026-12-02 · Remote events / Server → client
-RemoteEvent는 응답을 기다리지 않는 단방향 전달을 제공한다. FireClient의 첫 인자는 대상 Player이고 나머지 인자는 대상 클라이언트의 OnClientEvent가 받는다. 수업의 Finish 메시지와 전달 데이터는 제공 코드에 정의되어 있다.
-R-REMOTE-FIRE-SERVER · 2026-12-02 · Method: FireServer / Event: OnServerEvent
-FireServer는 클라이언트에서 서버의 OnServerEvent를 일으키고 서버에서는 호출한 Player를 함께 받는다. 수업의 취소 요청에서 서버가 해당 플레이어의 도전 상태를 초기화한다.
-R-RECORDS-ATTRIBUTES · 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute
-GetAttribute는 이름으로 속성값을 읽고 SetAttribute는 해당 값을 설정한다. State.Sync는 플레이어의 BestA와 BestB를 설정하며 JumpUpClient는 현재 탭의 값을 읽는다. 0은 이 게임의 초기값이다.
-R-RECORDS-SORT · 2026-12-02 · table.sort
-비교 함수가 true를 돌려주는 첫 원소를 두 번째 원소보다 앞에 둔다. 수업의 Records는 시간 단위가 작은 기록을 앞에 두며, 같은 시간에는 UserId로 목록 순서를 정하고 같은 순위 숫자를 부여한다.
-[Sources]
-https://create.roblox.com/docs/scripting/events/remote.md
-https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md
-https://create.roblox.com/docs/reference/engine/classes/Instance.md
-https://create.roblox.com/docs/reference/engine/libraries/table.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="verify-multiclient-results" data-wd-status="verified" data-wd-concept="verify-multiclient-results" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="verify_multiclient_results_title">예상과 다르면 보상 값과 표시 위치를 대조해 원인을 찾습니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="verify_multiclient_results_lead">같은 세션에서 아래 기준을 점검하고 필요한 항목을 한 번 더 실행합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="verify_multiclient_results_b0_0_0_title">코인과 완주 횟수</strong><p data-wd-i18n="verify_multiclient_results_b0_0_0_body">공통 시작 파일에서 기대 잔액은 P1 15, P2 10이며 완주 횟수는 각각 1입니다. 한번 완주한 정상에 다시 닿아도 같은 도전의 보상은 한 번입니다.</p></li><li><strong data-wd-i18n="verify_multiclient_results_b0_0_1_title">시간과 순위</strong><p data-wd-i18n="verify_multiclient_results_b0_0_1_body">두 창에서 A 탭의 플레이어·시간·순위가 일치하고 B가 비어 있는지 확인합니다. 다르면 먼저 새 목록을 받아 같은 탭으로 맞춥니다.</p></li><li><strong data-wd-i18n="verify_multiclient_results_b0_0_2_title">완주 결과 확인</strong><p data-wd-i18n="verify_multiclient_results_b0_0_2_body">보상이 뜨지 않았다면 Start와 ③을 밟았는지 확인하고 다시 올라갑니다. 계속 어긋나면 서버 창의 Output과 플레이어별 실제 값을 확인합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:40~16:45 · 결과 확인. 먼저 미완주 학생의 주행을 돕고 두 번째 기록을 기다리는 동안 두 창의 현재 목록과 개인 잔액을 대조한다. 모두 마친 학생은 정상에 다시 닿았을 때 코인과 완주 횟수가 그대로인지 확인한다.
-
-16:45~16:50 · 재시험. 두 창의 이름과 탭을 맞추고 목록이 늦으면 다시 연다. 보상이 보이지 않으면 Start와 ③을 확인한다. 16:50까지 못 마친 주행은 확인 대기로 남기고, 모두 마친 학생은 빠른 선택 과제로 P1만 B를 완주해 코스별 목록을 비교할 수 있다.
-Status: verified
-End Session과 Output, 패널 접기, 접촉 이벤트 처리의 근거를 공식 원문에서 확인했다. 동일 도전의 한 번 지급, 기록 목록 갱신과 수치는 수업 코드에 해당한다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
-R-STUDIO-OUTPUT · 2026-12-02 · 소개 / Toolbar
-Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류와 print 호출의 출력이 보인다.
-R-STUDIO-DOCKS · 2026-12-02 · Layout customization / Pin windows
-패널 또는 패널 묶음의 접기 버튼으로 패널을 가장자리에 고정해 3D 뷰포트를 넓힌다. 수업에서는 기록 창이 화면보다 넓을 때 쓴다.
-R-REMOTE-FIRE-SERVER · 2026-12-02 · Method: FireServer / Event: OnServerEvent
-FireServer는 클라이언트에서 서버의 OnServerEvent를 일으키고 서버에서는 호출한 Player를 함께 받는다. 수업의 취소 요청에서 서버가 해당 플레이어의 도전 상태를 초기화한다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
-R-PART-TOUCHED · 2026-12-02 · Event: Touched / Property: CanTouch
-물리 이동으로 두 Part가 접촉하면 Touched가 발생하고 닿은 상대 Part가 전달된다. CFrame 변경으로 두 Part를 겹치기만 하면 이벤트가 발생하지 않는다. CanTouch가 접촉 이벤트 여부에 관여한다.
-[Sources]
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
-https://create.roblox.com/docs/studio/output.md
-https://create.roblox.com/docs/studio/overview.md
-https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md
-https://create.roblox.com/docs/players/leaderboards.md
-https://create.roblox.com/docs/reference/engine/classes/BasePart.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="save-multiclient-place" data-wd-status="verified" data-wd-concept="save-multiclient-place" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="save_multiclient_place_title">두 창에서 관찰한 값을 기록하고 검증한 장소 파일을 저장합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="save_multiclient_place_lead">다음 교시에는 이 로컬 파일을 열어 게시와 접속 설정을 진행합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="save_multiclient_place_b0_0_0_title">관찰 기록</strong><p data-wd-i18n="save_multiclient_place_b0_0_0_body">P1·P2의 코인, 완주 횟수, A의 시간과 순위, B의 빈 목록을 적습니다. 확인한 결과와 다시 볼 항목을 표시합니다.</p></li><li><strong data-wd-i18n="save_multiclient_place_b0_0_1_title">테스트 종료</strong><p data-wd-i18n="save_multiclient_place_b0_0_1_body">테스트 창에서 End Session을 눌러 서버와 두 클라이언트를 함께 닫습니다.</p></li><li><strong data-wd-i18n="save_multiclient_place_b0_0_2_title">편집 창에서 저장</strong><p data-wd-i18n="save_multiclient_place_b0_0_2_body">File → Save to File 또는 Download a Copy로 Village-Multiplayer.rbxl을 저장합니다. 시간과 순위는 이번 세션의 관찰 기록에 남깁니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">16:50~16:55 · 기록과 저장. End Session 전에 두 창의 관찰값을 적게 한다. 파일은 1교시의 HUD 수정과 장소 구성을 포함한다. 다음 시간에 접속 검증을 이어 갈 수 있도록 장소 파일과 미확인 항목을 함께 남긴다.
-
-16:55~17:00 · 휴식.
-Status: verified
-공식 문서에서 End Session과 로컬 장소 사본 저장 절차를 확인했다. 장소 이름과 기록 양식, 세션 데이터 범위는 수업 설계와 게임 구현에 따른다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
+로컬 파일 저장, 첫 클라우드 게시의 기본 비공개 범위, Manage Audience 공개 설정의 단계적 구분을 공식 원문에서 확인했다.
 R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
 File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-MULTICLIENT-PLAYERLIST · 2026-12-02 · Leaderboard views / Manage session leaderboards with leaderstats / Update stats
-기본 PlayerList의 Here는 현재 서버의 leaderstats 값을 보여 준다. 값 객체의 Value를 바꾸어 통계를 갱신하며, Friends와 Global의 영구 순위에는 별도의 등록된 저장소가 필요하다. 수업의 코스별 시간 목록은 제공 HUD가 별도로 표시한다.
+R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
+첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
+R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
+Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
 [Sources]
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
 https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/players/leaderboards.md
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="audience-tiers" data-wd-status="verified" data-wd-concept="audience-tiers" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="audience_tiers_title">공개 티어와 계정 요건</h2>
+<p class="wd-slide-lead" data-wd-i18n="audience_tiers_lead">Playtest · 16세 이상 · 전 연령 공개의 최신 자격 조건</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-10-audience-tiers.jpg" alt="Playtest, Trusted Friends 및 16세 이상, 전 연령(All Ages) 3단계 공개 티어와 계정 요건을 비교한 도식" data-wd-i18n-alt="audience_tiers_b0_0_alt"><figcaption data-wd-i18n="audience_tiers_b0_0_caption">Roblox 공식 정책 · Manage Audience 3단계 공개 티어</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="audience_tiers_b1_0_0_title">Playtest · 비공개 테스트</strong><p data-wd-i18n="audience_tiers_b1_0_0_body">본인·초대된 Early Testers·협업자만 접속 가능</p></li><li><strong data-wd-i18n="audience_tiers_b1_0_1_title">Trusted Friends · 16세 이상</strong><p data-wd-i18n="audience_tiers_b1_0_1_body">생성 2일 이상 계정 · 연령 확인 · 기본 응답 필요</p></li><li><strong data-wd-i18n="audience_tiers_b1_0_2_title">All Ages · 전 연령 공개</strong><p data-wd-i18n="audience_tiers_b1_0_2_body">2FA · 게시 요건 · 전체 Content ratings 설문 필수</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] Creator Dashboard의 Manage Audience에서는 비공개 플레이테스트(Playtest), 생성 2일 이상·연령 확인(Age Check)을 마친 16세 이상 및 Trusted Friends 공개, 그리고 2단계 인증(2FA)과 게시 요건까지 충족해야 열리는 전 연령(All Ages · Roblox Kids/Select 포함) 공개의 3단계 티어로 접근 대상을 구분합니다.
+
+16:08~16:15 · 발표 가이드. Roblox는 안전한 플랫폼 운영을 위해 공개 범위가 넓어질수록 계정 요건을 단계적으로 적용한다. 수업 중 개인 계정이 전 연령 요건을 당장 못 채우더라도 Playtest나 16+ 단계까지 정상적으로 경험하고, 공개 요건은 수업 직전 최신 정책을 확인하는 습관을 안내한다.
+
+이미지 출처: 자체 제작 도식 · 2026년 Roblox Manage Audience 3단계 공개 티어 비교
+Status: verified
+Playtest 초대, 16세 이상/Trusted Friends(2일 이상 계정·연령 확인·초기 응답), 전 연령(2FA·게시 요건·전체 설문) 3단계 티어 요건을 공식 문서에서 확인했다.
+R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
+Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
+R-PUBLISH-REQUIREMENTS · 2026-12-02 · Release requirements
+16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인과 콘텐츠 관련 응답이 필요하다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 적용된다. 첫 공개, 공개된 게임의 업데이트 및 대상 변경에 적용되는 공개 요건만 설명에 쓴다.
+R-PUBLISH-PLAYTEST · 2026-12-02 · Invite early testers / Target audience의 Playtest
+Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다.
+[Sources]
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="content-maturity-ratings" data-wd-status="verified" data-wd-concept="content-maturity-ratings" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="content_maturity_ratings_title">콘텐츠 등급과 IARC</h2>
+<p class="wd-slide-lead" data-wd-i18n="content_maturity_ratings_lead">Content ratings 설문 기반 등급 부여 기준</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-11-content-maturity.jpg" alt="Content ratings 설문 응답이 Roblox Content Maturity 4단계와 IARC 글로벌 연령 등급으로 매핑되는 도식" data-wd-i18n-alt="content_maturity_ratings_b0_0_alt"><figcaption data-wd-i18n="content_maturity_ratings_b0_0_caption">Roblox 공식 문서 · Content Maturity 및 IARC 등급</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="content_maturity_ratings_b1_0_0_title">실제 콘텐츠 기준 응답</strong><p data-wd-i18n="content_maturity_ratings_b1_0_0_body">폭력·공포·유료 확률형·소셜 요소를 사실대로 입력</p></li><li><strong data-wd-i18n="content_maturity_ratings_b1_0_1_title">Roblox Content Maturity</strong><p data-wd-i18n="content_maturity_ratings_b1_0_1_body">Minimal · Mild · Moderate · 16+ 등 공식 등급 자동 부여</p></li><li><strong data-wd-i18n="content_maturity_ratings_b1_0_2_title">IARC 글로벌 연령 등급</strong><p data-wd-i18n="content_maturity_ratings_b1_0_2_body">ESRB·PEGI·GRAC 등 국가별 등급 연동 · 광고 필수 조건</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 특히 16세 미만 전 연령 공개나 광고 집행을 위해서는 실제 게임 내용을 바탕으로 Content ratings 설문을 완료해 Roblox Content Maturity 등급(Minimal · Mild · Moderate 등)과 국제 연령 등급 연합(IARC) 등급을 부여받아야 합니다.
+
+16:15~16:22 · 발표 가이드. 등급은 크리에이터가 임의로 고르는 것이 아니라 설문 응답으로 자동 산출된다. 설문을 허위로 작성하면 게임 비공개 조치나 계정 제재를 받을 수 있으므로 실제 게임에 들어 있는 요소 그대로 답해야 함을 강조한다.
+
+이미지 출처: 자체 제작 도식 · Content ratings 설문에서 Content Maturity 및 IARC 등급 매핑 구조
+Status: verified
+Content ratings 설문 항목, Roblox Content Maturity 등급 체계, IARC 글로벌 등급 연동 및 허위 응답 제재 원칙을 공식 원문에서 확인했다.
+R-PUBLISH-RATINGS · 2026-12-02 · Generate ratings
+Creator Dashboard의 Publish settings → Content ratings에서 콘텐츠 설문과 등급을 확인한다. 답변은 플레이어가 실제로 볼 수 있는 가장 높은 수준의 콘텐츠를 기준으로 작성한다. 전체 문답 소요 시간은 게임에 따라 15분에서 1시간으로 안내된다.
+R-PUBLISH-REQUIREMENTS · 2026-12-02 · Release requirements
+16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인과 콘텐츠 관련 응답이 필요하다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 적용된다. 첫 공개, 공개된 게임의 업데이트 및 대상 변경에 적용되는 공개 요건만 설명에 쓴다.
+[Sources]
+https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="dashboard-metadata" data-wd-status="verified" data-wd-concept="dashboard-metadata" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="dashboard_metadata_title">대시보드 기본 구성</h2>
+<p class="wd-slide-lead" data-wd-i18n="dashboard_metadata_lead">게임 이름·설명·16:9 썸네일과 상세 페이지 링크 관리</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-12-dashboard-meta.jpg" alt="Creator Dashboard에서 16:9 커스텀 썸네일, 이름·장르·설명, Copy URL 링크를 관리하는 구성 도식" data-wd-i18n-alt="dashboard_metadata_b0_0_alt"><figcaption data-wd-i18n="dashboard_metadata_b0_0_caption">Creator Dashboard · 게임 메타데이터와 상세 링크</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="dashboard_metadata_b1_0_0_title">이름 · 장르 · 설명</strong><p data-wd-i18n="dashboard_metadata_b1_0_0_body">핵심 재미를 담은 제목 · 실제 플레이와 일치하는 장르</p></li><li><strong data-wd-i18n="dashboard_metadata_b1_0_1_title">16:9 커스텀 썸네일</strong><p data-wd-i18n="dashboard_metadata_b1_0_1_body">1920×1080 전용 이미지 등록 · 홈 추천 노출 필수 요건</p></li><li><strong data-wd-i18n="dashboard_metadata_b1_0_2_title">상세 페이지 링크 공유</strong><p data-wd-i18n="dashboard_metadata_b1_0_2_body">게임 타일 ⋯ &gt; Copy URL 복사 · 별도 계정 접속 확인</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 공개 설정과 함께 Creator Dashboard에서는 플레이어가 처음 마주하는 게임 이름·장르·설명·16:9 커스텀 썸네일을 관리하고, 게임 타일의 Copy URL로 상세 페이지 접속 링크를 공유해 외부 접속을 점검할 수 있습니다.
+
+16:22~16:28 · 발표 가이드. 대시보드의 기본 정보는 단순 행정 절차가 아니라 플레이어가 클릭할지 말지를 결정하는 첫 진열대다. 특히 기본 자동 캡처 대신 16:9 커스텀 썸네일을 올려야 홈 추천 대상에 포함된다는 점을 짚고 3교시 홍보 파트와 연결한다.
+
+이미지 출처: 자체 제작 도식 · Creator Dashboard 메타데이터·16:9 썸네일·Copy URL 구성
+Status: verified
+Creator Dashboard의 게임 이름·장르·설명 설정과 게임 타일 ⋯ 메뉴의 Copy URL 상세 페이지 링크 복사를 공식 원문에서 확인했다.
+R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
+첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
+R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
+게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
+[Sources]
+https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
+https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="passes-vs-products" data-wd-status="verified" data-wd-concept="passes-vs-products" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="passes_vs_products_title">패스와 개발자 상품 비교</h2>
+<p class="wd-slide-lead" data-wd-i18n="passes_vs_products_lead">영구 혜택 패스 · 반복 소비 상품과 70% 수익 분배</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-13-passes-products.jpg" alt="1회 영구 혜택 Passes와 반복 소비형 Developer Products의 차이 및 70% 크리에이터 수익 분배 바 도식" data-wd-i18n-alt="passes_vs_products_b0_0_alt"><figcaption data-wd-i18n="passes_vs_products_b0_0_caption">Roblox 공식 수익화 · Passes · Developer Products</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="passes_vs_products_b1_0_0_title">Passes · 1회 영구 혜택</strong><p data-wd-i18n="passes_vs_products_b1_0_0_body">계정당 1회 구매 · VIP·2배 코인·전용 아이템에 적합</p></li><li><strong data-wd-i18n="passes_vs_products_b1_0_1_title">Developer Products · 소비형</strong><p data-wd-i18n="passes_vs_products_b1_0_1_body">횟수 제한 없이 반복 구매 · 코인 팩·스테이지 스킵</p></li><li><strong data-wd-i18n="passes_vs_products_b1_0_2_title">70% 크리에이터 분배</strong><p data-wd-i18n="passes_vs_products_b1_0_2_body">게임 내 직접 판매 시 결제 Robux의 70% 크리에이터 수익</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 게임이 공개되면 수익화(Monetization) 설계가 이어지며, 가장 기본이 되는 직접 판매 모델은 1회 구매로 영구 혜택을 주는 Passes(VIP·2배 코인 등)와 반복 구매가 가능한 소비형 Developer Products(코인 팩·스테이지 스킵 등)로 나뉘고, 게임 내 직접 판매 시 크리에이터는 결제 Robux의 70%를 수익으로 분배받습니다.
+
+16:28~16:36 · 발표 가이드. &quot;내 타워 게임에 2배 코인은 패스일까요, 개발자 상품일까요?&quot;처럼 퀴즈로 두 모델의 차이를 각인시킨다. 영구 소유는 Pass, 여러 번 다시 사는 소모품은 Developer Product라는 기준과 70% 수익 분배 비율을 정리한다.
+
+이미지 출처: 자체 제작 도식 · Passes vs Developer Products 및 70% 수익 분배 구조
+Status: verified
+Passes(1회 영구 혜택)와 Developer Products(반복 소비형)의 구분 및 경험 내 직접 판매 70% 크리에이터 분배 구조를 공식 원문에서 확인했다.
+R-MONETIZATION-PASSES · 2026-12-09 · Overview / Create a Pass / MarketplaceService Integration
+Pass(Game Pass)는 1회 구매로 영구 혜택(VIP, 특수 능력 등)을 제공하는 상품이며, 경험 내 직접 판매 시 크리에이터가 결제 Robux의 70%를 받는다. MarketplaceService의 PromptGamePassPurchase와 UserOwnsGamePassAsync로 연동한다.
+R-MONETIZATION-PRODUCTS · 2026-12-09 · Overview / Create a Developer Product / ProcessReceipt
+Developer Product는 코인 팩·스테이지 스킵처럼 여러 번 반복 구매할 수 있는 소비형 상품이며, 직접 판매 시 크리에이터가 70%를 받는다. 구매 완료는 서버 측 MarketplaceService.ProcessReceipt 콜백으로 검증·지급한다.
+[Sources]
+https://create.roblox.com/docs/production/monetization/passes
+https://create.roblox.com/docs/production/monetization/developer-products
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="creator-rewards-devex" data-wd-status="verified" data-wd-concept="creator-rewards-devex" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="creator_rewards_devex_title">크리에이터 보상과 DevEx</h2>
+<p class="wd-slide-lead" data-wd-i18n="creator_rewards_devex_lead">EBP 대체 Creator Rewards와 DevEx 정산 구조</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-14-creator-rewards.jpg" alt="2025년 7월 EBP를 대체한 Creator Rewards의 Daily Engagement·Audience Expansion 보상과 DevEx 현금 정산 흐름도" data-wd-i18n-alt="creator_rewards_devex_b0_0_alt"><figcaption data-wd-i18n="creator_rewards_devex_b0_0_caption">Roblox 공식 프로그램 · Creator Rewards와 DevEx</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="creator_rewards_devex_b1_0_0_title">Creator Rewards · 2025 개편</strong><p data-wd-i18n="creator_rewards_devex_b1_0_0_body">2025년 7월 구 EBP 대체 · 플레이 활동 기반 자동 보상</p></li><li><strong data-wd-i18n="creator_rewards_devex_b1_0_1_title">두 가지 핵심 보상 축</strong><p data-wd-i18n="creator_rewards_devex_b1_0_1_body">Daily Engagement(10분+ 플레이) · Audience Expansion(유입)</p></li><li><strong data-wd-i18n="creator_rewards_devex_b1_0_2_title">구독·UGC와 DevEx 정산</strong><p data-wd-i18n="creator_rewards_devex_b1_0_2_body">구독·아바타 판매 포함 · 누적 Robux는 DevEx 현금 정산</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 직접 결제 외에도 2025년 7월 구 Engagement-Based Payouts(EBP)를 대체한 Creator Rewards를 통해 활성 지출 이용자의 10분 이상 플레이(Daily Engagement)와 신규·복귀 유입(Audience Expansion)만으로 자동 보상을 얻을 수 있으며, Subscriptions·아바타 아이템을 포함해 누적된 Robux는 자격 요건을 충족하면 Developer Exchange(DevEx)로 현금 정산할 수 있습니다.
+
+16:36~16:44 · 발표 가이드. 예전 자료에 나오는 Premium Payouts/EBP는 2025년 7월 Creator Rewards로 개편되었음을 최신 정보로 명확히 짚어 준다. 과금 상품을 하나도 안 팔아도 재미있는 게임으로 10분 이상 플레이를 끌어내면 자동 수익이 발생하는 구조가 Roblox의 큰 강점이다.
+
+이미지 출처: 자체 제작 도식 · Creator Rewards 2대 보상 축과 DevEx 현금 정산 흐름
+Status: verified
+2025년 7월 24일 EBP의 Creator Rewards 전환, Daily Engagement·Audience Expansion 보상 구조 및 DevEx 현금 정산 절차를 공식 문서에서 확인했다.
+R-CREATOR-REWARDS · 2026-12-09 · Overview / Daily Engagement Rewards / Audience Expansion Rewards
+2025년 7월 24일부로 구 Engagement-Based Payouts(EBP)를 대체한 공식 보상 프로그램이다. 활성 지출 이용자의 10분 이상 플레이에 따른 Daily Engagement Rewards와 신규·복귀 이용자 유입에 따른 Audience Expansion Rewards로 Robux를 자동 지급한다.
+R-DEVEX-PROGRAM · 2026-12-09 · Overview / Eligibility Requirements
+Passes·Developer Products·Creator Rewards·Subscriptions 등으로 누적된 적격 Robux를 자격 요건 충족 시 현금으로 정산할 수 있는 Roblox 공식 프로그램이다.
+[Sources]
+https://create.roblox.com/docs/production/monetization/creator-rewards
+https://create.roblox.com/docs/production/monetization/devex
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="marketplace-service-flow" data-wd-status="verified" data-wd-concept="marketplace-service-flow" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="marketplace_service_flow_title">상품 등록과 연동 원리</h2>
+<p class="wd-slide-lead" data-wd-i18n="marketplace_service_flow_lead">대시보드 상품 ID와 MarketplaceService 서버 연동</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-15-marketplace-flow.jpg" alt="Creator Dashboard 상품 생성, 클라이언트 구매 창 호출, Roblox 결제 확인, 서버 ProcessReceipt 검증 지급의 4단계 도식" data-wd-i18n-alt="marketplace_service_flow_b0_0_alt"><figcaption data-wd-i18n="marketplace_service_flow_b0_0_caption">Roblox API 구조 · MarketplaceService 서버 검증 흐름</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="marketplace_service_flow_b1_0_0_title">1단계 · 대시보드 ID 발급</strong><p data-wd-i18n="marketplace_service_flow_b1_0_0_body">Monetization 메뉴에서 상품 생성 · 고유 Asset ID 복사</p></li><li><strong data-wd-i18n="marketplace_service_flow_b1_0_1_title">2단계 · 클라이언트 결제 창</strong><p data-wd-i18n="marketplace_service_flow_b1_0_1_body">상점 버튼 클릭 시 MarketplaceService로 구매 창 호출</p></li><li><strong data-wd-i18n="marketplace_service_flow_b1_0_2_title">3단계 · 서버 검증·지급</strong><p data-wd-i18n="marketplace_service_flow_b1_0_2_body">ProcessReceipt·소유 확인 후 서버 권한으로 혜택 지급</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 실제 수익화 상품은 Creator Dashboard의 Monetization 메뉴에서 생성해 고유 ID를 발급받은 뒤, 클라이언트 UI가 MarketplaceService로 구매 창을 띄우고 서버가 결제 완료를 검증해 혜택을 지급하는 서버 권한 구조로 연결됩니다.
+
+16:44~16:50 · 발표 가이드. 3일차 2교시에서 배운 코인 상점의 서버 권한 검증(Server Authority)과 완전히 똑같은 철학이다. Studio 테스트 결제에서는 실제 Robux가 차감되지 않으므로 안전하게 결제 흐름을 검증할 수 있다는 점도 함께 안내한다.
+
+이미지 출처: 자체 제작 도식 · Creator Dashboard ID 발급에서 MarketplaceService 서버 검증까지 4단계 흐름
+Status: verified
+Dashboard 상품 생성, MarketplaceService 구매 창 호출, ProcessReceipt·UserOwnsGamePassAsync 기반 서버 측 검증 원칙을 공식 문서와 대조했다.
+R-MONETIZATION-PASSES · 2026-12-09 · Overview / Create a Pass / MarketplaceService Integration
+Pass(Game Pass)는 1회 구매로 영구 혜택(VIP, 특수 능력 등)을 제공하는 상품이며, 경험 내 직접 판매 시 크리에이터가 결제 Robux의 70%를 받는다. MarketplaceService의 PromptGamePassPurchase와 UserOwnsGamePassAsync로 연동한다.
+R-MONETIZATION-PRODUCTS · 2026-12-09 · Overview / Create a Developer Product / ProcessReceipt
+Developer Product는 코인 팩·스테이지 스킵처럼 여러 번 반복 구매할 수 있는 소비형 상품이며, 직접 판매 시 크리에이터가 70%를 받는다. 구매 완료는 서버 측 MarketplaceService.ProcessReceipt 콜백으로 검증·지급한다.
+R-CLIENT-SERVER-VALIDATION · 2026-12-02 · Validating remote inputs / Context/permission validation
+서버는 클라이언트 입력을 사용하기 전에 검증한다. 보상이나 진행 상태에 영향을 주는 요청의 검증이 필요한 이유를 설명하는 데 사용하며, 시간·보상 규칙은 수업 구현을 따른다.
+[Sources]
+https://create.roblox.com/docs/production/monetization/passes
+https://create.roblox.com/docs/production/monetization/developer-products
+https://create.roblox.com/docs/scripting/security/client-server-boundary.md
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="ethical-monetization" data-wd-status="curriculum" data-wd-concept="ethical-monetization" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="ethical_monetization_title">건강한 수익화 설계 원칙</h2>
+<p class="wd-slide-lead" data-wd-i18n="ethical_monetization_lead">무료 코어 루프 완성과 납득 가능한 가치 제안 기준</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-16-ethical-monetization.jpg" alt="Pay-to-Win 강제 과금 함정과 무료 코어 루프 기반 건강한 가치 제안 모델을 비교한 도식" data-wd-i18n-alt="ethical_monetization_b0_0_alt"><figcaption data-wd-i18n="ethical_monetization_b0_0_caption">수업 설계 · 건강한 수익화 설계 기준</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="ethical_monetization_b1_0_0_title">Pay-to-Win 함정 회피</strong><p data-wd-i18n="ethical_monetization_b1_0_0_body">과금 없으면 못 깨는 구간·잦은 팝업은 이탈과 저평점 유발</p></li><li><strong data-wd-i18n="ethical_monetization_b1_0_1_title">무료 루프 우선 완성</strong><p data-wd-i18n="ethical_monetization_b1_0_1_body">무료 플레이만으로 완주·성장 재미가 완결되어야 유지율 확보</p></li><li><strong data-wd-i18n="ethical_monetization_b1_0_2_title">납득되는 가치 제안</strong><p data-wd-i18n="ethical_monetization_b1_0_2_body">꾸미기·시간 단축·소셜 VIP처럼 선택적 만족을 주는 상품 설계</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 마지막으로 억지 과금(Pay-to-Win)은 초반 이탈과 평점 하락을 부르므로, 무료 플레이만으로도 충분히 재미있는 코어 루프를 먼저 완성하고 시간 단축·꾸미기·편의성처럼 플레이어가 납득할 수 있는 가치 제안을 설계하는 것이 장기 매출의 핵심입니다.
+
+16:50~16:55 · 발표 가이드. &quot;재미 → 유지(Retention) → 수익화(Monetization)&quot; 순서를 강조한다. 초반 이탈이 늘면 다음 교시에서 볼 홈 추천 알고리즘 노출까지 함께 떨어지므로, 건강한 수익화가 곧 성장 전략임을 짚고 3교시 분석·운영·홍보로 연결한다.
+
+16:55~17:00 · 휴식.
+
+이미지 출처: 자체 제작 도식 · Pay-to-Win 함정과 건강한 가치 제안 루프 비교
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+Status: curriculum
+
+[Sources]
+
 [/Sources]</aside>
 </section>
 
 <section class="wd-slide wd-lesson-slide wd-lesson-chapter" data-wd-slide="chapter-03" data-wd-status="curriculum" role="region">
 <p class="wd-lesson-eyebrow" data-wd-i18n="chapter_03_number">03</p>
-<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">완성한 게임을 게시하고 다른 플레이어가 접속할 수 있는지 확인합니다.</h2>
+<h2 class="wd-slide-heading" data-wd-i18n="chapter_03_title">분석·운영·홍보와 2단계</h2>
 <p class="wd-slide-lead" data-wd-i18n="chapter_03_lead">17:00–18:00</p>
-<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_03_summary_0">클라우드 게시와 이용자 공개·접근 설정의 차이를 이해하고 메타데이터를 입력한다.</li><li data-wd-i18n="chapter_03_summary_1">허용된 범위에서 게시·접속을 확인하고 수정한 장소를 업데이트한다.</li><li data-wd-i18n="chapter_03_summary_2">직접 다룬 기능을 설명·검증하고 2단계 팀 프로젝트 희망 역할을 공유한다.</li></ul>
-<aside hidden class="wd-lesson-notes">17:00~17:02 · 도입. 2교시에는 두 Studio 창에서 완주와 보상을 비교했다. 이번에는 그 장소를 Roblox에 저장하고, 허용된 계정으로 게임을 실제 실행했는지 확인한다. 마지막에는 각자 바꾼 기능과 다음 팀 프로젝트에서 맡아 볼 작업을 적는다.
+<ul class="wd-chapter-summary"><li data-wd-i18n="chapter_03_summary_0">Creator Dashboard Analytics 4대 축과 지표 기반 진단</li><li data-wd-i18n="chapter_03_summary_1">Version History·무중단 업데이트·Events 기반 라이브 운영</li><li data-wd-i18n="chapter_03_summary_2">홈 추천 알고리즘·16:9 썸네일·Ads Manager 홍보와 2단계 연결</li></ul>
+<aside hidden class="wd-lesson-notes">17:00~17:02 · 3교시 도입. 게임을 공개한 뒤 실제로 성장시키는 분석·운영(LiveOps)·홍보 전략을 Creator Dashboard 기준으로 정리하고, 2단계 팀 프로젝트로 연결한다.
 Status: curriculum
 
 [Sources]
@@ -571,243 +462,180 @@ Status: curriculum
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="open-tested-place-for-publish" data-wd-status="verified" data-wd-concept="open-tested-place-for-publish" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="open_tested_place_for_publish_title">먼저 두 클라이언트로 검증한 장소와 수업에서 사용할 테스트 범위를 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="open_tested_place_for_publish_lead">2교시에서 저장한 장소를 게시와 업데이트에 사용합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="open_tested_place_for_publish_b0_0_0_title">장소 파일</strong><p data-wd-i18n="open_tested_place_for_publish_b0_0_0_body">File → Open from File로 Village-Multiplayer.rbxl을 엽니다. 사본이 필요하면 공통 시작 파일을 엽니다.</p></li><li><strong data-wd-i18n="open_tested_place_for_publish_b0_0_1_title">편집 상태</strong><p data-wd-i18n="open_tested_place_for_publish_b0_0_1_body">이전 두 창이 열려 있으면 End Session을 누릅니다. 2교시의 테스트 결과를 곁에 둡니다.</p></li><li><strong data-wd-i18n="open_tested_place_for_publish_b0_0_2_title">접속 확인 준비</strong><p data-wd-i18n="open_tested_place_for_publish_b0_0_2_body">운영팀이 준비한 테스트 계정을 사용할 수 있는지 확인합니다. 계정이 없으면 게시 상태를 기록하고 강사 시연을 봅니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:02~17:05 · 준비. Village-Multiplayer.rbxl을 연다. 저장본을 열 수 없으면 [공통 시작 파일](Village-Records-Start.rbxlx)을 쓰고, 자신이 확인한 테스트 결과를 그대로 기록한다. 수업 전 운영팀은 Studio의 Publish 메뉴와 Creator Dashboard의 경로, 시연 계정과 초대·접속 가능 여부를 최신 공식 문서와 화면으로 확인한다. 콘텐츠 등급이나 공개 조건이 필요한 시연용 게임은 사전에 준비한다. 3교시 중 인증·설문이 길어지면 로컬 검증과 개인 회고를 예정 시간에 진행한다.
-Status: verified
-로컬 파일 열기, 세션 종료, 테스트 초대 자격을 공식 문서에서 확인했다. 시작 파일과 확인에 쓰는 계정은 수업에서 정한다.
-R-LOCAL-OPEN · 2026-12-01 · 도입의 Open from File / Identify the issue 첫 단계
-Studio의 Open from File로 로컬 장소를 연 뒤 Play 또는 F5로 실행하는 단계를 확인했다. 이 수업에서는 로컬 파일 열기와 실행만 사용한다.
-R-STUDIO-MULTICLIENT · 2026-12-02 · Multi-client simulation
-Server &amp; Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다.
-R-PUBLISH-PLAYTEST · 2026-12-02 · Invite early testers / Target audience의 Playtest
-Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다.
-[Sources]
-https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md
-https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="distinguish-saving-publishing-access" data-wd-status="verified" data-wd-concept="distinguish-saving-publishing-access" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="distinguish_saving_publishing_access_title">로컬 파일을 저장한 뒤 클라우드에 게시하고 이용자 접근 범위를 설정합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="distinguish_saving_publishing_access_lead">단계마다 확인할 증거가 다릅니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="distinguish_saving_publishing_access_b0_0_h0">단계</th><th scope="col" data-wd-i18n="distinguish_saving_publishing_access_b0_0_h1">확인할 증거</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="distinguish_saving_publishing_access_b0_0_r0_0">로컬 저장</th><td data-wd-i18n="distinguish_saving_publishing_access_b0_0_r0_1">Studio에서 다시 열 수 있는 .rbxl 또는 .rbxlx 파일이 있습니다.</td></tr><tr><th scope="row" data-wd-i18n="distinguish_saving_publishing_access_b0_0_r1_0">첫 클라우드 게시</th><td data-wd-i18n="distinguish_saving_publishing_access_b0_0_r1_1">Creator Dashboard에 내 게임이 생기고 시작 장소가 연결됩니다. 최초 접근은 기본 권한 범위로 제한됩니다.</td></tr><tr><th scope="row" data-wd-i18n="distinguish_saving_publishing_access_b0_0_r2_0">접근 설정과 접속 확인</th><td data-wd-i18n="distinguish_saving_publishing_access_b0_0_r2_1">설정된 대상이 게임 페이지의 Play를 눌러 시작 장소에 들어올 수 있는지 확인합니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:05~17:08 · 개념 설명. 수업에서 사용하는 게시라는 말은 첫 클라우드 저장을 포함하고, 공개는 이용자 범위를 넓히는 동작이라고 구분한다. 링크가 있어도 계정과 대상 설정에 따라 플레이 가능 여부가 달라진다. 제작자 계정의 접속과 준비된 테스트 계정의 접속을 구분해 기록한다.
-Status: verified
-로컬 파일 내보내기, 첫 게시의 기본 접근 범위, 공개 대상 설정, 상세 페이지 링크를 공식 문서와 대조했다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
-첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
-R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
-Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
-R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
-게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
-[Sources]
-https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
-https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="enter-game-details" data-wd-status="verified" data-wd-concept="enter-game-details" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="enter_game_details_title">첫 게시에서는 이름과 설명으로 플레이어가 할 일을 알려 줍니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="enter_game_details_lead">File → Publish를 열어 Game details에 게임 정보를 입력합니다.</p>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="live-growth-loop" data-wd-status="verified" data-wd-concept="live-growth-loop" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="live_growth_loop_title">라이브 게임의 4대 성장 축</h2>
+<p class="wd-slide-lead" data-wd-i18n="live_growth_loop_lead">획득 · 유지 · 수익화 · 안정성 순환으로 관리하는 성장</p>
 <div class="wd-lesson-body wd-lesson-body--split">
-<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/studio-game-details.png" alt="Roblox Studio의 Game details 화면에서 이름, 장르, 설명을 입력하고 Save로 저장하는 영역" data-wd-i18n-alt="enter_game_details_b0_0_alt"><figcaption data-wd-i18n="enter_game_details_b0_0_caption">Roblox Creator Hub · Game details 입력부</figcaption></figure></div>
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="enter_game_details_b1_0_0_title">이름과 장르</strong><p data-wd-i18n="enter_game_details_b1_0_0_body">Name에 게임 이름을 적고 Genre에서 실제 플레이에 맞는 장르를 고릅니다.</p></li><li><strong data-wd-i18n="enter_game_details_b1_0_1_title">설명 한 문장</strong><p data-wd-i18n="enter_game_details_b1_0_1_body">예시. “마을에서 코인을 모아 점프를 강화하고 두 타워의 최단 시간에 도전하세요.”</p></li><li><strong data-wd-i18n="enter_game_details_b1_0_2_title">첫 저장</strong><p data-wd-i18n="enter_game_details_b1_0_2_body">Save로 클라우드에 저장한 뒤 Creator Dashboard에서 이름과 소유 계정을 확인합니다.</p></li></ol></div>
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-17-live-growth-loop.jpg" alt="획득, 유지, 수익화, 안정성 4대 축이 순환하는 라이브 게임 성장 구조 도식" data-wd-i18n-alt="live_growth_loop_b0_0_alt"><figcaption data-wd-i18n="live_growth_loop_b0_0_caption">Creator Dashboard · 라이브 게임 4대 성장 축</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="live_growth_loop_b1_0_0_title">출시는 시작점</strong><p data-wd-i18n="live_growth_loop_b1_0_0_body">게임 공개 이후 데이터 관찰과 패치 반복으로 완성도 상승</p></li><li><strong data-wd-i18n="live_growth_loop_b1_0_1_title">성장 4대 축</strong><p data-wd-i18n="live_growth_loop_b1_0_1_body">획득(유입) → 유지(재방문) → 수익화(매출) → 안정성(오류)</p></li><li><strong data-wd-i18n="live_growth_loop_b1_0_2_title">데이터 기반 순환</strong><p data-wd-i18n="live_growth_loop_b1_0_2_body">추측 대신 대시보드 지표로 가설·업데이트·재측정 반복</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:08~17:12 · 메타데이터 시연. Name·Genre·Description을 찾아 예시를 입력하고, Studio가 이미지 입력을 요구하면 수업 전에 준비한 게임 이미지로 진행한다. 첫 저장 후 표시되는 Publish 화면의 테스트 초대와 공개 항목을 짚는다. 그림은 Roblox Creator Hub의 Publish games 절에 실린 Game details 예시에서 입력부를 발췌했다. 예시의 이름과 설명은 수강생이 제작한 장소에 맞게 바꾼다.
+<aside hidden class="wd-lesson-notes">[맥락] 게임은 공개가 끝이 아니라 라이브 서비스의 시작이며, 출시 이후의 성장은 획득(Acquisition) → 유지(Retention) → 수익화(Monetization) → 안정성(Error Report)의 네 가지 축이 순환하는 구조로 관리합니다.
+
+17:02~17:08 · 발표 가이드. 흔히 게임을 올리면 끝이라고 생각하지만, 인기 로블록스 게임은 대부분 출시 후 데이터와 피드백을 보며 2주~1개월 단위로 다듬어 성장한다. 4대 축의 순서를 먼저 머릿속 지도로 그려 준다.
+
+이미지 출처: 자체 제작 도식 · 라이브 게임 4대 성장 축(획득·유지·수익화·안정성) 순환 구조
 Status: verified
-Studio의 첫 게시 화면, Name·Genre·Description·Save와 메타데이터 작성 요령을 공식 원문에서 확인했다. 이미지는 해당 절의 Games-Details.png에서 잘라 썼다.
-R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
-첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
+Creator Dashboard Analytics의 Acquisition·Retention·Monetization과 Error Report 모니터링 구조를 공식 문서에서 확인했다.
+R-ANALYTICS-DASHBOARD · 2026-12-09 · Acquisition / Retention / Monetization / Eligibility
+Creator Dashboard Analytics는 Acquisition(유입 경로·전환), Retention(D1/D7/D30·세션 시간), Monetization(매출·전환율·ARPPU) 지표를 제공하며, 전체 KPI 대시보드는 7일 연속 10 DAU와 10 플레이 시간 기준을 충족할 때 개방된다.
+R-ANALYTICS-ERROR-REPORT · 2026-12-09 · Monitoring / Server and Client Luau Errors
+Error Report는 라이브 경험에서 발생하는 서버·클라이언트 Luau 오류와 경고를 실시간으로 집계하며, 날짜·장소 버전·심각도·플랫폼·OS별로 필터링해 패치 전후 안정성을 진단할 수 있다.
 [Sources]
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
+https://create.roblox.com/docs/production/analytics/analytics-dashboard
+https://create.roblox.com/docs/production/analytics/error-report
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="check-ratings-and-audience" data-wd-status="verified" data-wd-concept="check-ratings-and-audience" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="check_ratings_and_audience_title">게시한 게임의 콘텐츠 등급과 계정 요건을 확인해 접속 대상을 정합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="check_ratings_and_audience_lead">Creator Dashboard에서 내 게임을 선택하고 Publish settings를 엽니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="check_ratings_and_audience_b0_0_0_title">Content ratings</strong><p data-wd-i18n="check_ratings_and_audience_b0_0_0_body">실제 게임에서 볼 수 있는 콘텐츠를 기준으로 설문과 등급 상태를 확인합니다.</p></li><li><strong data-wd-i18n="check_ratings_and_audience_b0_0_1_title">Manage Audience</strong><p data-wd-i18n="check_ratings_and_audience_b0_0_1_body">Manage access에서 Playtest와 Public 설정을 확인합니다. 바꿀 때는 대상별 요건을 확인하고 허용된 범위를 골라 Save Changes를 누릅니다.</p></li><li><strong data-wd-i18n="check_ratings_and_audience_b0_0_2_title">이번 수업의 대상</strong><p data-wd-i18n="check_ratings_and_audience_b0_0_2_body">준비된 테스트 계정에 허용된 범위에서 진행합니다. 계정 요건 때문에 공개할 수 없으면 현재 범위와 확인 대기 항목을 적습니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="analytics-kpis" data-wd-status="verified" data-wd-concept="analytics-kpis" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="analytics_kpis_title">대시보드 핵심 지표 읽기</h2>
+<p class="wd-slide-lead" data-wd-i18n="analytics_kpis_lead">qPTR · D1/D7 · ARPPU · Error Report와 개방 기준</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-18-analytics-kpis.jpg" alt="Acquisition, Retention, Monetization, Error Report 4대 탭의 핵심 KPI와 10 DAU 7일 개방 기준 도식" data-wd-i18n-alt="analytics_kpis_b0_0_alt"><figcaption data-wd-i18n="analytics_kpis_b0_0_caption">Creator Dashboard · Analytics 4대 탭 핵심 지표</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="analytics_kpis_b1_0_0_title">획득 · 유지 지표</strong><p data-wd-i18n="analytics_kpis_b1_0_0_body">유입 경로·qPTR(클릭 후 플레이) · D1/D7 리텐션·초반 이탈률</p></li><li><strong data-wd-i18n="analytics_kpis_b1_0_1_title">수익화 · 오류 추적</strong><p data-wd-i18n="analytics_kpis_b1_0_1_body">결제 전환율·ARPPU · Error Report의 버전·OS별 Luau 오류</p></li><li><strong data-wd-i18n="analytics_kpis_b1_0_2_title">대시보드 개방 기준</strong><p data-wd-i18n="analytics_kpis_b1_0_2_body">전체 KPI는 7일 연속 10 DAU · 10 플레이 시간 달성 시 개방</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:12~17:16 · 조건 확인 시연. Content ratings의 질문은 실제 게임 콘텐츠에 맞춰 답한다. 학습자가 등급을 임의로 고르지 않으며 전체 설문에 걸리는 시간은 공식 문서에서 15분~1시간으로 안내한다. 16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인, 콘텐츠 관련 응답이 필요하다. 전 연령에는 별도 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 추가된다. 조건은 강의 직전 다시 확인한다. 계정 인증과 유료 절차는 수업 전 확인 범위이며, 수강생의 필수 실습은 준비된 범위에서 게시·테스트하는 것이다.
+<aside hidden class="wd-lesson-notes">[맥락] Creator Dashboard의 Analytics에서는 유입 경로와 클릭 후 진입률(qPTR), 1일·7일 재방문율(D1/D7 Retention)과 초반 이탈률(Bounce Rate), 결제 전환율·ARPPU, 그리고 서버·클라이언트 Luau 오류를 추적하는 Error Report까지 한눈에 확인할 수 있으며, 전체 KPI 대시보드는 7일 연속 10 DAU·10 플레이 시간 기준을 충족하면 개방됩니다.
+
+17:08~17:15 · 발표 가이드. 처음 게임을 올렸을 때 Analytics 탭이 비어 있어도 오류가 아니다. 개인정보 보호와 통계 신뢰도를 위해 7일 연속 10 DAU·10시간 조건이 있으며, Error Report는 출시 직후부터 바로 패치 버그를 잡는 데 쓸 수 있다.
+
+이미지 출처: 자체 제작 도식 · Creator Dashboard Analytics 4대 탭 핵심 지표와 개방 기준
 Status: verified
-Content ratings 경로, 설문 응답 기준과 시간, Playtest·Public 설정 및 대상별 공개 요건을 공식 원문에서 확인했다. 제한된 테스트 범위와 시간 배분은 수업 설계다.
-R-PUBLISH-RATINGS · 2026-12-02 · Generate ratings
-Creator Dashboard의 Publish settings → Content ratings에서 콘텐츠 설문과 등급을 확인한다. 답변은 플레이어가 실제로 볼 수 있는 가장 높은 수준의 콘텐츠를 기준으로 작성한다. 전체 문답 소요 시간은 게임에 따라 15분에서 1시간으로 안내된다.
-R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
-Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
-R-PUBLISH-REQUIREMENTS · 2026-12-02 · Release requirements
-16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인과 콘텐츠 관련 응답이 필요하다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 적용된다. 첫 공개, 공개된 게임의 업데이트 및 대상 변경에 적용되는 공개 요건만 설명에 쓴다.
+Analytics 4대 카테고리, 10 DAU·10시간 7일 연속 개방 기준 및 Error Report 필터 기능을 공식 원문에서 확인했다.
+R-ANALYTICS-DASHBOARD · 2026-12-09 · Acquisition / Retention / Monetization / Eligibility
+Creator Dashboard Analytics는 Acquisition(유입 경로·전환), Retention(D1/D7/D30·세션 시간), Monetization(매출·전환율·ARPPU) 지표를 제공하며, 전체 KPI 대시보드는 7일 연속 10 DAU와 10 플레이 시간 기준을 충족할 때 개방된다.
+R-ANALYTICS-ERROR-REPORT · 2026-12-09 · Monitoring / Server and Client Luau Errors
+Error Report는 라이브 경험에서 발생하는 서버·클라이언트 Luau 오류와 경고를 실시간으로 집계하며, 날짜·장소 버전·심각도·플랫폼·OS별로 필터링해 패치 전후 안정성을 진단할 수 있다.
 [Sources]
-https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements
+https://create.roblox.com/docs/production/analytics/analytics-dashboard
+https://create.roblox.com/docs/production/analytics/error-report
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="demonstrate-external-join" data-wd-status="verified" data-wd-concept="demonstrate-external-join" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="demonstrate_external_join_title">허용된 별도 계정이 게임 페이지에서 Play를 눌러 마을에 들어오는지 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="demonstrate_external_join_lead">강사 시연에서 링크를 여는 단계부터 게임이 시작되는 단계까지 봅니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="demonstrate_external_join_b0_0_0_title">상세 페이지 열기</strong><p data-wd-i18n="demonstrate_external_join_b0_0_0_body">Creator Dashboard의 게임 타일 ⋯에서 Copy URL을 선택합니다. 준비된 계정으로 그 주소를 엽니다.</p></li><li><strong data-wd-i18n="demonstrate_external_join_b0_0_1_title">Play와 등장 확인</strong><p data-wd-i18n="demonstrate_external_join_b0_0_1_body">Play를 눌러 마을에 들어가면 캐릭터 이동과 첫 목표 문구를 확인합니다.</p></li><li><strong data-wd-i18n="demonstrate_external_join_b0_0_2_title">결과 남기기</strong><p data-wd-i18n="demonstrate_external_join_b0_0_2_body">접속했다면 보인 화면을 적습니다. 막혔다면 표시된 메시지와 테스트 계정의 접근 범위를 확인합니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="metric-diagnosis" data-wd-status="curriculum" data-wd-concept="metric-diagnosis" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="metric_diagnosis_title">지표 하락 시 진단과 처방</h2>
+<p class="wd-slide-lead" data-wd-i18n="metric_diagnosis_lead">병목 지표별 원인 파악과 우선 개선 과제 도출 기준</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-19-metric-diagnosis.jpg" alt="qPTR 하락, 초반 이탈 증가, D1/D7 하락, Error 급증 4가지 증상별 우선 개선 처방을 연결한 진단표 도식" data-wd-i18n-alt="metric_diagnosis_b0_0_alt"><figcaption data-wd-i18n="metric_diagnosis_b0_0_caption">수업 설계 · 지표별 병목 진단과 개선 처방전</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="metric_diagnosis_b1_0_0_title">qPTR 낮음 · 초반 이탈 높음</strong><p data-wd-i18n="metric_diagnosis_b1_0_0_body">qPTR은 썸네일·제목 개선 · 초반 이탈은 첫 1분 온보딩 단순화</p></li><li><strong data-wd-i18n="metric_diagnosis_b1_0_1_title">D1·D7 리텐션 낮음</strong><p data-wd-i18n="metric_diagnosis_b1_0_1_body">업그레이드 목표·일일 보상·신규 층 등 재방문 이유 강화</p></li><li><strong data-wd-i18n="metric_diagnosis_b1_0_2_title">Error Report 급증</strong><p data-wd-i18n="metric_diagnosis_b1_0_2_body">최신 Place Version 필터로 원인 추적 · 즉시 핫픽스·롤백</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:16~17:20 · 접속 시연. 수업 전에 운영팀이 테스트 접근을 준비한 시연용 게임과 별도 계정을 사용한다. Early testers 기능을 쓸 경우 File → Invite early testers 경로와 플랫폼이 허용하는 초대 대상을 보여 준다. 초대가 이미 준비됐으면 그 계정으로 링크에서 Play를 눌러 마을에 등장하고 움직이는 장면을 보여 준다. 링크 열림, Play 가능 여부, 실제 등장 여부를 각각 확인한다. 접속을 막는 안내가 뜨면 대상 설정과 콘텐츠 등급, 계정 조건을 대조한다.
-Status: verified
-상세 페이지 URL, Play 진입, Early testers 초대와 접근 대상 설정, 기본 캐릭터 조작을 공식 문서에서 확인했다. 마을에서 볼 화면은 수업 게임의 시작 장소와 HUD에 해당한다.
-R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
-게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
-R-PUBLISH-PLAYTEST · 2026-12-02 · Invite early testers / Target audience의 Playtest
-Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다.
-R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
-Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
-R-PLAYER-CONTROLS · 2026-12-01 · Default bindings / Character
-기본 캐릭터의 키보드 조작에서 W·A·S·D는 이동, Space는 점프다. 강의는 PC에서 새 Baseplate로 진행한다.
+<aside hidden class="wd-lesson-notes">[맥락] 데이터는 숫자를 보는 데서 그치지 않고 행동으로 이어져야 하므로, qPTR이 낮으면 썸네일과 제목을, 초반 이탈률이 높으면 첫 1분 온보딩과 초반 난이도를, D1·D7이 낮으면 보상·목표 루프를, 오류가 급증하면 최신 패치를 즉시 점검하는 진단 기준을 적용합니다.
+
+17:15~17:22 · 발표 가이드. &quot;사람이 안 들어온다&quot;를 막연히 고민하지 않고, 썸네일(클릭) → 첫 1분(온보딩) → 다음 날(보상 루프) → 오류(안정성) 중 어디가 막혔는지 숫자로 좁히는 습관이 프로 크리에이터와 초심자의 차이다.
+
+이미지 출처: 자체 제작 도식 · 4대 핵심 지표 하락 시 원인 진단 및 우선 처방 매트릭스
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+Status: curriculum
+
 [Sources]
-https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
-https://create.roblox.com/docs/input.md
+
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="publish-your-tested-build" data-wd-status="verified" data-wd-concept="publish-your-tested-build" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="publish_your_tested_build_title">이 흐름대로 각자 검증한 장소를 자신의 게임으로 게시합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="publish_your_tested_build_lead">2교시 파일을 연 상태에서 이름·장르·설명을 입력하고 첫 버전을 확인합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="publish_your_tested_build_b0_0_0_title">첫 버전 게시</strong><p data-wd-i18n="publish_your_tested_build_b0_0_0_body">File → Publish에서 Game details를 작성하고 Save를 누릅니다.</p></li><li><strong data-wd-i18n="publish_your_tested_build_b0_0_1_title">대상 확인</strong><p data-wd-i18n="publish_your_tested_build_b0_0_1_body">Creator Dashboard에서 게시한 게임과 소유 계정을 확인하고 ⋯ → Copy URL로 상세 페이지 주소를 복사합니다.</p></li><li><strong data-wd-i18n="publish_your_tested_build_b0_0_2_title">저장 결과 기록</strong><p data-wd-i18n="publish_your_tested_build_b0_0_2_body">게임이 보이면 이름과 링크를 적습니다. 게시가 막히면 Studio 안내를 적고 로컬 저장본을 이어 씁니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="safe-updates-migration" data-wd-status="verified" data-wd-concept="safe-updates-migration" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="safe_updates_migration_title">안전 업데이트와 무중단 전환</h2>
+<p class="wd-slide-lead" data-wd-i18n="safe_updates_migration_lead">Version History와 무중단 서버 전환(Migrate)</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-20-safe-updates.jpg" alt="Version History 기록, 백그라운드 신규 서버 준비, Migrate to Latest Update 무중단 플레이어 전환 3단계 도식" data-wd-i18n-alt="safe_updates_migration_b0_0_alt"><figcaption data-wd-i18n="safe_updates_migration_b0_0_caption">Creator Dashboard · Version History와 무중단 전환</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="safe_updates_migration_b1_0_0_title">Version History 버전 관리</strong><p data-wd-i18n="safe_updates_migration_b1_0_0_body">게시할 때마다 버전 이력 보관 · 치명적 오류 시 즉시 복구</p></li><li><strong data-wd-i18n="safe_updates_migration_b1_0_1_title">Migrate to Latest Update</strong><p data-wd-i18n="safe_updates_migration_b1_0_1_body">구 서버 강제 종료 대신 백그라운드에서 신규 서버 준비</p></li><li><strong data-wd-i18n="safe_updates_migration_b1_0_2_title">동시접속(CCU) 이탈 최소화</strong><p data-wd-i18n="safe_updates_migration_b1_0_2_body">접속 중인 플레이어를 최신 버전으로 부드럽게 자동 이동</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:20~17:26 · 개인 실습. 3분에 이름·장르·설명을 쓰고 3분에 게시 확인과 링크 기록을 한다. 자신의 게임과 소유 계정을 확인한다. 이미 같은 수업 게임을 게시했다면 새 이름으로 중복 생성할 필요 없이 그 게임의 최신 저장 상태와 링크를 확인한다. 계정이나 네트워크 문제로 멈춘 경우 로컬 사본을 사용해 접속 시연과 HUD 재검증으로 이어 간다.
-Status: verified
-첫 게시와 상세 페이지 URL 절차는 공식 원문에 근거한다. 시간과 게시 불가 시 이어서 할 과제는 수업 설계다.
-R-PUBLISH-CREATE · 2026-12-02 · Publish games / Game name / Game description
-첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다.
-R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
-게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-[Sources]
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games
-https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
-https://create.roblox.com/docs/projects/place-files.md
-[/Sources]</aside>
-</section>
+<aside hidden class="wd-lesson-notes">[맥락] 개선 사항을 반영할 때는 Version History로 이전 버전을 안전하게 기록하면서 새 버전을 게시하고, 기존 서버를 강제로 끊어 플레이어를 튕겨내는 대신 Migrate to Latest Update를 활용해 접속 중인 이용자를 최신 버전 서버로 부드럽게 전환합니다.
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="test-approved-access" data-wd-status="verified" data-wd-concept="test-approved-access" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="test_approved_access_title">준비된 계정으로 링크를 열어 설정한 접근 범위에서 실제로 플레이되는지 확인합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="test_approved_access_lead">상세 페이지, Play, 마을 도착의 순서로 확인한 결과를 남깁니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="test_approved_access_b0_0_0_title">접근 범위 확인</strong><p data-wd-i18n="test_approved_access_b0_0_0_body">Manage Audience → Manage access에서 적용된 범위를 확인합니다. 준비된 대상에게 초대가 필요하면 File → Invite early testers를 엽니다.</p></li><li><strong data-wd-i18n="test_approved_access_b0_0_1_title">별도 계정으로 실행</strong><p data-wd-i18n="test_approved_access_b0_0_1_body">사용할 수 있는 테스트 계정으로 링크의 Play를 누릅니다. 마을이 뜨면 이동과 HUD를 확인하고 바꿀 점 하나를 고릅니다.</p></li><li><strong data-wd-i18n="test_approved_access_b0_0_2_title">17:34에 결과 정리</strong><p data-wd-i18n="test_approved_access_b0_0_2_body">접속이 막혀 있으면 설정과 메시지를 적고 확인 대기로 남깁니다. Studio에서 첫 화면을 확인하고 문구 수정으로 넘어갑니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:26~17:34 · 개인 접속 검증. 3분에 접근 범위, 4분에 별도 계정의 Play와 마을 도착, 1분에 개선점을 확인한다. 새 초대가 필요하면 미리 준비한 대상만 사용한다. 17:34까지 접속이 풀리지 않으면 메시지와 확인 대기 상태를 적고 로컬 Studio에서 첫 화면을 확인해 HUD 수정으로 넘어간다.
-Status: verified
-대상 설정과 초대 조건, 상세 페이지의 Play와 Studio Test를 공식 문서에서 확인했다. 관찰 기준과 대체 실습은 프로젝트 기준이다.
-R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
-Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
-R-PUBLISH-PLAYTEST · 2026-12-02 · Invite early testers / Target audience의 Playtest
-Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다.
-R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
-게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-[Sources]
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers
-https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
-https://create.roblox.com/docs/studio/testing-modes.md
-[/Sources]</aside>
-</section>
+17:22~17:28 · 발표 가이드. 동시접속자가 있을 때 &quot;Shutdown All Servers&quot;를 누르면 플레이어가 튕겨 나가 다시 안 돌아올 수 있다. Migrate to Latest Update를 쓰면 트래픽 손실 없이 안전하게 새 패치를 적용할 수 있음을 짚는다.
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="test-and-update-the-same-game" data-wd-status="verified" data-wd-concept="test-and-update-the-same-game" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="test_and_update_the_same_game_title">첫 화면에서 발견한 개선점 하나를 수정해 같은 게임의 새 버전으로 반영합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="test_and_update_the_same_game_lead">Stop 후 StarterPlayer → StarterPlayerScripts → JumpUpClient를 엽니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="test_and_update_the_same_game_b0_0_0_title">한 줄 수정</strong><p data-wd-i18n="test_and_update_the_same_game_b0_0_0_body">“첫 강화에 필요한”이 있는 줄을 찾습니다. 줄바꿈 앞 문구를 “파란 A에 도전하거나 훈련해”처럼 구체적으로 바꿉니다.</p></li><li><strong data-wd-i18n="test_and_update_the_same_game_b0_0_1_title">Studio에서 재확인</strong><p data-wd-i18n="test_and_update_the_same_game_b0_0_1_body">새 Test로 접속해 바꾼 목표와 강화 비용이 보이는지 확인한 뒤 Stop을 누릅니다.</p></li><li><strong data-wd-i18n="test_and_update_the_same_game_b0_0_2_title">같은 게임에 반영</strong><p data-wd-i18n="test_and_update_the_same_game_b0_0_2_body">업데이트 게시가 가능하면 같은 장소에서 File → Publish로 버전 이름을 입력해 게시합니다. 제한된 경우에는 가능한 저장 방식을 사용합니다.</p></li></ol></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:34~17:40 · 수정 및 업데이트. StarterPlayer → StarterPlayerScripts → JumpUpClient를 열어 “첫 강화에 필요한”이 있는 줄에서 문구를 찾는다. 줄바꿈과 뒤에 연결된 Config는 유지한다. 같은 게임의 시작 장소를 편집 중인지 확인한다. 업데이트가 허용되면 File → Publish 창에서 Publish를 고르고 버전 이름을 입력한다. 이미 클라우드에 저장한 장소에서 업데이트 게시가 제한되면 가능한 경우 Save to Roblox with Notes로 저장하고, 클라우드 이용이 막히면 로컬 사본으로 남긴다. 새 버전이 나타나도 이전 서버가 유지될 수 있으므로, 접속할 수 있을 때 최신 세션에서 확인한다.
+이미지 출처: 자체 제작 도식 · Version History 버전 관리 및 Migrate to Latest Update 무중단 전환 흐름
 Status: verified
-LocalScript 편집 위치, Text의 의미, Test 재실행, 버전 이름을 동반한 게시와 구버전 서버 유지 가능성을 공식 원문에서 확인했다. 예시 문구와 기대 결과는 수업 파일의 새 Test에서 확인했다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
-R-SCRIPT-LOCATIONS · 2026-12-02 · Script locations
-ServerScriptService에 서버 쪽 로직을 두고 StarterPlayerScripts의 LocalScript는 플레이어가 들어왔을 때 클라이언트에서 실행된다. ReplicatedStorage는 두 실행 환경에 복제된다. JumpUpServer와 JumpUpClient는 이 수업 파일의 오브젝트 이름이다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-PUBLISH-VERSION · 2026-12-02 · Create a save with version notes / Publish with version notes
-클라우드 저장은 Save to Roblox with Notes에서 이름을 붙여 저장할 수 있다. 업데이트 게시에서는 File → Publish 뒤 Publish를 선택해 버전 이름을 입력한다. Version History는 저장 버전과 게시 버전을 표시한다.
-R-PUBLISH-UPDATES · 2026-12-02 · 소개 / Restart servers
-새 버전을 게시해도 이전 버전의 서버와 접속자가 즉시 교체되지 않는다. 수업에서는 버전 내역을 먼저 확인하고 접근 가능한 새 버전의 세션에서 변경점을 점검한다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-[Sources]
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
-https://create.roblox.com/docs/scripting/locations.md
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/projects/version-history
-https://create.roblox.com/docs/projects/update-games
-https://create.roblox.com/docs/projects/place-files.md
-[/Sources]</aside>
-</section>
-
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="reflect-on-a-tested-change" data-wd-status="verified" data-wd-concept="reflect-on-a-tested-change" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="reflect_on_a_tested_change_title">수정한 기능을 설명하고 예상했던 변화와 실제 결과를 연결합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="reflect_on_a_tested_change_lead">직접 바꾼 기능 하나로 아래 세 문장을 완성합니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><table class="wd-lesson-table"><thead><tr><th scope="col" data-wd-i18n="reflect_on_a_tested_change_b0_0_h0">회고 질문</th><th scope="col" data-wd-i18n="reflect_on_a_tested_change_b0_0_h1">작성 예시</th></tr></thead><tbody><tr><th scope="row" data-wd-i18n="reflect_on_a_tested_change_b0_0_r0_0">무슨 기능을 어디서 바꿨나요?</th><td data-wd-i18n="reflect_on_a_tested_change_b0_0_r0_1">JumpUpClient에서 첫 목표가 파란 A와 훈련장을 안내하도록 문구를 바꿨습니다.</td></tr><tr><th scope="row" data-wd-i18n="reflect_on_a_tested_change_b0_0_r1_0">어떤 결과를 예상했나요?</th><td data-wd-i18n="reflect_on_a_tested_change_b0_0_r1_1">처음 들어오면 새 문구와 같은 강화 비용이 함께 보일 것으로 예상했습니다.</td></tr><tr><th scope="row" data-wd-i18n="reflect_on_a_tested_change_b0_0_r2_0">어떻게 확인했고 무엇이 남았나요?</th><td data-wd-i18n="reflect_on_a_tested_change_b0_0_r2_1">Studio 새 Test에서 문구와 비용을 확인했습니다. 다음에는 별도 계정의 새 접속에서 확인할 차례입니다.</td></tr></tbody></table></div>
-</div>
-<aside hidden class="wd-lesson-notes">17:40~17:45 · 결과 확인. 서버를 이용할 수 있으면 최신 세션에서 바뀐 첫 화면을 확인한다. 업데이트 상태는 Studio의 Window → Version History와 새 Test에서 확인한다. 별도 계정으로 실제 본 화면과 접속이 보류된 항목을 기록한다.
-
-17:45~17:50 · 개인 회고. 접속이나 업데이트 확인이 남아도 정시에 회고를 시작한다. 직접 변형한 HUD, 또는 앞 회차의 훈련 보상·점프·장애물·기록 UI 중 하나를 선택한다. 기능이 하는 일과 바꾼 위치, 예상, 재실행에서 본 결과를 자신의 문장으로 남긴다.
-Status: verified
-새 Test와 TextLabel, 버전 상태 및 접속 세션 확인의 근거는 공식 문서에 있다. 회고 질문과 예시에 쓰는 HUD는 프로젝트 사례다.
-R-STUDIO-SOLO-SIDES · 2026-12-02 · Playtesting / Toggle client/server / Client Mode / Server Mode
-Test와 Test Here에서는 각각 클라이언트와 서버 시뮬레이션이 실행된다. 상단 버튼으로 실행 환경을 전환하며 Server의 Explorer에 서버 측 스크립트가 표시된다. Stop은 테스트를 끝내고 편집 상태로 돌아간다.
-R-HUD-TEXT · 2026-12-02 · Property: TextLabel.Text
-Text 속성은 TextLabel이 렌더링하는 문자열을 정한다. 이 수업에서는 같은 LocalScript가 목표와 완주 제목의 Text를 지정하는 두 곳을 편집한다.
+Version History 버전 보관·복구와 Migrate to Latest Update 무중단 서버 전환 방식을 공식 문서에서 확인했다.
 R-PUBLISH-VERSION · 2026-12-02 · Create a save with version notes / Publish with version notes
 클라우드 저장은 Save to Roblox with Notes에서 이름을 붙여 저장할 수 있다. 업데이트 게시에서는 File → Publish 뒤 Publish를 선택해 버전 이름을 입력한다. Version History는 저장 버전과 게시 버전을 표시한다.
 R-PUBLISH-UPDATES · 2026-12-02 · 소개 / Restart servers
 새 버전을 게시해도 이전 버전의 서버와 접속자가 즉시 교체되지 않는다. 수업에서는 버전 내역을 먼저 확인하고 접근 가능한 새 버전의 세션에서 변경점을 점검한다.
 [Sources]
-https://create.roblox.com/docs/studio/testing-modes.md
-https://create.roblox.com/docs/reference/engine/classes/TextLabel.md
 https://create.roblox.com/docs/projects/version-history
 https://create.roblox.com/docs/projects/update-games
 [/Sources]</aside>
 </section>
 
-<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="hand-off-to-team-project" data-wd-status="verified" data-wd-concept="hand-off-to-team-project" role="region">
-<h2 class="wd-slide-heading" data-wd-i18n="hand_off_to_team_project_title">확인 결과와 맡아 보고 싶은 작업을 남겨 다음 팀 프로젝트에 연결합니다.</h2>
-<p class="wd-slide-lead" data-wd-i18n="hand_off_to_team_project_lead">내 게임을 이어서 검증할 사람에게 필요한 정보와 내가 맡을 작업 한 가지를 적습니다.</p>
-<div class="wd-lesson-body wd-lesson-body--single">
-<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="hand_off_to_team_project_b0_0_0_title">게임 인계 기록</strong><p data-wd-i18n="hand_off_to_team_project_b0_0_0_body">게임 이름과 링크 또는 로컬 파일, 현재 접근 대상, 접속 결과, 새 버전 확인 여부와 남은 문제 한 가지를 적습니다.</p></li><li><strong data-wd-i18n="hand_off_to_team_project_b0_0_1_title">희망 역할</strong><p data-wd-i18n="hand_off_to_team_project_b0_0_1_body">월드·아트, 스크립팅, UI·테스트 가운데 하나를 골라 첫 작업을 씁니다. 예를 들어 “UI·테스트에서 첫 안내와 새 접속을 확인한다”라고 적습니다.</p></li><li><strong data-wd-i18n="hand_off_to_team_project_b0_0_2_title">지원이 필요한 작업</strong><p data-wd-i18n="hand_off_to_team_project_b0_0_2_body">팀에서 도움받고 싶은 작업도 하나 남깁니다. 강사에게 기록을 전달할 때 접속이 확인된 범위를 함께 적습니다.</p></li></ol></div>
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="events-community-liveops" data-wd-status="verified" data-wd-concept="events-community-liveops" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="events_community_liveops_title">이벤트와 커뮤니티 운영</h2>
+<p class="wd-slide-lead" data-wd-i18n="events_community_liveops_lead">Events &amp; Updates 알림과 그룹 피드백 기반 재방문 유도</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-21-events-liveops.jpg" alt="Events &amp; Updates 일정 등록과 Notify Me 복귀 알림, Roblox Groups 커뮤니티 피드백 루프를 나타낸 도식" data-wd-i18n-alt="events_community_liveops_b0_0_alt"><figcaption data-wd-i18n="events_community_liveops_b0_0_caption">Creator Dashboard · Events &amp; Updates와 커뮤니티</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="events_community_liveops_b1_0_0_title">Events &amp; Updates 일정 등록</strong><p data-wd-i18n="events_community_liveops_b1_0_0_body">Engagement 메뉴에 업데이트·시즌 이벤트와 전용 썸네일 등록</p></li><li><strong data-wd-i18n="events_community_liveops_b1_0_1_title">Notify Me 복귀 알림</strong><p data-wd-i18n="events_community_liveops_b1_0_1_body">알림을 신청한 플레이어에게 시작 시점 푸시로 재방문 유도</p></li><li><strong data-wd-i18n="events_community_liveops_b1_0_2_title">그룹 커뮤니티 피드백 루프</strong><p data-wd-i18n="events_community_liveops_b1_0_2_body">공지·투표·버그 제보 수렴 · 그룹원 전용 혜택으로 충성도 강화</p></li></ol></div>
 </div>
-<aside hidden class="wd-lesson-notes">17:50~17:55 · 전달 및 저장. 각자 작성한 기록과 희망 역할을 남기고 필요한 경우 편집 상태에서 최신 장소 파일을 로컬로 저장한다. 링크가 있으면 실제 접근 결과도 함께 기록한다. 운영팀은 개인 기록을 다음 주 네 팀의 편성 및 역할 계획에 활용한다.
+<aside hidden class="wd-lesson-notes">[맥락] 정기적인 업데이트와 시즌 이벤트는 Creator Dashboard의 Events &amp; Updates에 일정과 전용 썸네일을 등록해 Notify Me 알림으로 복귀를 이끌고, 그룹 커뮤니티에서 플레이어 피드백과 버그 제보를 수렴하는 라이브 운영(LiveOps) 루프로 이어 갑니다.
 
-17:55~18:00 · 저장 위치와 남은 확인 항목을 점검하고 1단계를 마무리한다.
+17:28~17:34 · 발표 가이드. 주말 2배 코인 이벤트나 신규 타워 층 추가처럼 작은 업데이트라도 Events에 미리 등록해 두면 &quot;Notify Me&quot;를 누른 플레이어들이 시작 시점에 한꺼번에 들어와 동시접속과 추천 신호를 함께 끌어올린다.
+
+이미지 출처: 자체 제작 도식 · Events &amp; Updates Notify Me 알림과 Roblox Groups 피드백 루프
 Status: verified
-로컬 사본 저장, 상세 페이지 URL, 접근 범위 설정은 공식 원문에서 확인했다. 개인 기록의 항목, 역할과 팀 편성 활용은 수업 설계다.
-R-PLACE-FILE · 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
-R-PUBLISH-DETAIL-LINK · 2026-12-02 · Copy landing page link: Creator Dashboard
-게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다.
-R-PUBLISH-AUDIENCE · 2026-12-02 · Release games / Target audience
-Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다.
+Creator Dashboard의 Engagement &gt; Events &amp; Updates 일정 등록, 전용 썸네일, Notify Me 알림 기능을 공식 문서에서 확인했다.
+R-EXPERIENCE-EVENTS · 2026-12-09 · Engagement &gt; Events &amp; Updates / Notifications
+Creator Dashboard의 Engagement &gt; Events &amp; Updates에서 기간 한정 이벤트와 업데이트 일정을 전용 썸네일과 함께 등록할 수 있으며, 플레이어가 Notify Me 알림을 신청해 시작 시점에 재방문하도록 유도한다.
 [Sources]
-https://create.roblox.com/docs/projects/place-files.md
-https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link
-https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience
+https://create.roblox.com/docs/production/promotion/experience-events
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="home-discovery-thumbnails" data-wd-status="verified" data-wd-concept="home-discovery-thumbnails" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="home_discovery_thumbnails_title">홈 추천과 썸네일 개인화</h2>
+<p class="wd-slide-lead" data-wd-i18n="home_discovery_thumbnails_lead">2단계 추천 알고리즘 · 핵심 신호와 16:9 다중 썸네일</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-22-home-discovery.jpg" alt="Retrieval과 Ranking 2단계 홈 추천 알고리즘, 6대 핵심 신호, 16:9 다중 썸네일 개인화 도식" data-wd-i18n-alt="home_discovery_thumbnails_b0_0_alt"><figcaption data-wd-i18n="home_discovery_thumbnails_b0_0_caption">Roblox 공식 추천 구조 · 홈 추천과 썸네일 개인화</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="home_discovery_thumbnails_b1_0_0_title">2단계 추천 · Retrieval → Ranking</strong><p data-wd-i18n="home_discovery_thumbnails_b1_0_0_body">취향 기반 후보 추출 후 오가닉 홈 지표로 개인화 순위 결정</p></li><li><strong data-wd-i18n="home_discovery_thumbnails_b1_0_1_title">6대 핵심 추천 신호</strong><p data-wd-i18n="home_discovery_thumbnails_b1_0_1_body">qPTR · 낮은 초반 이탈 · 7일 방문 일수 · 플레이 시간 · Co-Play · 결제</p></li><li><strong data-wd-i18n="home_discovery_thumbnails_b1_0_2_title">16:9 썸네일 개인화</strong><p data-wd-i18n="home_discovery_thumbnails_b1_0_2_body">다중 16:9 썸네일 자동 최적화 · 낚시 썸네일은 이탈로 역효과</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 무료 오가닉 성장의 핵심인 홈 추천(Recommended for You)은 후보 추출(Retrieval)과 개인화 순위(Ranking)의 2단계로 동작하며 qPTR·초반 이탈·7일 방문 일수·친구 동시 플레이(Co-Play)를 중시하므로, 여러 장의 16:9 커스텀 썸네일을 올려 Thumbnail Personalization 자동 최적화를 활용하되 초반 이탈을 부르는 낚시 썸네일은 피해야 합니다.
+
+17:34~17:42 · 발표 가이드. 외부 광고나 링크 유입은 홈 추천 랭킹 점수에 직접 섞이지 않는다. 홈 추천에서 살아남으려면 &quot;클릭하게 만드는 솔직한 16:9 썸네일 + 들어왔을 때 바로 재밌는 초반 1분 + 친구와 같이하고 싶은 구조&quot;가 핵심이다.
+
+이미지 출처: 자체 제작 도식 · Home Recommendations 2단계 알고리즘과 6대 신호·썸네일 개인화
+Status: verified
+Home Recommendations 2단계(Retrieval·Ranking), 오가닉 홈 지표 분리, 6대 신호, 16:9 커스텀 썸네일 필수 및 Thumbnail Personalization을 공식 문서에서 확인했다.
+R-HOME-DISCOVERY · 2026-12-09 · Two-Stage Recommendation / Ranking Signals / Thumbnail Personalization
+홈 추천(Recommended for You)은 후보 추출(Retrieval)과 개인화 순위(Ranking) 2단계로 동작하며 qPTR·초반 이탈률·7일 방문 일수·플레이 시간·Co-Play·결제 신호를 반영한다. 홈 추천 노출에는 16:9 커스텀 썸네일이 필수이며 다중 썸네일 등록 시 Thumbnail Personalization으로 자동 최적화된다.
+[Sources]
+https://create.roblox.com/docs/production/promotion/discovery
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="ads-manager-external" data-wd-status="verified" data-wd-concept="ads-manager-external" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="ads_manager_external_title">Ads Manager와 외부 홍보</h2>
+<p class="wd-slide-lead" data-wd-i18n="ads_manager_external_lead">16:9 스폰서 광고 자동 최적화와 숏폼·커뮤니티 유입</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-23-ads-manager.jpg" alt="Roblox Ads Manager의 16:9 스폰서 광고 3대 목표·자동 최적화·Launch Data와 YouTube·TikTok·Discord 외부 유입 도식" data-wd-i18n-alt="ads_manager_external_b0_0_alt"><figcaption data-wd-i18n="ads_manager_external_b0_0_caption">Roblox Ads Manager · 스폰서 광고와 외부 홍보</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="ads_manager_external_b1_0_0_title">16:9 스폰서 광고 · 3대 목표</strong><p data-wd-i18n="ads_manager_external_b1_0_0_body">Maximize Plays · Acquire New Users · Drive Retention 선택</p></li><li><strong data-wd-i18n="ads_manager_external_b1_0_1_title">최대 10개 썸네일 · Launch Data</strong><p data-wd-i18n="ads_manager_external_b1_0_1_body">고효율 썸네일 자동 배분 · 광고별 맞춤 온보딩 연동 지원</p></li><li><strong data-wd-i18n="ads_manager_external_b1_0_2_title">외부 SNS · 커뮤니티 병행</strong><p data-wd-i18n="ads_manager_external_b1_0_2_body">YouTube Shorts·TikTok 숏폼 클립과 Discord 팬 커뮤니티 구축</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 초기 유입을 가속할 때는 Roblox Ads Manager에서 16:9 스폰서 광고의 캠페인 목표(Maximize Plays · Acquire New Users · Drive Retention)와 최대 10개 썸네일 자동 최적화·Launch Data를 활용하고, YouTube·TikTok 숏폼과 Discord 커뮤니티 같은 외부 채널을 병행해 브랜드 팬층을 넓힙니다.
+
+17:42~17:49 · 발표 가이드. 광고는 &quot;완성된 게임의 연료&quot;이지 &quot;재미없는 게임의 치료제&quot;가 아니다. D1 리텐션과 초반 이탈률을 먼저 안정시킨 뒤 소액으로 Ads Manager 썸네일을 테스트하고, 숏폼 영상과 Discord로 팬을 모으는 순서를 강조한다.
+
+이미지 출처: 자체 제작 도식 · Roblox Ads Manager 16:9 스폰서 광고와 외부 홍보 채널 비교
+Status: verified
+Ads Manager의 16:9 스폰서 광고, 3대 캠페인 목표, 최대 10개 썸네일 자동 최적화, Launch Data 기능을 공식 문서에서 확인했다.
+R-ADS-MANAGER · 2026-12-09 · Sponsored Experiences / Campaign Objectives / Automated Thumbnail Optimization / Launch Data
+Roblox Ads Manager는 16:9 고효율 스폰서 광고를 운영하며 Maximize Plays·Acquire New Users·Drive Retention 캠페인 목표, 캠페인당 최대 10개 썸네일 자동 최적화, 유입 맞춤 온보딩용 Launch Data를 지원한다.
+[Sources]
+https://create.roblox.com/docs/production/promotion/ads-manager
+[/Sources]</aside>
+</section>
+
+<section class="wd-slide wd-lesson-slide wd-slide--content" data-wd-slide="phase1-wrapup-phase2" data-wd-status="curriculum" data-wd-concept="phase1-wrapup-phase2" role="region">
+<h2 class="wd-slide-heading" data-wd-i18n="phase1_wrapup_phase2_title">1단계 마무리와 2단계 연결</h2>
+<p class="wd-slide-lead" data-wd-i18n="phase1_wrapup_phase2_lead">MyTowerDay4 성과 점검과 2단계 팀 프로젝트 역할 공유</p>
+<div class="wd-lesson-body wd-lesson-body--split">
+<div class="wd-lesson-block"><figure class="wd-lesson-figure"><img src="materials/images/s04-24-phase2-handoff.jpg" alt="1단계 4일차 완성 여정(Day 1~4)에서 2단계 4팀 프로젝트 3대 역할로 이어지는 로드맵 도식" data-wd-i18n-alt="phase1_wrapup_phase2_b0_0_alt"><figcaption data-wd-i18n="phase1_wrapup_phase2_b0_0_caption">수업 설계 · 1단계 완료와 2단계 팀 프로젝트 연결</figcaption></figure></div>
+<div class="wd-lesson-block"><ol class="wd-lesson-steps"><li><strong data-wd-i18n="phase1_wrapup_phase2_b1_0_0_title">4일간의 완성 여정</strong><p data-wd-i18n="phase1_wrapup_phase2_b1_0_0_body">Obby → 기믹·HUD → 루프·상점·연출 → 저장·게시·운영 완주</p></li><li><strong data-wd-i18n="phase1_wrapup_phase2_b1_0_1_title">2단계 4팀 제작 진입</strong><p data-wd-i18n="phase1_wrapup_phase2_b1_0_1_body">월드·아트 / 스크립팅 / UI·QA·운영 중 희망 역할 선택·공유</p></li><li><strong data-wd-i18n="phase1_wrapup_phase2_b1_0_2_title">인계 준비와 마무리</strong><p data-wd-i18n="phase1_wrapup_phase2_b1_0_2_body">MyTowerDay4 링크·로컬 사본 점검 후 1단계 기술교육 종료</p></li></ol></div>
+</div>
+<aside hidden class="wd-lesson-notes">[맥락] 마지막으로 4일간 완성한 MyTowerDay4.rbxl의 출시·운영 설계를 돌아보고, 각자의 2단계 팀 프로젝트 희망 역할(월드·아트 / 스크립팅 / UI·운영·홍보)을 공유하며 1단계 기술교육을 마무리합니다.
+
+17:49~17:55 · 발표 가이드. 4일 전 빈 Baseplate에서 시작해 이제는 영구 저장·멀티플레이·대시보드 운영까지 아는 크리에이터로 성장했음을 격려한다. 각자의 희망 역할과 2단계에서 만들고 싶은 게임 아이디어를 공유하고 퇴실을 준비한다.
+
+17:55~18:00 · 정리 및 퇴실.
+
+이미지 출처: 자체 제작 도식 · 1단계 4일 완성 로드맵과 2단계 4팀 프로젝트 역할 연결
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+Status: curriculum
+
+[Sources]
+
 [/Sources]</aside>
 </section>
 </div></div></main>

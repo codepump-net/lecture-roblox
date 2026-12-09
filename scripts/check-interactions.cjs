@@ -56,7 +56,7 @@ const ready = page => page.waitForFunction(() => !!document.querySelector('[data
     assert.equal(await page.locator('[data-wd-slide="cover"] .cover-schedule li').count(), 3);
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(/#\/2$/);
-    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), 'chapter-01');
+    assert.equal(await page.locator('.wd-slide.is-active').getAttribute('data-wd-slide'), map01[1].id);
     await page.goto(base + '/');
     await page.setViewportSize({width: 390, height: 844});
     await page.screenshot({path: path.join(output, 'archive-mobile.png'), fullPage: true});
