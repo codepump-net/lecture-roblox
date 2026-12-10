@@ -11,15 +11,15 @@
 
 | 번호 | 파일 | 슬라이드 | 유형 | Explorer 배치 위치 | 핵심 문법 · 확인 포인트 |
 |---|---|---|---|---|---|
-| 01 | [01-HelloScript.server.luau](01-HelloScript.server.luau) | [7장](../../index.html#/7) | `Script` | `ServerScriptService/HelloScript` | `print()`, `Output` 확인, 오타 복구 실습 |
-| 02 | [02-ServerTest.server.luau](02-ServerTest.server.luau) | [24장](../../index.html#/24) | `Script` | `ServerScriptService/ServerTest` | `Output` `Show Context` → `Server` 확인 |
-| 03 | [03-ClientTest.client.luau](03-ClientTest.client.luau) | [24장](../../index.html#/24) | `LocalScript` | `StarterPlayer/StarterPlayerScripts/ClientTest` | `Output` `Show Context` → `Client` 확인 |
-| 04 | [04-BlinkScript.server.luau](04-BlinkScript.server.luau) | [25장](../../index.html#/25) | `Script` | `Workspace/BlinkPad/BlinkScript` | `script.Parent`, `while true do`, `task.wait(1)` |
-| 05 | [05-ReactScript.server.luau](05-ReactScript.server.luau) | [26장](../../index.html#/26) | `Script` | `Workspace/TouchPad/ReactScript` | `Touched:Connect`, `Humanoid` 판별, `busy` debounce |
-| 06 | [06-KillScript.server.luau](06-KillScript.server.luau) | [30장](../../index.html#/30) | `Script` | `Workspace/KillPart/KillScript` | `hum.Health = 0` 즉시 리스폰 |
-| 07 | [07-FadeScript.server.luau](07-FadeScript.server.luau) | [31장](../../index.html#/31) | `Script` | `Workspace/FadePad/FadeScript` | `Transparency`, `CanCollide`, `task.wait()` 복구 |
-| 08 | [08-BoostScript.server.luau](08-BoostScript.server.luau) | [32장](../../index.html#/32) | `Script` | `Workspace/BoostPad/BoostScript` | `UseJumpPower = false`, `JumpHeight` 일시 상승 |
-| 09 | [09-ToggleUI.client.luau](09-ToggleUI.client.luau) | [37장](../../index.html#/37) | `LocalScript` | `StarterGui/TowerHud/HelpBtn/ToggleUI` | `Activated:Connect`, `not` 반전 토글, `if ~ else` |
+| 01 | [01-HelloScript.server.luau](01-HelloScript.server.luau) | [8장](../../index.html#/8) | `Script` | `ServerScriptService/HelloScript` | `print()`, `Output` 확인, 오타 복구 실습 |
+| 02 | [02-ServerTest.server.luau](02-ServerTest.server.luau) | [26장](../../index.html#/26) | `Script` | `ServerScriptService/ServerTest` | `Output` `Show Context` → `Server` 확인 |
+| 03 | [03-ClientTest.client.luau](03-ClientTest.client.luau) | [26장](../../index.html#/26) | `LocalScript` | `StarterPlayer/StarterPlayerScripts/ClientTest` | `Output` `Show Context` → `Client` 확인 |
+| 04 | [04-BlinkScript.server.luau](04-BlinkScript.server.luau) | [27장](../../index.html#/27) | `Script` | `Workspace/BlinkPad/BlinkScript` | `script.Parent`, `while true do`, `task.wait(1)` |
+| 05 | [05-ReactScript.server.luau](05-ReactScript.server.luau) | [28장](../../index.html#/28) | `Script` | `Workspace/TouchPad/ReactScript` | `Touched:Connect`, `Humanoid` 판별, `busy` debounce |
+| 06 | [06-KillScript.server.luau](06-KillScript.server.luau) | [32장](../../index.html#/32) | `Script` | `Workspace/KillPart/KillScript` | `hum.Health = 0` 즉시 리스폰 |
+| 07 | [07-FadeScript.server.luau](07-FadeScript.server.luau) | [33장](../../index.html#/33) | `Script` | `Workspace/FadePad/FadeScript` | `Transparency`, `CanCollide`, `task.wait()` 복구 |
+| 08 | [08-BoostScript.server.luau](08-BoostScript.server.luau) | [34장](../../index.html#/34) | `Script` | `Workspace/BoostPad/BoostScript` | `UseJumpPower = false`, `JumpHeight` 일시 상승 |
+| 09 | [09-ToggleUI.client.luau](09-ToggleUI.client.luau) | [39장](../../index.html#/39) | `LocalScript` | `StarterGui/TowerHud/HelpBtn/ToggleUI` | `Activated:Connect`, `not` 반전 토글, `if ~ else` |
 
 ---
 
@@ -31,18 +31,18 @@
 
 | 스크립트 | Explorer 경로 (`Workspace.ObbySample.Obby.` 이하) | 연결 슬라이드 | 비교 학습 포인트 |
 |---|---|---|---|
-| `SfxPart.Script` | `Rest_1.SfxPart.Script` | [23장](../../index.html#/23) · [26장](../../index.html#/26) | 2교시 `local function onTouch(hit)` + `FindFirstChildOfClass("Humanoid")` + `isTouched` debounce + `task.wait(2)` 패턴의 실전 사운드 트리거 |
-| `DamageBrick` | `Preview.Damage.DamageBrick` | [30장](../../index.html#/30) | 킬파트(`Health = 0`)와 대비되는 체력 감소형(`TakeDamage(20)` + 1초 debounce). 구버전 `wait(1)` → `task.wait(1)`, `hit.parent` → `hit.Parent` 개선 사례로도 활용 |
-| `DisappearPart` | `Test_3.Sphere.DisappearPart` | [31장](../../index.html#/31) | 기본 `FadeScript`(즉시 `Transparency = 1`)의 심화 버전. `TweenService`로 1초 동안 서서히 투명해진 뒤 `CanCollide = false` → `task.wait(2)` → 부드럽게 복구 |
-| `ConveyorBrick` | `Test_1.Conveyor.ConveyorBrick` | [22장](../../index.html#/22) · [33장](../../index.html#/33) | 3줄 초간단 컨베이어 벨트. 단, 구버전 `while wait() do`와 비권장 `Velocity` 대신 최신 `AssemblyLinearVelocity` + `task.wait()` 권장 안내 포인트 |
+| `SfxPart.Script` | `Rest_1.SfxPart.Script` | [25장](../../index.html#/25) · [28장](../../index.html#/28) | 2교시 `local function onTouch(hit)` + `FindFirstChildOfClass("Humanoid")` + `isTouched` debounce + `task.wait(2)` 패턴의 실전 사운드 트리거 |
+| `DamageBrick` | `Preview.Damage.DamageBrick` | [32장](../../index.html#/32) | 킬파트(`Health = 0`)와 대비되는 체력 감소형(`TakeDamage(20)` + 1초 debounce). 구버전 `wait(1)` → `task.wait(1)`, `hit.parent` → `hit.Parent` 개선 사례로도 활용 |
+| `DisappearPart` | `Test_3.Sphere.DisappearPart` | [33장](../../index.html#/33) | 기본 `FadeScript`(즉시 `Transparency = 1`)의 심화 버전. `TweenService`로 1초 동안 서서히 투명해진 뒤 `CanCollide = false` → `task.wait(2)` → 부드럽게 복구 |
+| `ConveyorBrick` | `Test_1.Conveyor.ConveyorBrick` | [24장](../../index.html#/24) · [35장](../../index.html#/35) | 3줄 초간단 컨베이어 벨트. 단, 구버전 `while wait() do`와 비권장 `Velocity` 대신 최신 `AssemblyLinearVelocity` + `task.wait()` 권장 안내 포인트 |
 
 ### B. 3교시 심화 · 복제 활용 가능 스크립트 (3종)
 
 | 스크립트 | Explorer 경로 (`Workspace.ObbySample.Obby.` 이하) | 활용 시점 | 핵심 기믹과 사용 API |
 |---|---|---|---|
-| `RotatePart` | `Test_2.Normal.RotatePart` | [33장](../../index.html#/33) | `RunService.Heartbeat(dt)` + `CFrame.Angles`로 매 프레임 부드럽게 회전하는 장애물 |
-| `ScalePart` | `Final_1.Normal.ScalePart` | [33장](../../index.html#/33) | `while true do` + `TweenService`(`Elastic`)로 크기가 커졌다 작아졌다 반복하는 발판 |
-| `CelebrationTrigger` | `Final.VictoryTrigger.CelebrationTrigger` | [33장](../../index.html#/33) · [39장](../../index.html#/39) | 꼭대기 완주 축포. 플레이어별 쿨다운 테이블(`cooldowns[player]`), `Sound`, `ParticleEmitter`, `Debris` 조합 |
+| `RotatePart` | `Test_2.Normal.RotatePart` | [35장](../../index.html#/35) | `RunService.Heartbeat(dt)` + `CFrame.Angles`로 매 프레임 부드럽게 회전하는 장애물 |
+| `ScalePart` | `Final_1.Normal.ScalePart` | [35장](../../index.html#/35) | `while true do` + `TweenService`(`Elastic`)로 크기가 커졌다 작아졌다 반복하는 발판 |
+| `CelebrationTrigger` | `Final.VictoryTrigger.CelebrationTrigger` | [35장](../../index.html#/35) · [41장](../../index.html#/41) | 꼭대기 완주 축포. 플레이어별 쿨다운 테이블(`cooldowns[player]`), `Sound`, `ParticleEmitter`, `Debris` 조합 |
 
 ### C. 제공 에셋으로만 배치·복제 권장 (3종 · 3주차 이후 심화)
 

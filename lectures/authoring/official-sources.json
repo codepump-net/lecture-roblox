@@ -755,6 +755,13 @@
     "section": "Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor",
     "finding": "Roblox Studio 내장 Script Editor는 구문 강조, 데이터 모델·API 자동 완성(Tab/Enter), Go to Declaration, Find/Replace(Ctrl+F/⌘F, 전체 검색 Ctrl+Shift+F/⌘Shift+F), Script Analysis 실시간 정적 분석, 멀티 커서, Code Assist를 기본 제공한다."
   },
+  "R-STUDIO-PLUGINS": {
+    "title": "Plugins",
+    "url": "https://create.roblox.com/docs/studio/plugins.md",
+    "checked_on": "2026-12-09",
+    "section": "Overview / Community plugins / Creator Store / Building plugins",
+    "finding": "Roblox Studio 플러그인은 Studio에 사용자 정의 기능·도구·UI를 추가하는 확장 기능이다. 커뮤니티 개발자가 제작한 다양한 플러그인을 Creator Store(웹·Studio Toolbox)에서 설치해 활용할 수 있으며, 개발자가 직접 플러그인을 제작·배포할 수도 있다."
+  },
   "R-STUDIO-DEBUGGING": {
     "title": "Debugging",
     "url": "https://create.roblox.com/docs/studio/debugging.md",
@@ -795,7 +802,7 @@
     "url": "https://create.roblox.com/docs/luau.md",
     "checked_on": "2026-12-09",
     "section": "개요 / Support in Studio / Types / Features",
-    "finding": "Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다."
+    "finding": "Luau는 Lua 5.1에서 파생된 빠르고(fast) 작고(small) 안전한(safe, 샌드박스 격리) 점진적 타입(gradually typed) 임베디드 스크립팅 언어로, Roblox가 자체 컴파일러·인터프리터·타입 검사기를 발전시켜 Studio 자동 완성·정적 분석과 통합 제공한다. nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입, 제어 구조, 일반화 반복을 지원한다."
   },
   "R-TASK-LIB": {
     "title": "task",
@@ -909,6 +916,20 @@
     "section": "UDim2 / Scale vs Offset",
     "finding": "GuiObject의 Position과 Size는 UDim2.new(scaleX, offsetX, scaleY, offsetY)로 지정한다. Scale(0~1 비율)은 다양한 화면 해상도에 맞춰 자동 확대·축소되고, Offset은 고정 픽셀 단위로 유지된다."
   },
+  "R-CFRAME-VECTOR3": {
+    "title": "CFrames",
+    "url": "https://create.roblox.com/docs/workspace/cframes.md",
+    "checked_on": "2026-12-10",
+    "section": "Position and Orientation / CFrame + Vector3 offset",
+    "finding": "CFrame(Coordinate Frame)은 3D 공간의 위치(Vector3)와 회전(Orientation)을 함께 저장하는 데이터 타입이다. CFrame + Vector3 연산은 회전 방향을 유지한 채 월드 좌표 기준으로 위치만 지정한 Vector3만큼 오프셋 이동시킨다."
+  },
+  "R-CORE-LOOPS": {
+    "title": "Core loops",
+    "url": "https://create.roblox.com/docs/production/game-design/core-loops",
+    "checked_on": "2026-12-10",
+    "section": "Minute to minute player interaction / Most repeated set of actions / Progression engine",
+    "finding": "Roblox 공식 게임 디자인 가이드는 게임의 코어 루프를 분 단위 상호작용(Explore), 가장 반복되는 핵심 행동(Fight), 진행 엔진(Upgrade) 3단계 순환 구조로 정의하며, 진행 시스템이 없으면 게임이 단조롭고 얕아진다고 설명한다."
+  },
   "R-DATASTORE-BASICS": {
     "title": "Data Stores",
     "url": "https://create.roblox.com/docs/cloud-services/data-stores",
@@ -999,5 +1020,33 @@
     "checked_on": "2026-12-09",
     "section": "Sponsored Experiences / Campaign Objectives / Automated Thumbnail Optimization / Launch Data",
     "finding": "Roblox Ads Manager는 16:9 고효율 스폰서 광고를 운영하며 Maximize Plays·Acquire New Users·Drive Retention 캠페인 목표, 캠페인당 최대 10개 썸네일 자동 최적화, 유입 맞춤 온보딩용 Launch Data를 지원한다."
+  },
+  "R-REMOTE-FUNCTION": {
+    "title": "Remote events and callbacks — RemoteFunction",
+    "url": "https://create.roblox.com/docs/scripting/events/remote",
+    "checked_on": "2026-12-10",
+    "section": "Remote functions / Client → server / Server → client",
+    "finding": "RemoteFunction은 InvokeServer()로 클라이언트에서 서버의 OnServerInvoke 콜백을 호출하고 반환값이 올 때까지 호출 스크립트 실행을 일시 정지(yield)하는 양방향 동기 통신 수단이다. 서버에서 클라이언트로 호출하는 InvokeClient는 클라이언트 지연·종료·조작 시 서버 스레드가 영구 대기할 위험이 있어 권장하지 않는다."
+  },
+  "R-BINDABLE-EVENTS": {
+    "title": "Bindable events and callbacks",
+    "url": "https://create.roblox.com/docs/scripting/events/bindable",
+    "checked_on": "2026-12-10",
+    "section": "BindableEvent / BindableFunction",
+    "finding": "BindableEvent는 클라이언트–서버 경계를 넘지 않고 같은 실행 환경 내부(서버↔서버 또는 클라이언트↔클라이언트)의 서로 다른 스크립트 간 단방향 비동기 신호(Fire / Event)를 전달한다."
+  },
+  "R-STUDIO-ASSISTANT": {
+    "title": "Roblox Studio Assistant",
+    "url": "https://create.roblox.com/docs/assistant",
+    "checked_on": "2026-12-10",
+    "section": "Overview / Prompts / Creator Store search and instance editing",
+    "finding": "Roblox Studio Assistant는 자연어 프롬프트로 Creator Store 에셋(오디오 등) 검색·삽입과 선택한 파트 내 ParticleEmitter·Sound 생성 및 속성 설정을 지원한다. Explorer에서 대상 객체를 선택한 뒤 요청하고, 생성 결과를 대화로 반복 조정할 수 있다."
+  },
+  "R-EASING-STYLE": {
+    "title": "Enum.EasingStyle",
+    "url": "https://create.roblox.com/docs/reference/engine/enums/EasingStyle",
+    "checked_on": "2026-12-10",
+    "section": "EasingStyle curves (Easing-Styles-In.png)",
+    "finding": "TweenInfo의 EasingStyle은 Linear, Sine, Quad, Cubic, Quart, Quint, Exponential, Circular, Back, Bounce, Elastic 등 보간 속도 곡선을 결정하며, 공식 문서의 Easing-Styles-In.png 차트로 각 곡선 특성을 확인할 수 있다."
   }
 }

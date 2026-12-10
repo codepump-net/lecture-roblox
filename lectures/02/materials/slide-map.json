@@ -24,7 +24,7 @@
     "id": "chapter-01-why-scripting",
     "kind": "content",
     "title": "스크립팅이 필요한 이유",
-    "subtitle": "정적인 타워 블록에 반응·규칙·움직임을 더하는 스크립트",
+    "subtitle": "3D 월드를 상호작용과 규칙이 살아있는 게임으로 바꾸는 핵심",
     "status": "curriculum",
     "source_ids": [],
     "sources": [],
@@ -32,6 +32,23 @@
   },
   {
     "number": 4,
+    "id": "chapter-01-what-is-luau",
+    "kind": "content",
+    "title": "로블록스 공식 언어 · Luau",
+    "subtitle": "가볍고 배우기 쉬운 Lua의 특성을 바탕으로 발전시킨 공식 언어",
+    "status": "verified",
+    "source_ids": [
+      "R-LUAU-OVERVIEW",
+      "R-SCRIPT-EDITOR"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/luau.md",
+      "https://create.roblox.com/docs/studio/script-editor.md"
+    ],
+    "review_note": "Luau가 Lua 5.1에서 파생된 빠르고(fast)·작고(small)·안전한(safe, 샌드박스)·점진적 타입(gradually typed) 임베디드 스크립팅 언어임을 공식 Luau·Script Editor 문서와 대조했다."
+  },
+  {
+    "number": 5,
     "id": "chapter-01-studio-env",
     "kind": "content",
     "title": "Studio 스크립팅 환경",
@@ -40,19 +57,21 @@
     "source_ids": [
       "R-SCRIPT-EDITOR",
       "R-STUDIO-OUTPUT",
+      "R-STUDIO-DEBUGGING",
       "R-STUDIO-COMMAND",
       "R-STUDIO-OVERVIEW"
     ],
     "sources": [
       "https://create.roblox.com/docs/studio/script-editor.md",
       "https://create.roblox.com/docs/studio/output.md",
+      "https://create.roblox.com/docs/studio/debugging.md",
       "https://create.roblox.com/docs/studio/overview.md",
       "https://create.roblox.com/docs/studio/overview"
     ],
-    "review_note": "Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Studio interface 문서와 대조했다."
+    "review_note": "Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Debugging·Studio interface 문서와 대조했다."
   },
   {
-    "number": 5,
+    "number": 6,
     "id": "chapter-01-script-editor",
     "kind": "content",
     "title": "스크립트 편집기 핵심 기능",
@@ -67,7 +86,7 @@
     "review_note": "Autocomplete(데이터 모델·변수·API 제안 및 Tab/Enter 확정), Script Analysis 실시간 진단, Find/Replace 단축키, Multi-cursor, Code Assist 주의사항을 공식 Script Editor 문서와 대조했다."
   },
   {
-    "number": 6,
+    "number": 7,
     "id": "chapter-01-output-debug",
     "kind": "content",
     "title": "실행 확인과 디버깅 도구",
@@ -86,7 +105,7 @@
     "review_note": "Output 창의 유형·컨텍스트·검색 필터와 Ctrl+K(⌘K) 지우기, Breakpoint 여백 클릭 설정·노란 활성 화살표·F11/F10/Shift+F11 단계 실행, Command Bar 경로를 공식 Output·Debugging·Studio interface 문서와 대조했다."
   },
   {
-    "number": 7,
+    "number": 8,
     "id": "chapter-01-hello-world",
     "kind": "content",
     "title": "실습 ① Hello World",
@@ -107,7 +126,7 @@
     "review_note": "ServerScriptService에 Script를 삽입해 print()를 작성하고 Play·Output·Stop으로 확인하는 절차를 공식 Create a script·Output·Testing modes·Explorer 문서와 대조했다."
   },
   {
-    "number": 8,
+    "number": 9,
     "id": "chapter-01-error-command",
     "kind": "content",
     "title": "실습 ② 오류 읽기와 실행",
@@ -128,7 +147,26 @@
     "review_note": "Script Editor 구문 오류 밑줄, Output의 오류 표시·줄 번호 확인, Command Bar의 Luau 즉시 실행 동작을 공식 Script Editor·Output·Studio interface 문서와 대조했다."
   },
   {
-    "number": 9,
+    "number": 10,
+    "id": "chapter-01-dev-ecosystem",
+    "kind": "content",
+    "title": "로블록스 개발 도구 생태계",
+    "subtitle": "외부 개발자가 만든 풍부한 코딩·협업 도구와 플러그인 생태계",
+    "status": "verified",
+    "source_ids": [
+      "R-STUDIO-PLUGINS",
+      "R-ROKIT-DOCS",
+      "R-ROJO-INSTALL"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/studio/plugins.md",
+      "https://github.com/rojo-rbx/rokit",
+      "https://rojo.space/docs/v7/getting-started/installation/"
+    ],
+    "review_note": "Roblox Studio 플러그인의 기능 확장·자체 제작 가능성과 커뮤니티 기반 Rokit·Rojo 외부 개발 도구 생태계를 공식 Plugins·Rokit·Rojo 문서와 대조했다."
+  },
+  {
+    "number": 11,
     "id": "chapter-01-external-tools",
     "kind": "content",
     "title": "외부 도구 · Rokit과 Rojo",
@@ -145,7 +183,7 @@
     "review_note": "Rokit의 Roblox 프로젝트 툴체인 관리 역할과 Rojo의 로컬 파일–Studio 동기화 역할을 Rokit 공식 README 및 Rojo v7 공식 Installation 문서와 대조했다."
   },
   {
-    "number": 10,
+    "number": 12,
     "id": "chapter-01-rokit-rojo-arch",
     "kind": "content",
     "title": "Rokit · Rojo 연동 구조",
@@ -164,7 +202,7 @@
     "review_note": "Rokit의 프로젝트별 도구 관리(rokit.toml), Rojo의 default.project.json·src/ 구조, rojo serve(localhost:34872) 및 Studio 플러그인 Connect 실시간 동기화 흐름을 공식 문서와 대조했다."
   },
   {
-    "number": 11,
+    "number": 13,
     "id": "chapter-01-rokit-rojo-setup",
     "kind": "content",
     "title": "Rojo 환경 구축 4단계",
@@ -183,7 +221,7 @@
     "review_note": "rokit init, rokit add rojo-rbx/rojo, rokit install, rojo plugin install, rojo init, rojo serve 및 Studio Plugins 탭 Rojo Connect 절차를 Rokit·Rojo v7 공식 원문과 대조했다."
   },
   {
-    "number": 12,
+    "number": 14,
     "id": "chapter-01-studio-mcp",
     "kind": "content",
     "title": "Studio MCP 연동 방법",
@@ -198,7 +236,7 @@
     "review_note": "Studio 내장 MCP 서버(stdio), Assistant → … → Manage MCP Servers → Enable Studio as MCP server, Quick connect 지원 7종 클라이언트, macOS/Windows 수동 경로, 녹색 표시등 및 보안 경고를 공식 Connect to the Roblox Studio MCP server 문서(2026-12-07 갱신)와 대조했다."
   },
   {
-    "number": 13,
+    "number": 15,
     "id": "chapter-01-wrapup",
     "kind": "content",
     "title": "개발환경 선택 가이드",
@@ -209,7 +247,7 @@
     "review_note": "수업 공통 실습 기준(Studio)과 개발·AI 친숙자 선택 병행(Rojo·MCP) 운영 방침을 안내하는 교수 설계 슬라이드다."
   },
   {
-    "number": 14,
+    "number": 16,
     "id": "chapter-02",
     "kind": "chapter",
     "title": "스크립트 구조와 Luau",
@@ -220,7 +258,7 @@
     "review_note": ""
   },
   {
-    "number": 15,
+    "number": 17,
     "id": "chapter-02-client-server",
     "kind": "content",
     "title": "서버와 클라이언트의 역할",
@@ -235,7 +273,7 @@
     "review_note": "Roblox의 기본 멀티플레이 클라이언트–서버 구조, 서버 최종 권한과 Replication, 클라이언트의 3D 렌더링·로컬 UI 실행을 공식 Client-server runtime 문서와 대조했다."
   },
   {
-    "number": 16,
+    "number": 18,
     "id": "chapter-02-script-types",
     "kind": "content",
     "title": "Script 3종의 역할 비교",
@@ -250,7 +288,7 @@
     "review_note": "Script(Legacy 기본 서버 실행 및 RunContext), LocalScript(클라이언트 전용), ModuleScript(require() 재사용)의 정의를 공식 Script types and locations 문서와 대조했다."
   },
   {
-    "number": 17,
+    "number": 19,
     "id": "chapter-02-script-locations",
     "kind": "content",
     "title": "스크립트 실행 위치 규칙",
@@ -267,7 +305,7 @@
     "review_note": "ServerScriptService·Workspace·StarterPlayerScripts·StarterGui·ReplicatedStorage별 Script(Legacy)와 LocalScript 실행 여부를 공식 Script types and locations·Data model 문서와 대조했다."
   },
   {
-    "number": 18,
+    "number": 20,
     "id": "chapter-02-luau-features",
     "kind": "content",
     "title": "Luau 언어의 핵심 특징",
@@ -284,7 +322,7 @@
     "review_note": "Luau의 Lua 5.1 파생, 점진적 타입, 1-based 배열, ~= 연산자, nil/false 거짓 평가, 복합 대입 및 일반화 반복을 공식 Luau·Scripting 문서와 대조했다."
   },
   {
-    "number": 19,
+    "number": 21,
     "id": "chapter-02-variables",
     "kind": "content",
     "title": "변수와 기본 자료형",
@@ -301,7 +339,7 @@
     "review_note": "local 범위 선언 권장, string·number·boolean·nil 기본 자료형을 공식 Luau·Scripting·Variables 문서와 대조했다."
   },
   {
-    "number": 20,
+    "number": 22,
     "id": "chapter-02-hierarchy-props",
     "kind": "content",
     "title": "계층 경로와 속성 제어",
@@ -320,7 +358,7 @@
     "review_note": "Explorer 부모–자식 계층, script.Parent 참조, BasePart의 Color·Transparency·CanCollide·Material 속성 대입을 공식 문서와 대조했다."
   },
   {
-    "number": 21,
+    "number": 23,
     "id": "chapter-02-conditionals",
     "kind": "content",
     "title": "연산자와 if 조건문",
@@ -337,7 +375,7 @@
     "review_note": "대입(=), 비교(==, ~=, <=, <), 논리(and, or, not) 연산자와 if–elseif–else–end 위에서 아래 평가 규칙을 공식 Operators·Control structures 문서와 대조했다."
   },
   {
-    "number": 22,
+    "number": 24,
     "id": "chapter-02-loops",
     "kind": "content",
     "title": "반복문과 task.wait()",
@@ -354,7 +392,7 @@
     "review_note": "숫자 for 루프(시작·끝·증감), while true do 무한 루프, 무한 루프 내 task.wait() 필수 경고를 공식 Control structures·task 문서와 대조했다."
   },
   {
-    "number": 23,
+    "number": 25,
     "id": "chapter-02-events-debounce",
     "kind": "content",
     "title": "함수와 Touched 이벤트",
@@ -375,7 +413,7 @@
     "review_note": "local function 선언, BasePart.Touched:Connect(함수)와 hit 매개변수 전달, task.wait()를 이용한 중복 방지 흐름을 공식 Functions·Events·BasePart·task 문서와 대조했다."
   },
   {
-    "number": 24,
+    "number": 26,
     "id": "chapter-02-practice",
     "kind": "content",
     "title": "실습 ① 실행 위치 비교",
@@ -394,7 +432,7 @@
     "review_note": "Output 창의 Show Context 옵션, ServerScriptService/StarterPlayerScripts 실행과 ReplicatedStorage 미실행 동작을 공식 Output·Script types and locations 문서와 대조했다."
   },
   {
-    "number": 25,
+    "number": 27,
     "id": "chapter-02-practice-loop",
     "kind": "content",
     "title": "실습 ② 깜빡이는 발판",
@@ -415,7 +453,7 @@
     "review_note": "while true do, task.wait(), BasePart.Transparency·Color3.fromRGB 변경 및 Play/Stop 검증 절차를 공식 문서와 대조했다."
   },
   {
-    "number": 26,
+    "number": 28,
     "id": "chapter-02-practice-touch",
     "kind": "content",
     "title": "실습 ③ 밟으면 반응하는 발판",
@@ -436,7 +474,7 @@
     "review_note": "BasePart.Touched:Connect, FindFirstChild(\"Humanoid\") 분기, boolean debounce와 task.wait() 복구 흐름을 공식 문서와 대조했다."
   },
   {
-    "number": 27,
+    "number": 29,
     "id": "chapter-02-summary",
     "kind": "content",
     "title": "Luau 핵심 문법 요약",
@@ -447,7 +485,7 @@
     "review_note": "2교시 학습 문법을 3교시 타워맵 기믹과 인터페이스 실습으로 연결하는 교수 설계 정리 슬라이드다."
   },
   {
-    "number": 28,
+    "number": 30,
     "id": "chapter-03",
     "kind": "chapter",
     "title": "타워맵 기믹과 인터페이스",
@@ -458,7 +496,7 @@
     "review_note": ""
   },
   {
-    "number": 29,
+    "number": 31,
     "id": "chapter-03-tower-map",
     "kind": "content",
     "title": "타워 적용 지도",
@@ -469,7 +507,7 @@
     "review_note": "2교시에서 배운 Script(서버)와 LocalScript(클라이언트)를 1일차 타워맵에 적용하는 교수 설계 지도다."
   },
   {
-    "number": 30,
+    "number": 32,
     "id": "chapter-03-killpart",
     "kind": "content",
     "title": "파트 예제 ① 킬파트",
@@ -490,7 +528,7 @@
     "review_note": "BasePart.Touched, FindFirstChild(\"Humanoid\"), Humanoid.Health = 0 사망·리스폰 동작을 공식 문서와 대조했다."
   },
   {
-    "number": 31,
+    "number": 33,
     "id": "chapter-03-fadepad",
     "kind": "content",
     "title": "파트 예제 ② 사라지는 발판",
@@ -511,7 +549,7 @@
     "review_note": "BasePart.Transparency(0~1), BasePart.CanCollide, Touched, task.wait() 조합을 공식 BasePart·task 문서와 대조했다. 0.5초·2초는 수업용 밸런스 값이다."
   },
   {
-    "number": 32,
+    "number": 34,
     "id": "chapter-03-boostpad",
     "kind": "content",
     "title": "파트 예제 ③ 부스트 패드",
@@ -530,7 +568,7 @@
     "review_note": "Humanoid.UseJumpPower=false 및 JumpHeight(스터드 단위) 제어를 공식 Humanoid 문서와 대조했다. 14·7.2·3초는 수업용 체험 값이다."
   },
   {
-    "number": 33,
+    "number": 35,
     "id": "chapter-03-practice-parts",
     "kind": "content",
     "title": "실습 ① 타워 파트 기믹",
@@ -549,7 +587,7 @@
     "review_note": "Explorer Duplicate(자식 Script 포함 복제)와 Play/Stop 검증 절차를 공식 Explorer·Testing modes 문서와 대조했다. 기믹 배치는 수업 설계다."
   },
   {
-    "number": 34,
+    "number": 36,
     "id": "chapter-03-ui-concepts",
     "kind": "content",
     "title": "게임 인터페이스 3대 유형",
@@ -566,7 +604,7 @@
     "review_note": "ScreenGui(StarterGui→PlayerGui 복제), SurfaceGui(BasePart Face 평면 표시), BillboardGui(항상 카메라 방향 표시)의 정의와 공식 이미지를 Creator Hub 원문과 대조했다."
   },
   {
-    "number": 35,
+    "number": 37,
     "id": "chapter-03-decal-texture",
     "kind": "content",
     "title": "Decal과 Texture 적용",
@@ -585,7 +623,7 @@
     "review_note": "Decal(면 맞춤 스트레치)과 Texture(StudsPerTileU/V 반복), Face·ColorMapContent·Color3·Transparency 속성 및 Show Orientation Indicator를 공식 Textures and decals 문서와 대조했다."
   },
   {
-    "number": 36,
+    "number": 38,
     "id": "chapter-03-ui-styling",
     "kind": "content",
     "title": "이미지 · 폰트 UI 디자인",
@@ -604,7 +642,7 @@
     "review_note": "StarterGui→PlayerGui 복제 구조, TextLabel(FontFace·TextScaled·TextColor3), ImageLabel(Image·BackgroundTransparency=1), TextButton(Activated) 속성을 공식 UI 문서와 대조했다."
   },
   {
-    "number": 37,
+    "number": 39,
     "id": "chapter-03-ui-script",
     "kind": "content",
     "title": "화면 UI 스크립트 연동",
@@ -623,7 +661,7 @@
     "review_note": "LocalScript에서 GuiButton.Activated:Connect() 연결과 GuiObject.Visible 반전 토글 동작을 공식 Text & image buttons·On-screen UI containers 문서와 대조했다."
   },
   {
-    "number": 38,
+    "number": 40,
     "id": "chapter-03-practice-ui",
     "kind": "content",
     "title": "실습 ② 이미지·폰트·UI",
@@ -646,7 +684,7 @@
     "review_note": "Decal/Texture Asset ID 적용, SurfaceGui.Face 방향 확인, StarterGui 내 ScreenGui·ImageLabel·TextLabel(FontFace)·TextButton(Activated) 실습 절차를 공식 UI·Decal 문서와 대조했다."
   },
   {
-    "number": 39,
+    "number": 41,
     "id": "chapter-03-final-wrapup",
     "kind": "content",
     "title": "완주 검증과 2일차 정리",

@@ -19,21 +19,34 @@
 이미지 출처: 1일차 80×80 타워 예제(ObbySample) 화면과 2일차 확장 기믹 비교 교육용 와이드 도식
 참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 
-## [4장](../index.html#/4) · Studio 스크립팅 환경
+## [4장](../index.html#/4) · 로블록스 공식 언어 · Luau
+
+[맥락] 로블록스는 엔진에 넣기 쉽고 빠르며 안전하고 배우기 쉬운 Lua의 특성을 채택해, 이를 자체 발전시킨 공식 스크립팅 언어 ‘Luau(루아우)’를 사용합니다.
+
+15:05~15:09 · Luau 소개. 수강생이 가장 먼저 궁금해하는 “로블록스에서는 왜 Lua(Luau)를 쓰나요?”에 4가지 핵심 특성(가벼운 임베디드 크기·빠른 실행 속도·안전한 격리 실행·단순한 문법)으로 간결하게 답한다. Roblox가 이 Lua 5.1의 장점을 유지하면서 실행 속도와 오류 점검 기능을 강화해 발전시킨 언어가 바로 Luau(발음: 루아우)임을 짚고, 문법 세부 규칙은 2교시에서 실습과 함께 익힘을 예고한다.
+
+이미지 출처: Roblox Creator Hub 공식 Luau 문서 기반 Lua 채택 이유 4가지 및 Luau 발전 요약 와이드 도식
+
+### 참고 자료
+- [R-LUAU-OVERVIEW · Luau](https://create.roblox.com/docs/luau.md) *(확인일: 2026-12-09 · 개요 / Support in Studio / Types / Features)*
+- [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
+
+## [5장](../index.html#/5) · Studio 스크립팅 환경
 
 [맥락] 이를 위해 Roblox Studio는 별도 프로그램 없이도 Script 탭, Script Editor, Explorer, Output, Script Analysis, Command Bar가 한곳에 통합된 스크립팅 환경을 기본 제공합니다.
 
 15:06~15:11 · Studio 스크립팅 지도. 1일차에 익힌 4대 영역(상단 툴바·뷰포트·Explorer·Properties)에 오늘 Script Editor·Output·Script Analysis·Command Bar가 추가된다. 별도 IDE 설치 없이 Studio 안에서 바로 코딩하고 Play로 검증할 수 있음을 짚는다.
 
-이미지 출처: Roblox Creator Hub 공식 문서(Script Editor · Output · Debugging)의 실제 Studio 인터페이스 화면 결합
+이미지 출처: 실제 Roblox Studio Script 탭 캡처와 Roblox Creator Hub 공식 문서(Script Editor · Output) 화면 결합
 
 ### 참고 자료
 - [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
 - [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
+- [R-STUDIO-DEBUGGING · Debugging](https://create.roblox.com/docs/studio/debugging.md) *(확인일: 2026-12-09 · Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console))*
 - [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
 - [R-STUDIO-OVERVIEW · Studio interface](https://create.roblox.com/docs/studio/overview) *(확인일: 2026-12-02 · Toolbar and mezzanine / 3D viewport & Camera controls / Frequently-used tools)*
 
-## [5장](../index.html#/5) · 스크립트 편집기 핵심 기능
+## [6장](../index.html#/6) · 스크립트 편집기 핵심 기능
 
 [맥락] 그중 코드를 작성하는 Script Editor는 자동 완성(Autocomplete), 실시간 구문 검사(Linter), 코드 접기, 찾기·바꾸기 기능을 지원해 초심자도 오타와 문법 실수를 줄이며 빠르게 코드를 입력할 수 있습니다.
 
@@ -44,7 +57,7 @@
 ### 참고 자료
 - [R-SCRIPT-EDITOR · Script Editor](https://create.roblox.com/docs/studio/script-editor.md) *(확인일: 2026-12-09 · Autocomplete features / Code navigation / Find and replace / Real-time feedback (Script Analysis, Output) / Code Assist / Multi-cursor)*
 
-## [6장](../index.html#/6) · 실행 확인과 디버깅 도구
+## [7장](../index.html#/7) · 실행 확인과 디버깅 도구
 
 [맥락] 작성한 코드가 의도대로 동작하는지는 Output 창에서 실행 로그와 오류 위치를 확인하고, Command Bar로 한 줄 명령을 즉시 시험하거나 중단점(Breakpoint)으로 실행 흐름을 멈춰 점검합니다.
 
@@ -57,7 +70,7 @@
 - [R-STUDIO-DEBUGGING · Debugging](https://create.roblox.com/docs/studio/debugging.md) *(확인일: 2026-12-09 · Breakpoint debugging / Workflow / Monitoring (Breakpoints, Call Stack, Watch) / Additional debugging tools (Command Bar, Developer Console))*
 - [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
 
-## [7장](../index.html#/7) · 실습 ① Hello World
+## [8장](../index.html#/8) · 실습 ① Hello World
 
 [맥락] 이제 직접 내 1일차 타워 파일(또는 제공 예제 파일)의 ServerScriptService에 첫 Script를 추가하고 `print("Hello, World!")`를 실행해 Output 창에 인사말이 출력되는지 확인해 봅니다.
 
@@ -71,7 +84,7 @@
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 - [R-STUDIO-EXPLORER · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · 소개 / Parent-child hierarchy / Object insertion)*
 
-## [8장](../index.html#/8) · 실습 ② 오류 읽기와 실행
+## [9장](../index.html#/9) · 실습 ② 오류 읽기와 실행
 
 [맥락] 이어 코드에 일부러 오타를 넣어 Output의 빨간 오류 메시지와 줄 번호 클릭 이동을 직접 익히고, Command Bar에서 간단한 출력 명령을 실행하며 오류를 두려워하지 않는 습관을 기릅니다.
 
@@ -85,7 +98,20 @@
 - [R-STUDIO-COMMAND · Studio interface](https://create.roblox.com/docs/studio/overview.md) *(확인일: 2026-12-02 · Command Bar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [9장](../index.html#/9) · 외부 도구 · Rokit과 Rojo
+## [10장](../index.html#/10) · 로블록스 개발 도구 생태계
+
+[맥락] 로블록스는 기본 Studio 기능에 그치지 않고, 전 세계 외부 개발자들이 제작해 공유하는 풍부한 코딩·협업 도구와 Studio 플러그인 생태계를 갖추고 있으며 이어 소개할 도구도 그중 하나입니다.
+
+15:36~15:39 · 개발 도구 생태계 소개. 1일차에 제작 보조 플러그인을 살펴봤다면, 스크립팅 영역에서도 외부 개발자들이 만든 코드 동기화·도구 관리·코드 품질 자동화 애드온과 Studio 플러그인이 매우 풍부하게 발전해 있다. 바로 다음 장에서 소개할 Rokit·Rojo 역시 이 개발 도구 생태계에서 가장 널리 쓰이는 대표적인 오픈소스 도구·플러그인 중 하나임을 자연스럽게 연결한다.
+
+이미지 출처: Roblox Creator Hub 공식 Plugins 문서와 Rokit·Rojo 오픈소스 개발 도구 생태계를 정리한 교육용 와이드 도식
+
+### 참고 자료
+- [R-STUDIO-PLUGINS · Plugins](https://create.roblox.com/docs/studio/plugins.md) *(확인일: 2026-12-09 · Overview / Community plugins / Creator Store / Building plugins)*
+- [R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects](https://github.com/rojo-rbx/rokit) *(확인일: 2026-12-09 · Features / Installation / Usage)*
+- [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
+
+## [11장](../index.html#/11) · 외부 도구 · Rokit과 Rojo
 
 [맥락] 한편 VS Code나 Git 같은 외부 개발 도구에 이미 익숙한 수강생이라면, Studio 내장 편집기 대신 도구 관리자인 Rokit과 동기화 도구인 Rojo를 조합해 익숙한 에디터와 협업 환경을 그대로 활용할 수 있습니다.
 
@@ -97,7 +123,7 @@
 - [R-ROKIT-DOCS · Rokit — Next-generation toolchain manager for Roblox projects](https://github.com/rojo-rbx/rokit) *(확인일: 2026-12-09 · Features / Installation / Usage)*
 - [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
 
-## [10장](../index.html#/10) · Rokit · Rojo 연동 구조
+## [12장](../index.html#/12) · Rokit · Rojo 연동 구조
 
 [맥락] 이 워크플로우에서는 Rokit이 프로젝트별 도구 버전을 일관되게 관리하고, Rojo가 로컬의 `.luau` 파일과 `default.project.json` 설정을 Studio Rojo 플러그인으로 실시간 동기화합니다.
 
@@ -110,7 +136,7 @@
 - [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
 - [R-ROJO-NEWGAME · Rojo v7 — Creating a New Game](https://rojo.space/docs/v7/getting-started/new-game/) *(확인일: 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio)*
 
-## [11장](../index.html#/11) · Rojo 환경 구축 4단계
+## [13장](../index.html#/13) · Rojo 환경 구축 4단계
 
 [맥락] 실제 구축은 `rokit init`과 `rokit add rojo-rbx/rojo`로 도구를 준비한 뒤 `rojo init`으로 Hello World 프로젝트를 만들고, `rojo serve`와 Studio 플러그인의 Connect를 눌러 로컬 코드를 Studio에 반영하는 4단계로 이루어집니다.
 
@@ -123,7 +149,7 @@
 - [R-ROJO-INSTALL · Rojo v7 — Installation](https://rojo.space/docs/v7/getting-started/installation/) *(확인일: 2026-12-09 · Installing the Server (With Rokit) / Installing the Plugin (Using the CLI))*
 - [R-ROJO-NEWGAME · Rojo v7 — Creating a New Game](https://rojo.space/docs/v7/getting-started/new-game/) *(확인일: 2026-12-09 · Creating the Rojo Project / Building Your Place / Live-Syncing into Studio)*
 
-## [12장](../index.html#/12) · Studio MCP 연동 방법
+## [14장](../index.html#/14) · Studio MCP 연동 방법
 
 [맥락] 더 나아가 Roblox Studio 내장 MCP(Model Context Protocol) 서버를 켜고 Quick connect로 Antigravity·Cursor·Claude Code·VS Code 같은 AI 코딩 도구를 연결하면, AI가 열린 Studio의 스크립트 편집·Luau 실행·플레이 테스트까지 직접 도울 수 있습니다.
 
@@ -134,7 +160,7 @@
 ### 참고 자료
 - [R-STUDIO-MCP · Connect to the Roblox Studio MCP server](https://create.roblox.com/docs/studio/mcp.md) *(확인일: 2026-12-09 · How the Studio MCP server works / Enable the MCP server in Studio / Connect your client (Quick connect, JSON, CLI) / Verify your connection)*
 
-## [13장](../index.html#/13) · 개발환경 선택 가이드
+## [15장](../index.html#/15) · 개발환경 선택 가이드
 
 [맥락] 이처럼 수업의 공통 실습은 누구나 바로 따라올 수 있는 Studio 내장 환경으로 진행하되 개발·AI 친숙자는 Rojo와 Studio MCP를 병행할 수 있으며, 잠시 뒤 2교시에서는 이 환경 위에서 세 가지 스크립트 구조와 Luau 언어의 특징·문법을 본격적으로 배워 봅니다.
 

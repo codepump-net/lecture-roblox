@@ -247,9 +247,9 @@ FIRST_HOUR = [
             1,
             TOPICS[0],
             [
-                ('Studio 스크립팅 환경 · Output · 디버깅', 'Studio scripting tools, Output, and debugging'),
+                ('Luau 언어 소개 · Studio 스크립팅 환경', 'Luau overview and Studio scripting tools'),
                 ('Hello World 실행과 오류 읽기 실습', 'Hello World execution and error reading'),
-                ('Rokit · Rojo 외부 개발환경 구축 소개', 'External workflow with Rokit and Rojo'),
+                ('Rokit · Rojo · Studio MCP 외부 환경 소개', 'External workflow with Rokit, Rojo, and Studio MCP'),
             ],
         ),
         note=(
@@ -261,7 +261,7 @@ FIRST_HOUR = [
     lecture_slide(
         'chapter-01-why-scripting',
         ('스크립팅이 필요한 이유', 'Why Scripting Matters'),
-        ('정적인 타워 블록에 반응·규칙·움직임을 더하는 스크립트', 'Adding rules, reactions, and motion to static tower blocks'),
+        ('3D 월드를 상호작용과 규칙이 살아있는 게임으로 바꾸는 핵심', 'Turning static 3D worlds into interactive, rule-driven games'),
         None,
         (
             '[맥락] 1일차에 블록 배치만으로 완성한 80×80 타워 Obby는 아직 정적인 공간이지만, 스크립트를 더하면 플레이어에 반응하고 스스로 움직이는 살아있는 게임으로 발전시킬 수 있습니다.\n\n'
@@ -276,44 +276,44 @@ FIRST_HOUR = [
         review='1일차 80×80 타워 과제에서 2일차 스크립팅으로 이어지는 교수 설계 슬라이드다.',
     ),
     lecture_slide(
+        'chapter-01-what-is-luau',
+        ('로블록스 공식 언어 · Luau', 'Roblox’s Language · Luau'),
+        ('가볍고 배우기 쉬운 Lua의 특성을 바탕으로 발전시킨 공식 언어', 'Built on Lua’s lightweight, beginner-friendly design for Roblox'),
+        None,
+        (
+            '[맥락] 로블록스는 엔진에 넣기 쉽고 빠르며 안전하고 배우기 쉬운 Lua의 특성을 채택해, 이를 자체 발전시킨 공식 스크립팅 언어 ‘Luau(루아우)’를 사용합니다.\n\n'
+            '15:05~15:09 · Luau 소개. 수강생이 가장 먼저 궁금해하는 “로블록스에서는 왜 Lua(Luau)를 쓰나요?”에 4가지 핵심 특성(가벼운 임베디드 크기·빠른 실행 속도·안전한 격리 실행·단순한 문법)으로 간결하게 답한다. Roblox가 이 Lua 5.1의 장점을 유지하면서 실행 속도와 오류 점검 기능을 강화해 발전시킨 언어가 바로 Luau(발음: 루아우)임을 짚고, 문법 세부 규칙은 2교시에서 실습과 함께 익힘을 예고한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Luau 문서 기반 Lua 채택 이유 4가지 및 Luau 발전 요약 와이드 도식'
+        ),
+        image=artwork(
+            'p1-what-is-luau.jpg',
+            ('로블록스가 Lua를 채택한 4가지 특성(가벼운 크기·빠른 속도·안전한 격리·단순한 문법)과 Luau 발전 요약 도식', 'Wide diagram of four Lua traits behind Roblox’s choice and its evolution into Luau'),
+        ),
+        sources=['R-LUAU-OVERVIEW', 'R-SCRIPT-EDITOR'],
+        review='Luau가 Lua 5.1에서 파생된 빠르고(fast)·작고(small)·안전한(safe, 샌드박스)·점진적 타입(gradually typed) 임베디드 스크립팅 언어임을 공식 Luau·Script Editor 문서와 대조했다.',
+    ),
+    lecture_slide(
         'chapter-01-studio-env',
         ('Studio 스크립팅 환경', 'Studio Scripting Workspace'),
         ('편집·탐색·출력·분석 도구가 한곳에 통합된 제작 환경', 'Integrated editor, explorer, output, and analysis tools'),
-        points(
-            (('Script 탭 · 편집기', 'Script tab & editor'),
-             ('Explorer에서 Script 생성·더블클릭 시 즉시 열림', 'Opens on Script creation or double-click in Explorer')),
-            (('Script Analysis', 'Script Analysis'),
-             ('Script 탭 Analysis 버튼 · 문법 오류·경고 실시간 표시', 'Analysis button in Script tab · live errors and warnings')),
-            (('Output · Command Bar', 'Output & Command Bar'),
-             ('Window 메뉴 또는 Script 탭에서 실행 로그·즉시 실행', 'Run logs and one-liners via Window menu or Script tab')),
-        ),
+        None,
         (
             '[맥락] 이를 위해 Roblox Studio는 별도 프로그램 없이도 Script 탭, Script Editor, Explorer, Output, Script Analysis, Command Bar가 한곳에 통합된 스크립팅 환경을 기본 제공합니다.\n\n'
             '15:06~15:11 · Studio 스크립팅 지도. 1일차에 익힌 4대 영역(상단 툴바·뷰포트·Explorer·Properties)에 오늘 Script Editor·Output·Script Analysis·Command Bar가 추가된다. 별도 IDE 설치 없이 Studio 안에서 바로 코딩하고 Play로 검증할 수 있음을 짚는다.\n\n'
-            '이미지 출처: Roblox Creator Hub 공식 문서(Script Editor · Output · Debugging)의 실제 Studio 인터페이스 화면 결합'
+            '이미지 출처: 실제 Roblox Studio Script 탭 캡처와 Roblox Creator Hub 공식 문서(Script Editor · Output) 화면 결합'
         ),
         image=artwork(
             'p1-studio-env.jpg',
-            ('Roblox Studio 공식 Script 탭, Script Editor, Output 창 통합 구성 화면', 'Official Roblox Studio Script tab, Script Editor, and Output window composite'),
-            ('Studio 스크립팅 3대 영역 · Roblox Creator Hub(2026.12)', 'Three Studio scripting areas · Roblox Creator Hub (Dec 2026)'),
+            ('Roblox Studio 공식 Script 탭, Script Editor, Output 창 통합 구성 와이드 화면', 'Official Roblox Studio Script tab, Script Editor, and Output window wide composite'),
         ),
-        sources=['R-SCRIPT-EDITOR', 'R-STUDIO-OUTPUT', 'R-STUDIO-COMMAND', 'R-STUDIO-OVERVIEW'],
-        review='Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Studio interface 문서와 대조했다.',
+        sources=['R-SCRIPT-EDITOR', 'R-STUDIO-OUTPUT', 'R-STUDIO-DEBUGGING', 'R-STUDIO-COMMAND', 'R-STUDIO-OVERVIEW'],
+        review='Script Editor 자동 열림, Script 탭 Analysis·Output·Debugging 도구와 Window 메뉴 접근 경로를 Roblox 공식 Script Editor·Output·Debugging·Studio interface 문서와 대조했다.',
     ),
     lecture_slide(
         'chapter-01-script-editor',
         ('스크립트 편집기 핵심 기능', 'Script Editor Features'),
         ('자동 완성·구문 검사·탐색 기능으로 오타와 실수 최소화', 'Autocomplete, linting, and navigation to cut typos'),
-        points(
-            (('자동 완성 (Autocomplete)', 'Autocomplete'),
-             ('데이터 모델·변수·API 제안 · Tab/Enter로 즉시 입력', 'Data model, variable, and API hints · accept with Tab/Enter')),
-            (('실시간 구문 검사', 'Real-time linting'),
-             ('오류·경고 밑줄 표시 · 마우스 올려 원인 진단 확인', 'Error/warning underlines · hover for diagnostic details')),
-            (('탐색 · 찾기 · 바꾸기', 'Navigate & find/replace'),
-             ('Ctrl+F(⌘F) 찾기·바꾸기 · Ctrl+Shift+F 전체 검색', 'Ctrl+F (⌘F) find/replace · Ctrl+Shift+F project search')),
-            (('다중 커서 · Code Assist', 'Multi-cursor & Code Assist'),
-             ('Alt(⌥)+클릭 동시 편집 · AI 코드 제안 참고 지원', 'Alt (⌥)+click multi-edit · optional AI code suggestions')),
-        ),
+        None,
         (
             '[맥락] 그중 코드를 작성하는 Script Editor는 자동 완성(Autocomplete), 실시간 구문 검사(Linter), 코드 접기, 찾기·바꾸기 기능을 지원해 초심자도 오타와 문법 실수를 줄이며 빠르게 코드를 입력할 수 있습니다.\n\n'
             '15:11~15:16 · 편집기 기능 안내. 비전공자가 가장 많이 겪는 문제는 철자 오타다. 끝까지 손으로 다 치려 하지 말고 자동 완성 목록에서 ↑/↓로 고른 뒤 Tab이나 Enter를 누르는 습관을 강조한다. Code Assist는 보조 도구이며 생성 코드를 반드시 직접 확인·테스트해야 함을 함께 안내한다.\n\n'
@@ -321,8 +321,7 @@ FIRST_HOUR = [
         ),
         image=artwork(
             'p1-script-editor.jpg',
-            ('Roblox Studio 공식 Autocomplete, Script Analysis, Find/Replace 실제 화면', 'Official Roblox Studio Autocomplete, Script Analysis, and Find/Replace views'),
-            ('Script Editor 지원 기능 · Roblox Creator Hub(2026.12)', 'Script Editor features · Roblox Creator Hub (Dec 2026)'),
+            ('Roblox Studio 공식 Autocomplete, Script Analysis, Find/Replace 실제 화면 와이드 구성', 'Official Roblox Studio Autocomplete, Script Analysis, and Find/Replace wide composite'),
         ),
         sources=['R-SCRIPT-EDITOR'],
         review='Autocomplete(데이터 모델·변수·API 제안 및 Tab/Enter 확정), Script Analysis 실시간 진단, Find/Replace 단축키, Multi-cursor, Code Assist 주의사항을 공식 Script Editor 문서와 대조했다.',
@@ -331,16 +330,7 @@ FIRST_HOUR = [
         'chapter-01-output-debug',
         ('실행 확인과 디버깅 도구', 'Output and Debugging Tools'),
         ('Output 로그·Command Bar 즉시 실행·중단점 점검', 'Output logs, Command Bar tests, and breakpoints'),
-        points(
-            (('Output 창 필터 · 지우기', 'Output filters & clear'),
-             ('print·warn·오류 표시 · 유형/컨텍스트 필터 · Ctrl+K 지우기', 'Shows print, warn, errors · type/context filter · Ctrl+K clear')),
-            (('중단점 (Breakpoint)', 'Breakpoints'),
-             ('줄 번호 옆 여백 클릭 · 빨간 점 위치에서 실행 일시 정지', 'Click line gutter · pause execution at the red dot')),
-            (('단계 실행 · Watch', 'Stepping & Watch'),
-             ('F11(Step Into)·F10(Step Over)로 한 줄씩 변수 점검', 'Inspect variables line by line with F11 and F10')),
-            (('Command Bar', 'Command Bar'),
-             ('Window → Script → Command Bar · 한 줄 Luau 즉시 실행', 'Window → Script → Command Bar · run one-line Luau')),
-        ),
+        None,
         (
             '[맥락] 작성한 코드가 의도대로 동작하는지는 Output 창에서 실행 로그와 오류 위치를 확인하고, Command Bar로 한 줄 명령을 즉시 시험하거나 중단점(Breakpoint)으로 실행 흐름을 멈춰 점검합니다.\n\n'
             '15:16~15:21 · 디버깅 도구 안내. 오늘 입문 단계에서는 Output 창과 Command Bar를 주로 쓰고, 중단점(Breakpoint)과 Step Over(F10)·Watch는 코드가 길어질 때 쓰는 강력한 도구로 존재와 위치만 확실히 눈에 익혀 둔다.\n\n'
@@ -348,8 +338,7 @@ FIRST_HOUR = [
         ),
         image=artwork(
             'p1-output-debug.jpg',
-            ('Roblox Studio 공식 Output 창 도해, 활성 Breakpoint, 단계 실행 도구 화면', 'Official Roblox Studio Output diagram, active Breakpoint, and stepping toolbar'),
-            ('Output · Breakpoint · Stepping · Roblox Creator Hub(2026.12)', 'Output, Breakpoint, Stepping · Roblox Creator Hub (Dec 2026)'),
+            ('Roblox Studio 공식 Output 창 도해, 활성 Breakpoint, 단계 실행 도구 와이드 구성', 'Official Roblox Studio Output diagram, active Breakpoint, and stepping toolbar wide composite'),
         ),
         sources=['R-STUDIO-OUTPUT', 'R-STUDIO-DEBUGGING', 'R-STUDIO-COMMAND'],
         review='Output 창의 유형·컨텍스트·검색 필터와 Ctrl+K(⌘K) 지우기, Breakpoint 여백 클릭 설정·노란 활성 화살표·F11/F10/Shift+F11 단계 실행, Command Bar 경로를 공식 Output·Debugging·Studio interface 문서와 대조했다.',
@@ -409,6 +398,23 @@ FIRST_HOUR = [
         ),
         sources=['R-STUDIO-OUTPUT', 'R-SCRIPT-EDITOR', 'R-STUDIO-COMMAND', 'R-TEST-MODE'],
         review='Script Editor 구문 오류 밑줄, Output의 오류 표시·줄 번호 확인, Command Bar의 Luau 즉시 실행 동작을 공식 Script Editor·Output·Studio interface 문서와 대조했다.',
+    ),
+    lecture_slide(
+        'chapter-01-dev-ecosystem',
+        ('로블록스 개발 도구 생태계', 'Roblox Dev Tool Ecosystem'),
+        ('외부 개발자가 만든 풍부한 코딩·협업 도구와 플러그인 생태계', 'A rich ecosystem of community coding tools and Studio plugins'),
+        None,
+        (
+            '[맥락] 로블록스는 기본 Studio 기능에 그치지 않고, 전 세계 외부 개발자들이 제작해 공유하는 풍부한 코딩·협업 도구와 Studio 플러그인 생태계를 갖추고 있으며 이어 소개할 도구도 그중 하나입니다.\n\n'
+            '15:36~15:39 · 개발 도구 생태계 소개. 1일차에 제작 보조 플러그인을 살펴봤다면, 스크립팅 영역에서도 외부 개발자들이 만든 코드 동기화·도구 관리·코드 품질 자동화 애드온과 Studio 플러그인이 매우 풍부하게 발전해 있다. 바로 다음 장에서 소개할 Rokit·Rojo 역시 이 개발 도구 생태계에서 가장 널리 쓰이는 대표적인 오픈소스 도구·플러그인 중 하나임을 자연스럽게 연결한다.\n\n'
+            '이미지 출처: Roblox Creator Hub 공식 Plugins 문서와 Rokit·Rojo 오픈소스 개발 도구 생태계를 정리한 교육용 와이드 도식'
+        ),
+        image=artwork(
+            'p1-dev-ecosystem.jpg',
+            ('외부 에디터 코드 동기화, 도구 관리·코드 품질 애드온, 개방형 개발 생태계와 Rokit·Rojo 연결 요약 도식', 'Wide diagram of external editor sync, toolchain/code-quality add-ons, and open dev ecosystem leading into Rokit and Rojo'),
+        ),
+        sources=['R-STUDIO-PLUGINS', 'R-ROKIT-DOCS', 'R-ROJO-INSTALL'],
+        review='Roblox Studio 플러그인의 기능 확장·자체 제작 가능성과 커뮤니티 기반 Rokit·Rojo 외부 개발 도구 생태계를 공식 Plugins·Rokit·Rojo 문서와 대조했다.',
     ),
     lecture_slide(
         'chapter-01-external-tools',
@@ -531,14 +537,7 @@ SECOND_HOUR = [
         'chapter-02-client-server',
         ('서버와 클라이언트의 역할', 'Server and Client Roles'),
         ('멀티플레이 게임의 공용 규칙(서버)과 개별 화면(클라이언트)', 'Shared rules on the server and personal views on each client'),
-        points(
-            (('기본 멀티플레이 구조', 'Multiplayer by default'),
-             ('모든 로블록스 게임은 1개 서버와 다수 클라이언트로 동작', 'Every Roblox experience runs on one server and many clients')),
-            (('서버 (Server)', 'Server'),
-             ('게임 상태의 최종 권한 · 변경 사항을 복제(Replication)', 'Final authority on game state · replicates updates to all')),
-            (('클라이언트 (Client)', 'Client'),
-             ('각 플레이어 기기에서 3D 렌더링 · 입력 · 로컬 UI 처리', 'Renders 3D world, handles input, and runs local UI')),
-        ),
+        None,
         (
             '[맥락] 로블록스 멀티플레이 게임은 모든 플레이어가 공유하는 규칙을 처리하는 ‘서버’와 각 플레이어의 화면·입력을 다루는 ‘클라이언트’로 나뉘어 동작합니다.\n\n'
             '16:02~16:06 · 서버–클라이언트 개념. Script와 LocalScript를 왜 나누는지 이해하려면 먼저 “모두가 함께 보는 공용 규칙 = 서버”, “내 화면과 입력 = 클라이언트” 구분이 필요하다. 공식 도해의 1대다 연결 구조를 짚어 준다.\n\n'
@@ -546,8 +545,7 @@ SECOND_HOUR = [
         ),
         image=artwork(
             'p2-client-server.jpg',
-            ('Roblox 공식 Client-Server 연결 도해와 서버·클라이언트 역할 비교', 'Official Roblox Client-Server diagram and role comparison'),
-            ('Client-Server 모델 · Roblox Creator Hub(2026.12)', 'Client-Server model · Roblox Creator Hub (Dec 2026)'),
+            ('Roblox 공식 Client-Server 연결 도해와 서버·클라이언트 역할 비교 와이드 화면', 'Official Roblox Client-Server diagram and role comparison wide composite'),
         ),
         sources=['R-CLIENT-SERVER'],
         review='Roblox의 기본 멀티플레이 클라이언트–서버 구조, 서버 최종 권한과 Replication, 클라이언트의 3D 렌더링·로컬 UI 실행을 공식 Client-server runtime 문서와 대조했다.',
@@ -593,7 +591,7 @@ SECOND_HOUR = [
         None,
         (
             '[맥락] Luau는 Lua 5.1을 기반으로 Roblox가 자체 개발한 언어로, 빠른 실행 성능, 점진적 타입 검사, `task` 라이브러리 등 실제 게임 개발에 최적화된 기능을 제공합니다.\n\n'
-            '16:14~16:18 · Luau 언어 특징. Python·JavaScript를 조금 아는 수강생은 특히 "목록(배열)이 1부터 시작한다", "같지 않음은 `!=`이 아니라 `~=`", "숫자 `0`도 참(`true`)으로 평가된다"는 세 가지를 꼭 짚어 준다.\n\n'
+            '16:14~16:18 · Luau 문법 특징. 1교시에서 왜 Roblox가 Luau를 쓰는지 큰 그림을 살펴봤다면, 여기서는 실제 코드를 작성할 때 바로 마주치는 4가지 특징을 정리한다. Python·JavaScript를 조금 아는 수강생은 특히 "목록(배열)이 1부터 시작한다", "같지 않음은 `!=`이 아니라 `~=`", "숫자 `0`도 참(`true`)으로 평가된다"는 세 가지를 꼭 짚어 준다.\n\n'
             '이미지 출처: Roblox Creator Hub 공식 Luau 및 Scripting 문서 기반 Luau 4대 특징 요약 와이드 도식'
         ),
         image=artwork(
@@ -742,25 +740,15 @@ SECOND_HOUR = [
         'chapter-02-practice',
         ('실습 ① 실행 위치 비교', 'Practice ① Script Contexts'),
         ('Server·Client 실행 주체와 Output 컨텍스트 비교', 'Comparing Server and Client execution in Output'),
-        points(
-            (('1. Server Script 추가', '1. Add Server Script'),
-             ('ServerScriptService에 ServerTest 추가 후 print() 작성', 'Add ServerTest in ServerScriptService with print()')),
-            (('2. LocalScript 추가', '2. Add LocalScript'),
-             ('StarterPlayer → StarterPlayerScripts에 ClientTest 추가', 'Add ClientTest under StarterPlayer → StarterPlayerScripts')),
-            (('3. Show Context 확인', '3. Check Show Context'),
-             ('Output ⋯ 메뉴 → Show Context 켜고 Play로 Server/Client 확인', 'Enable Show Context in Output ⋯ menu and Play to compare')),
-            (('4. 보너스 실험', '4. Bonus check'),
-             ('ReplicatedStorage에 Script 추가 시 미실행 여부 직접 확인', 'Verify a default Script in ReplicatedStorage does not run')),
-        ),
+        None,
         (
             '[맥락] `ServerScriptService`의 `Script`와 `StarterPlayerScripts`의 `LocalScript`에 각각 `print()`를 넣어 `Output`에서 실행 주체(Server/Client) 차이를 직접 확인합니다.\n\n'
             '16:38~16:44 · 개인 실습 ① (6분). Output 오른쪽 ⋯ 메뉴에서 `Show Context`를 켜면 각 줄 오른쪽에 `Server`와 `Client`가 표시된다. 공식 문서의 “Your second script” 예제처럼 `ReplicatedStorage` 미실행까지 확인하면 위치 규칙이 확실히 각인된다.\n\n'
-            '이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 도식'
+            '이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 와이드 도식'
         ),
         image=artwork(
             'p2-practice-context.jpg',
-            ('ServerScriptService Script와 StarterPlayerScripts LocalScript의 Output Server/Client 컨텍스트 비교', 'Output comparison of ServerScriptService Script and StarterPlayerScripts LocalScript'),
-            ('실습 ① Server · Client 로그 비교 · 수업 실습 도식', 'Practice ① Server vs Client logs · class diagram'),
+            ('ServerScriptService Script와 StarterPlayerScripts LocalScript의 Output Server/Client 컨텍스트 비교 4단계 실습 와이드 화면', '4-step practice diagram comparing ServerScriptService Script and StarterPlayerScripts LocalScript in Output'),
         ),
         sources=['R-SCRIPT-LOCATIONS', 'R-STUDIO-OUTPUT', 'R-TEST-MODE'],
         review='Output 창의 Show Context 옵션, ServerScriptService/StarterPlayerScripts 실행과 ReplicatedStorage 미실행 동작을 공식 Output·Script types and locations 문서와 대조했다.',

@@ -55,7 +55,9 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
                 rows.append('<tr>' + ''.join(tr(f'{key}_r{i}_{j}', cell, 'th' if j == 0 else 'td', attrs=' scope="row"' if j == 0 else '') for j, cell in enumerate(row)) + '</tr>')
             return '<table class="wd-lesson-table"><thead><tr>' + head + '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>'
         if kind == 'steps':
-            return '<ol class="wd-lesson-steps">' + ''.join('<li>' + tr(f'{key}_{i}_title', step['title'], 'strong') + tr(f'{key}_{i}_body', step['body']) + '</li>' for i, step in enumerate(item['items'])) + '</ol>'
+            start = item.get('start', 1)
+            style = f' style="counter-reset: step {start - 1}"' if start != 1 else ''
+            return f'<ol class="wd-lesson-steps"{style}>' + ''.join('<li>' + tr(f'{key}_{i}_title', step['title'], 'strong') + tr(f'{key}_{i}_body', step['body']) + '</li>' for i, step in enumerate(item['items'])) + '</ol>'
         if kind == 'profile':
             src = html.escape(item['src'], quote=True)
             assert (root / item['src']).is_file(), item['src']

@@ -3,9 +3,12 @@
 HOURS = ('15:00–16:00', '16:00–17:00', '17:00–18:00')
 
 
-def points(*pairs):
+def points(*pairs, start=1):
     """An ordered explanation with a bilingual heading and body for each point."""
-    return dict(kind='steps', items=[dict(title=heading, body=body) for heading, body in pairs])
+    block = dict(kind='steps', items=[dict(title=heading, body=body) for heading, body in pairs])
+    if start != 1:
+        block['start'] = start
+    return block
 
 
 def comparison(head, *rows):

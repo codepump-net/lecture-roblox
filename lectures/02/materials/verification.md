@@ -7,42 +7,44 @@
 | 1 | 로블록스 스크립팅 입문 | curriculum | — |
 | 2 | 로블록스 스크립팅 환경 | curriculum | — |
 | 3 | 스크립팅이 필요한 이유 | curriculum | — |
-| 4 | Studio 스크립팅 환경 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
-| 5 | 스크립트 편집기 핵심 기능 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md) |
-| 6 | 실행 확인과 디버깅 도구 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-DEBUGGING](https://create.roblox.com/docs/studio/debugging.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md) |
-| 7 | 실습 ① Hello World | verified | [R-SCRIPT-INTRO](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
-| 8 | 실습 ② 오류 읽기와 실행 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 9 | 외부 도구 · Rokit과 Rojo | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/) |
-| 10 | Rokit · Rojo 연동 구조 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
-| 11 | Rojo 환경 구축 4단계 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
-| 12 | Studio MCP 연동 방법 | verified | [R-STUDIO-MCP](https://create.roblox.com/docs/studio/mcp.md) |
-| 13 | 개발환경 선택 가이드 | curriculum | — |
-| 14 | 스크립트 구조와 Luau | curriculum | — |
-| 15 | 서버와 클라이언트의 역할 | verified | [R-CLIENT-SERVER](https://create.roblox.com/docs/projects/client-server.md) |
-| 16 | Script 3종의 역할 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
-| 17 | 스크립트 실행 위치 규칙 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model) |
-| 18 | Luau 언어의 핵심 특징 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
-| 19 | 변수와 기본 자료형 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md) |
-| 20 | 계층 경로와 속성 제어 | verified | [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md) |
-| 21 | 연산자와 if 조건문 | verified | [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
-| 22 | 반복문과 task.wait() | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
-| 23 | 함수와 Touched 이벤트 | verified | [R-LUAU-FUNCTIONS](https://create.roblox.com/docs/luau/functions.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
-| 24 | 실습 ① 실행 위치 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 25 | 실습 ② 깜빡이는 발판 | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 26 | 실습 ③ 밟으면 반응하는 발판 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
-| 27 | Luau 핵심 문법 요약 | curriculum | — |
-| 28 | 타워맵 기믹과 인터페이스 | curriculum | — |
-| 29 | 타워 적용 지도 | curriculum | — |
-| 30 | 파트 예제 ① 킬파트 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 31 | 파트 예제 ② 사라지는 발판 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
-| 32 | 파트 예제 ③ 부스트 패드 | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
-| 33 | 실습 ① 타워 파트 기믹 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 34 | 게임 인터페이스 3대 유형 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md) |
-| 35 | Decal과 Texture 적용 | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-DECAL](https://create.roblox.com/docs/reference/engine/classes/Decal.md), [R-TEXTURE](https://create.roblox.com/docs/reference/engine/classes/Texture.md) |
-| 36 | 이미지 · 폰트 UI 디자인 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
-| 37 | 화면 UI 스크립트 연동 | verified | [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md) |
-| 38 | 실습 ② 이미지·폰트·UI | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
-| 39 | 완주 검증과 2일차 정리 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
+| 4 | 로블록스 공식 언어 · Luau | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md) |
+| 5 | Studio 스크립팅 환경 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-DEBUGGING](https://create.roblox.com/docs/studio/debugging.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-STUDIO-OVERVIEW](https://create.roblox.com/docs/studio/overview) |
+| 6 | 스크립트 편집기 핵심 기능 | verified | [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md) |
+| 7 | 실행 확인과 디버깅 도구 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-STUDIO-DEBUGGING](https://create.roblox.com/docs/studio/debugging.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md) |
+| 8 | 실습 ① Hello World | verified | [R-SCRIPT-INTRO](https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md) |
+| 9 | 실습 ② 오류 읽기와 실행 | verified | [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-SCRIPT-EDITOR](https://create.roblox.com/docs/studio/script-editor.md), [R-STUDIO-COMMAND](https://create.roblox.com/docs/studio/overview.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 10 | 로블록스 개발 도구 생태계 | verified | [R-STUDIO-PLUGINS](https://create.roblox.com/docs/studio/plugins.md), [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/) |
+| 11 | 외부 도구 · Rokit과 Rojo | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/) |
+| 12 | Rokit · Rojo 연동 구조 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
+| 13 | Rojo 환경 구축 4단계 | verified | [R-ROKIT-DOCS](https://github.com/rojo-rbx/rokit), [R-ROJO-INSTALL](https://rojo.space/docs/v7/getting-started/installation/), [R-ROJO-NEWGAME](https://rojo.space/docs/v7/getting-started/new-game/) |
+| 14 | Studio MCP 연동 방법 | verified | [R-STUDIO-MCP](https://create.roblox.com/docs/studio/mcp.md) |
+| 15 | 개발환경 선택 가이드 | curriculum | — |
+| 16 | 스크립트 구조와 Luau | curriculum | — |
+| 17 | 서버와 클라이언트의 역할 | verified | [R-CLIENT-SERVER](https://create.roblox.com/docs/projects/client-server.md) |
+| 18 | Script 3종의 역할 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
+| 19 | 스크립트 실행 위치 규칙 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-DATA-MODEL](https://create.roblox.com/docs/projects/data-model) |
+| 20 | Luau 언어의 핵심 특징 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md) |
+| 21 | 변수와 기본 자료형 | verified | [R-LUAU-OVERVIEW](https://create.roblox.com/docs/luau.md), [R-VARIABLES](https://create.roblox.com/docs/luau/variables.md) |
+| 22 | 계층 경로와 속성 제어 | verified | [R-STUDIO-EXPLORER](https://create.roblox.com/docs/studio/explorer.md), [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md) |
+| 23 | 연산자와 if 조건문 | verified | [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
+| 24 | 반복문과 task.wait() | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 25 | 함수와 Touched 이벤트 | verified | [R-LUAU-FUNCTIONS](https://create.roblox.com/docs/luau/functions.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 26 | 실습 ① 실행 위치 비교 | verified | [R-SCRIPT-LOCATIONS](https://create.roblox.com/docs/scripting/locations.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 27 | 실습 ② 깜빡이는 발판 | verified | [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-PART-COLOR](https://create.roblox.com/docs/parts.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 28 | 실습 ③ 밟으면 반응하는 발판 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 29 | Luau 핵심 문법 요약 | curriculum | — |
+| 30 | 타워맵 기믹과 인터페이스 | curriculum | — |
+| 31 | 타워 적용 지도 | curriculum | — |
+| 32 | 파트 예제 ① 킬파트 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-EVENT-CONNECT](https://create.roblox.com/docs/tutorials/fundamentals/coding-2/use-parameters-and-events.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md), [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
+| 33 | 파트 예제 ② 사라지는 발판 | verified | [R-PART-PHYSICS](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md), [R-LUAU-IF](https://create.roblox.com/docs/luau/control-structures.md) |
+| 34 | 파트 예제 ③ 부스트 패드 | verified | [R-JUMP-HEIGHT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-TASK-LIB](https://create.roblox.com/docs/reference/engine/libraries/task.md) |
+| 35 | 실습 ① 타워 파트 기믹 | verified | [R-PART-TOUCHED](https://create.roblox.com/docs/reference/engine/classes/BasePart.md), [R-OBBY-DUPLICATE](https://create.roblox.com/docs/studio/explorer.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
+| 36 | 게임 인터페이스 3대 유형 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md) |
+| 37 | Decal과 Texture 적용 | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-DECAL](https://create.roblox.com/docs/reference/engine/classes/Decal.md), [R-TEXTURE](https://create.roblox.com/docs/reference/engine/classes/Texture.md) |
+| 38 | 이미지 · 폰트 UI 디자인 | verified | [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
+| 39 | 화면 UI 스크립트 연동 | verified | [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-OPERATORS](https://create.roblox.com/docs/luau/operators.md) |
+| 40 | 실습 ② 이미지·폰트·UI | verified | [R-TEXTURES-DECALS](https://create.roblox.com/docs/parts/textures-decals.md), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md), [R-UI-SCREENGUI](https://create.roblox.com/docs/ui/on-screen-containers.md), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-UI-BUTTONS](https://create.roblox.com/docs/ui/buttons.md) |
+| 41 | 완주 검증과 2일차 정리 | verified | [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-LOCAL-OPEN](https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md) |
 
 ## R-CLIENT-SERVER · Client-server runtime
 확인일: 2026-12-09 / 확인 범위: Server / Client / Replication
@@ -103,7 +105,7 @@ if는 조건이 참일 때 then의 블록을 실행한다. 선택 사항인 else
 ## R-LUAU-OVERVIEW · Luau
 확인일: 2026-12-09 / 확인 범위: 개요 / Support in Studio / Types / Features
 
-Luau는 Lua 5.1에서 파생된 빠르고 안전한 점진적 타입(gradually typed) 언어로, nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입 연산자, 제어 구조, 일반화 반복을 지원한다.
+Luau는 Lua 5.1에서 파생된 빠르고(fast) 작고(small) 안전한(safe, 샌드박스 격리) 점진적 타입(gradually typed) 임베디드 스크립팅 언어로, Roblox가 자체 컴파일러·인터프리터·타입 검사기를 발전시켜 Studio 자동 완성·정적 분석과 통합 제공한다. nil·boolean·number·string·table·Enum 자료형과 local 범위, 복합 대입, 제어 구조, 일반화 반복을 지원한다.
 
 [공식 문서](https://create.roblox.com/docs/luau.md)
 
@@ -232,6 +234,13 @@ Window 메뉴와 Script 탭에서 Output을 열 수 있다. 스크립트 오류�
 상단 메자닌·툴바(Home·Model·Avatar·UI·Script·Plugins 탭과 왼쪽 테스트 컨트롤), 중앙 3D 뷰포트(WASD·Q/E·Shift·F·우클릭 드래그·휠 카메라 조작), Explorer·Properties 창을 하나의 작업 환경에 통합해 제공한다. 공식 UI 이미지(Editor-Window.jpg, Editor-Window-Object-Selection.jpg, Toolbar-Mezzanine.png, Mezzanine-Default-Tabs.png, Mezzanine-Testing-Controls.png, Parent-Child-Hierarchy.png)를 확인했다.
 
 [공식 문서](https://create.roblox.com/docs/studio/overview)
+
+## R-STUDIO-PLUGINS · Plugins
+확인일: 2026-12-09 / 확인 범위: Overview / Community plugins / Creator Store / Building plugins
+
+Roblox Studio 플러그인은 Studio에 사용자 정의 기능·도구·UI를 추가하는 확장 기능이다. 커뮤니티 개발자가 제작한 다양한 플러그인을 Creator Store(웹·Studio Toolbox)에서 설치해 활용할 수 있으며, 개발자가 직접 플러그인을 제작·배포할 수도 있다.
+
+[공식 문서](https://create.roblox.com/docs/studio/plugins.md)
 
 ## R-TASK-LIB · task
 확인일: 2026-12-09 / 확인 범위: Description / task.wait / task.spawn / task.defer

@@ -24,18 +24,33 @@
     "id": "chapter-01-core-loop",
     "kind": "content",
     "title": "코어 게임 루프",
-    "subtitle": "도전·진행·완주·보상·재도전이 순환하는 게임의 기본 구조",
+    "subtitle": "상호작용·반복 행동·진행 엔진이 순환하는 게임의 기본 구조",
+    "status": "verified",
+    "source_ids": [
+      "R-CORE-LOOPS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/production/game-design/core-loops"
+    ],
+    "review_note": "Roblox 공식 Core loops 문서의 3단계 정의(Minute to minute interaction, Most repeated set of actions, Progression engine)와 공식 도식(core-loops3.png)을 원문 대조했다. 타워 게임 매핑은 수업 설계다."
+  },
+  {
+    "number": 4,
+    "id": "chapter-01-tower-blueprint",
+    "kind": "content",
+    "title": "타워 게임 코어 루프",
+    "subtitle": "타워 코어 루프를 완성하는 4가지 핵심 요소",
     "status": "curriculum",
     "source_ids": [],
     "sources": [],
     "review_note": ""
   },
   {
-    "number": 4,
+    "number": 5,
     "id": "chapter-01-leaderstats",
     "kind": "content",
     "title": "leaderstats 구조",
-    "subtitle": "PlayerAdded로 만드는 스테이지·코인·완주 리더보드",
+    "subtitle": "플레이어별 점수·재화를 기본 리더보드에 자동 표시하는 폴더",
     "status": "verified",
     "source_ids": [
       "R-SESSION-STATS",
@@ -50,11 +65,11 @@
     "review_note": "소문자 leaderstats 폴더, IntValue 열 표시, ServerScriptService의 Players.PlayerAdded 생성 규칙을 공식 Leaderboards·IntValue·Players 문서와 대조했다."
   },
   {
-    "number": 5,
+    "number": 6,
     "id": "chapter-01-gameconfig",
     "kind": "content",
     "title": "GameConfig 모듈",
-    "subtitle": "여러 스크립트가 공유하는 보상·설정 값의 단일 관리 구조",
+    "subtitle": "여러 스크립트가 공유하는 게임 수치를 한곳에서 관리하는 설정 모듈",
     "status": "verified",
     "source_ids": [
       "R-MODULE-SCRIPT",
@@ -69,11 +84,49 @@
     "review_note": "ReplicatedStorage 배치, require() 최초 1회 캐시, 서버·클라이언트 메모리 독립성을 공식 ModuleScript·Client-server 문서와 대조했다."
   },
   {
-    "number": 6,
+    "number": 7,
+    "id": "chapter-01-practice-1",
+    "kind": "content",
+    "title": "실습 ① 설정·리더보드 구현",
+    "subtitle": "",
+    "status": "verified",
+    "source_ids": [
+      "R-SESSION-STATS",
+      "R-MODULE-SCRIPT",
+      "R-TEST-MODE",
+      "R-STUDIO-OUTPUT"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/players/leaderboards.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md",
+      "https://create.roblox.com/docs/studio/testing-modes.md",
+      "https://create.roblox.com/docs/studio/output.md"
+    ],
+    "review_note": "leaderstats 생성, IntValue 3종 반복 생성, ModuleScript 배치, Test → Play와 Output 확인 절차를 공식 문서와 대조했다."
+  },
+  {
+    "number": 8,
+    "id": "chapter-01-cframe-vector3",
+    "kind": "content",
+    "title": "리스폰 위치 조정",
+    "subtitle": "부활한 캐릭터를 발판 위 안전 위치로 옮기는 CFrame · Vector3",
+    "status": "verified",
+    "source_ids": [
+      "R-CFRAME-VECTOR3",
+      "R-MODEL-PIVOTTO"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/workspace/cframes.md",
+      "https://create.roblox.com/docs/reference/engine/classes/PVInstance.md"
+    ],
+    "review_note": "CFrame의 위치·회전 통합 표현과 CFrame + Vector3 오프셋 이동 규칙을 공식 CFrames·PVInstance 문서와 대조했다."
+  },
+  {
+    "number": 9,
     "id": "chapter-01-checkpoint",
     "kind": "content",
     "title": "체크포인트와 리스폰",
-    "subtitle": "상위 층 도달 시 진행도 갱신과 CharacterAdded 복귀",
+    "subtitle": "진행 단계를 저장하고 부활 시 해당 위치로 복귀하는 구조",
     "status": "verified",
     "source_ids": [
       "R-PART-TOUCHED",
@@ -90,11 +143,32 @@
     "review_note": "BasePart.Touched, Player.CharacterAdded, PVInstance:PivotTo와 HumanoidRootPart 대기 패턴을 공식 문서와 대조했다."
   },
   {
-    "number": 7,
+    "number": 10,
+    "id": "chapter-01-practice-2-cp",
+    "kind": "content",
+    "title": "실습 ② 체크포인트 구현",
+    "subtitle": "",
+    "status": "verified",
+    "source_ids": [
+      "R-PART-TOUCHED",
+      "R-CHARACTER-RESPAWN",
+      "R-MODEL-PIVOTTO",
+      "R-TEST-MODE"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Player.md",
+      "https://create.roblox.com/docs/reference/engine/classes/PVInstance.md",
+      "https://create.roblox.com/docs/studio/testing-modes.md"
+    ],
+    "review_note": "체크포인트 접촉, 색상 전환, CharacterAdded 부활, PivotTo 이동과 Test 검증 절차를 공식 문서와 대조했다."
+  },
+  {
+    "number": 11,
     "id": "chapter-01-finish",
     "kind": "content",
     "title": "정상 완주와 중복 방지",
-    "subtitle": "debounce·상태 확인으로 1회 지급 후 출발점 귀환",
+    "subtitle": "플레이어별 debounce로 중복 지급을 막고 보상을 주는 구조",
     "status": "verified",
     "source_ids": [
       "R-PART-TOUCHED",
@@ -111,53 +185,32 @@
     "review_note": "Touched 반복 발생 방지용 debounce 패턴, task.wait() 지연, PivotTo 이동을 공식 문서와 대조했다."
   },
   {
-    "number": 8,
-    "id": "chapter-01-practice-1",
+    "number": 12,
+    "id": "chapter-01-practice-3-finish",
     "kind": "content",
-    "title": "실습 ① 설정과 리더보드",
-    "subtitle": "12분 · GameConfig와 leaderstats 생성 확인",
-    "status": "verified",
-    "source_ids": [
-      "R-SESSION-STATS",
-      "R-MODULE-SCRIPT",
-      "R-TEST-MODE",
-      "R-STUDIO-OUTPUT"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/players/leaderboards.md",
-      "https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md",
-      "https://create.roblox.com/docs/studio/output.md"
-    ],
-    "review_note": "leaderstats 생성, ModuleScript 배치, Test → Play와 Output 확인 절차를 공식 문서와 대조했다."
-  },
-  {
-    "number": 9,
-    "id": "chapter-01-practice-2",
-    "kind": "content",
-    "title": "실습 ② 체크포인트와 완주",
-    "subtitle": "15분 · 층별 부활 복귀와 정상 보상·출발점 귀환 연결",
+    "title": "실습 ③ 정상 완주 구현",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-PART-TOUCHED",
-      "R-CHARACTER-RESPAWN",
+      "R-DEBOUNCE",
       "R-MODEL-PIVOTTO",
       "R-TEST-MODE"
     ],
     "sources": [
       "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
-      "https://create.roblox.com/docs/reference/engine/classes/Player.md",
+      "https://create.roblox.com/docs/scripting/debounce",
       "https://create.roblox.com/docs/reference/engine/classes/PVInstance.md",
       "https://create.roblox.com/docs/studio/testing-modes.md"
     ],
-    "review_note": "체크포인트 접촉, CharacterAdded 부활, PivotTo 이동과 Test 검증 절차를 공식 문서와 대조했다."
+    "review_note": "정상 완주 전용 서버 스크립트의 플레이어별 debounce, 보상 지급, 출발점 귀환 절차를 공식 문서와 대조했다."
   },
   {
-    "number": 10,
-    "id": "chapter-01-practice-3",
+    "number": 13,
+    "id": "chapter-01-practice-4",
     "kind": "content",
-    "title": "실습 ③ HUD 연동과 검증",
-    "subtitle": "8분 · .Changed 실시간 HUD 반영과 정상 재접촉 검증",
+    "title": "실습 ④ HUD 연동과 검증",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-INTVALUE-CHANGED",
@@ -174,27 +227,10 @@
     "review_note": "IntValue.Changed의 새 숫자 인수 전달, ScreenGui LocalScript 참조, TextLabel 갱신을 공식 문서와 대조했다."
   },
   {
-    "number": 11,
-    "id": "chapter-01-handoff",
-    "kind": "content",
-    "title": "1교시 정리와 저장",
-    "subtitle": "5분 · MyTowerDay3.rbxl 중간 저장과 2교시 상점 예고",
-    "status": "verified",
-    "source_ids": [
-      "R-PLACE-FILE",
-      "R-TEST-MODE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "Stop 후 File → Save to File 로컬 저장 절차를 공식 Place files·Studio testing modes 문서와 대조했다."
-  },
-  {
-    "number": 12,
+    "number": 14,
     "id": "chapter-02",
     "kind": "chapter",
-    "title": "통신과 능력 업그레이드",
+    "title": "상점과 능력 강화 구현을 위한 원격 통신",
     "subtitle": "16:00–17:00",
     "status": "curriculum",
     "source_ids": [],
@@ -202,11 +238,47 @@
     "review_note": ""
   },
   {
-    "number": 13,
+    "number": 15,
+    "id": "chapter-02-client-server-boundary",
+    "kind": "content",
+    "title": "클라이언트와 서버의 역할",
+    "subtitle": "화면은 내 기기가 담당하고 진짜 데이터는 서버가 관리하는 구조",
+    "status": "verified",
+    "source_ids": [
+      "R-CLIENT-SERVER",
+      "R-SCRIPT-LOCATIONS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/projects/client-server.md",
+      "https://create.roblox.com/docs/scripting/locations.md"
+    ],
+    "review_note": "서버의 최종 상태 권한, 서버→클라이언트 복제(Replication) 방향, LocalScript와 Script 실행 환경 분리를 공식 Client-server runtime 문서와 대조했다."
+  },
+  {
+    "number": 16,
+    "id": "chapter-02-event-types",
+    "kind": "content",
+    "title": "로블록스 이벤트 교환 방식",
+    "subtitle": "스크립트끼리 신호를 주고받을 때 상황에 맞게 고르는 3가지 방법",
+    "status": "verified",
+    "source_ids": [
+      "R-REMOTE-FINISH",
+      "R-REMOTE-FUNCTION",
+      "R-BINDABLE-EVENTS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/scripting/events/remote.md",
+      "https://create.roblox.com/docs/scripting/events/remote",
+      "https://create.roblox.com/docs/scripting/events/bindable"
+    ],
+    "review_note": "BindableEvent의 동일 환경 내 전달, RemoteEvent의 비동기 단방향 전달, RemoteFunction의 동기 대기(yield) 및 서버→클라 호출 주의사항을 공식 문서와 대조했다."
+  },
+  {
+    "number": 17,
     "id": "chapter-02-remote-flow",
     "kind": "content",
-    "title": "RemoteEvent 통신",
-    "subtitle": "FireServer 요청과 FireClient 알림 양방향 구조",
+    "title": "RemoteEvent 통신 구조",
+    "subtitle": "요청을 보내고 결과를 돌려받는 클라이언트–서버 대화 흐름",
     "status": "verified",
     "source_ids": [
       "R-REMOTE-FINISH",
@@ -218,10 +290,29 @@
       "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
       "https://create.roblox.com/docs/projects/client-server.md"
     ],
-    "review_note": "ReplicatedStorage 배치, FireServer/OnServerEvent의 첫 인수 player 자동 전달, FireClient/OnClientEvent 단방향 알림을 공식 문서와 대조했다."
+    "review_note": "ReplicatedStorage 배치, FireServer/OnServerEvent의 첫 인수 player 자동 전달, FireClient/OnClientEvent 및 FireAllClients 동작을 공식 문서와 대조했다."
   },
   {
-    "number": 14,
+    "number": 18,
+    "id": "chapter-02-practice-1",
+    "kind": "content",
+    "title": "실습 ① Remotes와 설정",
+    "subtitle": "",
+    "status": "verified",
+    "source_ids": [
+      "R-REMOTE-FIRE-SERVER",
+      "R-MODULE-SCRIPT",
+      "R-LUAU-TABLES"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md",
+      "https://create.roblox.com/docs/luau/tables.md"
+    ],
+    "review_note": "ReplicatedStorage 내 RemoteEvent 배치와 Luau 중첩 테이블 구조를 공식 문서와 대조했다. 가격·수치는 수업 설계 기준이다."
+  },
+  {
+    "number": 19,
     "id": "chapter-02-server-authority",
     "kind": "content",
     "title": "서버 권한 검증",
@@ -240,7 +331,7 @@
     "review_note": "클라이언트 입력 타입 검증, 서버 기준 가격·잔액 확인, 의도와 결과 분리를 공식 Securing the client-server boundary 문서와 대조했다."
   },
   {
-    "number": 15,
+    "number": 20,
     "id": "chapter-02-upgrade-tiers",
     "kind": "content",
     "title": "능력 강화와 부활 유지",
@@ -259,30 +350,28 @@
     "review_note": "Humanoid.WalkSpeed(기본 16), UseJumpPower=false 시 JumpHeight(기본 7.2) 동작과 CharacterAdded 재생성을 공식 문서와 대조했다. 단계별 가격·수치는 수업 설계안이다."
   },
   {
-    "number": 16,
-    "id": "chapter-02-practice-1",
+    "number": 21,
+    "id": "chapter-02-player-table",
     "kind": "content",
-    "title": "실습 ① Remotes와 설정",
-    "subtitle": "8분 · RemoteEvent 2종과 업그레이드 표 추가",
+    "title": "플레이어별 강화 기록 관리",
+    "subtitle": "여러 명의 단계를 따로 보관하고 다음 가격을 찾는 방법",
     "status": "verified",
     "source_ids": [
-      "R-REMOTE-FIRE-SERVER",
-      "R-MODULE-SCRIPT",
-      "R-LUAU-TABLES"
+      "R-LUAU-TABLES",
+      "R-PLAYERS-LIFECYCLE"
     ],
     "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent.md",
-      "https://create.roblox.com/docs/reference/engine/classes/ModuleScript.md",
-      "https://create.roblox.com/docs/luau/tables.md"
+      "https://create.roblox.com/docs/luau/tables.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Players"
     ],
-    "review_note": "ReplicatedStorage 내 RemoteEvent 배치와 Luau 중첩 테이블 구조를 공식 문서와 대조했다. 가격·수치는 수업 설계 기준이다."
+    "review_note": "Luau 테이블의 1-based 배열 인덱싱과 nil 반환, PlayerAdded/PlayerRemoving 생명주기를 공식 문서와 대조했다."
   },
   {
-    "number": 17,
+    "number": 22,
     "id": "chapter-02-practice-2",
     "kind": "content",
     "title": "실습 ② 서버 구매 검증",
-    "subtitle": "12분 · 잔액 검증·능력 적용·결과 알림 서버 구현",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-REMOTE-FIRE-SERVER",
@@ -299,11 +388,11 @@
     "review_note": "OnServerEvent의 첫 인수 player, 서버 측 조건 검증, FireClient 응답과 Humanoid 적용 패턴을 공식 문서와 대조했다."
   },
   {
-    "number": 18,
+    "number": 23,
     "id": "chapter-02-practice-3",
     "kind": "content",
     "title": "실습 ③ 상점 UI와 배너",
-    "subtitle": "12분 · 상점 구매 버튼과 결과 알림 배너 연결",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-UI-SCREENGUI",
@@ -318,11 +407,11 @@
     "review_note": "ScreenGui 구성, GuiButton.Activated 크로스플랫폼 입력, RemoteEvent FireServer/OnClientEvent 연동을 공식 문서와 대조했다."
   },
   {
-    "number": 19,
+    "number": 24,
     "id": "chapter-02-practice-4",
     "kind": "content",
-    "title": "실습 ④ 성장 루프 검증",
-    "subtitle": "8분 · 부족 거절·완주·구매·체감·사망 유지 5단계 확인",
+    "title": "성장 루프 동작 확인",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-TEST-MODE",
@@ -339,27 +428,10 @@
     "review_note": "단일 Test 세션에서의 상호작용 검증, Humanoid 속성 변화, CharacterAdded 재적용과 Output 점검을 공식 문서와 대조했다."
   },
   {
-    "number": 20,
-    "id": "chapter-02-handoff",
-    "kind": "content",
-    "title": "2교시 정리와 저장",
-    "subtitle": "5분 · MyTowerDay3.rbxl 저장과 3교시 폴리싱 예고",
-    "status": "verified",
-    "source_ids": [
-      "R-PLACE-FILE",
-      "R-TEST-MODE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/projects/place-files.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "Stop 후 로컬 저장 절차를 공식 Place files·Studio testing modes 문서와 대조했다."
-  },
-  {
-    "number": 21,
+    "number": 25,
     "id": "chapter-03",
     "kind": "chapter",
-    "title": "사운드·연출과 게임 완성",
+    "title": "사운드·연출",
     "subtitle": "17:00–18:00",
     "status": "curriculum",
     "source_ids": [],
@@ -367,7 +439,7 @@
     "review_note": ""
   },
   {
-    "number": 22,
+    "number": 26,
     "id": "chapter-03-game-feel",
     "kind": "content",
     "title": "Game Feel 3요소",
@@ -378,11 +450,11 @@
     "review_note": ""
   },
   {
-    "number": 23,
+    "number": 27,
     "id": "chapter-03-sound-scope",
     "kind": "content",
-    "title": "사운드 배치와 재생 범위",
-    "subtitle": "개인·BGM 사운드와 BasePart 3D 공간음의 차이",
+    "title": "배경음(BGM)과 효과음(SFX)",
+    "subtitle": "분위기를 깔아 주는 배경음과 행동에 반응하는 효과음 구분",
     "status": "verified",
     "source_ids": [
       "R-SOUND-AUDIO"
@@ -393,24 +465,94 @@
     "review_note": "BasePart 자식의 3D 위치 기반 오디오 감쇠, SoundService 전역/2D 재생, SoundId·Volume·Looped·Play를 공식 Sound 문서와 대조했다."
   },
   {
-    "number": 24,
-    "id": "chapter-03-vfx-tween",
+    "number": 28,
+    "id": "chapter-03-particle-basics",
     "kind": "content",
-    "title": "파티클과 Tween 연출",
-    "subtitle": "ParticleEmitter 폭죽과 TweenService 모션",
+    "title": "파티클 이펙트 이해",
+    "subtitle": "2D 이미지를 방출해 폭죽·불꽃을 만드는 ParticleEmitter 원리",
     "status": "verified",
     "source_ids": [
-      "R-PARTICLE-EMITTER",
-      "R-TWEEN-SERVICE"
+      "R-PARTICLE-EMITTER"
     ],
     "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md",
-      "https://create.roblox.com/docs/reference/engine/classes/TweenService.md"
+      "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md"
     ],
-    "review_note": "ParticleEmitter.Emit과 Enabled 동작, TweenService:Create 및 TweenInfo 매개변수를 공식 문서와 대조했다."
+    "review_note": "ParticleEmitter의 BasePart/Attachment 배치, Texture·Rate·Lifetime·Speed 속성, Enabled=false와 :Emit(count) 호출을 공식 문서와 대조했다."
   },
   {
-    "number": 25,
+    "number": 29,
+    "id": "chapter-03-vfx-tween",
+    "kind": "content",
+    "title": "TweenService 움직임 연출",
+    "subtitle": "이징 커브(EasingStyle)와 목표 속성으로 부드러운 움직임 구현",
+    "status": "verified",
+    "source_ids": [
+      "R-TWEEN-SERVICE",
+      "R-EASING-STYLE"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/TweenService.md",
+      "https://create.roblox.com/docs/reference/engine/enums/EasingStyle"
+    ],
+    "review_note": "TweenService:Create, TweenInfo 매개변수와 Enum.EasingStyle 공식 곡선 차트를 공식 문서와 대조했다."
+  },
+  {
+    "number": 30,
+    "id": "chapter-03-ai-assistant",
+    "kind": "content",
+    "title": "AI Assistant 활용",
+    "subtitle": "자연어 프롬프트로 오디오 검색과 파티클 연출을 빠르게 제작",
+    "status": "verified",
+    "source_ids": [
+      "R-STUDIO-ASSISTANT",
+      "R-SOUND-AUDIO",
+      "R-PARTICLE-EMITTER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/assistant",
+      "https://create.roblox.com/docs/reference/engine/classes/Sound.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md"
+    ],
+    "review_note": "Studio Assistant의 선택 객체 기반 편집, Creator Store 에셋 검색·삽입, ParticleEmitter 속성 구성과 반복 수정을 공식 Assistant 문서와 대조했다."
+  },
+  {
+    "number": 31,
+    "id": "chapter-03-practice-1",
+    "kind": "content",
+    "title": "실습 ① 사운드와 파티클",
+    "subtitle": "",
+    "status": "verified",
+    "source_ids": [
+      "R-SOUND-AUDIO",
+      "R-PARTICLE-EMITTER",
+      "R-TEST-MODE"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/Sound.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md",
+      "https://create.roblox.com/docs/studio/testing-modes.md"
+    ],
+    "review_note": "SoundService 내 Sound 배치, Looped/Volume 설정, ParticleEmitter:Emit(40) 호출을 공식 문서와 대조했다."
+  },
+  {
+    "number": 32,
+    "id": "chapter-03-udim2-ui",
+    "kind": "content",
+    "title": "UDim2와 반응형 UI",
+    "subtitle": "Scale·Offset·AnchorPoint로 화면 비율에 맞춘 UI 배치",
+    "status": "verified",
+    "source_ids": [
+      "R-UI-UDIM2",
+      "R-UI-SCREENGUI"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/ui/position-and-size.md",
+      "https://create.roblox.com/docs/ui/on-screen-containers.md"
+    ],
+    "review_note": "UDim2의 Scale(0~1 비율)·Offset(고정 픽셀) 구분과 반응형 배치 기준을 공식 UI positioning and sizing 문서와 대조했다."
+  },
+  {
+    "number": 33,
     "id": "chapter-03-lighting-themes",
     "kind": "content",
     "title": "조명과 분위기 마감",
@@ -427,30 +569,11 @@
     "review_note": "Lighting.ClockTime·Brightness와 Sky·Atmosphere 구성 방법을 공식 Global lighting·Atmospheric effects 문서와 대조했다."
   },
   {
-    "number": 26,
-    "id": "chapter-03-practice-1",
-    "kind": "content",
-    "title": "실습 ① 사운드와 파티클",
-    "subtitle": "12분 · BGM·이벤트 효과음과 정상 폭죽 파티클 연결",
-    "status": "verified",
-    "source_ids": [
-      "R-SOUND-AUDIO",
-      "R-PARTICLE-EMITTER",
-      "R-TEST-MODE"
-    ],
-    "sources": [
-      "https://create.roblox.com/docs/reference/engine/classes/Sound.md",
-      "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
-    ],
-    "review_note": "SoundService 내 Sound 배치, Looped/Volume 설정, ParticleEmitter:Emit(40) 호출을 공식 문서와 대조했다."
-  },
-  {
-    "number": 27,
+    "number": 34,
     "id": "chapter-03-practice-2",
     "kind": "content",
     "title": "실습 ② Tween과 조명 마감",
-    "subtitle": "10분 · 배너·발판 Tween 연출과 타워 조명 테마 마감",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-TWEEN-SERVICE",
@@ -467,11 +590,11 @@
     "review_note": "TweenService:Create로 UDim2 Position을 보간하는 패턴과 Lighting/Sky 조정 절차를 공식 문서와 대조했다."
   },
   {
-    "number": 28,
+    "number": 35,
     "id": "chapter-03-practice-3",
     "kind": "content",
-    "title": "실습 ③ 6대 QA 체크리스트",
-    "subtitle": "13분 · 입장·기믹·보상·상점·부활·UI 비율 최종 검증",
+    "title": "최종 6대 QA 확인",
+    "subtitle": "",
     "status": "verified",
     "source_ids": [
       "R-TEST-MODE",
@@ -486,20 +609,22 @@
     "review_note": "Studio Test·Output 점검 및 UDim2 Scale 기반 반응형 UI 기준을 공식 문서와 대조했다."
   },
   {
-    "number": 29,
-    "id": "chapter-03-handoff",
+    "number": 36,
+    "id": "chapter-03-day4-summary",
     "kind": "content",
-    "title": "3일차 완성과 4일차 로드맵",
-    "subtitle": "5분 · MyTowerDay3.rbxl 최종 저장과 4일차 출시 예고",
+    "title": "4일차",
+    "subtitle": "영구 저장·멀티 검증부터 대시보드 공개·판매·운영까지",
     "status": "verified",
     "source_ids": [
       "R-PLACE-FILE",
+      "R-LOCAL-OPEN",
       "R-TEST-MODE"
     ],
     "sources": [
       "https://create.roblox.com/docs/projects/place-files.md",
+      "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler.md",
       "https://create.roblox.com/docs/studio/testing-modes.md"
     ],
-    "review_note": "Stop 후 최종 로컬 파일 저장 절차를 공식 Place files·Studio testing modes 문서와 대조했다."
+    "review_note": "Stop 후 .rbxl 로컬 저장과 재열기 절차를 공식 Place files·Testing modes 문서와 대조했다. 4일차 목차는 lectures/04/lesson.py 기준이다."
   }
 ]

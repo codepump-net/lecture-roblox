@@ -2,7 +2,7 @@
 
 16:00~17:00 · 도입 2분 · 서버·클라이언트·Script 3종 12분 · Luau 특징·핵심 문법 24분 · Studio 실습 ①~③ 18분 · 정리·휴식 4분 · [강의 슬라이드](../index.html)
 
-## [14장](../index.html#/14) · 스크립트 구조와 Luau
+## [16장](../index.html#/16) · 스크립트 구조와 Luau
 
 [맥락] 2교시에서는 Script·LocalScript·ModuleScript의 역할과 실행 위치를 구분하고, 실제 게임 상황을 가정해 Luau 언어의 특징과 핵심 문법을 실습합니다.
 
@@ -10,7 +10,7 @@
 
 참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 
-## [15장](../index.html#/15) · 서버와 클라이언트의 역할
+## [17장](../index.html#/17) · 서버와 클라이언트의 역할
 
 [맥락] 로블록스 멀티플레이 게임은 모든 플레이어가 공유하는 규칙을 처리하는 ‘서버’와 각 플레이어의 화면·입력을 다루는 ‘클라이언트’로 나뉘어 동작합니다.
 
@@ -21,7 +21,7 @@
 ### 참고 자료
 - [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-09 · Server / Client / Replication)*
 
-## [16장](../index.html#/16) · Script 3종의 역할 비교
+## [18장](../index.html#/18) · Script 3종의 역할 비교
 
 [맥락] 서버 규칙은 `Script`, 플레이어 개별 화면·입력은 `LocalScript`, 여러 스크립트가 함께 쓰는 공용 코드는 `ModuleScript`에 나누어 작성합니다.
 
@@ -32,7 +32,7 @@
 ### 참고 자료
 - [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
 
-## [17장](../index.html#/17) · 스크립트 실행 위치 규칙
+## [19장](../index.html#/19) · 스크립트 실행 위치 규칙
 
 [맥락] `Script`는 `ServerScriptService`나 `Workspace`에서, `LocalScript`는 `StarterPlayerScripts`·`StarterGui` 등 클라이언트 컨테이너에서, `ModuleScript`는 `ReplicatedStorage` 등에서 `require()`로 실행됩니다.
 
@@ -44,11 +44,11 @@
 - [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
 - [R-DATA-MODEL · Data model](https://create.roblox.com/docs/projects/data-model) *(확인일: 2026-12-02 · Objects / Object organization: Workspace, Environment, Replication, Server, Client / Folders and models)*
 
-## [18장](../index.html#/18) · Luau 언어의 핵심 특징
+## [20장](../index.html#/20) · Luau 언어의 핵심 특징
 
 [맥락] Luau는 Lua 5.1을 기반으로 Roblox가 자체 개발한 언어로, 빠른 실행 성능, 점진적 타입 검사, `task` 라이브러리 등 실제 게임 개발에 최적화된 기능을 제공합니다.
 
-16:14~16:18 · Luau 언어 특징. Python·JavaScript를 조금 아는 수강생은 특히 "목록(배열)이 1부터 시작한다", "같지 않음은 `!=`이 아니라 `~=`", "숫자 `0`도 참(`true`)으로 평가된다"는 세 가지를 꼭 짚어 준다.
+16:14~16:18 · Luau 문법 특징. 1교시에서 왜 Roblox가 Luau를 쓰는지 큰 그림을 살펴봤다면, 여기서는 실제 코드를 작성할 때 바로 마주치는 4가지 특징을 정리한다. Python·JavaScript를 조금 아는 수강생은 특히 "목록(배열)이 1부터 시작한다", "같지 않음은 `!=`이 아니라 `~=`", "숫자 `0`도 참(`true`)으로 평가된다"는 세 가지를 꼭 짚어 준다.
 
 이미지 출처: Roblox Creator Hub 공식 Luau 및 Scripting 문서 기반 Luau 4대 특징 요약 와이드 도식
 
@@ -56,7 +56,7 @@
 - [R-LUAU-OVERVIEW · Luau](https://create.roblox.com/docs/luau.md) *(확인일: 2026-12-09 · 개요 / Support in Studio / Types / Features)*
 - [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
 
-## [19장](../index.html#/19) · 변수와 기본 자료형
+## [21장](../index.html#/21) · 변수와 기본 자료형
 
 [맥락] 실제 게임에서 플레이어 체력(`number`), 안내 문구(`string`), 발판 고정 여부(`boolean`)처럼 바뀌는 데이터를 이름 붙여 보관하는 것이 `local` 변수입니다.
 
@@ -68,7 +68,7 @@
 - [R-LUAU-OVERVIEW · Luau](https://create.roblox.com/docs/luau.md) *(확인일: 2026-12-09 · 개요 / Support in Studio / Types / Features)*
 - [R-VARIABLES · Variables](https://create.roblox.com/docs/luau/variables.md) *(확인일: 2026-12-02 · Assign values / Change values)*
 
-## [20장](../index.html#/20) · 계층 경로와 속성 제어
+## [22장](../index.html#/22) · 계층 경로와 속성 제어
 
 [맥락] 1일차에 본 Explorer의 부모–자식 구조는 코드에서 `game.Workspace`나 `script.Parent`처럼 점(`.`)으로 연결해 타워 발판의 `Color`·`Transparency`·`CanCollide`를 제어합니다.
 
@@ -81,7 +81,7 @@
 - [R-PART-PHYSICS · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-08 · Properties: Anchored / CanCollide / CanTouch / Transparency · Event: Touched)*
 - [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
 
-## [21장](../index.html#/21) · 연산자와 if 조건문
+## [23장](../index.html#/23) · 연산자와 if 조건문
 
 [맥락] 산술·비교·논리 연산자와 `if` 조건문을 사용하면 “닿은 대상이 플레이어(`Humanoid`)인가?”처럼 게임 상황에 따라 다른 동작을 실행할 수 있습니다.
 
@@ -93,7 +93,7 @@
 - [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 
-## [22장](../index.html#/22) · 반복문과 task.wait()
+## [24장](../index.html#/24) · 반복문과 task.wait()
 
 [맥락] 깜빡이는 장애물이나 카운트다운처럼 반복되는 게임 동작은 `while`·`for` 반복문으로 작성하며, 무한 반복 안에는 반드시 `task.wait()`를 넣어 스튜디오 멈춤을 방지합니다.
 
@@ -105,7 +105,7 @@
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 - [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 
-## [23장](../index.html#/23) · 함수와 Touched 이벤트
+## [25장](../index.html#/25) · 함수와 Touched 이벤트
 
 [맥락] `local function`으로 동작을 묶고 1일차 28장에서 예고한 `BasePart.Touched:Connect`에 연결하면 접촉 시 실행되며, `debounce` 변수로 중복 실행을 제어합니다.
 
@@ -119,20 +119,20 @@
 - [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
 - [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 
-## [24장](../index.html#/24) · 실습 ① 실행 위치 비교
+## [26장](../index.html#/26) · 실습 ① 실행 위치 비교
 
 [맥락] `ServerScriptService`의 `Script`와 `StarterPlayerScripts`의 `LocalScript`에 각각 `print()`를 넣어 `Output`에서 실행 주체(Server/Client) 차이를 직접 확인합니다.
 
 16:38~16:44 · 개인 실습 ① (6분). Output 오른쪽 ⋯ 메뉴에서 `Show Context`를 켜면 각 줄 오른쪽에 `Server`와 `Client`가 표시된다. 공식 문서의 “Your second script” 예제처럼 `ReplicatedStorage` 미실행까지 확인하면 위치 규칙이 확실히 각인된다.
 
-이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 도식
+이미지 출처: Roblox Creator Hub 공식 Output·Scripting 문서 절차를 정리한 Server/Client 실행 비교 와이드 도식
 
 ### 참고 자료
 - [R-SCRIPT-LOCATIONS · Script types and locations](https://create.roblox.com/docs/scripting/locations.md) *(확인일: 2026-12-02 · Script locations)*
 - [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [25장](../index.html#/25) · 실습 ② 깜빡이는 발판
+## [27장](../index.html#/27) · 실습 ② 깜빡이는 발판
 
 [맥락] 타워 옆 연습 발판에 `script.Parent`와 `while true do`·`task.wait(1)`을 작성해 1초마다 색과 투명도가 바뀌는 동작을 Studio에서 확인합니다.
 
@@ -146,7 +146,7 @@
 - [R-PART-COLOR · Parts](https://create.roblox.com/docs/parts.md) *(확인일: 2026-12-01 · Color / Color Popup / Scale)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [26장](../index.html#/26) · 실습 ③ 밟으면 반응하는 발판
+## [28장](../index.html#/28) · 실습 ③ 밟으면 반응하는 발판
 
 [맥락] 연습 발판에 `Touched:Connect`, `Humanoid` 판별(`if`), `debounce`를 조합해 플레이어가 밟을 때만 색이 바뀌고 1초 뒤 복구되는 발판을 완성합니다.
 
@@ -160,7 +160,7 @@
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 - [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 
-## [27장](../index.html#/27) · Luau 핵심 문법 요약
+## [29장](../index.html#/29) · Luau 핵심 문법 요약
 
 [맥락] 2교시에서 익힌 스크립트 구조와 Luau 핵심 문법이 3교시 타워맵 기믹과 UI에 어떻게 그대로 쓰이는지 정리하고 휴식 후 실전 적용으로 넘어갑니다.
 

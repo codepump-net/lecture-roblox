@@ -2,7 +2,7 @@
 
 17:00~18:00 · 도입 2분 · 파트 기믹 3종·실습 ① 22분 · ScreenGui·SurfaceGui·Decal·이미지·폰트·실습 ② 28분 · 통합 검증·저장 8분 · [강의 슬라이드](../index.html)
 
-## [28장](../index.html#/28) · 타워맵 기믹과 인터페이스
+## [30장](../index.html#/30) · 타워맵 기믹과 인터페이스
 
 [맥락] 3교시에서는 타워 파트에 서버 Script 기믹을 적용하고, ScreenGui·SurfaceGui·Decal과 이미지·텍스처·폰트로 게임 인터페이스를 완성합니다.
 
@@ -10,7 +10,7 @@
 
 참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 
-## [29장](../index.html#/29) · 타워 적용 지도
+## [31장](../index.html#/31) · 타워 적용 지도
 
 [맥락] 게임의 물리 규칙은 `Workspace`의 `Script`로, 시각 안내와 조작은 `Decal`·`Texture`·`SurfaceGui`·`ScreenGui`(`LocalScript`)로 나누어 구현합니다.
 
@@ -19,7 +19,7 @@
 이미지 출처: 1일차 80×80 타워 예제(ObbySample)와 3교시 Part A·Part B 적용 구성을 정리한 교육용 와이드 도식
 참고 문서(수업 설계): docs/phase-1/session-02-luau-growth/README.md
 
-## [30장](../index.html#/30) · 파트 예제 ① 킬파트
+## [32장](../index.html#/32) · 파트 예제 ① 킬파트
 
 [맥락] `Touched` 이벤트로 닿은 대상의 `Humanoid`를 찾아 `Health = 0`으로 설정하면 닿는 즉시 리스폰되는 킬파트를 만들 수 있습니다.
 
@@ -33,7 +33,7 @@
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 - [R-JUMP-HEIGHT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-02 · Properties: JumpHeight / UseJumpPower)*
 
-## [31장](../index.html#/31) · 파트 예제 ② 사라지는 발판
+## [33장](../index.html#/33) · 파트 예제 ② 사라지는 발판
 
 [맥락] `Touched`와 `debounce`를 결합해 밟은 뒤 잠시 후 `Transparency = 1`·`CanCollide = false`로 사라지고 `task.wait()` 후 복구되는 발판을 구현합니다.
 
@@ -47,7 +47,7 @@
 - [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 - [R-LUAU-IF · Control structures](https://create.roblox.com/docs/luau/control-structures.md) *(확인일: 2026-12-02 · If statements)*
 
-## [32장](../index.html#/32) · 파트 예제 ③ 부스트 패드
+## [34장](../index.html#/34) · 파트 예제 ③ 부스트 패드
 
 [맥락] `Humanoid`의 `JumpHeight`(`UseJumpPower = false`)나 `WalkSpeed`를 잠시 높였다가 되돌려 높은 구간을 넘는 부스트 패드를 만듭니다.
 
@@ -60,7 +60,7 @@
 - [R-PART-TOUCHED · BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart.md) *(확인일: 2026-12-02 · Event: Touched / Property: CanTouch)*
 - [R-TASK-LIB · task](https://create.roblox.com/docs/reference/engine/libraries/task.md) *(확인일: 2026-12-09 · Description / task.wait / task.spawn / task.defer)*
 
-## [33장](../index.html#/33) · 실습 ① 타워 파트 기믹
+## [35장](../index.html#/35) · 실습 ① 타워 파트 기믹
 
 [맥락] 내 80×80 타워맵에 킬파트 1구간과 사라지는 발판(또는 부스트 패드)을 직접 배치·연결하고 `Play`로 동작을 검증합니다.
 
@@ -74,7 +74,7 @@
 - [R-OBBY-DUPLICATE · Explorer window](https://create.roblox.com/docs/studio/explorer.md) *(확인일: 2026-12-01 · Duplicate and paste / Contextual options)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
 
-## [34장](../index.html#/34) · 게임 인터페이스 3대 유형
+## [36장](../index.html#/36) · 게임 인터페이스 3대 유형
 
 [맥락] 플레이어 화면에 고정되는 `ScreenGui`, 3D 파트 면에 UI를 띄우는 `SurfaceGui`, 파트 면에 이미지를 입히는 `Decal`·`Texture`의 역할과 차이를 구분합니다.
 
@@ -86,7 +86,7 @@
 - [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
 - [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
 
-## [35장](../index.html#/35) · Decal과 Texture 적용
+## [37장](../index.html#/37) · Decal과 Texture 적용
 
 [맥락] 1일차 `SpawnLocation`(`Decal`)과 `Baseplate`(`Texture`)을 확장해 `Face` 방향과 Asset ID(`rbxassetid://`)·`StudsPerTileU/V`로 타워 벽·발판에 이미지와 패턴을 입힙니다.
 
@@ -99,7 +99,7 @@
 - [R-DECAL · Decal](https://create.roblox.com/docs/reference/engine/classes/Decal.md) *(확인일: 2026-12-08 · Description)*
 - [R-TEXTURE · Texture](https://create.roblox.com/docs/reference/engine/classes/Texture.md) *(확인일: 2026-12-08 · Description)*
 
-## [36장](../index.html#/36) · 이미지 · 폰트 UI 디자인
+## [38장](../index.html#/38) · 이미지 · 폰트 UI 디자인
 
 [맥락] `TextLabel`·`ImageLabel`·`TextButton`의 `FontFace`·`TextScaled`·`Image`·`UICorner` 속성을 다뤄 타워 표지판(`SurfaceGui`)과 화면 HUD(`ScreenGui`)를 디자인합니다.
 
@@ -112,7 +112,7 @@
 - [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
 - [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
 
-## [37장](../index.html#/37) · 화면 UI 스크립트 연동
+## [39장](../index.html#/39) · 화면 UI 스크립트 연동
 
 [맥락] `ScreenGui` 아래 `LocalScript`를 붙여 실시간 타워 높이/타이머를 표시(`while` + `task.wait`)하거나 `Activated` 이벤트로 안내 창을 열고 닫습니다.
 
@@ -125,7 +125,7 @@
 - [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
 - [R-OPERATORS · Operators](https://create.roblox.com/docs/luau/operators.md) *(확인일: 2026-12-02 · Relational / Arithmetic / Compound assignment)*
 
-## [38장](../index.html#/38) · 실습 ② 이미지·폰트·UI
+## [40장](../index.html#/40) · 실습 ② 이미지·폰트·UI
 
 [맥락] 타워에 `Decal`/`Texture`와 `SurfaceGui` 표지판(폰트 적용)을 붙이고, `StarterGui`에 `ScreenGui`(이미지·폰트·`LocalScript` 연동)를 직접 구성해 확인합니다.
 
@@ -140,7 +140,7 @@
 - [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
 - [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
 
-## [39장](../index.html#/39) · 완주 검증과 2일차 정리
+## [41장](../index.html#/41) · 완주 검증과 2일차 정리
 
 [맥락] 출발부터 꼭대기까지 파트 기믹·표지판·화면 UI·`Output`을 함께 검증하고 `MyTowerDay2.rbxl`로 저장·재열기하며 2일차를 마무리합니다.
 
