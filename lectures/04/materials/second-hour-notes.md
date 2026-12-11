@@ -2,104 +2,164 @@
 
 16:00~17:00 · Creator Dashboard 공개 설정과 판매(수익화) 이론 · [강의 슬라이드](../index.html)
 
-## [11장](../index.html#/11) · 대시보드 공개와 판매
+## [18장](../index.html#/18) · 대시보드 공개와 판매
 
-16:00~16:02 · 2교시 도입. 1교시에서 클라우드에 올린 게임을 실제 이용자에게 공개하는 절차와 Roblox의 최신 수익화 구조를 Creator Dashboard 중심으로 살펴본다.
+[맥락] 완성한 타워를 누가 플레이할 수 있는지 확인한 다음, 플레이어에게 보일 소개와 판매 항목을 준비한다.
 
-## [12장](../index.html#/12) · 게시와 공개의 3단계
+16:00~16:02 · 발표 가이드. 17장에서 사용한 링크를 소재로 첫 질문을 던진다. 내 계정에서 열린 링크가 친구에게도 열리는가? 뒤에서는 판매 여부와 관계없이 무료로 완주 가능한 프로젝트를 예로 든다.
 
-[맥락] 1교시에서 클라우드에 게임을 게시했다고 해서 곧바로 전 세계 이용자에게 열리는 것은 아니며, 로컬 파일 저장(.rbxl), 클라우드 게시(Publish), 그리고 이용자 접근 권한을 여는 공개(Manage Audience)는 확인 증거가 서로 다른 별개 단계입니다.
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
 
-16:02~16:08 · 발표 가이드. 입문자가 가장 자주 헷갈리는 지점이 "Publish 눌렀는데 왜 친구가 못 들어오나요?"다. 클라우드 업로드는 창고에 올린 상태이고, Manage Audience에서 문을 열어야 외부 플레이어가 입장할 수 있음을 3단계로 명확히 구분해 준다.
+## [19장](../index.html#/19) · 저장·게시·공개 구분
 
-이미지 출처: 자체 제작 도식 · 로컬 저장·클라우드 게시·이용자 공개 3단계 파이프라인
+[맥락] 게임의 위치와 플레이할 수 있는 사람이 다르므로 단계마다 확인할 증거도 다르다.
 
-### 참고 자료
-- [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-01 · 로컬 사본 내보내기 / .rbxl 형식)*
-- [R-PUBLISH-CREATE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games) *(확인일: 2026-12-02 · Publish games / Game name / Game description)*
-- [R-PUBLISH-AUDIENCE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience) *(확인일: 2026-12-02 · Release games / Target audience)*
+16:02~16:06 · 발표 가이드. 왼쪽은 저장과 게시의 비교, 오른쪽은 Roblox의 첫 게시 예시다. 저장은 제작자의 작업을 보관하고, 게시는 이용자가 들어가는 버전을 바꾼다. 이미 만든 게임의 수정본은 Version History에서 게시된 버전인지 확인한다. 게임 카드가 보이거나 제작자 계정으로 입장했다는 사실만으로 공개되었다고 판단하지 않는다. 마지막 확인은 허용 대상에 속한 다른 계정의 실제 플레이로 한다.
 
-## [13장](../index.html#/13) · 공개 티어와 계정 요건
-
-[맥락] Creator Dashboard의 Manage Audience에서는 비공개 플레이테스트(Playtest), 생성 2일 이상·연령 확인(Age Check)을 마친 16세 이상 및 Trusted Friends 공개, 그리고 2단계 인증(2FA)과 게시 요건까지 충족해야 열리는 전 연령(All Ages · Roblox Kids/Select 포함) 공개의 3단계 티어로 접근 대상을 구분합니다.
-
-16:08~16:15 · 발표 가이드. Roblox는 안전한 플랫폼 운영을 위해 공개 범위가 넓어질수록 계정 요건을 단계적으로 적용한다. 수업 중 개인 계정이 전 연령 요건을 당장 못 채우더라도 Playtest나 16+ 단계까지 정상적으로 경험하고, 공개 요건은 수업 직전 최신 정책을 확인하는 습관을 안내한다.
-
-이미지 출처: 자체 제작 도식 · 2026년 Roblox Manage Audience 3단계 공개 티어 비교
+이미지 출처: 자체 제작 도식 materials/images/s04-save-vs-publish.svg / https://prod.docsiteassets.roblox.com/assets/publishing/Games-Details.png · 확인 2026-12-11
 
 ### 참고 자료
-- [R-PUBLISH-AUDIENCE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience) *(확인일: 2026-12-02 · Release games / Target audience)*
-- [R-PUBLISH-REQUIREMENTS · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements) *(확인일: 2026-12-02 · Release requirements)*
-- [R-PUBLISH-PLAYTEST · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers) *(확인일: 2026-12-02 · Invite early testers / Target audience의 Playtest)*
+- [R-PLACE-FILE · Place files](https://create.roblox.com/docs/projects/place-files.md) *(확인일: 2026-12-11 · 도입부: 클라우드 저장·게시 / 로컬 사본 내보내기 / .rbxl 형식)*
+- [R-PUBLISH-CREATE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games) *(확인일: 2026-12-11 · Publish games / Game details)*
+- [R-PUBLISH-AUDIENCE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience) *(확인일: 2026-12-11 · Release games / Target audience)*
+- [R-PUBLISH-VERSION · Version History](https://create.roblox.com/docs/projects/version-history) *(확인일: 2026-12-11 · Version History / Publish with version notes / Through the Creator Dashboard)*
+- [R-PUBLISH-DETAIL-LINK · Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) *(확인일: 2026-12-11 · Copy landing page link: Creator Dashboard)*
 
-## [14장](../index.html#/14) · 콘텐츠 등급과 IARC
+## [20장](../index.html#/20) · 공개 대상과 요건
 
-[맥락] 특히 16세 미만 전 연령 공개나 광고 집행을 위해서는 실제 게임 내용을 바탕으로 Content ratings 설문을 완료해 Roblox Content Maturity 등급(Minimal · Mild · Moderate 등)과 국제 연령 등급 연합(IARC) 등급을 부여받아야 합니다.
+[맥락] 테스트 대상에게 먼저 열어 준 뒤, 일반 이용자에게 넓힐 때는 첨부된 공개 자격을 확인한다.
 
-16:15~16:22 · 발표 가이드. 등급은 크리에이터가 임의로 고르는 것이 아니라 설문 응답으로 자동 산출된다. 설문을 허위로 작성하면 게임 비공개 조치나 계정 제재를 받을 수 있으므로 실제 게임에 들어 있는 요소 그대로 답해야 함을 강조한다.
+16:06~16:13 · 발표 가이드. 대시보드에서 게임을 선택한 뒤 Publish settings → Manage Audience → Manage access로 들어간다. 공식 안내의 탭은 Playtest와 Public이다. 16세 이상 및 Trusted Friends, 전 연령은 자격 범위 명칭이지 탭 이름이 아니다. 전 연령에는 구독 유지 또는 환급 가능 게시 수수료 선택도 있으므로 아래 공식 요건을 확인한다. 수업에서는 17장의 실제 초대 화면과 공식 Studio 초대를 연결하고, 요건을 충족하지 않은 경우 제한 테스트 결과까지만 확인한다. 수수료 납부나 일반 공개를 요구하지 않는다.
 
-이미지 출처: 자체 제작 도식 · Content ratings 설문에서 Content Maturity 및 IARC 등급 매핑 구조
-
-### 참고 자료
-- [R-PUBLISH-RATINGS · Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings) *(확인일: 2026-12-02 · Generate ratings)*
-- [R-PUBLISH-REQUIREMENTS · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements) *(확인일: 2026-12-02 · Release requirements)*
-
-## [15장](../index.html#/15) · 대시보드 기본 구성
-
-[맥락] 공개 설정과 함께 Creator Dashboard에서는 플레이어가 처음 마주하는 게임 이름·장르·설명·16:9 커스텀 썸네일을 관리하고, 게임 타일의 Copy URL로 상세 페이지 접속 링크를 공유해 외부 접속을 점검할 수 있습니다.
-
-16:22~16:28 · 발표 가이드. 대시보드의 기본 정보는 단순 행정 절차가 아니라 플레이어가 클릭할지 말지를 결정하는 첫 진열대다. 특히 기본 자동 캡처 대신 16:9 커스텀 썸네일을 올려야 홈 추천 대상에 포함된다는 점을 짚고 3교시 홍보 파트와 연결한다.
-
-이미지 출처: 자체 제작 도식 · Creator Dashboard 메타데이터·16:9 썸네일·Copy URL 구성
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/publishing/Early-testers.png / 17장 읽기 전용 실습 캡처 materials/images/s04-release-03-early-testers.png · 확인 2026-12-11
 
 ### 참고 자료
-- [R-PUBLISH-CREATE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games) *(확인일: 2026-12-02 · Publish games / Game name / Game description)*
-- [R-PUBLISH-DETAIL-LINK · Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) *(확인일: 2026-12-02 · Copy landing page link: Creator Dashboard)*
+- [R-PUBLISH-AUDIENCE · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience) *(확인일: 2026-12-11 · Release games / Target audience)*
+- [R-PUBLISH-PLAYTEST · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers) *(확인일: 2026-12-11 · Invite early testers / Target audience의 Playtest)*
+- [R-PUBLISH-REQUIREMENTS · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements) *(확인일: 2026-12-11 · Release requirements)*
 
-## [16장](../index.html#/16) · 패스와 개발자 상품 비교
+## [21장](../index.html#/21) · 콘텐츠 등급 설문
 
-[맥락] 게임이 공개되면 수익화(Monetization) 설계가 이어지며, 가장 기본이 되는 직접 판매 모델은 1회 구매로 영구 혜택을 주는 Passes(VIP·2배 코인 등)와 반복 구매가 가능한 소비형 Developer Products(코인 팩·스테이지 스킵 등)로 나뉘고, 게임 내 직접 판매 시 크리에이터는 결제 Robux의 70%를 수익으로 분배받습니다.
+[맥락] 등급을 직접 고르는 대신 실제 플레이에서 만날 수 있는 내용을 정확히 알려 준다.
 
-16:28~16:36 · 발표 가이드. "내 타워 게임에 2배 코인은 패스일까요, 개발자 상품일까요?"처럼 퀴즈로 두 모델의 차이를 각인시킨다. 영구 소유는 Pass, 여러 번 다시 사는 소모품은 Developer Product라는 기준과 70% 수익 분배 비율을 정리한다.
+16:13~16:18 · 발표 가이드. 왼쪽 공식 캡처는 Studio 첫 공개에서 보이는 첫 질문만 잘라 낸 것이다. 대시보드 전체 설문의 버튼이나 Preview로 오해하지 않게 한다. 타워를 직접 플레이하고 실제 화면·음향·상호작용 사례를 하나씩 확인한 후 질문의 도움말과 비교한다. Preview에서 결과와 제한을 검토한 뒤 조건에 맞을 때만 제출한다. Roblox Kids·Select에서는 검토자가 미리 입력한 등급을 확인하고 수락하는 경우도 있다. 수업 프로젝트의 등급이나 특정 문항 정답을 단정하지 않는다.
 
-이미지 출처: 자체 제작 도식 · Passes vs Developer Products 및 70% 수익 분배 구조
-
-### 참고 자료
-- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-09 · Overview / Create a Pass / MarketplaceService Integration)*
-- [R-MONETIZATION-PRODUCTS · Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) *(확인일: 2026-12-09 · Overview / Create a Developer Product / ProcessReceipt)*
-
-## [17장](../index.html#/17) · 크리에이터 보상과 DevEx
-
-[맥락] 직접 결제 외에도 2025년 7월 구 Engagement-Based Payouts(EBP)를 대체한 Creator Rewards를 통해 활성 지출 이용자의 10분 이상 플레이(Daily Engagement)와 신규·복귀 유입(Audience Expansion)만으로 자동 보상을 얻을 수 있으며, Subscriptions·아바타 아이템을 포함해 누적된 Robux는 자격 요건을 충족하면 Developer Exchange(DevEx)로 현금 정산할 수 있습니다.
-
-16:36~16:44 · 발표 가이드. 예전 자료에 나오는 Premium Payouts/EBP는 2025년 7월 Creator Rewards로 개편되었음을 최신 정보로 명확히 짚어 준다. 과금 상품을 하나도 안 팔아도 재미있는 게임으로 10분 이상 플레이를 끌어내면 자동 수익이 발생하는 구조가 Roblox의 큰 강점이다.
-
-이미지 출처: 자체 제작 도식 · Creator Rewards 2대 보상 축과 DevEx 현금 정산 흐름
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/publishing/Publish-Rating.png (Studio 첫 질문 발췌) · 확인 2026-12-11
 
 ### 참고 자료
-- [R-CREATOR-REWARDS · Creator Rewards](https://create.roblox.com/docs/production/monetization/creator-rewards) *(확인일: 2026-12-09 · Overview / Daily Engagement Rewards / Audience Expansion Rewards)*
-- [R-DEVEX-PROGRAM · Developer Exchange (DevEx)](https://create.roblox.com/docs/production/monetization/devex) *(확인일: 2026-12-09 · Overview / Eligibility Requirements)*
+- [R-PUBLISH-RATINGS · Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings) *(확인일: 2026-12-11 · International Age Rating Coalition / Generate ratings / Questionnaire categories)*
+- [R-PUBLISH-REQUIREMENTS · Create and publish games and places](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements) *(확인일: 2026-12-11 · Release requirements)*
 
-## [18장](../index.html#/18) · 상품 등록과 연동 원리
+## [22장](../index.html#/22) · 게임 소개 화면 꾸미기
 
-[맥락] 실제 수익화 상품은 Creator Dashboard의 Monetization 메뉴에서 생성해 고유 ID를 발급받은 뒤, 클라이언트 UI가 MarketplaceService로 구매 창을 띄우고 서버가 결제 완료를 검증해 혜택을 지급하는 서버 권한 구조로 연결됩니다.
+[맥락] 관리자가 적은 정보가 플레이어의 게임 상세 페이지에서 어떻게 보이는지 대조한다.
 
-16:44~16:50 · 발표 가이드. 3일차 2교시에서 배운 코인 상점의 서버 권한 검증(Server Authority)과 완전히 똑같은 철학이다. Studio 테스트 결제에서는 실제 Robux가 차감되지 않으므로 안전하게 결제 흐름을 검증할 수 있다는 점도 함께 안내한다.
+16:18~16:23 · 발표 가이드. Configurations → Places → 시작 장소 → Thumbnails에서 Experience Detail Page 탭을 선택한다. 이미지 비율은 16:9이고 권장 해상도는 1920×1080이다. 수업 문구 예시는 “발판을 넘어 꼭대기까지 도전하는 타워”다. 소개를 저장한 뒤 타일 메뉴 Copy URL로 실제 게임 페이지를 열어 내용이 맞는지 확인한다. 링크를 얻는 동작과 플레이 권한은 별개이며 이미지 검토가 반영에 영향을 줄 수 있다.
 
-이미지 출처: 자체 제작 도식 · Creator Dashboard ID 발급에서 MarketplaceService 서버 검증까지 4단계 흐름
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/creator-dashboard/Manage-Thumbnails.png / https://prod.docsiteassets.roblox.com/assets/publishing/experiences-places-assets/Experience-Page-Example.jpg · 확인 2026-12-11
 
 ### 참고 자료
-- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-09 · Overview / Create a Pass / MarketplaceService Integration)*
-- [R-MONETIZATION-PRODUCTS · Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) *(확인일: 2026-12-09 · Overview / Create a Developer Product / ProcessReceipt)*
+- [R-PUBLISH-RATINGS · Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings) *(확인일: 2026-12-11 · International Age Rating Coalition / Generate ratings / Questionnaire categories)*
+- [R-PUBLISH-DETAIL-LINK · Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) *(확인일: 2026-12-11 · Copy landing page link: Creator Dashboard)*
+- [R-PUBLISH-THUMBNAILS · Thumbnails](https://create.roblox.com/docs/production/publishing/thumbnails) *(확인일: 2026-12-11 · Manage thumbnails / Images / Home page personalization)*
+- [R-PUBLISH-START-PLACE · Configure games and places — Identify the start place](https://create.roblox.com/docs/projects/configure-games#allow-copying) *(확인일: 2026-12-11 · Allow copying, steps 1–4: start place marker)*
+
+## [23장](../index.html#/23) · 패스와 개발자 상품
+
+[맥락] 같은 유료 구매처럼 보여도 혜택을 계속 사용할지, 쓸 때마다 새로 살지에 따라 상품이 달라진다.
+
+16:23~16:29 · 발표 가이드. 그림은 Roblox 문서의 마나 보충제 구매 창이다. 이 창은 가격과 상품을 확인할 수 있다는 예시이지, 스크린샷만으로 패스 여부를 판별하는 방법은 아니다. 수업 타워에서는 스프링에 반복 구매가 필요한지, 폭죽 1회를 사용하면 다시 살 수 있는지 각각 묻는다. 일반 인앱 Robux 판매 분배와 DevEx 환전은 별개다. 예시 상품을 등록하거나 실제 Robux를 쓰지 않는다.
+
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/monetization/developer-products/Buy-Product-Example.jpg · 확인 2026-12-11
+
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+
+### 참고 자료
+- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*
+- [R-MONETIZATION-PRODUCTS · Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) *(확인일: 2026-12-11 · Create a developer product / Get the developer product ID / Handle a developer product purchase)*
+- [R-MONETIZATION-SALE-SHARE · How do I make money?](https://create.roblox.com/docs/get-started/monetization) *(확인일: 2026-12-11 · In-app purchases)*
+
+## [24장](../index.html#/24) · 크리에이터 보상과 DevEx
+
+[맥락] 대시보드에서 보는 Robux 보상과 현금 환전은 서로 다른 일이다.
+
+16:29~16:34 · 발표 가이드. 대시보드의 Monetization → Creator Rewards에서 보상 항목별 예상 합계를 읽는다. 화면은 공식 예시이며 수업 타워의 매출이 아니다. 10분이 모든 이용자에 대한 자동 지급 기준은 아니다. 직접 구매한 Robux나 기프트 카드로 받은 잔액을 Earned Robux로 보지 않는다. 현재 최소 보유 요건 등은 DevEx 공식 자격 안내에서 확인한다. 수업에서 신청 화면을 열거나 예상 수익을 제시하지 않는다.
+
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/monetization/creator-rewards/dashboard.png (보상 합계와 추세 발췌) · 확인 2026-12-11
+
+### 참고 자료
+- [R-CREATOR-REWARDS · Creator Rewards](https://create.roblox.com/docs/creator-rewards) *(확인일: 2026-12-11 · Daily Engagement Rewards / Audience Expansion Rewards / Access reward data)*
+- [R-DEVEX-PROGRAM · Developer Exchange (DevEx) Overview, How to Submit, Requirements](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements) *(확인일: 2026-12-11 · Overview / DevEx Eligibility Requirements)*
+- [R-DEVEX-EARNED-ROBUX · Earned Robux, Earned Robux Balance and DevEx Rates](https://en.help.roblox.com/hc/en-us/articles/27984458742676-Earned-Robux-Earned-Robux-Balance-and-DevEx-Rates) *(확인일: 2026-12-11 · What is Earned Robux?)*
+
+## [25장](../index.html#/25) · 스프링 패스 준비
+
+[맥락] 스프링 모델에 ProximityPrompt를 달면 가까이 온 플레이어가 키 하나로 구매 흐름을 시작할 수 있다.
+
+16:34~16:36 · 발표 가이드. 대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 점프로 적고 RequiresLineOfSight는 끈다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.
+
+이미지 출처: 수업 장소 Day4의 Play 화면 materials/images/s04-spring-place.jpg / https://prod.docsiteassets.roblox.com/assets/creator-dashboard/Options-Button-Pass.png · 확인 2026-12-11
+
+참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+
+### 참고 자료
+- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*
+- [R-PROXIMITY-PROMPT · Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts.md) *(확인일: 2026-12-11 · Create proximity prompts / Customize proximity prompts)*
+
+## [26장](../index.html#/26) · 패스 확인과 지급
+
+[맥락] 구매 결과는 서버가 받아 플레이어에게 표시해야 재접속 때와 구매 직후에 같은 혜택이 적용된다.
+
+16:36~16:40 · 발표 가이드. ServerScriptService에 Script를 추가해 SpringPass로 이름 짓고 PASS_ID를 바꾼다. 0인 채로는 동작하지 않는다. 입장할 때는 UserOwnsGamePassAsync로 확인하고, 접속 중 구매는 PromptGamePassPurchaseFinished로 받는다. 표시는 Player의 Attribute이며 Explorer의 Players에서 확인할 수 있다. 코인 묶음 같은 반복 구매 상품은 이 방식이 아니라 개발자 상품과 ProcessReceipt를 쓴다. 무료 체험을 켠 패스는 체험 중에도 true가 되므로 영구 아이템 지급에는 GetPassOwnershipAsync를 확인한다.
+
+### 참고 자료
+- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*
+- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
+- [R-LUAU-PCALL · Lua Globals — pcall](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) *(확인일: 2026-12-09 · pcall)*
+
+## [27장](../index.html#/27) · 구매 창과 스프링 점프
+
+[맥락] 같은 프롬프트가 패스가 없으면 구매 창을 열고 있으면 점프시키므로 구매 전후의 차이가 바로 보인다.
+
+16:40~16:44 · 발표 가이드. StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringJump로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 바로 점프한다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급하므로 E를 다시 눌러 점프를 보여 준다. 끝나면 End Session을 누른다. 캐릭터의 물리는 클라이언트가 계산하므로 점프는 LocalScript에서 처리한다. 속도 100은 수업에서 정한 값이며 바꿔 보게 한다. 코인이나 저장 데이터처럼 조작되면 안 되는 혜택은 서버에서 지급해야 한다.
+
+### 참고 자료
+- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*
+- [R-PROXIMITY-PROMPT · Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts.md) *(확인일: 2026-12-11 · Create proximity prompts / Customize proximity prompts)*
 - [R-CLIENT-SERVER-VALIDATION · Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) *(확인일: 2026-12-02 · Validating remote inputs / Context/permission validation)*
 
-## [19장](../index.html#/19) · 건강한 수익화 설계 원칙
+## [28장](../index.html#/28) · 게임 속 광고판
 
-[맥락] 마지막으로 억지 과금(Pay-to-Win)은 초반 이탈과 평점 하락을 부르므로, 무료 플레이만으로도 충분히 재미있는 코어 루프를 먼저 완성하고 시간 단축·꾸미기·편의성처럼 플레이어가 납득할 수 있는 가치 제안을 설계하는 것이 장기 매출의 핵심입니다.
+[맥락] 게임 안의 판에 AdGui를 넣으면 광고 자리가 되지만, 자격을 갖춘 게임에만 광고가 송출된다.
 
-16:50~16:55 · 발표 가이드. "재미 → 유지(Retention) → 수익화(Monetization)" 순서를 강조한다. 초반 이탈이 늘면 다음 교시에서 볼 홈 추천 알고리즘 노출까지 함께 떨어지므로, 건강한 수익화가 곧 성장 전략임을 짚고 3교시 분석·운영·홍보로 연결한다.
+16:44~16:48 · 발표 가이드. 로비의 빈 벽에 Part를 하나 만들어 순서를 보여 준다. 판은 Workspace에 두고 같은 면에 다른 AdGui나 SurfaceGui를 겹치지 않으며 앞을 가리지 않는다. 영상 광고도 받으려면 AdGui의 EnableVideoAds를 켠다. 송출 조건은 공개 게임, 만 13세 이상, 계정 본인 인증과 2단계 인증, 심사를 통과한 콘텐츠 설문, 월 순 방문자 2,000명 등이다. 조건을 채워도 광고 송출이 보장되지는 않는다. 방금 만든 수업 게임에는 광고가 나오지 않고 대체 이미지가 보이는 것이 정상이다. 광고를 늘리려고 클릭이나 노출을 부풀리면 제재 대상이다.
 
-16:55~17:00 · 휴식.
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/monetization/immersive-ads/ImageAds-Sample.jpg · 확인 2026-12-11
 
-이미지 출처: 자체 제작 도식 · Pay-to-Win 함정과 건강한 가치 제안 루프 비교
+### 참고 자료
+- [R-ADS-IMMERSIVE · Immersive ads](https://create.roblox.com/docs/production/monetization/immersive-ads.md) *(확인일: 2026-12-11 · Insert ad units / Billboards / Publisher eligibility)*
+
+## [29장](../index.html#/29) · 보상형 영상 광고
+
+[맥락] 이용자가 버튼을 눌러 영상을 끝까지 보면 약속한 개발자 상품을 지급하고 게임은 광고 수익을 얻는다.
+
+16:48~16:52 · 발표 가이드. 대시보드에서 게임을 고르고 Monetization → Ads → Settings의 Rewarded Video Serving enabled를 켠 뒤 보상 상품을 선택하는 순서를 보여 준다. 게임에서는 클라이언트가 GetAdAvailabilityNowAsync로 재생 가능 여부를 확인해 버튼을 보이고, 서버가 CreateAdRewardFromDevProductId와 ShowRewardedVideoAdAsync를 호출한다. 지급은 ProcessReceipt에서 한다. 버튼에는 무엇을 받는지 적고, 무작위 보상이나 Robux 지급은 할 수 없다. 자격은 공개 게임, 만 13세 이상, 본인 인증과 2단계 인증, 월 순 방문자 2,000명 등이다. 수업 게임은 자격이 없으므로 코드 작성 실습은 하지 않고 전체 예제는 참고 자료에서 확인한다.
+
+이미지 출처: https://prod.docsiteassets.roblox.com/assets/promotion/ads-manager/EnableRewardedVideoAdsCreatorHub.png · 확인 2026-12-11
+
+### 참고 자료
+- [R-ADS-REWARDED · Rewarded video ads](https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md) *(확인일: 2026-12-11 · Implement rewarded video ads / Video ad setup / Eligibility requirements)*
+
+## [30장](../index.html#/30) · 공정한 판매 상품 설계
+
+[맥락] 팔 수 있는 상품을 고르는 일과 필요하지 않은 구매를 유도하지 않는 일은 함께 설계해야 한다.
+
+16:52~16:55 · 발표 가이드. 두 카드에서 같은 스프링가 어떻게 다르게 소개되는지 살펴본다. 어떤 조건이 플레이에 불편을 주는지 한 가지씩 말하고, 무료 계정이 마지막 발판까지 갈 수 있는지 확인하는 방법을 질문한다. 투명한 안내는 Roblox 공식 지침, 무료 완주 보장은 이 수업의 자체 기준이다. 그 뒤 5분 휴식.
+
+이미지 출처: 수업용 대비 도식 · 아래 공식 Monetization 지침을 타워 사례로 각색 · 확인 2026-12-11
+
 참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
+
+### 참고 자료
+- [R-MONETIZATION-GUIDELINES · Monetization guidelines](https://create.roblox.com/docs/production/monetization#guidelines) *(확인일: 2026-12-11 · Guidelines / Presenting products)*
+- [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*

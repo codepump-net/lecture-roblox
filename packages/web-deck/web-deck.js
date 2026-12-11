@@ -290,6 +290,38 @@
       });
     }
 
+    function renderCodeEmphasis(code, terms) {
+      var pattern = new RegExp(terms.slice().sort(function (a, b) {
+        return b.length - a.length;
+      }).map(function (term) {
+        return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }).join('|'), 'g');
+      var lines = code.textContent.split('\n');
+      code.textContent = '';
+      lines.forEach(function (line, index) {
+        if (index) code.appendChild(document.createTextNode('\n'));
+        if (/^\s*(?:--|\.\.\.\s*$)/.test(line)) {
+          var note = document.createElement('span');
+          note.className = 'wd-code-note';
+          note.textContent = line;
+          code.appendChild(note);
+          return;
+        }
+        var last = 0;
+        var match;
+        pattern.lastIndex = 0;
+        while ((match = pattern.exec(line))) {
+          code.appendChild(document.createTextNode(line.slice(last, match.index)));
+          var emphasis = document.createElement('mark');
+          emphasis.className = 'wd-code-emphasis';
+          emphasis.textContent = match[0];
+          code.appendChild(emphasis);
+          last = pattern.lastIndex;
+        }
+        code.appendChild(document.createTextNode(line.slice(last)));
+      });
+    }
+
     function renderCodeBlocks() {
       Array.prototype.forEach.call(root.querySelectorAll('pre[data-wd-code]'), function (pre) {
         var language = pre.getAttribute('data-wd-code');
@@ -299,7 +331,10 @@
         pre.textContent = '';
         pre.appendChild(code);
         pre.setAttribute('tabindex', '0');
-        if (global.Prism && global.Prism.languages[language]) {
+        var emphasis = pre.getAttribute('data-wd-code-emphasis');
+        if (emphasis) {
+          renderCodeEmphasis(code, JSON.parse(emphasis));
+        } else if (global.Prism && global.Prism.languages[language]) {
           global.Prism.highlightElement(code);
         }
       });

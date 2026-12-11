@@ -1,5 +1,7 @@
-"""4회차 웹 강의. 1·2·3교시 모두 새 슬라이드 작성 지침(명사구 제목·개조식 본문·강사 노트 맥락 및 출처 분리)으로 작성했다."""
-from blocks import artwork, chapter, lecture_slide, points
+"""4회차 웹 강의. 출시 실습과 공식 가이드 기반 운영 수업."""
+from pathlib import Path
+
+from blocks import artwork, chapter, comparison, lecture_slide, points
 
 SESSION = 4
 DATE = '2026-12-11'
@@ -15,6 +17,8 @@ TOPICS = [
     ('분석·운영·홍보와 2단계', 'Analytics, LiveOps, Growth, and Phase 2'),
 ]
 
+TEST_ASSET = 'https://prod.docsiteassets.roblox.com/assets/studio/general/'
+
 FIRST_HOUR = [
     dict(
         chapter(1, TOPICS[0], [
@@ -29,692 +33,1096 @@ FIRST_HOUR = [
     ),
     lecture_slide(
         'launch-gaps',
-        ('로컬 완성작의 두 가지 한계', 'Two Gaps Before Launch'),
+        ('3일차 제작 결과의 한계', 'Limits of the Day 3 Build'),
         ('재접속 시 데이터 초기화와 1인 테스트의 한계 점검',
          'Data reset on rejoin and single-player testing limits'),
-        points(
-            (('데이터 초기화', 'Data reset on rejoin'),
-             ('로컬 서버 메모리만 사용 · 퇴장 시 코인·클리어·강화 소실',
-              'Server memory only · coins, clears, and upgrades vanish on exit')),
-            (('1인 테스트 한계', 'Solo testing limit'),
-             ('혼자 실행하면 플레이어 간 기록 섞임·중복 보상 오류 누락',
-              'Solo runs miss cross-player state leaks and duplicate rewards')),
-            (('1교시 해결 목표', 'Hour 1 target'),
-             ('DataStoreService 영구 저장 · 2인 검증 완료본 MyTowerDay4 제작',
-              'Add DataStoreService persistence and verify two clients in MyTowerDay4')),
-        ),
-        '[맥락] 3일차에 완성한 MyTowerDay3.rbxl은 코어 게임 루프와 상점·연출을 모두 갖추었지만, 로컬 파일 상태에서는 재접속할 때마다 코인과 업그레이드가 초기화되고 혼자서만 테스트할 수 있다는 두 가지 출시 전 한계가 남아 있습니다.\n\n15:02~15:07 · 발표 가이드. 3일차 완성작의 6대 QA 통과 성과를 짚은 뒤, "지금 게임을 껐다 다시 켜면 내 코인과 점프 강화는 어떻게 될까요?"라고 질문하며 영구 저장과 2인 멀티 검증의 필요성을 자연스럽게 꺼낸다.\n\n이미지 출처: 자체 제작 도식 · MyTowerDay3 로컬 완성작과 MyTowerDay4 출시 준비본 비교 구조\n참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md',
+        None,
+        '[맥락] 3일차에 완성한 MyTowerDay3.rbxl은 코어 게임 루프와 상점·연출을 모두 갖추었지만, 로컬 파일 상태에서는 재접속할 때마다 코인과 업그레이드가 초기화되고 혼자서만 테스트할 수 있다는 두 가지 출시 전 한계가 남아 있습니다.\n\n15:02~15:07 · 발표 가이드. 3일차 완성작의 6대 QA 통과 성과를 짚은 뒤, "지금 게임을 껐다 다시 켜면 내 코인과 점프 강화는 어떻게 될까요?"라고 질문하며 영구 저장과 2인 멀티 검증의 필요성을 자연스럽게 꺼낸다.\n\n이미지 출처: 자체 제작 한글 와이드 도식 · MyTowerDay3 로컬 완성작과 MyTowerDay4 출시 준비본 비교\n참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md',
         image=artwork(
             's04-01-launch-gaps.jpg',
-            ('로컬 완성작 MyTowerDay3의 두 가지 한계와 MyTowerDay4의 해결 목표를 비교한 도식',
-             'Diagram comparing two local-build gaps in MyTowerDay3 with Day 4 launch goals'),
-            ('수업 설계 · 로컬 완성작 vs 출시 준비본',
-             'Course design · Local build vs launch-ready build'),
+            ('로컬 완성작 MyTowerDay3의 두 가지 한계(재접속 초기화·1인 테스트 한계)와 1교시 해결책(DataStoreService 영구 저장·2인 검증)을 비교한 한글 와이드 도식',
+             'Korean wide diagram comparing two local-build gaps in MyTowerDay3 with Hour 1 solutions'),
         ),
-    ),
-    lecture_slide(
-        'first-publish-api',
-        ('첫 게시와 API 권한 설정', 'First Publish & API Access'),
-        ('클라우드 게시 후 Studio API 서비스 접근 활성화',
-         'Publish to cloud and enable Studio API Services'),
-        points(
-            (('1단계 · 클라우드 게시', 'Step 1 · Cloud publish'),
-             ('File > Publish to Roblox 실행 · 클라우드 경험과 Place ID 생성',
-              'Run File > Publish to Roblox · create cloud Experience and Place ID')),
-            (('2단계 · 보안 메뉴', 'Step 2 · Security tab'),
-             ('File > Experience Settings > Security 진입 · 게시 후 활성화',
-              'Open File > Experience Settings > Security · unlocked after publish')),
-            (('3단계 · API 접근 켜기', 'Step 3 · Enable API'),
-             ('Enable Studio Access to API Services 켜고 Save · 미설정 시 HTTP 403',
-              'Switch Enable Studio Access to API Services ON and Save · else HTTP 403')),
-        ),
-        '[맥락] 이러한 한계를 해결하려면 먼저 File > Publish to Roblox로 내 타워를 클라우드에 게시하고, Experience Settings > Security에서 Enable Studio Access to API Services를 활성화해야 Studio 테스트 환경에서 Roblox 클라우드 데이터 서비스와 통신할 수 있습니다.\n\n15:07~15:14 · 발표 가이드. 왜 로컬 파일에서 바로 DataStoreService를 쓰면 HTTP 403 오류가 나는지 설명한다. 라이브 데이터 보호를 위해 기본값이 꺼져 있으며, 클라우드 게시 → Security 탭 → API 접근 켜기 → Save 순서를 강사 화면으로 먼저 보여 주고 따라 하게 한다.\n\n이미지 출처: 자체 제작 도식 · Roblox 공식 Data Stores 문서 기반 3단계 API 설정 흐름',
-        image=artwork(
-            's04-02-publish-api.jpg',
-            ('Publish to Roblox 후 Experience Settings Security에서 Enable Studio Access to API Services를 켜는 3단계 도식',
-             'Three-step diagram showing Publish to Roblox and enabling Studio Access to API Services'),
-            ('Roblox 공식 문서 기반 · Studio API 권한 활성화',
-             'Based on Roblox docs · Enabling Studio API access'),
-        ),
-        sources=['R-PUBLISH-CREATE', 'R-DATASTORE-BASICS'],
-        review='미게시 상태에서의 DataStore 차단(HTTP 403), Publish to Roblox 후 Experience Settings > Security의 Enable Studio Access to API Services 활성화 절차를 공식 원문과 대조했다.',
     ),
     lecture_slide(
         'datastore-key-value',
-        ('DataStore 저장 원리', 'DataStore Key-Value Model'),
-        ('UserId 키로 코인·클리어·강화 단계를 클라우드 보관',
-         'Storing coins, clears, and upgrades by UserId key'),
-        points(
-            (('서버 전용 서비스', 'Server-only service'),
-             ('ServerScriptService에서 DataStoreService:GetDataStore로 호출',
-              'Accessed from ServerScriptService via DataStoreService:GetDataStore')),
-            (('고유 키 · UserId', 'Immutable UserId key'),
-             ('닉네임 변경에도 유지되는 Player.UserId로 "Player_12345" 키 생성',
-              'Build key like "Player_12345" using permanent Player.UserId')),
-            (('테이블 단위 저장', 'Single profile table'),
-             ('Coins·Clears·JumpLv·SpeedLv를 한 테이블로 묶어 읽기·쓰기 절약',
-              'Pack Coins, Clears, JumpLv, SpeedLv in one table to save requests')),
-        ),
-        '[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.\n\n15:14~15:21 · 발표 가이드. 사물함 번호(Key)와 사물함 내용물(Value) 비유로 Key–Value 구조를 설명한다. 특히 "왜 플레이어 이름 대신 UserId를 키로 쓰는가?"를 묻고, 닉네임을 바꾸면 기록이 사라지는 문제를 짚어 준다.\n\n이미지 출처: 자체 제작 도식 · Player.UserId 키와 Luau 프로필 테이블 매핑 구조',
+        ('영구 저장의 원리', 'How DataStore Works'),
+        ('UserId 사물함 키로 코인·클리어·강화 단계를 클라우드 보관',
+         'Storing coins, clears, and upgrades by UserId locker key'),
+        None,
+        '[맥락] 클라우드 영구 저장소인 DataStoreService는 닉네임이 바뀌어도 변하지 않는 Player.UserId를 사물함 번호(Key)로 삼아 코인·클리어·강화 단계를 하나의 테이블 상자(Value)로 보관합니다.\n\n15:07~15:14 · 발표 가이드. 사물함 번호(Key)와 사물함 안 상자(Value) 비유로 설명한다. "닉네임을 바꾸면 내 기록이 사라지지 않을까?"라고 질문하며 변하지 않는 UserId를 키로 쓰는 이유를 짚는다.\n\n이미지 출처: 자체 제작 한글 와이드 도식 · Player.UserId 키와 MyTowerData_v1 데이터 테이블 구조',
         image=artwork(
             's04-03-datastore-kv.jpg',
-            ('Player.UserId를 문자열 키로 변환해 클라우드 DataStore에 Coins·Clears·JumpLv·SpeedLv 테이블을 저장하는 구조도',
-             'Architecture diagram mapping Player.UserId key to a Luau profile table in Cloud DataStore'),
-            ('Roblox DataStoreService · UserId 기반 Key–Value 구조',
-             'Roblox DataStoreService · UserId Key-Value model'),
+            ('Player.UserId를 사물함 키로 삼아 MyTowerData_v1에 Coins·Clears·JumpLv·SpeedLv를 묶어 저장하는 한글 와이드 도식',
+             'Korean wide diagram mapping Player.UserId key to a MyTowerData_v1 table'),
         ),
         sources=['R-DATASTORE-BASICS', 'R-PLAYERS-LIFECYCLE'],
-        review='DataStoreService의 서버 전용 Key-Value 저장 방식과 변경되지 않는 Player.UserId 식별자 사용 근거를 공식 원문에서 확인했다.',
-    ),
-    lecture_slide(
-        'pcall-safety',
-        ('pcall 안전 호출', 'Safe Calls with pcall'),
-        ('외부 네트워크 실패에도 게임 중단을 막는 오류 방어',
-         'Preventing script crashes during network failures'),
-        points(
-            (('실패 가능성 전제', 'Expect network errors'),
-             ('클라우드 통신은 일시적 장애·요청 제한 발생',
-              'Cloud calls can fail from outages or throttling')),
-            (('보호 호출 반환값', 'Protected call tuple'),
-             ('pcall은 (성공 여부 boolean, 결과 또는 오류 메시지) 쌍 반환',
-              'pcall returns a (success boolean, result or error) pair')),
-            (('안전한 예외 처리', 'Graceful fallback'),
-             ('실패 시 스크립트 중단 대신 warn 출력 후 재시도·기본값 처리',
-              'Log warn and retry or fallback instead of crashing the script')),
-        ),
-        '[맥락] 클라우드 연결이 열리면 DataStoreService가 플레이어 고유 ID(UserId)를 키(Key)로 삼아 코인·클리어·강화 단계를 값(Value)으로 보관하며, 외부 네트워크 요청은 일시적으로 실패할 수 있으므로 반드시 pcall 안전 호출로 감싸 오류로부터 게임을 보호해야 합니다.\n\n15:21~15:27 · 발표 가이드. 일반 함수 호출에서 오류가 나면 그 아래 줄이 전부 멈추지만, pcall로 감싸면 success가 false로 돌아올 뿐 서버 스크립트가 죽지 않는다. 입문자 단계에서는 pcall 문법 자체를 외우기보다 "외부 클라우드 호출은 항상 pcall로 감싼다"는 원칙만 확실히 잡는다.',
-        code=dict(
-            kind='code',
-            language='luau',
-            width=54,
-            label=('pcall 기반 안전한 DataStore 읽기 패턴', 'Safe DataStore read with pcall'),
-            text=(
-                '''local key = "Player_" .. player.UserId
-local success, data = pcall(function()
-    return store:GetAsync(key)
-end)
-
-if success and data then
-    coins.Value = data.Coins or 0
-elseif not success then
-    warn("불러오기 실패:", data)
-end''',
-                '''local key = "Player_" .. player.UserId
-local success, data = pcall(function()
-    return store:GetAsync(key)
-end)
-
-if success and data then
-    coins.Value = data.Coins or 0
-elseif not success then
-    warn("Load failed:", data)
-end''',
-            ),
-        ),
-        sources=['R-LUAU-PCALL', 'R-DATASTORE-BASICS'],
-        review='pcall의 (success, result/error) 반환 구조와 DataStoreService의 GetAsync를 보호 호출로 감싸는 권장 패턴을 공식 문서에서 확인했다.',
+        review='DataStoreService의 서버 전용 Key-Value 저장 방식과 변경되지 않는 Player.UserId 식별자 사용 근거를 공식 원문 및 Day4(132739577354671) 실행에서 확인했다.',
     ),
     lecture_slide(
         'load-save-lifecycle',
         ('불러오기와 저장 시점', 'Load and Save Lifecycle'),
-        ('입장 시 GetAsync 복원 · 퇴장·종료 시 SetAsync 저장',
-         'GetAsync on join, SetAsync on leave and shutdown'),
-        points(
-            (('입장 · PlayerAdded', 'Join · PlayerAdded'),
-             ('GetAsync로 이전 기록 조회 · leaderstats와 강화 단계 복원',
-              'Call GetAsync on join · restore leaderstats and upgrade levels')),
-            (('플레이 중 · 메모리 캐시', 'Play · Memory cache'),
-             ('실시간 코인·클리어는 서버 메모리에서 갱신 · 과도한 API 호출 방지',
-              'Update stats in server memory during play · avoid API throttling')),
-            (('퇴장 · BindToClose', 'Leave · BindToClose'),
-             ('PlayerRemoving·BindToClose에서 SetAsync 저장',
-              'Call SetAsync on PlayerRemoving and BindToClose')),
-        ),
-        '[맥락] 실제 게임에서는 플레이어가 입장하는 PlayerAdded 시점에 GetAsync로 기존 기록을 불러와 leaderstats와 캐릭터 능력에 복원하고, 퇴장하는 PlayerRemoving과 서버 종료 직전 game:BindToClose 시점에 SetAsync로 최신 상태를 저장하는 흐름으로 영구 저장을 완성합니다.\n\n15:27~15:35 · 발표 가이드. "코인을 1개 먹을 때마다 클라우드에 저장하면 안 되나요?"라는 질문으로 API 요청 제한(Throttling)을 직관적으로 설명한다. 입장 시 1회 읽기 → 메모리에서 빠르게 갱신 → 퇴장·종료 시 저장하는 3단계 주기를 강조하며, 제공 스크립트에서 세 이벤트 연결 지점을 함께 확인한다.\n\n이미지 출처: 자체 제작 도식 · PlayerAdded·메모리 캐시·PlayerRemoving/BindToClose 수명 주기',
+        ('입장 시 꺼내고 플레이 중 보관한 뒤 퇴장 시 저장',
+         'Load on join, keep in memory, and save on leave'),
+        None,
+        '[맥락] 실제 게임에서는 플레이어가 입장할 때(PlayerAdded) GetAsync로 기록을 꺼내 복원하고, 플레이 중에는 서버 메모리에 임시 보관하다가 퇴장(PlayerRemoving)과 서버 종료(BindToClose) 시 SetAsync로 저장하는 3단계 주기로 영구 저장을 완성합니다.\n\n15:14~15:21 · 발표 가이드. "코인을 1개 먹을 때마다 클라우드에 저장하면 안 되나요?"라는 질문으로 서버 임시 보관의 이유를 설명한다. 입장 시 1회 읽기 → 메모리에서 빠르게 갱신 → 퇴장·종료 시 저장하는 3단계 주기만 깔끔하게 잡는다.\n\n이미지 출처: 자체 제작 한글 와이드 도식 · 입장·플레이·퇴장 3단계 저장 주기',
         image=artwork(
             's04-05-load-save-lifecycle.jpg',
-            ('PlayerAdded GetAsync 로드, 플레이 중 서버 메모리 캐시, PlayerRemoving 및 BindToClose SetAsync 저장의 3단계 타임라인 도식',
-             'Three-stage lifecycle diagram: PlayerAdded GetAsync, in-memory play, PlayerRemoving and BindToClose SetAsync'),
-            ('Roblox 공식 패턴 · 영구 저장 수명 주기',
-             'Roblox pattern · Data persistence lifecycle'),
+            ('입장(GetAsync), 플레이(서버 임시 보관), 퇴장·종료(SetAsync) 3단계 저장 주기를 정리한 한글 와이드 도식',
+             'Korean wide diagram of join GetAsync, in-memory play, and leave/shutdown SetAsync'),
         ),
         sources=['R-DATASTORE-BASICS', 'R-PLAYERS-LIFECYCLE', 'R-DATAMODEL-BINDTOCLOSE'],
-        review='PlayerAdded·PlayerRemoving 이벤트, 인메모리 캐시로 호출 빈도를 줄이는 권장 관행, 서버 종료 유예(BindToClose)를 공식 원문과 대조했다.',
+        review='PlayerAdded·PlayerRemoving·BindToClose 3단계 저장 주기를 공식 원문 및 Day4(132739577354671) 실행에서 확인했다.',
     ),
     lecture_slide(
-        'rejoin-verify-env',
-        ('재접속 검증과 환경 분리', 'Rejoin Check & Test Isolation'),
-        ('Test 재실행 데이터 유지 확인과 라이브·테스트 장소 분리',
-         'Verifying saved data on rejoin and separating live places'),
-        points(
-            (('1차 실행 · 기록 생성', 'Run 1 · Create data'),
-             ('Test에서 코인·강화 구매 후 Stop · Output 저장 확인',
-              'Earn coins, upgrade in Test, Stop, check save log')),
-            (('2차 실행 · 복원 확인', 'Run 2 · Verify load'),
-             ('새 Test 실행 시 이전 코인·강화 단계·점프 높이가 그대로 유지',
-              'Start a fresh Test and confirm coins, levels, and jump height persist')),
-            (('라이브·테스트 분리', 'Separate live & test'),
-             ('실서비스 장소는 Studio API 접근 해제 · 테스트 전용 장소에서 실험',
-              'Keep Studio API access OFF on live places · test in a staging place')),
-        ),
-        '[맥락] 제공된 저장 스크립트의 핵심 연결을 마친 뒤 Studio Test에서 코인을 얻고 업그레이드한 다음 재실행해 데이터가 그대로 유지되는지 Output 로그와 함께 확인하며, 실제 서비스 단계에서는 라이브 데이터 오염을 막기 위해 테스트용 장소를 분리해 운영하는 원칙도 함께 익힙니다.\n\n15:35~15:43 · 발표 가이드. 제공된 DataStore 스크립트 연결 후 1차 실행 → Stop → 2차 실행으로 데이터가 살아 돌아오는 장면을 함께 확인한다. 마지막으로 실무에서 Studio API를 라이브 게임에 켜 둔 채 테스트하다 실제 유저 데이터를 덮어쓰는 사고를 경고하며 테스트 장소 분리 원칙을 짚는다.\n\n이미지 출처: 자체 제작 도식 · 재접속 3단계 검증 루프와 테스트/라이브 환경 분리 비교',
+        'first-publish-api',
+        ('실습 ① 게시와 API 권한 켜기', 'Practice 1: Publish & API Access'),
+        ('클라우드 게시 후 Studio API 서비스 접근 활성화',
+         'Publish to cloud and enable Studio API Services'),
+        None,
+        '[맥락] DataStoreService를 Studio에서 테스트하려면 먼저 File > Publish to Roblox로 게임을 클라우드에 게시하고, Experience Settings > Security에서 Enable Studio Access to API Services를 켜고 저장해야 합니다.\n\n15:21~15:29 · 실습 가이드. 실제 Day4 장소에서 스위치를 켜기 전 실행하면 StudioAccessToApisNotAllowed 경고가 뜨고, 스위치를 켠 뒤에는 정상 초기화된다. 학생들이 1→2→3단계 순서대로 직접 설정하고 Save까지 누르도록 안내한다.\n\n이미지 출처: 자체 제작 한글 와이드 도식 · Studio 첫 게시 및 API 권한 활성화 3단계',
         image=artwork(
-            's04-06-rejoin-env.jpg',
-            ('Play 1 → Stop(Save) → Play 2 재접속 검증 루프와 Test Place vs Live Place 환경 분리 비교 도식',
-             'Diagram showing Rejoin Test Loop and Test vs Live place isolation'),
-            ('검증 및 운영 원칙 · 재접속 테스트와 환경 분리',
-             'Verification & safety · Rejoin loop and place isolation'),
+            's04-02-publish-api.jpg',
+            ('File Publish to Roblox, Experience Settings Security, Enable Studio Access to API Services 활성화 3단계 한글 와이드 도식',
+             'Korean wide diagram of the three steps to publish and enable Studio Access to API Services'),
+        ),
+        sources=['R-PUBLISH-CREATE', 'R-DATASTORE-BASICS'],
+        review='미게시·미허용 상태에서의 StudioAccessToApisNotAllowed 차단과 Publish 후 Experience Settings > Security 활성화 절차를 공식 원문 및 Day4(132739577354671)에서 실측 확인했다.',
+    ),
+    lecture_slide(
+        'datastore-load-code',
+        ('DataStore 불러오기 코드', 'DataStore Load Code'),
+        ('pcall 보호 호출로 GetAsync 복원 · DataLoaded 표시',
+         'Guard GetAsync with pcall and mark DataLoaded on join'),
+        points(
+            (('★ pcall 보호 호출 (필수)', '★ pcall Safety Guard'),
+             ('네트워크 오류에도 스크립트가 멈추지 않게 감싸는 안전장치',
+              'Wraps GetAsync so network errors never crash the script')),
+            (('기존 기록 복원', 'Restore saved stats'),
+             ('저장 데이터가 있으면 코인·클리어·강화 단계를 바로 반영',
+              'Apply coins, clears, and upgrade levels when data exists')),
+            (('DataLoaded 표시', 'Mark DataLoaded'),
+             ('불러오기 성공 시에만 true 기록 · 실패 시 덮어쓰기 차단',
+              'Set DataLoaded true only on success to guard future saves')),
+        ),
+        '[맥락] DataStoreServer의 불러오기 함수(loadData)는 PlayerAdded 시점에 Player_UserId 키로 GetAsync를 호출해 코인·클리어·강화 단계를 복원하고, 성공 시에만 DataLoaded 속성을 true로 기록합니다.\n\n15:29~15:33 · 코드 해설 ① 불러오기. 가장 먼저 ★ pcall을 강조한다. 클라우드 통신은 언제든 일시적 오류가 날 수 있으므로 반드시 pcall(function() ... end)로 감싸야 게임 전체가 멈추지 않는다. pcall이 성공(ok)하고 기존 데이터(data)가 있으면 leaderstats와 속성(JumpLv·SpeedLv)에 복원하며, 마지막 줄의 DataLoaded = true가 핵심 안전장치다.',
+        code=dict(
+            kind='code',
+            language='luau',
+            width=56,
+            label=('DataStoreServer · ① 입장 시 불러오기 (pcall + GetAsync)', 'DataStoreServer · 1. Load on join (pcall + GetAsync)'),
+            text=(
+                '''local store = DataStoreService:GetDataStore("MyTowerData_v1")
+
+local function loadData(player)
+    -- ★ 핵심: pcall로 감싸 오류 시 스크립트 중단 방지
+    local ok, data = pcall(function()
+        return store:GetAsync("Player_" .. player.UserId)
+    end)
+    if ok then
+        if data then applyLoaded(player, data) end
+        player:SetAttribute("DataLoaded", true)
+    end
+end
+Players.PlayerAdded:Connect(loadData)''',
+                '''local store = DataStoreService:GetDataStore("MyTowerData_v1")
+
+local function loadData(player)
+    -- ★ Core: wrap with pcall to prevent crashes on error
+    local ok, data = pcall(function()
+        return store:GetAsync("Player_" .. player.UserId)
+    end)
+    if ok then
+        if data then applyLoaded(player, data) end
+        player:SetAttribute("DataLoaded", true)
+    end
+end
+Players.PlayerAdded:Connect(loadData)''',
+            ),
+        ),
+        sources=['R-DATASTORE-BASICS', 'R-LUAU-PCALL', 'R-PLAYERS-LIFECYCLE'],
+        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 GetDataStore, pcall, GetAsync, DataLoaded 설정 및 PlayerAdded 연결 발췌다.',
+    ),
+    lecture_slide(
+        'datastore-save-code',
+        ('DataStore 저장 코드', 'DataStore Save Code'),
+        ('퇴장·서버 종료 시 pcall 안에서 SetAsync 안전 저장',
+         'Save packed stats safely inside pcall on exit'),
+        points(
+            (('DataLoaded 사전 확인', 'Check DataLoaded first'),
+             ('불러오기에 실패한 플레이어는 저장을 건너뛰어 데이터 보호',
+              'Skip saving if initial load failed to protect existing data')),
+            (('★ pcall로 감싼 SetAsync', '★ SetAsync inside pcall'),
+             ('Coins·Clears·JumpLv·SpeedLv를 payload로 안전하게 저장',
+              'Pack stats into payload and write safely inside pcall')),
+            (('퇴장 · 서버 종료 연결', 'Leave & shutdown hooks'),
+             ('PlayerRemoving과 game:BindToClose 두 곳에 saveData 연결',
+              'Connect saveData to both PlayerRemoving and BindToClose')),
+        ),
+        '[맥락] DataStoreServer의 저장 함수(saveData)는 DataLoaded가 true인 플레이어의 코인·클리어·강화 단계를 하나의 payload 테이블로 묶어 pcall 안에서 SetAsync로 기록하며, PlayerRemoving과 game:BindToClose 두 이벤트에 연결해 저장 누락을 막습니다.\n\n15:33~15:37 · 코드 해설 ② 저장하기. 첫 줄의 if not DataLoaded then return end가 왜 중요한지 짚고, 저장(SetAsync) 역시 반드시 ★ pcall로 감싸야 함을 다시 강조한다. 일반 퇴장은 PlayerRemoving, 서버 종료나 Studio Stop은 BindToClose가 챙겨 준다.',
+        code=dict(
+            kind='code',
+            language='luau',
+            width=56,
+            label=('DataStoreServer · ② 퇴장·종료 시 저장 (pcall + SetAsync)', 'DataStoreServer · 2. Save on exit (pcall + SetAsync)'),
+            text=(
+                '''local function saveData(player)
+    if not player:GetAttribute("DataLoaded") then return end
+    local payload = {
+        Coins = player.leaderstats.Coins.Value,
+        Clears = player.leaderstats.Clears.Value,
+        JumpLv = player:GetAttribute("JumpLv") or 0,
+        SpeedLv = player:GetAttribute("SpeedLv") or 0,
+    }
+    -- ★ 핵심: 저장 호출도 반드시 pcall로 감싸 실행
+    pcall(function()
+        store:SetAsync("Player_" .. player.UserId, payload)
+    end)
+end
+Players.PlayerRemoving:Connect(saveData)
+game:BindToClose(function()
+    for _, p in Players:GetPlayers() do saveData(p) end
+end)''',
+                '''local function saveData(player)
+    if not player:GetAttribute("DataLoaded") then return end
+    local payload = {
+        Coins = player.leaderstats.Coins.Value,
+        Clears = player.leaderstats.Clears.Value,
+        JumpLv = player:GetAttribute("JumpLv") or 0,
+        SpeedLv = player:GetAttribute("SpeedLv") or 0,
+    }
+    -- ★ Core: always wrap SetAsync inside pcall too
+    pcall(function()
+        store:SetAsync("Player_" .. player.UserId, payload)
+    end)
+end
+Players.PlayerRemoving:Connect(saveData)
+game:BindToClose(function()
+    for _, p in Players:GetPlayers() do saveData(p) end
+end)''',
+            ),
+        ),
+        sources=['R-DATASTORE-BASICS', 'R-LUAU-PCALL', 'R-PLAYERS-LIFECYCLE', 'R-DATAMODEL-BINDTOCLOSE'],
+        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 DataLoaded 가드, payload 테이블 SetAsync, PlayerRemoving 및 game:BindToClose 연결 발췌다.',
+    ),
+    lecture_slide(
+        'upgrade-attribute-sync',
+        ('강화 단계 속성 연동', 'Syncing Upgrade Attributes'),
+        ('local 변수 대신 Player Attribute로 강화 단계 공유',
+         'Sharing upgrade levels via Player Attributes'),
+        points(
+            (('기존 구조의 한계', 'Limit of local table'),
+             ('3일차 local levels 테이블은 다른 스크립트에서 읽기 불가',
+              'Day 3 local levels table is invisible to other scripts')),
+            (('Attribute로 공유', 'Share via Attributes'),
+             ('JumpLv · SpeedLv를 Player 속성에 저장해 양쪽에서 접근',
+              'Store JumpLv and SpeedLv on Player for shared access')),
+            (('복원 시 즉시 반영', 'Auto-apply on load'),
+             ('GetAttributeChangedSignal이 캐릭터 점프·속도 자동 갱신',
+              'GetAttributeChangedSignal updates JumpHeight and WalkSpeed')),
+        ),
+        '[맥락] 3일차 UpgradeServer의 local levels 테이블은 다른 스크립트에서 접근할 수 없으므로, JumpLv와 SpeedLv를 Player의 Attribute로 옮겨 DataStoreServer와 공유하고 복원 즉시 캐릭터 점프 높이와 이동 속도에 반영합니다.\n\n15:34~15:39 · 코드 해설. "왜 DataStoreServer 하나만 추가하면 안 되고 UpgradeServer도 같이 고칠까요?"를 질문한다. 스크립트 안의 local 변수는 남의 방에 잠겨 있는 셈이라, 누구나 볼 수 있는 Player의 이름표(Attribute)로 꺼내 두면 DataStoreServer가 복원하자마자 UpgradeServer가 감지해 점프 높이를 9로 올려 준다.',
+        code=dict(
+            kind='code',
+            language='luau',
+            width=54,
+            label=('ServerScriptService → UpgradeServer 연동 발췌', 'UpgradeServer Attribute sync excerpt'),
+            text=(
+                '''local function getLevel(player, kind)
+    return player:GetAttribute(kind .. "Lv") or 0
+end
+
+-- DataStore가 속성을 복원하면 즉시 능력 재적용
+player:GetAttributeChangedSignal("JumpLv"):Connect(function()
+    applyStats(player, player.Character)
+end)
+
+-- 상점 구매 성공 시 Attribute 갱신
+player:SetAttribute(kind .. "Lv", lv + 1)''',
+                '''local function getLevel(player, kind)
+    return player:GetAttribute(kind .. "Lv") or 0
+end
+
+-- Re-apply stats whenever DataStore restores Attributes
+player:GetAttributeChangedSignal("JumpLv"):Connect(function()
+    applyStats(player, player.Character)
+end)
+
+-- Update Attribute on shop purchase
+player:SetAttribute(kind .. "Lv", lv + 1)''',
+            ),
+        ),
+        sources=['R-RECORDS-ATTRIBUTES', 'R-HUMANOID-MOVEMENT'],
+        review='Instance:GetAttribute, SetAttribute, GetAttributeChangedSignal과 Humanoid 능력 재적용을 공식 문서 및 Day4(132739577354671) 실행에서 확인했다.',
+    ),
+    lecture_slide(
+        'datastore-practice-verify',
+        ('실습 ② 저장 구현과 재접속 검증', 'Practice 2: Save & Rejoin Check'),
+        ('DataStoreServer 배치 후 Play 재실행으로 코인·강화 복원 확인',
+         'Add DataStoreServer and verify coins and upgrades on rejoin'),
+        points(
+            (('1단계 · 스크립트 연결', 'Step 1 · Add scripts'),
+             ('DataStoreServer 추가 · UpgradeServer 속성 연동',
+              'Add DataStoreServer and link UpgradeServer')),
+            (('2단계 · 1차 실행과 저장', 'Step 2 · Run 1 & save'),
+             ('Play에서 코인·점프 강화 후 Stop · Output 저장 완료 로그 확인',
+              'Earn coins and upgrade in Play, Stop, check Output save log')),
+            (('3단계 · 2차 실행 복원', 'Step 3 · Run 2 restore'),
+             ('새 Play 입장 시 COINS 20과 점프 높이(9) 자동 복원 확인',
+              'Start a fresh Play and confirm COINS 20 and JumpHeight 9 restore')),
+        ),
+        '[맥락] ServerScriptService에 DataStoreServer를 추가하고 UpgradeServer와 JumpLv·SpeedLv 속성을 연동한 뒤, Play에서 코인을 얻고 점프를 강화한 다음 Stop과 재실행을 거쳐 데이터와 점프 높이가 그대로 복원되는지 실제 화면과 Output 로그로 검증합니다.\n\n15:29~15:42 · 실습 가이드. 왼쪽 스크린샷은 실제 Day4(132739577354671) 장소에서 Coins=20·Clears=3·JumpLv=1 저장 후 재접속해 스폰 지점에서 COINS 20과 JumpHeight=9가 자동 복원된 화면이다. Output에서 [DataStore] 저장 완료 → [DataStore] 불러오기 완료 순서를 함께 확인한다.\n\n이미지 출처: 실제 Roblox Studio 실행 캡처 · Day4(132739577354671) DataStore 재접속 복원 화면',
+        image=artwork(
+            's04-rejoin-verified.jpg',
+            ('Day4 타워 스폰 패드 위에서 재접속 직후 좌측 상단 HUD에 COINS 20이 자동 복원된 실제 Roblox Studio 실행 화면',
+             'Actual Roblox Studio screenshot showing COINS 20 restored on the HUD immediately after rejoining Day4'),
+            ('실제 실행 화면 · 재접속 직후 COINS 20 자동 복원',
+             'Live Studio test · COINS 20 restored on rejoin'),
         ),
         sources=['R-DATASTORE-BASICS', 'R-STUDIO-OUTPUT', 'R-TEST-MODE'],
-        review='Studio Output 창 확인, Test/Stop 재실행 검증, 라이브와 테스트 환경 분리 권장 사항을 공식 원문에서 확인했다.',
+        review='Day4(132739577354671)에서 DataStoreServer와 UpgradeServer Attribute 연동을 실제 구현하고 Play 1 → Stop([DataStore] 저장 완료) → Play 2([DataStore] 불러오기 완료 · COINS 20 · JumpHeight=9)를 실측 검증했다.',
+    ),
+    lecture_slide(
+        'global-top100-board',
+        ('확장 · 전 세계 TOP 100', 'Bonus: Global TOP 100'),
+        ('게임 전체의 완주 순위를 보여주는 로비 게시판',
+         'A lobby board for game-wide rankings'),
+        points(
+            (('완주 횟수 저장', 'Save clear counts'),
+             ('OrderedDataStore에 완주 횟수만 별도 저장',
+              'Store only clear counts in OrderedDataStore, separate from player saves')),
+            (('상위 기록 조회', 'Read top records'),
+             ('서버에서 완주 횟수가 높은 순으로 최대 100명 조회',
+              'The server reads up to 100 records, highest clear counts first')),
+            (('로비 게시판에 표시', 'Show the lobby board'),
+             ('SurfaceGui에 순위·계정 이름·완주 횟수',
+              'SurfaceGui shows rank, username, and clears')),
+        ),
+        (
+            '[맥락] 앞에서 개인 기록을 다시 불러왔다면, 이번에는 여러 플레이어의 완주 횟수를 순위표로 비교합니다.\n\n'
+            '15:42~15:43 · 결과 시연. 왼쪽의 1위·완주 4회를 먼저 가리킨다. '
+            '앞 장의 저장소는 내 코인·완주·강화를 되돌려주는 곳이고, 별도의 OrderedDataStore는 '
+            '사용자 ID마다 완주 횟수 하나만 보관해 여러 플레이어의 기록을 비교하는 곳이다. '
+            'SurfaceGui는 결과를 로비에 놓인 3D 게시판의 한 면에 보여준다. '
+            '캡처는 기록 한 건 표시의 근거다. 여러 명의 정렬, 100개 행의 스크롤, 현재 Studio의 UI 연결은 이 화면으로 검증하지 않았다. '
+            '“완주 8회 기록이 추가되면 4회 기록은 몇 위가 될까요?”라고 묻고 후속 장에서 순서가 어떻게 결정되는지 보여준다.\n\n'
+            '이미지 출처: Day4(132739577354671) 기존 Roblox Studio 플레이 테스트 캡처 · 로비 Top100Board'
+        ),
+        image=artwork(
+            's04-top100-board.jpg',
+            ('Day4 타워 로비의 3D TOP 100 게시판에 1위와 완주 4회가 표시된 Studio 실행 화면',
+             'Earlier Studio run showing a rank 1 entry with 4 clears on the Day 4 lobby board'),
+            ('실제 실행 화면 · TOP 100 게시판 1위 · 완주 4회',
+             'Live Studio test · Rank 1 with 4 clears on the TOP 100 board'),
+        ),
+        layout='visual',
+        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-UI-SURFACEGUI'],
+        review='게임 범위 저장, 정수 기록의 정렬 조회, 3D 파트 표면의 UI 표시를 공식 문서 및 Day4 서버 소스와 대조했다. 기존 실행 캡처의 검증 범위는 기록 1건 표시다.',
+    ),
+    lecture_slide(
+        'ordered-datastore-compare',
+        ('OrderedDataStore', 'OrderedDataStore'),
+        ('정렬 조회를 더한 순위용 저장소', 'A data store with sorted reads for rankings'),
+        [
+            comparison(
+                [('구분', 'Aspect'), ('일반 DataStore', 'DataStore'), ('OrderedDataStore', 'OrderedDataStore')],
+                [('수업 속 용도', 'Use in this course'), ('개인 기록 복원', 'Restoring player saves'), ('완주 순위 비교', 'Ranking clear counts')],
+                [('여는 함수', 'Opened with'), ('GetDataStore',) * 2, ('GetOrderedDataStore',) * 2],
+                [('저장 값', 'Stored value'), ('코인·완주·강화를 묶은 표', 'A table of coins, clears, upgrades'), ('정수만', 'Integers only')],
+                [('정렬 조회', 'Sorted read'), ('없음', 'None'), ('GetSortedAsync · 한 번에 최대 100건', 'GetSortedAsync · up to 100 per page')],
+                [('버전·메타데이터', 'Versions & metadata'), ('지원', 'Supported'), ('미지원', 'Not supported')],
+            ),
+            points(
+                (('공통점', 'In common'), ('SetAsync·GetAsync 등 기본 읽기·쓰기', 'Basic reads and writes such as SetAsync and GetAsync')),
+                (('타워의 구성', 'In our tower'), ('개인 기록은 일반 · 완주 횟수만 순위 저장소', 'Player saves in DataStore · only clear counts in the ordered store')),
+            ),
+        ],
+        (
+            '[맥락] 순위 저장소는 완전히 다른 서비스가 아니라, 기본 읽기·쓰기에 값 순서 조회를 더한 데이터 저장소입니다.\n\n'
+            '15:43~15:44 · 비교 해설. 두 저장소 모두 DataStoreService에서 이름으로 열고 SetAsync·GetAsync를 쓴다는 공통점을 먼저 말한다. '
+            '차이는 순서대로 여러 키를 읽는 GetSortedAsync다. 그 대신 저장 값은 정수여야 하고 버전 기록과 메타데이터가 없다. '
+            '그래서 수업 타워는 되돌려 받아야 하는 개인 기록은 일반 저장소에 두고, 비교할 완주 횟수 하나만 순위 저장소에 따로 둔다. '
+            '이 역할 분담과 저장 항목은 우리 프로젝트의 설계이며 Roblox가 정한 규칙이 아니다.'
+        ),
+        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-DATASTORE-LIMITS'],
+        review='상속 관계, 정수 값 요건, GetSortedAsync, 버전·메타데이터 미지원, 최대 페이지 크기 100을 공식 문서 원문(.md)에서 확인했다. 저장 항목과 역할 분담은 수업 설계다.',
+    ),
+    lecture_slide(
+        'top100-save-explained',
+        ('완주 기록의 순위 저장', 'Saving a Clear Count'),
+        ('내 완주 4회를 순위 저장소에 기록',
+         'Saving 4 clears to the ranking store'),
+        points(
+            (('플레이어 기록 확인', 'Player stats check'),
+             ('leaderstats 폴더 탐색 · 없으면 함수 종료',
+              'Find leaderstats, return if missing')),
+            (('완주 횟수 읽기', 'Clear count'),
+             ('stats.Clears.Value · 누적값 예시 4회',
+              'stats.Clears.Value · total of 4 here')),
+            (('저장 키 생성', 'Storage key'),
+             ('tostring(player.UserId) · 예시 "1234"',
+              'tostring(player.UserId) · e.g. "1234"')),
+            (('순위 저장', 'Ranking save'),
+             ('SetAsync(key, clears) · pcall 보호 호출',
+              'SetAsync(key, clears) inside pcall')),
+        ),
+        (
+            '[맥락] 개인 기록에서 읽은 누적 완주 횟수를 사용자 ID에 연결해 저장하면 '
+            '다른 플레이어의 완주 횟수와 같은 기준으로 비교할 수 있습니다.\n\n'
+            '15:44~15:46 · 저장 해설. 11장의 완주 4회를 출발점으로 잡고 ID는 수업용 가상 값 "1234"로 둔다. '
+            'LeaderstatsSetup은 Clears를 만들고, FinishServer는 완주를 확인할 때 이를 1씩 늘린다. '
+            'DataStoreServer는 입장 시 개인 기록에서 이전 Clears를 복원한다. '
+            'GlobalLeaderboardServer의 syncPlayerRank는 그 시점의 누적값을 별도 OrderedDataStore에 반영한다. '
+            '같은 ID에 이미 3이 있으면 현재 누적값 4로 바뀐다. 3과 4를 더하지 않는다.\n\n'
+            'syncPlayerRank는 player를 받아 leaderstats 폴더를 찾고, 폴더가 없으면 바로 끝난다. '
+            'stats.Clears.Value가 누적 완주 횟수이고, tostring(player.UserId)가 저장 키다. '
+            'rankStore는 함수 밖에서 선언한 OrderedDataStore이며 SetAsync가 키에 횟수를 기록한다. '
+            'key는 설명을 위해 원본의 SetAsync 첫 번째 인수에서 분리했다. '
+            '원본은 개인 기록 로드 완료와 양수 여부를 확인하고, SetAsync 실패 시 경고한다. '
+            '화면 코드는 저장 흐름의 핵심 줄만 담은 것이다.'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=42,
+            label=('ServerScriptService / GlobalLeaderboardServer',) * 2,
+            emphasis=('stats.Clears.Value', 'player.UserId', 'SetAsync(key, clears)'),
+            text=('''local function syncPlayerRank(player)
+  local stats = player:FindFirstChild(
+    "leaderstats"
+  )
+  if not stats then return end
+  local clears = stats.Clears.Value
+  local key = tostring(player.UserId)
+  pcall(function()
+    rankStore:SetAsync(key, clears)
+  end)
+end''',) * 2,
+        ),
+        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-LUAU-PCALL'],
+        review='사용자 ID 키, SetAsync의 값 저장, OrderedDataStore 정수 요건, 보호 호출을 공식 문서와 대조했다. 코드는 Day4 syncPlayerRank의 핵심 줄이다. 예시 ID는 실제 실행 기록이 아니다.',
+    ),
+    lecture_slide(
+        'top100-query-explained',
+        ('순위 조회와 게시판 표시', 'Reading and Showing Ranks'),
+        ('저장한 완주 4회를 게시판 한 줄로 표시',
+         'From the saved count of 4 to one board row'),
+        points(
+            (('높은 순 조회', 'Highest first'),
+             ('GetSortedAsync(false, 100) · 최대 100건',
+              'GetSortedAsync(false, 100) · up to 100')),
+            (('첫 페이지 목록', 'First page'),
+             ('GetCurrentPage() · 조회 결과를 배열로 반환',
+              'GetCurrentPage() returns an array')),
+            (('기록 한 건', 'One record'),
+             ('rank 순위 · userId 사용자 · score 완주 횟수',
+              'rank, userId, and score (clear count)')),
+            (('계정 이름 표시', 'Username label'),
+             ('ID로 찾은 이름을 흰색·왼쪽 정렬로 배치',
+              'Name from ID, white and left-aligned')),
+        ),
+        (
+            '[맥락] 순위 저장소에서 받은 목록의 순서가 등수가 되고, '
+            '각 기록의 ID와 완주 횟수가 게시판의 이름과 숫자가 됩니다.\n\n'
+            '15:46~15:48 · 조회와 표시 해설. 13장에서 저장한 가상의 “1234 → 4”를 그대로 가져온다. '
+            '비교용으로 2회 기록 하나가 더 있다고 가정하면, 첫 페이지에는 4회·2회 순으로 들어간다. '
+            'GetSortedAsync의 false는 높은 값부터, 100은 한 페이지 최대 건수다. '
+            'GetCurrentPage는 조회 직후 첫 페이지에 든 기록 목록을 꺼낸다. '
+            'ipairs의 첫 번째 값은 목록의 순번이므로 첫 기록의 rank는 1이다. '
+            'entry.key는 저장한 ID, entry.value는 완주 횟수다. getPlayerName은 ID로 계정 이름을 찾는 실제 함수다. '
+            '예시 이름 PlayerA는 가상 값이며, 순위·이름·횟수는 기존 게시판처럼 한 줄에 표시된다. '
+            '“8회 기록이 추가되면 4회는 몇 위가 될까요?”라고 묻는다. 답은 2위다.\n\n'
+            '같은 파일의 39행 refreshBoard를 찾는다. 원본 40~42행에서 syncPlayerRank로 먼저 기록을 반영한 뒤, '
+            '44~57행에서 상위 목록을 조회하고 58~86행에서 행을 만든다. '
+            'addText는 70~81행에서 정의된다. 84행은 순위, 85행은 계정 이름, 86행은 완주 횟수의 TextLabel을 배치한다. '
+            '화면에는 원본의 85행 호출을 줄바꿈해 남겼다. 조회 보호 호출, 기존 행 정리, 행 생성, addText 정의, '
+            '순위·완주 횟수 표시 호출은 축약에서 생략했다. 화면 코드는 핵심 줄만 발췌한 것이며 그대로 실행하는 코드는 아니다. '
+            '보이는 줄 번호는 확인한 Studio 원본 기준이다. '
+            '실시간 시연을 할 때는 스크립트가 찾는 BoardGui 경로와 실제 UI 연결을 별도 테스트 게임에서 확인한다.'
+        ),
+        code=dict(
+            kind='code',
+            language='luau',
+            width=42,
+            label=('ServerScriptService / GlobalLeaderboardServer',) * 2,
+            emphasis=('GetSortedAsync(false, 100)', 'GetCurrentPage()', 'addText(', 'getPlayerName(userId)'),
+            text=('''local function refreshBoard()
+  local pages =
+    rankStore:GetSortedAsync(false, 100)
+  local entries =
+    pages:GetCurrentPage()
+
+  for rank, entry in ipairs(entries) do
+    local userId = tonumber(entry.key)
+    local score = entry.value
+    addText(
+      getPlayerName(userId),
+      0.22, 0.52,
+      Enum.TextXAlignment.Left,
+      Color3.fromRGB(255, 255, 255)
+    )
+  end
+end''',) * 2,
+        ),
+        sources=['R-ORDERED-DATASTORE', 'R-PAGES-CURRENT', 'R-PLAYER-USERNAME-LOOKUP', 'R-UI-LABELS', 'R-LUAU-PCALL'],
+        review='정렬과 첫 페이지 반환, 항목의 키·값, 사용자 ID로 계정 이름 조회 및 텍스트 표시를 공식 문서와 Day4 구현에 대조했다. 원본의 조회 구간과 addText 이름 표시 호출을 남긴 설명용 축약이며 가상 예시는 실제 실행 검증이 아니다.',
+    ),
+    lecture_slide(
+        'two-client-run',
+        ('2인 테스트 실행 방법', 'Running a Two-Player Test'),
+        ('Studio 왼쪽 위 실행 버튼 줄에서 설정',
+         'Set it up in the top-left play controls'),
+        points(
+            (('실행 목록 열기', 'Open the mode list'),
+             ('창 왼쪽 위 ▶ 옆의 Test ∨ 클릭',
+              'Click Test ∨ beside ▶ at the top left')),
+            (('모드·인원 선택', 'Pick mode and players'),
+             ('Server & Clients 선택 · 인원 칸 2',
+              'Choose Server & Clients · set 2')),
+            (('시험 시작', 'Start the test'),
+             ('파란 ▶ 클릭 · 서버 창 1개 + 플레이어 창 2개',
+              'Blue ▶ · one server and two player windows')),
+            (('시험 종료', 'End the test'),
+             ('빨간 End Session 버튼 · 세 창 모두 종료',
+              'Red End Session button · closes all three')),
+        ),
+        (
+            '[맥락] 실행 목록에서 Server & Clients와 인원 2를 고르면 한 컴퓨터에서 '
+            '서버 하나와 플레이어 둘을 띄워 멀티플레이를 시험할 수 있습니다.\n\n'
+            '15:48~15:49 · 실행 시연. 학생과 같은 화면에서 천천히 한 번 따라 한다. '
+            '① 실행 버튼은 리본의 Home·Model 탭 안이 아니라 창 왼쪽 위에 따로 있다. 처음에는 Test라고 표시된 칸을 누른다. '
+            '② 목록에서 Server & Clients를 고르면 칸에는 “Server &…”로 줄여 보인다. 오른쪽에 생긴 사람 아이콘 숫자를 2로 맞춘다. '
+            '③ 파란 ▶을 누른다(단축키 F7). 창이 모두 뜰 때까지 기다리고, 캐릭터를 조작하는 두 창을 나란히 놓는다. 서버 창에서는 플레이하지 않는다. '
+            '④ 종료는 아무 창에서나 빨간 End Session 버튼을 누른다. 지금은 위치만 보여 주고 실제 종료는 다음 장의 비교 후에 한다. '
+            '그림 ①의 보라색 테두리가 실행 버튼 줄의 위치, ②가 모드와 인원 칸, ③이 종료 버튼이다.\n\n'
+            '이미지 출처: Roblox Creator Hub Studio testing modes 문서 화면 3장의 왼쪽 부분 발췌 · 번호 추가 · 2026-12-11 확인\n'
+            + TEST_ASSET + 'Mezzanine-Testing-Controls.png\n'
+            + TEST_ASSET + 'Mezzanine-Testing-Mode-Server-Clients.png\n'
+            + TEST_ASSET + 'Mezzanine-Testing-End-Session.png'
+        ),
+        image=artwork(
+            's04-two-client-run.jpg',
+            ('1번 Studio 왼쪽 위의 실행 목록, 2번 Server and Clients 선택과 인원 2, 3번 빨간 End Session 버튼',
+             '1: play controls at Studio’s top left. 2: Server & Clients with two players. 3: red End Session button'),
+            ('Studio 실행 버튼 · Creator Hub(2026-12)',
+             'Studio play controls · Creator Hub (Dec 2026)'),
+        ),
+        sources=['R-STUDIO-MULTICLIENT'],
+        review='공식 Studio testing modes의 Multi-client simulation 절과 화면에서 목록 위치, Server & Clients, 인원 선택, Play(F7), End Session을 대조했다. 강의 환경의 Studio에서 직접 실행한 검증은 아니다.',
     ),
     lecture_slide(
         'two-client-verify',
         ('2인 멀티플레이 검증', 'Two-Client Verification'),
-        ('Server & Clients로 두 플레이어 독립 동작 확인',
-         'Checking isolated state with two clients in Studio'),
+        ('완주한 사람에게만 보상이 돌아가는지 확인',
+         'Only the finisher earns the reward'),
         points(
-            (('2인 시뮬레이션 실행', 'Launch two clients'),
-             ('Test 메뉴 > Server & Clients > 2 Players 선택 후 Play 실행',
-              'Choose Server & Clients > 2 Players in Test menu and press Play')),
-            (('독립 상태 대조', 'Check state isolation'),
-             ('P1만 체크포인트·완주·상점 구매 · P2 코인·단계 무변화 확인',
-              'Advance and shop with P1 only · verify P2 coins and stage stay 0')),
-            (('안전한 세션 종료', 'Clean session exit'),
-             ('검증 완료 후 End Session으로 서버와 두 클라이언트 동시 종료',
-              'Use End Session to close the server and both clients together')),
+            (('두 명으로 시험 시작', 'Start a two-player test'),
+             ('앞 장의 순서로 Server & Clients 2명 실행',
+              'Server & Clients · two players, as shown')),
+            (('한 사람만 완주', 'Finish with one player'),
+             ('플레이어 창 하나만 완주 · 다른 창은 대기',
+              'Finish in one player window · the other waits')),
+            (('기록이 섞였는지 확인', 'Check for mixed records'),
+             ('대기한 쪽도 바뀌면 보상 코드 점검 완료',
+              'If the waiting player’s stats change too, reward code checked')),
         ),
-        '[맥락] 이어 혼자 플레이할 때는 놓치기 쉬운 데이터 섞임이나 중복 보상 문제를 잡아내기 위해 Studio의 Server & Clients 모드로 2인 클라이언트를 동시에 실행하고, 두 플레이어의 leaderstats·체크포인트·상점 구매가 서로 간섭 없이 독립적으로 동작하는지 검증합니다.\n\n15:43~15:51 · 발표 가이드. 1인 테스트에서는 전역 변수 실수가 숨겨지지만, 2인 창을 띄우면 P1의 코인이나 강화가 P2에게 번지는 버그가 즉시 드러난다. 강사 시연 또는 각자 2인 실행으로 P1만 행동했을 때 P2 화면이 흔들리지 않는지 확인하고 End Session으로 깔끔하게 닫는다.\n\n이미지 출처: 자체 제작 도식 · Studio Server & Clients 2인 독립 상태 검증 구조',
+        (
+            '[맥락] 두 플레이어를 같은 테스트 서버에 넣고 한 사람만 완주시키면 '
+            '보상과 완주 기록이 그 사람에게만 적용되는지 확인할 수 있습니다.\n\n'
+            '15:49~15:51 · 발표 가이드. 앞 장에서 시작한 2인 시험을 그대로 이어 간다. '
+            '두 창에서 시작 시점의 코인과 완주 횟수를 읽고, 첫 번째 플레이어 창에서만 코스를 완주한다. '
+            '두 창의 같은 항목을 다시 비교한다. 왼쪽의 0·10·1은 설명용 숫자다. '
+            '둘째의 기록이 꼭 0이어야 하는 것은 아니며 자기 시작값 그대로면 된다. '
+            '첫째의 기록이 안 바뀌면 완주 판정을, 둘째까지 바뀌면 보상을 받은 플레이어를 점검한다. '
+            '공용 순위표가 두 화면에서 함께 갱신되는 것은 개인 기록이 섞인 것이 아니다. '
+            '비교가 끝나면 End Session으로 서버와 두 창을 종료한다. 이 시험은 같은 서버의 개인 기록을 보는 것이며, '
+            '별도 서버 간 순위 공유나 재접속 저장을 검증하는 것은 아니다.\n\n'
+            '이미지 출처: 자체 제작 한글 비교표 · 두 플레이어의 수업용 예시 값'
+        ),
         image=artwork(
-            's04-07-two-client-verify.jpg',
-            ('Studio Server & Clients에서 P1과 P2 클라이언트가 서버 권한 아래 독립된 Stage·Coins·JumpLv를 유지하는 도식',
-             'Diagram of Studio Server & Clients verifying isolated P1 and P2 states under server authority'),
-            ('Roblox Studio · Server & Clients 2인 검증 구조',
-             'Roblox Studio · Two-client verification model'),
+            's04-two-player-results-ko.svg',
+            ('첫 번째 플레이어의 코인은 0에서 10, 완주는 0에서 1로 증가하고 두 번째 플레이어의 두 값은 0으로 유지된 예시',
+             'Example: player one’s coins go from 0 to 10 and clears from 0 to 1; both of player two’s stats stay at 0'),
         ),
         sources=['R-STUDIO-MULTICLIENT', 'R-MULTICLIENT-PLAYERLIST', 'R-CLIENT-SERVER'],
-        review='Studio의 Server & Clients 2인 실행·End Session 절차와 서버 권한 아래 플레이어별 leaderstats 독립 동기화를 공식 원문에서 확인했다.',
+        review='공식 Studio 문서에서 서버 한 개와 2인 클라이언트 실행·종료 절차를 확인했다. 개인 코인·완주가 섞이지 않아야 한다는 판정과 이미지 숫자는 수업 설계이며 실측 증거가 아니다.',
     ),
     lecture_slide(
         'publish-dashboard-ready',
-        ('최종 게시와 대시보드 확인', 'Final Publish & Dashboard'),
-        ('MyTowerDay4 업데이트와 대시보드 등록 확인',
-         'Updating MyTowerDay4 and checking Creator Dashboard'),
+        ('저장과 배포', 'Save and Publish'),
+        ('클라우드 저장·게시부터 테스터의 입장까지',
+         'From cloud save and publish to a tester joining'),
         points(
-            (('로컬 백업 · 클라우드 반영', 'Backup & cloud update'),
-             ('MyTowerDay4.rbxl 저장 후 Publish to Roblox 반영',
-              'Save MyTowerDay4.rbxl, then Publish to Roblox')),
-            (('대시보드 등록 확인', 'Verify on Dashboard'),
-             ('create.roblox.com 접속 · 내 게임 타일과 시작 장소 연결 확인',
-              'Open create.roblox.com · confirm experience tile and start place')),
-            (('2교시 연결', 'Next · Hour 2'),
-             ('게시된 게임을 바탕으로 공개 티어·등급 설문·수익화 구조 학습',
-              'Use this published game to explore audience tiers, ratings, and monetization')),
+            (('클라우드 저장', 'Save to the cloud'),
+             ('File → Save to Roblox · 게시 없는 저장',
+              'File → Save to Roblox · not a publish')),
+            (('검증한 버전 게시', 'Publish the tested build'),
+             ('File → Publish to Roblox · 플레이용 버전',
+              'File → Publish to Roblox · live version')),
+            (('테스터 초대', 'Invite testers'),
+             ('File → Invite early testers → 친구 선택',
+              'File → Invite early testers → friends')),
+            (('공유·접속 확인', 'Share and verify'),
+             ('Copy URL → 테스터가 Play → 변경점 확인',
+              'Copy URL → tester presses Play → check update')),
         ),
-        '[맥락] 마지막으로 영구 저장과 2인 멀티플레이 검증을 모두 통과한 최종본 MyTowerDay4.rbxl을 클라우드에 업데이트하고 Creator Dashboard에 내 게임이 정상 등록된 것을 확인함으로써, 2교시 대시보드 기반 공개 설정과 수익화 단계로 나아갈 준비를 마칩니다.\n\n15:51~15:55 · 발표 가이드. 1교시 완료 체크(영구 저장 재접속 OK · 2인 독립 동작 OK · 클라우드 업데이트 OK)를 함께 점검한다. 이제 Studio 안에서의 제작을 넘어, 2교시부터는 Creator Dashboard라는 "게임 운영 관제실"로 시야를 넓힌다고 예고한다.\n\n15:55~16:00 · 휴식.\n\n이미지 출처: 자체 제작 도식 · MyTowerDay4 최종 업데이트 및 Creator Dashboard 연결 흐름',
-        image=artwork(
-            's04-08-publish-dashboard.jpg',
-            ('검증된 MyTowerDay4.rbxl을 클라우드에 업데이트하고 Creator Dashboard로 이어지는 3단계 연결 도식',
-             'Three-step handoff diagram from verified MyTowerDay4.rbxl to Publish and Creator Dashboard'),
-            ('1교시 완료 · Creator Dashboard 2교시 연결',
-             'Hour 1 complete · Handoff to Creator Dashboard'),
+        (
+            '[맥락] 검증한 장소를 정확한 게임에 게시하고, 접속이 허용된 테스터가 '
+            '상세 페이지에서 실제로 들어와 변경점을 확인하면 배포 과정을 끝까지 검증할 수 있습니다.\n\n'
+            '15:51~15:55 · 배포 시연. 수업 시작 전에 시연용 게임과 편집 권한이 없는 테스터 계정을 준비한다. '
+            '4분 동안 강사가 한 번 따라 보이고, 학생은 허용된 실습 게임에서 같은 순서를 적용한다. '
+            '이 장의 기본 목표는 초대 또는 테스트 권한으로 하는 제한 배포다. 전체 이용자 공개나 설정 변경은 2교시에서 다룬다.\n\n'
+            '① 저장 · 16장의 테스트를 종료하고, 6장에서 이미 게시한 자기 실습 게임의 시작 장소인지 확인한다. '
+            'Creator Dashboard > Creations > 게임 > Configurations > Places의 별 표시가 시작 장소다. '
+            'Studio의 File > Save to Roblox는 작업 내용을 Roblox 클라우드에 저장한다. '
+            '저장만으로는 게시 버전이 바뀌지 않으므로 이용자에게 반영하려면 게시가 필요하다. '
+            '파일로 내려받기(Save to File · Download a Copy)는 파일을 따로 보관하거나 전달할 때 쓰며 배포 단계가 아니다.\n\n'
+            '② 게시 · Studio에서 File > Publish to Roblox를 선택한다. '
+            '버전 이름과 변경 메모를 입력하는 창이 열리면 기록한 뒤 게시한다. '
+            'Creator Dashboard의 시작 장소 > Version History 또는 Studio의 Window > Version History에서 '
+            '저장 항목이 아닌 게시 항목의 이름과 시각을 확인한다. 왼쪽 ②의 초록색 Published가 게시 완료 표식이다. '
+            '게임 타일이 이미 존재하거나 더 높은 번호의 저장본이 있는 것은 이번 게시의 증거가 아니다.\n\n'
+            '③ 초대 · Studio의 File > Invite early testers를 열고 친구를 선택한 뒤 Invite를 누른다. '
+            '대시보드에서는 Publish settings > Manage audience에서 초대와 테스트 권한을 관리한다. '
+            '초대에는 편집 권한을 새로 줄 필요는 없다. 초대에 친구 관계나 연령 확인 조건이 적용될 수 있다. '
+            '일반 공개나 공개된 게임의 업데이트·공개 대상 변경은 대상별 Roblox 공개 요건을 먼저 확인한다. '
+            '실습에서는 조건을 충족하지 않는 경우 공개 설정을 강행하지 않고 준비된 시연 계정으로 결과를 비교한다.\n\n'
+            '④ 검증 · 왼쪽 ④처럼 Creator Dashboard의 게임 타일 위에서 ⋯ > Copy URL을 열어 상세 페이지 주소를 복사한다. '
+            '허용된 별도 계정으로 주소를 열어 Play를 누르고 시작 장소에 들어간다. '
+            '주소가 열리거나 제작자 자신의 계정으로 입장하는 것만으로는 테스터의 접속 증거가 아니다. '
+            '이번 버전에서 바꾼 것을 하나 골라 확인한다. 입장이 막히면 테스터 권한과 공개 대상을, '
+            '입장했는데 변경점이 없으면 시작 장소와 게시 버전부터 다시 확인한다. '
+            '이미 공개 중인 게임에서는 이전 서버가 옛 버전을 실행할 수 있으므로 기존 서버의 화면만 보고 게시 실패로 판단하지 않는다. '
+            '수업 완료 증거는 게임 상세 페이지 링크, 게시 버전 이름·시각, 테스터의 입장과 변경점 확인이다.\n\n'
+            '15:55~16:00 · 휴식.\n\n'
+            '이미지 출처: ① 자체 제작 저장·게시 비교 도식 · '
+            '② Roblox Creator Hub Version History 문서의 공식 화면(강조 테두리 추가) · '
+            '③ Roblox Creator Hub의 초기 테스터 초대 공식 화면(강조 테두리 추가) · ④ Roblox Creator Dashboard의 게임 타일 메뉴 실제 캡처(2026-12-11, 별도 예제 게임). '
+            '제품 UI는 원문 그대로, 타일 설명은 한글로 표기했다. 화면은 읽기 전용으로 확인했으며 실제 게시나 접근 권한 변경은 하지 않았다.'
         ),
-        sources=['R-PLACE-FILE', 'R-PUBLISH-CREATE', 'R-PUBLISH-UPDATES'],
-        review='로컬 파일 백업 저장, Publish to Roblox 업데이트 반영 및 Creator Dashboard 등록 확인 절차를 공식 문서와 대조했다.',
+        layout='visual',
+        image=dict(
+            kind='screenshot-grid',
+            mode='detail',
+            caption=('비교 도식과 실제 화면 일부 · 눌러서 확대',
+                     'Diagram and interface details · select to enlarge'),
+            items=[
+                artwork('s04-save-vs-publish.svg',
+                        ('Save to Roblox는 클라우드 저장, Publish to Roblox는 새 게시 버전을 만드는 비교 도식',
+                         'Save to Roblox stores in the cloud; Publish to Roblox creates a new live version'),
+                        ('스튜디오 · 저장과 게시', 'Studio · Save and publish')),
+                artwork('s04-release-02-version-history.svg',
+                        ('공식 Version History 창 전체에서 초록색 Published 표식을 강조한 화면',
+                         'Official Version History window with the green Published status highlighted'),
+                        ('스튜디오 · 게시 표식', 'Studio · Published status')),
+                artwork('s04-release-03-invite-window.svg',
+                        ('Studio의 Invite early testers 창 전체에서 Invite 버튼을 강조한 공식 화면',
+                         'Official Invite early testers window with the Invite button highlighted'),
+                        ('스튜디오 · 테스터 초대', 'Studio · Invite testers')),
+                artwork('s04-release-04-copy-url.png',
+                        ('Creator Dashboard 게임 타일의 더보기 메뉴에서 Copy URL이 보이는 화면',
+                         'Copy URL in the menu for a Creator Dashboard game tile'),
+                        ('대시보드 · 주소 복사', 'Dashboard · Copy URL')),
+            ],
+        ),
+        sources=['R-PLACE-FILE', 'R-PUBLISH-CREATE', 'R-PUBLISH-START-PLACE', 'R-PUBLISH-VERSION', 'R-PUBLISH-AUDIENCE',
+                 'R-PUBLISH-PLAYTEST', 'R-PUBLISH-DETAIL-LINK', 'R-PUBLISH-REQUIREMENTS', 'R-PUBLISH-UPDATES'],
+        review='기존 시작 장소의 게시, 게시 이력, 테스터 접근, 링크 공유를 공식 원문과 대조했다. 대시보드 링크 화면은 실제로 열어 읽기 전용으로 캡처했고, 버전 기록과 초대 창은 공식 화면이며, 저장·게시 비교는 자체 제작 도식이다. 버전 기록은 공식 예시이며 네 이미지를 이어 붙인 하나의 배포 기록이나 학생의 입장 검증 증거는 아니다.',
     ),
 ]
+
+GUIDE_ASSET = 'https://prod.docsiteassets.roblox.com/assets/'
+DESIGN_NOTE = 'docs/phase-1/session-04-multiplayer-publishing/README.md'
+SPRING_PASS = (Path(__file__).parent / 'materials/scripts/SpringPass.server.lua').read_text().strip()
+SPRING_JUMP = (Path(__file__).parent / 'materials/scripts/SpringJump.client.lua').read_text().strip()
+
+
+def snap(name, title, alt, *, existing=False):
+    filename = name if existing else f's04-guide-{name}.jpg'
+    return dict(src=f'materials/images/{filename}', caption=title, alt=alt)
+
+
+def shots(*items, mode='detail', official=True):
+    caption = ('공식 가이드 화면 · 눌러서 확대', 'Roblox guide captures · Select to enlarge') if official else (
+        '수업 화면과 공식 예시 · 눌러서 확대', 'Course captures and guide examples · Select to enlarge')
+    return dict(kind='screenshot-grid', items=items, mode=mode, caption=caption)
+
+
+def teach(context, time, guide, *, images=(), design=False):
+    parts = [f'[맥락] {context}', f'{time} · 발표 가이드. {guide}']
+    if images:
+        parts.append('이미지 출처: ' + ' / '.join(images) + ' · 확인 2026-12-11')
+    if design:
+        parts.append('참고 문서(수업 설계): ' + DESIGN_NOTE)
+    return '\n\n'.join(parts)
+
+INVITE_BUTTON = (Path(__file__).parent / 'materials/scripts/InviteButton.client.lua').read_text().strip()
+REFERRAL_REWARD = (Path(__file__).parent / 'materials/scripts/ReferralReward.server.lua').read_text().strip()
+REFERRAL_REWARD_EN = (REFERRAL_REWARD.replace('초대한 사람', 'who invited')
+                      .replace('같은 서버에 있는지 확인', 'must be in this server')
+                      .replace('계정당 한 번', 'once per account'))
+TOWER_FUNNEL = (Path(__file__).parent / 'materials/scripts/TowerFunnel.server.lua').read_text().strip()
 
 SECOND_HOUR = [
     dict(
         chapter(2, TOPICS[1], [
-            ('로컬 저장·클라우드 게시·이용자 공개 3단계와 등급 요건',
-             'Local save, cloud publish, audience tiers, and content ratings'),
-            ('Passes·Developer Products·Creator Rewards 최신 수익화 구조',
-             'Passes, Developer Products, and Creator Rewards monetization'),
-            ('대시보드 상품 등록·MarketplaceService 연동 원리와 설계 기준',
-             'Dashboard setup, MarketplaceService flow, and ethical design'),
+            ('게시 버전과 다른 사람의 입장 권한', 'Published versions and player access'),
+            ('게임 소개 화면과 판매 상품 준비', 'Prepare the game page and purchase options'),
+            ('구매 확인과 게임 속 광고', 'Purchase checks and in-game ads'),
         ]),
-        note='16:00~16:02 · 2교시 도입. 1교시에서 클라우드에 올린 게임을 실제 이용자에게 공개하는 절차와 Roblox의 최신 수익화 구조를 Creator Dashboard 중심으로 살펴본다.',
+        note=teach('완성한 타워를 누가 플레이할 수 있는지 확인한 다음, 플레이어에게 보일 소개와 판매 항목을 준비한다.',
+                   '16:00~16:02', '17장에서 사용한 링크를 소재로 첫 질문을 던진다. 내 계정에서 열린 링크가 친구에게도 열리는가? 뒤에서는 판매 여부와 관계없이 무료로 완주 가능한 프로젝트를 예로 든다.', design=True),
     ),
     lecture_slide(
         'publish-vs-release',
-        ('게시와 공개의 3단계', 'Three Release Stages'),
-        ('로컬 저장 · 클라우드 게시 · 이용자 공개의 증거 구분',
-         'Local save, cloud publish, and audience access evidence'),
+        ('저장·게시·공개 구분', 'Save, Publish, and Release'),
+        ('저장·게시·접근 설정의 서로 다른 효과', 'What saving, publishing, and access each change'),
         points(
-            (('1단계 · 로컬 저장', 'Stage 1 · Local save'),
-             ('PC에 .rbxl 파일 보관 · Studio 단독 편집용 사본',
-              'Store .rbxl locally on PC · solo Studio editing copy')),
-            (('2단계 · 클라우드 게시', 'Stage 2 · Cloud publish'),
-             ('Publish 실행 시 대시보드 생성 · 기본은 비공개',
-              'Publish creates a Dashboard item · private by default')),
-            (('3단계 · 이용자 공개', 'Stage 3 · Audience release'),
-             ('Manage Audience 설정 후 Play 버튼 접속으로 확인',
-              'Set Manage Audience and verify via game page Play button')),
+            (('클라우드 저장', 'Save to Roblox'), ('작업 내용 보관 · 게시 버전은 그대로', 'Keeps your work; live version unchanged')),
+            (('클라우드 게시', 'Publish to Roblox'), ('이용자가 플레이할 새 버전 반영', 'Releases a new version for players')),
+            (('플레이 접근', 'Allow player access'), ('입장 권한이 있는 다른 계정의 Play 확인', 'Verify Play with a different, authorized account')),
         ),
-        '[맥락] 1교시에서 클라우드에 게임을 게시했다고 해서 곧바로 전 세계 이용자에게 열리는 것은 아니며, 로컬 파일 저장(.rbxl), 클라우드 게시(Publish), 그리고 이용자 접근 권한을 여는 공개(Manage Audience)는 확인 증거가 서로 다른 별개 단계입니다.\n\n16:02~16:08 · 발표 가이드. 입문자가 가장 자주 헷갈리는 지점이 "Publish 눌렀는데 왜 친구가 못 들어오나요?"다. 클라우드 업로드는 창고에 올린 상태이고, Manage Audience에서 문을 열어야 외부 플레이어가 입장할 수 있음을 3단계로 명확히 구분해 준다.\n\n이미지 출처: 자체 제작 도식 · 로컬 저장·클라우드 게시·이용자 공개 3단계 파이프라인',
-        image=artwork(
-            's04-09-publish-stages.jpg',
-            ('로컬 저장, 클라우드 게시, 이용자 공개의 3단계와 단계별 확인 증거를 정리한 파이프라인 도식',
-             'Three-stage release pipeline comparing Local Save, Cloud Publish, and Audience Release'),
-            ('Roblox 공식 게시 흐름 · 저장·게시·공개 3단계',
-             'Roblox publishing flow · Save, Publish, and Release'),
+        teach('게임의 위치와 플레이할 수 있는 사람이 다르므로 단계마다 확인할 증거도 다르다.',
+              '16:02~16:06', '왼쪽은 저장과 게시의 비교, 오른쪽은 Roblox의 첫 게시 예시다. 저장은 제작자의 작업을 보관하고, 게시는 이용자가 들어가는 버전을 바꾼다. 이미 만든 게임의 수정본은 Version History에서 게시된 버전인지 확인한다. 게임 카드가 보이거나 제작자 계정으로 입장했다는 사실만으로 공개되었다고 판단하지 않는다. 마지막 확인은 허용 대상에 속한 다른 계정의 실제 플레이로 한다.',
+              images=('자체 제작 도식 materials/images/s04-save-vs-publish.svg', GUIDE_ASSET + 'publishing/Games-Details.png')),
+        image=shots(
+            snap('s04-save-vs-publish.svg', ('저장과 게시', 'Save and publish'), ('Save to Roblox는 클라우드 저장, Publish to Roblox는 새 게시 버전 반영', 'Save to Roblox stores your work; Publish to Roblox releases a new version'), existing=True),
+            snap('publish-first', ('첫 게시 정보 입력', 'First publish details'), ('Roblox Studio 공식 Game details 입력 화면', 'Official Roblox Studio Game details form')),
+            official=False,
         ),
-        sources=['R-PLACE-FILE', 'R-PUBLISH-CREATE', 'R-PUBLISH-AUDIENCE'],
-        review='로컬 파일 저장, 첫 클라우드 게시의 기본 비공개 범위, Manage Audience 공개 설정의 단계적 구분을 공식 원문에서 확인했다.',
+        sources=['R-PLACE-FILE', 'R-PUBLISH-CREATE', 'R-PUBLISH-AUDIENCE', 'R-PUBLISH-VERSION', 'R-PUBLISH-DETAIL-LINK'],
+        review='클라우드 저장, 게시 버전, 플레이 접근 설정을 공식 문서와 대조해 구분했다. 비교 도식은 자체 제작이며 공식 첫 게시 화면은 별도 예시다.',
     ),
     lecture_slide(
         'audience-tiers',
-        ('공개 티어와 계정 요건', 'Audience Tiers & Rules'),
-        ('Playtest · 16세 이상 · 전 연령 공개의 최신 자격 조건',
-         'Requirements for Playtest, 16+, and All Ages release'),
+        ('공개 대상과 요건', 'Audience Access and Requirements'),
+        ('접근 범위를 고르는 설정과 공개 자격의 분리', 'Separate access settings from release eligibility'),
         points(
-            (('Playtest · 비공개 테스트', 'Playtest · Private'),
-             ('본인·초대된 Early Testers·협업자만 접속 가능',
-              'Access limited to creator, invited early testers, and team')),
-            (('Trusted Friends · 16세 이상', 'Trusted & 16+'),
-             ('생성 2일 이상 계정 · 연령 확인 · 기본 응답 필요',
-              'Account 2+ days old · Age Check · initial content answer')),
-            (('All Ages · 전 연령 공개', 'All Ages · Public'),
-             ('2FA · 게시 요건 · 전체 Content ratings 설문 필수',
-              'Requires 2FA, publish criteria, and full ratings survey')),
+            (('제한 테스트', 'Limited playtest'), ('Playtest에서 초대 테스터와 권한 계정 확인', 'Check invited testers and permitted accounts in Playtest')),
+            (('16세 이상 공개', 'Release for ages 16+'), ('정상 계정 2일 이상 · 연령 확인 · 콘텐츠 질문', 'Account in good standing for 2+ days, age check, content question')),
+            (('전 연령 공개', 'Release to all ages'), ('추가 계정 인증·2단계 인증·게임 평가·전체 설문', 'Additional verification, 2-step verification, evaluation, full survey')),
         ),
-        '[맥락] Creator Dashboard의 Manage Audience에서는 비공개 플레이테스트(Playtest), 생성 2일 이상·연령 확인(Age Check)을 마친 16세 이상 및 Trusted Friends 공개, 그리고 2단계 인증(2FA)과 게시 요건까지 충족해야 열리는 전 연령(All Ages · Roblox Kids/Select 포함) 공개의 3단계 티어로 접근 대상을 구분합니다.\n\n16:08~16:15 · 발표 가이드. Roblox는 안전한 플랫폼 운영을 위해 공개 범위가 넓어질수록 계정 요건을 단계적으로 적용한다. 수업 중 개인 계정이 전 연령 요건을 당장 못 채우더라도 Playtest나 16+ 단계까지 정상적으로 경험하고, 공개 요건은 수업 직전 최신 정책을 확인하는 습관을 안내한다.\n\n이미지 출처: 자체 제작 도식 · 2026년 Roblox Manage Audience 3단계 공개 티어 비교',
-        image=artwork(
-            's04-10-audience-tiers.jpg',
-            ('Playtest, Trusted Friends 및 16세 이상, 전 연령(All Ages) 3단계 공개 티어와 계정 요건을 비교한 도식',
-             'Diagram comparing Playtest, Trusted & 16+, and All Ages publishing tiers and requirements'),
-            ('Roblox 공식 정책 · Manage Audience 3단계 공개 티어',
-             'Roblox policy · Three Manage Audience release tiers'),
+        teach('테스트 대상에게 먼저 열어 준 뒤, 일반 이용자에게 넓힐 때는 첨부된 공개 자격을 확인한다.',
+              '16:06~16:13', '대시보드에서 게임을 선택한 뒤 Publish settings → Manage Audience → Manage access로 들어간다. 공식 안내의 탭은 Playtest와 Public이다. 16세 이상 및 Trusted Friends, 전 연령은 자격 범위 명칭이지 탭 이름이 아니다. 전 연령에는 구독 유지 또는 환급 가능 게시 수수료 선택도 있으므로 아래 공식 요건을 확인한다. 수업에서는 17장의 실제 초대 화면과 공식 Studio 초대를 연결하고, 요건을 충족하지 않은 경우 제한 테스트 결과까지만 확인한다. 수수료 납부나 일반 공개를 요구하지 않는다.',
+              images=(GUIDE_ASSET + 'publishing/Early-testers.png', '17장 읽기 전용 실습 캡처 materials/images/s04-release-03-early-testers.png')),
+        image=shots(
+            snap('invite', ('Studio에서 친구 초대', 'Invite friends in Studio'), ('공식 Studio 초기 테스터 초대 창', 'Official early tester invitation dialog in Studio')),
+            snap('s04-release-03-early-testers.png', ('대시보드에서 초대 관리', 'Manage tester access'), ('Creator Dashboard의 초기 테스터 관리 버튼', 'Early tester Manage button in Creator Dashboard'), existing=True),
+            official=False,
         ),
-        sources=['R-PUBLISH-AUDIENCE', 'R-PUBLISH-REQUIREMENTS', 'R-PUBLISH-PLAYTEST'],
-        review='Playtest 초대, 16세 이상/Trusted Friends(2일 이상 계정·연령 확인·초기 응답), 전 연령(2FA·게시 요건·전체 설문) 3단계 티어 요건을 공식 문서에서 확인했다.',
+        sources=['R-PUBLISH-AUDIENCE', 'R-PUBLISH-PLAYTEST', 'R-PUBLISH-REQUIREMENTS'],
+        review='접근 설정 탭과 공개 자격을 나눴다. 전 연령 추가 요건을 축약한 화면을 완전한 체크리스트로 쓰지 않도록 노트에서 선택 요건과 공식 링크를 보완했다.',
     ),
     lecture_slide(
         'content-maturity-ratings',
-        ('콘텐츠 등급과 IARC', 'Content Maturity & IARC'),
-        ('Content ratings 설문 기반 등급 부여 기준',
-         'Rating assignment via the Content ratings questionnaire'),
+        ('콘텐츠 등급 설문', 'Content Ratings Questionnaire'),
+        ('플레이어가 실제로 만나는 콘텐츠 기준의 응답', 'Answers based on content players can actually encounter'),
         points(
-            (('실제 콘텐츠 기준 응답', 'Answer for real content'),
-             ('폭력·공포·유료 확률형·소셜 요소를 사실대로 입력',
-              'Report violence, fear, paid random items, and social accurately')),
-            (('Roblox Content Maturity', 'Roblox Content Maturity'),
-             ('Minimal · Mild · Moderate · 16+ 등 공식 등급 자동 부여',
-              'Assigns official Minimal, Mild, Moderate, or 16+ labels')),
-            (('IARC 글로벌 연령 등급', 'IARC global ratings'),
-             ('ESRB·PEGI·GRAC 등 국가별 등급 연동 · 광고 필수 조건',
-              'Maps to ESRB, PEGI, and GRAC · required for Ads & All Ages')),
+            (('설문 열기', 'Open the questionnaire'), ('게시 설정 → Content ratings → Get a rating', 'Publish settings → Content ratings → Get a rating')),
+            (('게임 내용 점검', 'Check the game content'), ('가장 강한 콘텐츠와 등장 빈도까지 확인', 'Check the strongest content and how often it occurs')),
+            (('결과 미리보기', 'Review the preview'), ('Roblox 등급·지역별 IARC 등급과 제한 확인', 'Check Roblox maturity, regional IARC ratings, and restrictions')),
         ),
-        '[맥락] 특히 16세 미만 전 연령 공개나 광고 집행을 위해서는 실제 게임 내용을 바탕으로 Content ratings 설문을 완료해 Roblox Content Maturity 등급(Minimal · Mild · Moderate 등)과 국제 연령 등급 연합(IARC) 등급을 부여받아야 합니다.\n\n16:15~16:22 · 발표 가이드. 등급은 크리에이터가 임의로 고르는 것이 아니라 설문 응답으로 자동 산출된다. 설문을 허위로 작성하면 게임 비공개 조치나 계정 제재를 받을 수 있으므로 실제 게임에 들어 있는 요소 그대로 답해야 함을 강조한다.\n\n이미지 출처: 자체 제작 도식 · Content ratings 설문에서 Content Maturity 및 IARC 등급 매핑 구조',
-        image=artwork(
-            's04-11-content-maturity.jpg',
-            ('Content ratings 설문 응답이 Roblox Content Maturity 4단계와 IARC 글로벌 연령 등급으로 매핑되는 도식',
-             'Diagram mapping Content ratings questionnaire responses to Content Maturity and IARC ratings'),
-            ('Roblox 공식 문서 · Content Maturity 및 IARC 등급',
-             'Roblox docs · Content Maturity and IARC ratings'),
-        ),
+        teach('등급을 직접 고르는 대신 실제 플레이에서 만날 수 있는 내용을 정확히 알려 준다.',
+              '16:13~16:18', '왼쪽 공식 캡처는 Studio 첫 공개에서 보이는 첫 질문만 잘라 낸 것이다. 대시보드 전체 설문의 버튼이나 Preview로 오해하지 않게 한다. 타워를 직접 플레이하고 실제 화면·음향·상호작용 사례를 하나씩 확인한 후 질문의 도움말과 비교한다. Preview에서 결과와 제한을 검토한 뒤 조건에 맞을 때만 제출한다. Roblox Kids·Select에서는 검토자가 미리 입력한 등급을 확인하고 수락하는 경우도 있다. 수업 프로젝트의 등급이나 특정 문항 정답을 단정하지 않는다.',
+              images=(GUIDE_ASSET + 'publishing/Publish-Rating.png (Studio 첫 질문 발췌)',)),
+        image=shots(snap('audience-rating', ('첫 공개 질문 · 연령 제한 소재 확인', 'First release question · Age-restricted content'),
+                         ('Studio 첫 공개에서 연령 제한 콘텐츠가 들어 있는지 묻는 공식 예시', 'Official example of Studio asking about age-restricted content at first release'))),
+        layout='visual',
         sources=['R-PUBLISH-RATINGS', 'R-PUBLISH-REQUIREMENTS'],
-        review='Content ratings 설문 항목, Roblox Content Maturity 등급 체계, IARC 글로벌 등급 연동 및 허위 응답 제재 원칙을 공식 원문에서 확인했다.',
+        review='첫 공개 질문 이미지는 전체 설문이 아니다. 본문은 공식 대시보드 Generate ratings 경로, 응답 기준, Preview와 IARC 지역 등급 의미에 한정했다.',
     ),
     lecture_slide(
         'dashboard-metadata',
-        ('대시보드 기본 구성', 'Dashboard Metadata'),
-        ('게임 이름·설명·16:9 썸네일과 상세 페이지 링크 관리',
-         'Managing title, description, 16:9 thumbnails, and URL'),
+        ('게임 소개 화면 꾸미기', 'Set Up the Game Page'),
+        ('처음 보는 이용자가 무엇을 하는 게임인지 알 수 있는 소개', 'A game page that tells new players what they will do'),
         points(
-            (('이름 · 장르 · 설명', 'Name, genre & description'),
-             ('핵심 재미를 담은 제목 · 실제 플레이와 일치하는 장르',
-              'Clear gameplay title · genre matching actual experience')),
-            (('16:9 커스텀 썸네일', '16:9 custom thumbnail'),
-             ('1920×1080 전용 이미지 등록 · 홈 추천 노출 필수 요건',
-              'Upload 1920×1080 artwork · required for Home discovery')),
-            (('상세 페이지 링크 공유', 'Shareable landing URL'),
-             ('게임 타일 ⋯ > Copy URL 복사 · 별도 계정 접속 확인',
-              'Use tile ⋯ > Copy URL · test access with another account')),
+            (('이름·설명', 'Name and description'), ('게시 설정 → Game details에 타워 완주 목표 입력', 'Publish settings → Game details for the tower goal')),
+            (('상세용 썸네일', 'Game page thumbnail'), ('시작 장소의 Thumbnails에서 실제 플레이 이미지 등록', 'Upload a real gameplay image in the start place’s Thumbnails')),
+            (('외부에서 보기', 'Check as a visitor'), ('17장의 Copy URL로 이미지·설명 반영 확인', 'Use Copy URL from page 17 to check the image and description')),
         ),
-        '[맥락] 공개 설정과 함께 Creator Dashboard에서는 플레이어가 처음 마주하는 게임 이름·장르·설명·16:9 커스텀 썸네일을 관리하고, 게임 타일의 Copy URL로 상세 페이지 접속 링크를 공유해 외부 접속을 점검할 수 있습니다.\n\n16:22~16:28 · 발표 가이드. 대시보드의 기본 정보는 단순 행정 절차가 아니라 플레이어가 클릭할지 말지를 결정하는 첫 진열대다. 특히 기본 자동 캡처 대신 16:9 커스텀 썸네일을 올려야 홈 추천 대상에 포함된다는 점을 짚고 3교시 홍보 파트와 연결한다.\n\n이미지 출처: 자체 제작 도식 · Creator Dashboard 메타데이터·16:9 썸네일·Copy URL 구성',
-        image=artwork(
-            's04-12-dashboard-meta.jpg',
-            ('Creator Dashboard에서 16:9 커스텀 썸네일, 이름·장르·설명, Copy URL 링크를 관리하는 구성 도식',
-             'Diagram of Creator Dashboard storefront fields: 16:9 thumbnail, title, genre, description, and Copy URL'),
-            ('Creator Dashboard · 게임 메타데이터와 상세 링크',
-             'Creator Dashboard · Storefront metadata and URL'),
+        teach('관리자가 적은 정보가 플레이어의 게임 상세 페이지에서 어떻게 보이는지 대조한다.',
+              '16:18~16:23', 'Configurations → Places → 시작 장소 → Thumbnails에서 Experience Detail Page 탭을 선택한다. 이미지 비율은 16:9이고 권장 해상도는 1920×1080이다. 수업 문구 예시는 “발판을 넘어 꼭대기까지 도전하는 타워”다. 소개를 저장한 뒤 타일 메뉴 Copy URL로 실제 게임 페이지를 열어 내용이 맞는지 확인한다. 링크를 얻는 동작과 플레이 권한은 별개이며 이미지 검토가 반영에 영향을 줄 수 있다.',
+              images=(GUIDE_ASSET + 'creator-dashboard/Manage-Thumbnails.png', GUIDE_ASSET + 'publishing/experiences-places-assets/Experience-Page-Example.jpg')),
+        image=shots(
+            snap('thumbnail-edit', ('제작자의 썸네일 관리', 'Creator view: thumbnails'), ('창작자 대시보드의 썸네일 편집 화면', 'Thumbnail controls in Creator Dashboard')),
+            snap('details-page', ('플레이어의 게임 상세 페이지', 'Player view: game page'), ('게임 이미지와 Play 버튼이 보이는 공식 상세 페이지 예시', 'Official game detail page with art and a Play button')),
+            mode='stacked',
         ),
-        sources=['R-PUBLISH-CREATE', 'R-PUBLISH-DETAIL-LINK'],
-        review='Creator Dashboard의 게임 이름·장르·설명 설정과 게임 타일 ⋯ 메뉴의 Copy URL 상세 페이지 링크 복사를 공식 원문에서 확인했다.',
+        sources=['R-PUBLISH-RATINGS', 'R-PUBLISH-DETAIL-LINK', 'R-PUBLISH-THUMBNAILS', 'R-PUBLISH-START-PLACE'],
+        review='설문 문서의 Game details 설정 위치와 Thumbnails 가이드의 상세 페이지 탭 및 이미지 규격을 대조했다. 공식 예시 화면은 수업 프로젝트가 아니다.',
     ),
     lecture_slide(
         'passes-vs-products',
-        ('패스와 개발자 상품 비교', 'Passes vs Developer Products'),
-        ('영구 혜택 패스 · 반복 소비 상품과 70% 수익 분배',
-         'Permanent Passes, consumables, and 70% revenue share'),
-        points(
-            (('Passes · 1회 영구 혜택', 'Passes · One-time perk'),
-             ('계정당 1회 구매 · VIP·2배 코인·전용 아이템에 적합',
-              'Bought once per user · ideal for VIP, 2× coins, gear')),
-            (('Developer Products · 소비형', 'Developer Products'),
-             ('횟수 제한 없이 반복 구매 · 코인 팩·스테이지 스킵',
-              'Repeatable consumables · coin packs, stage skips, revives')),
-            (('70% 크리에이터 분배', '70% creator share'),
-             ('게임 내 직접 판매 시 결제 Robux의 70% 크리에이터 수익',
-              'Creators earn 70% of Robux spent on direct in-game sales')),
+        ('패스와 개발자 상품', 'Passes vs. Developer Products'),
+        ('한 번 구매하는 혜택과 반복 구매하는 소모품', 'A one-time perk versus a repeatable consumable'),
+        comparison(
+            (('종류', 'Type'), ('타워 설계 예시', 'Tower example'), ('재구매', 'Buy again?')),
+            (('패스', 'Pass'), ('높이 뛰는 스프링 사용권', 'Access to a high-jump spring'), ('한 번', 'Once')),
+            (('개발자 상품', 'Developer product'), ('스크린샷용 폭죽 1회권', 'One firework for a screenshot'), ('반복 가능', 'Repeatable')),
         ),
-        '[맥락] 게임이 공개되면 수익화(Monetization) 설계가 이어지며, 가장 기본이 되는 직접 판매 모델은 1회 구매로 영구 혜택을 주는 Passes(VIP·2배 코인 등)와 반복 구매가 가능한 소비형 Developer Products(코인 팩·스테이지 스킵 등)로 나뉘고, 게임 내 직접 판매 시 크리에이터는 결제 Robux의 70%를 수익으로 분배받습니다.\n\n16:28~16:36 · 발표 가이드. "내 타워 게임에 2배 코인은 패스일까요, 개발자 상품일까요?"처럼 퀴즈로 두 모델의 차이를 각인시킨다. 영구 소유는 Pass, 여러 번 다시 사는 소모품은 Developer Product라는 기준과 70% 수익 분배 비율을 정리한다.\n\n이미지 출처: 자체 제작 도식 · Passes vs Developer Products 및 70% 수익 분배 구조',
-        image=artwork(
-            's04-13-passes-products.jpg',
-            ('1회 영구 혜택 Passes와 반복 소비형 Developer Products의 차이 및 70% 크리에이터 수익 분배 바 도식',
-             'Comparison diagram of Passes vs Developer Products with 70% creator revenue split bar'),
-            ('Roblox 공식 수익화 · Passes · Developer Products',
-             'Roblox monetization · Passes and Developer Products'),
-        ),
-        sources=['R-MONETIZATION-PASSES', 'R-MONETIZATION-PRODUCTS'],
-        review='Passes(1회 영구 혜택)와 Developer Products(반복 소비형)의 구분 및 경험 내 직접 판매 70% 크리에이터 분배 구조를 공식 원문에서 확인했다.',
+        teach('같은 유료 구매처럼 보여도 혜택을 계속 사용할지, 쓸 때마다 새로 살지에 따라 상품이 달라진다.',
+              '16:23~16:29', '그림은 Roblox 문서의 마나 보충제 구매 창이다. 이 창은 가격과 상품을 확인할 수 있다는 예시이지, 스크린샷만으로 패스 여부를 판별하는 방법은 아니다. 수업 타워에서는 스프링에 반복 구매가 필요한지, 폭죽 1회를 사용하면 다시 살 수 있는지 각각 묻는다. 일반 인앱 Robux 판매 분배와 DevEx 환전은 별개다. 예시 상품을 등록하거나 실제 Robux를 쓰지 않는다.',
+              images=(GUIDE_ASSET + 'monetization/developer-products/Buy-Product-Example.jpg',), design=True),
+        image=shots(snap('purchase-dialog', ('플레이어가 확인하는 구매 창', 'Purchase prompt seen by a player'),
+                         ('구매 대상과 가격이 표시된 공식 개발자 상품 구매 창', 'Official developer product prompt showing item and price'))),
+        sources=['R-MONETIZATION-PASSES', 'R-MONETIZATION-PRODUCTS', 'R-MONETIZATION-SALE-SHARE'],
+        review='일회 패스와 반복 상품의 공식 정의를 수업용 타워 예로 대비했다. 화면 속 상품·가격과 수업 설계는 별개다.',
     ),
     lecture_slide(
         'creator-rewards-devex',
-        ('크리에이터 보상과 DevEx', 'Creator Rewards & DevEx'),
-        ('EBP 대체 Creator Rewards와 DevEx 정산 구조',
-         'Creator Rewards replacing EBP and DevEx cash-out'),
+        ('크리에이터 보상과 DevEx', 'Creator Rewards and DevEx'),
+        ('플랫폼에서 Robux를 얻는 과정과 환전 신청의 차이', 'Earning Robux and requesting a cash-out are separate'),
         points(
-            (('Creator Rewards · 2025 개편', 'Creator Rewards (2025)'),
-             ('2025년 7월 구 EBP 대체 · 플레이 활동 기반 자동 보상',
-              'Replaced EBP in Jul 2025 · automatic activity rewards')),
-            (('두 가지 핵심 보상 축', 'Two reward pillars'),
-             ('Daily Engagement(10분+ 플레이) · Audience Expansion(유입)',
-              'Daily Engagement (10m+ play) and Audience Expansion')),
-            (('구독·UGC와 DevEx 정산', 'Subscriptions & DevEx'),
-             ('구독·아바타 판매 포함 · 누적 Robux는 DevEx 현금 정산',
-              'Includes Subscriptions & UGC · cash out eligible Robux via DevEx')),
+            (('플레이 참여 보상', 'Daily Engagement'), ('플레이 시간과 대상 이용자 등 지급 조건 확인', 'Check eligible players, play time, and other conditions')),
+            (('이용자 유입 보상', 'Audience Expansion'), ('신규·복귀 이용자 유입에 별도 조건 적용', 'Separate eligibility for new and returning users')),
+            (('DevEx 환전 신청', 'Request a DevEx cash-out'), ('적격 Earned Robux와 신청 자격 확인', 'Check qualifying Earned Robux and eligibility')),
         ),
-        '[맥락] 직접 결제 외에도 2025년 7월 구 Engagement-Based Payouts(EBP)를 대체한 Creator Rewards를 통해 활성 지출 이용자의 10분 이상 플레이(Daily Engagement)와 신규·복귀 유입(Audience Expansion)만으로 자동 보상을 얻을 수 있으며, Subscriptions·아바타 아이템을 포함해 누적된 Robux는 자격 요건을 충족하면 Developer Exchange(DevEx)로 현금 정산할 수 있습니다.\n\n16:36~16:44 · 발표 가이드. 예전 자료에 나오는 Premium Payouts/EBP는 2025년 7월 Creator Rewards로 개편되었음을 최신 정보로 명확히 짚어 준다. 과금 상품을 하나도 안 팔아도 재미있는 게임으로 10분 이상 플레이를 끌어내면 자동 수익이 발생하는 구조가 Roblox의 큰 강점이다.\n\n이미지 출처: 자체 제작 도식 · Creator Rewards 2대 보상 축과 DevEx 현금 정산 흐름',
-        image=artwork(
-            's04-14-creator-rewards.jpg',
-            ('2025년 7월 EBP를 대체한 Creator Rewards의 Daily Engagement·Audience Expansion 보상과 DevEx 현금 정산 흐름도',
-             'Diagram of Creator Rewards (Daily Engagement & Audience Expansion) flowing into DevEx cash-out'),
-            ('Roblox 공식 프로그램 · Creator Rewards와 DevEx',
-             'Roblox programs · Creator Rewards and DevEx'),
-        ),
-        sources=['R-CREATOR-REWARDS', 'R-DEVEX-PROGRAM'],
-        review='2025년 7월 24일 EBP의 Creator Rewards 전환, Daily Engagement·Audience Expansion 보상 구조 및 DevEx 현금 정산 절차를 공식 문서에서 확인했다.',
+        teach('대시보드에서 보는 Robux 보상과 현금 환전은 서로 다른 일이다.',
+              '16:29~16:34', '대시보드의 Monetization → Creator Rewards에서 보상 항목별 예상 합계를 읽는다. 화면은 공식 예시이며 수업 타워의 매출이 아니다. 10분이 모든 이용자에 대한 자동 지급 기준은 아니다. 직접 구매한 Robux나 기프트 카드로 받은 잔액을 Earned Robux로 보지 않는다. 현재 최소 보유 요건 등은 DevEx 공식 자격 안내에서 확인한다. 수업에서 신청 화면을 열거나 예상 수익을 제시하지 않는다.',
+              images=(GUIDE_ASSET + 'monetization/creator-rewards/dashboard.png (보상 합계와 추세 발췌)',)),
+        image=shots(snap('rewards', ('보상 종류별 추정 합계와 추세', 'Estimated rewards and trends by type'),
+                         ('Creator Rewards 대시보드 공식 예시의 총계와 유형별 그래프', 'Official Creator Rewards totals and chart by reward type'))),
+        layout='visual',
+        sources=['R-CREATOR-REWARDS', 'R-DEVEX-PROGRAM', 'R-DEVEX-EARNED-ROBUX'],
+        review='Roblox 보상의 서로 다른 조건, 대시보드 예상치, 적격 Earned Robux에 대한 DevEx 자격을 구분했다. 수익·환전 보장이나 환율 예시는 넣지 않았다.',
     ),
     lecture_slide(
-        'marketplace-service-flow',
-        ('상품 등록과 연동 원리', 'Monetization Integration'),
-        ('대시보드 상품 ID와 MarketplaceService 서버 연동',
-         'Dashboard Asset IDs and server-verified MarketplaceService'),
+        'spring-pass-setup',
+        ('스프링 패스 준비', 'Set Up a Spring Pass'),
+        ('스프링에 구매 입구를 만드는 네 단계', 'Four steps to turn a spring into a purchase point'),
         points(
-            (('1단계 · 대시보드 ID 발급', 'Step 1 · Dashboard ID'),
-             ('Monetization 메뉴에서 상품 생성 · 고유 Asset ID 복사',
-              'Create item under Monetization · copy unique Asset ID')),
-            (('2단계 · 클라이언트 결제 창', 'Step 2 · Client prompt'),
-             ('상점 버튼 클릭 시 MarketplaceService로 구매 창 호출',
-              'Shop button calls MarketplaceService to open purchase modal')),
-            (('3단계 · 서버 검증·지급', 'Step 3 · Server verify'),
-             ('ProcessReceipt·소유 확인 후 서버 권한으로 혜택 지급',
-              'Server verifies via ProcessReceipt or ownership before granting')),
+            (('패스 만들기', 'Create a pass'), ('Monetization → Passes → Create pass', 'Monetization → Passes → Create pass')),
+            (('번호 복사', 'Copy the ID'), ('패스의 ⋯ → Copy Asset ID', 'Pass ⋯ → Copy Asset ID')),
+            (('스프링 고정', 'Anchor the spring'), ('이름 Spring · Anchored 켜기', 'Name it Spring and turn on Anchored')),
+            (('프롬프트 달기', 'Add the prompt'), ('Spring의 + → ProximityPrompt', 'Spring + → ProximityPrompt')),
         ),
-        '[맥락] 실제 수익화 상품은 Creator Dashboard의 Monetization 메뉴에서 생성해 고유 ID를 발급받은 뒤, 클라이언트 UI가 MarketplaceService로 구매 창을 띄우고 서버가 결제 완료를 검증해 혜택을 지급하는 서버 권한 구조로 연결됩니다.\n\n16:44~16:50 · 발표 가이드. 3일차 2교시에서 배운 코인 상점의 서버 권한 검증(Server Authority)과 완전히 똑같은 철학이다. Studio 테스트 결제에서는 실제 Robux가 차감되지 않으므로 안전하게 결제 흐름을 검증할 수 있다는 점도 함께 안내한다.\n\n이미지 출처: 자체 제작 도식 · Creator Dashboard ID 발급에서 MarketplaceService 서버 검증까지 4단계 흐름',
-        image=artwork(
-            's04-15-marketplace-flow.jpg',
-            ('Creator Dashboard 상품 생성, 클라이언트 구매 창 호출, Roblox 결제 확인, 서버 ProcessReceipt 검증 지급의 4단계 도식',
-             'Four-step MarketplaceService flow from Dashboard Asset ID to Client prompt and Server verification'),
-            ('Roblox API 구조 · MarketplaceService 서버 검증 흐름',
-             'Roblox API · Server-verified MarketplaceService flow'),
+        teach('스프링 모델에 ProximityPrompt를 달면 가까이 온 플레이어가 키 하나로 구매 흐름을 시작할 수 있다.',
+              '16:34~16:36', '대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 점프로 적고 RequiresLineOfSight는 끈다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.',
+              images=('수업 장소 Day4의 Play 화면 materials/images/s04-spring-place.jpg', GUIDE_ASSET + 'creator-dashboard/Options-Button-Pass.png'), design=True),
+        image=shots(
+            snap('s04-spring-place.jpg', ('수업 타워의 스프링', 'The spring in the class tower'), ('타워 바닥에 놓인 스프링 모델과 아바타', 'Spring model on the tower floor next to an avatar'), existing=True),
+            snap('pass-id', ('패스 카드의 ⋯ 메뉴', 'The ⋯ menu on a pass card'), ('공식 Creator Dashboard 패스 카드에서 메뉴 위치를 표시한 예시', 'Official Creator Dashboard pass card with overflow menu highlighted')),
+            mode='stacked', official=False,
         ),
-        sources=['R-MONETIZATION-PASSES', 'R-MONETIZATION-PRODUCTS', 'R-CLIENT-SERVER-VALIDATION'],
-        review='Dashboard 상품 생성, MarketplaceService 구매 창 호출, ProcessReceipt·UserOwnsGamePassAsync 기반 서버 측 검증 원칙을 공식 문서와 대조했다.',
+        sources=['R-MONETIZATION-PASSES', 'R-PROXIMITY-PROMPT'],
+        review='공식 패스 생성·번호 복사 경로와 ProximityPrompt 추가 절차를 대조했다. 수업 장소의 Play 화면에서 스프링을 촬영했다. 시연용 패스(2116657637)는 이 화면 촬영 뒤에 등록했다.',
+    ),
+    lecture_slide(
+        'spring-pass-server',
+        ('패스 확인과 지급', 'Check and Grant the Pass'),
+        ('서버가 소유를 확인해 HasSpring 표시', 'The server checks ownership and sets HasSpring'),
+        points(
+            (('스크립트 위치', 'Where it goes'), ('ServerScriptService → Script', 'ServerScriptService → Script')),
+            (('번호 넣기', 'Set the ID'), ('PASS_ID = 복사한 패스 번호', 'PASS_ID = your copied pass ID')),
+            (('입장할 때', 'On join'), ('이미 산 플레이어는 바로 지급', 'Owners get access right away')),
+            (('구매한 직후', 'After buying'), ('재접속 없이 바로 지급', 'Access without rejoining')),
+        ),
+        teach('구매 결과는 서버가 받아 플레이어에게 표시해야 재접속 때와 구매 직후에 같은 혜택이 적용된다.',
+              '16:36~16:40', 'ServerScriptService에 Script를 추가해 SpringPass로 이름 짓고 PASS_ID를 바꾼다. 0인 채로는 동작하지 않는다. 입장할 때는 UserOwnsGamePassAsync로 확인하고, 접속 중 구매는 PromptGamePassPurchaseFinished로 받는다. 표시는 Player의 Attribute이며 Explorer의 Players에서 확인할 수 있다. 코인 묶음 같은 반복 구매 상품은 이 방식이 아니라 개발자 상품과 ProcessReceipt를 쓴다. 무료 체험을 켠 패스는 체험 중에도 true가 되므로 영구 아이템 지급에는 GetPassOwnershipAsync를 확인한다.'),
+        code=dict(kind='code', language='luau', width=64,
+                  label=('ServerScriptService → SpringPass', 'ServerScriptService → SpringPass'),
+                  text=(SPRING_PASS, SPRING_PASS.replace('내 패스 번호', 'your pass ID')),
+                  emphasis=('PASS_ID = 0', 'UserOwnsGamePassAsync', 'PromptGamePassPurchaseFinished', 'HasSpring')),
+        sources=['R-MONETIZATION-PASSES', 'R-RECORDS-ATTRIBUTES', 'R-LUAU-PCALL'],
+        review='공식 Passes의 서버 소유 확인·구매 완료 처리와 무료 체험 주의를 대조했다. 모의 서비스로 소유·미소유·구매·취소·조회 오류를 확인했고, Day4의 Server & Clients 테스트 구매에서 HasSpring 지급을 확인했다. 게시 게임의 실제 결제는 검증하지 않았다.',
+    ),
+    lecture_slide(
+        'spring-pass-jump',
+        ('구매 창과 스프링 점프', 'Purchase Prompt and Jump'),
+        ('E를 누르면 구매 창 또는 높은 점프', 'Press E to buy, or to jump high'),
+        points(
+            (('스크립트 위치', 'Where it goes'), ('StarterPlayerScripts → LocalScript', 'StarterPlayerScripts → LocalScript')),
+            (('패스가 없을 때', 'Without the pass'), ('E → 게임 패스 구매 창', 'E opens the pass purchase prompt')),
+            (('패스가 있을 때', 'With the pass'), ('E → 위로 약 25스터드 점프', 'E launches about 25 studs up')),
+            (('구매 시험', 'Test the purchase'), ('Server & Clients 1명 · E → Buy → OK → E', 'Server & Clients, 1 player: E, Buy, OK, E')),
+        ),
+        teach('같은 프롬프트가 패스가 없으면 구매 창을 열고 있으면 점프시키므로 구매 전후의 차이가 바로 보인다.',
+              '16:40~16:44', 'StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringJump로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 바로 점프한다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급하므로 E를 다시 눌러 점프를 보여 준다. 끝나면 End Session을 누른다. 캐릭터의 물리는 클라이언트가 계산하므로 점프는 LocalScript에서 처리한다. 속도 100은 수업에서 정한 값이며 바꿔 보게 한다. 코인이나 저장 데이터처럼 조작되면 안 되는 혜택은 서버에서 지급해야 한다.'),
+        code=dict(kind='code', language='luau', width=60,
+                  label=('StarterPlayerScripts → SpringJump', 'StarterPlayerScripts → SpringJump'),
+                  text=(SPRING_JUMP, SPRING_JUMP.replace('내 패스 번호', 'your pass ID')),
+                  emphasis=('Triggered', 'HasSpring', 'AssemblyLinearVelocity', 'PromptGamePassPurchase')),
+        sources=['R-MONETIZATION-PASSES', 'R-PROXIMITY-PROMPT', 'R-CLIENT-SERVER-VALIDATION'],
+        review='공식 구매 창 호출과 ProximityPrompt.Triggered를 대조했다. 수업 장소의 Play에서 임시 프롬프트와 같은 속도로 E 입력 후 약 25스터드 상승을 확인했다. Day4의 Server & Clients에서 미소유 플레이어의 구매 창, 테스트 구매, 이후 약 25스터드 점프를 확인했고 제작자 계정은 이미 소유로 조회되는 것을 확인했다.',
+    ),
+    lecture_slide(
+        'immersive-ad-billboard',
+        ('게임 속 광고판', 'In-Game Ad Billboard'),
+        ('Part에 AdGui를 넣어 광고 자리 만들기', 'Add an AdGui to a part to create an ad space'),
+        points(
+            (('판 만들기', 'Make the board'), ('Block Part · 8×4.5 ~ 32×18 studs', 'Block part from 8×4.5 to 32×18 studs')),
+            (('AdGui 넣기', 'Insert AdGui'), ('Explorer에서 Part의 + → AdGui', 'In Explorer, the part’s + → AdGui')),
+            (('면 고르고 게시', 'Face, then publish'), ('Face로 보이는 면 지정 → File → Publish', 'Set Face, then File → Publish')),
+            (('광고 송출 조건', 'Serving conditions'), ('공개 게임 · 월 방문자 2,000명 · 본인 인증', 'Public game, 2,000 monthly visitors, ID check')),
+        ),
+        teach('게임 안의 판에 AdGui를 넣으면 광고 자리가 되지만, 자격을 갖춘 게임에만 광고가 송출된다.',
+              '16:44~16:48', '로비의 빈 벽에 Part를 하나 만들어 순서를 보여 준다. 판은 Workspace에 두고 같은 면에 다른 AdGui나 SurfaceGui를 겹치지 않으며 앞을 가리지 않는다. 영상 광고도 받으려면 AdGui의 EnableVideoAds를 켠다. 송출 조건은 공개 게임, 만 13세 이상, 계정 본인 인증과 2단계 인증, 심사를 통과한 콘텐츠 설문, 월 순 방문자 2,000명 등이다. 조건을 채워도 광고 송출이 보장되지는 않는다. 방금 만든 수업 게임에는 광고가 나오지 않고 대체 이미지가 보이는 것이 정상이다. 광고를 늘리려고 클릭이나 노출을 부풀리면 제재 대상이다.',
+              images=(GUIDE_ASSET + 'monetization/immersive-ads/ImageAds-Sample.jpg',)),
+        image=shots(snap('s04-ad-billboard.jpg', ('이미지 광고가 표시되는 광고판', 'A billboard showing an image ad'),
+                         ('16 대 9 이미지 광고 자리를 보여 주는 공식 예시 광고판', 'Official example billboard with a 16:9 image ad space'), existing=True)),
+        sources=['R-ADS-IMMERSIVE'],
+        review='공식 Immersive ads의 Billboards 삽입 절차, 크기 범위, 게시자 자격을 대조했다. Studio 삽입과 실제 광고 송출은 실행 검증하지 않았다.',
+    ),
+    lecture_slide(
+        'rewarded-video-ad',
+        ('보상형 영상 광고', 'Rewarded Video Ads'),
+        ('원할 때 영상을 보고 받는 게임 속 보상', 'Players opt in to a video and earn an item'),
+        points(
+            (('보상 상품 만들기', 'Create the reward'), ('보상은 개발자 상품 · 예: 코인 묶음', 'A developer product, such as a coin pack')),
+            (('광고 켜기', 'Turn serving on'), ('Monetization → Ads → Settings', 'Monetization → Ads → Settings')),
+            (('버튼으로 재생', 'Play from a button'), ('ShowRewardedVideoAdAsync 서버 호출', 'Server calls ShowRewardedVideoAdAsync')),
+            (('시청 후 지급', 'Grant after viewing'), ('ProcessReceipt에서 지급 · 시청 강요 금지', 'Grant in ProcessReceipt; never force viewing')),
+        ),
+        teach('이용자가 버튼을 눌러 영상을 끝까지 보면 약속한 개발자 상품을 지급하고 게임은 광고 수익을 얻는다.',
+              '16:48~16:52', '대시보드에서 게임을 고르고 Monetization → Ads → Settings의 Rewarded Video Serving enabled를 켠 뒤 보상 상품을 선택하는 순서를 보여 준다. 게임에서는 클라이언트가 GetAdAvailabilityNowAsync로 재생 가능 여부를 확인해 버튼을 보이고, 서버가 CreateAdRewardFromDevProductId와 ShowRewardedVideoAdAsync를 호출한다. 지급은 ProcessReceipt에서 한다. 버튼에는 무엇을 받는지 적고, 무작위 보상이나 Robux 지급은 할 수 없다. 자격은 공개 게임, 만 13세 이상, 본인 인증과 2단계 인증, 월 순 방문자 2,000명 등이다. 수업 게임은 자격이 없으므로 코드 작성 실습은 하지 않고 전체 예제는 참고 자료에서 확인한다.',
+              images=(GUIDE_ASSET + 'promotion/ads-manager/EnableRewardedVideoAdsCreatorHub.png',)),
+        image=shots(snap('s04-ad-rewarded.jpg', ('대시보드의 보상형 광고 켜기', 'Enable rewarded video in the dashboard'),
+                         ('Ads Settings의 Rewarded Video Serving enabled 스위치', 'Serving enabled toggle under Rewarded Video in Ads Settings'), existing=True)),
+        sources=['R-ADS-REWARDED'],
+        review='공식 Rewarded video ads의 설정 경로, API 흐름, ProcessReceipt 지급, 자격과 보상 제한을 대조했다. 광고 재생은 실행 검증하지 않았다.',
     ),
     lecture_slide(
         'ethical-monetization',
-        ('건강한 수익화 설계 원칙', 'Healthy Monetization'),
-        ('무료 코어 루프 완성과 납득 가능한 가치 제안 기준',
-         'Fun free core loop paired with fair value offers'),
+        ('공정한 판매 상품 설계', 'Fair Product Design'),
+        ('결제하지 않아도 완주할 수 있는 타워 설계', 'A tower players can finish without paying'),
         points(
-            (('Pay-to-Win 함정 회피', 'Avoid Pay-to-Win'),
-             ('과금 없으면 못 깨는 구간·잦은 팝업은 이탈과 저평점 유발',
-              'Paywalls and pop-up spam cause churn and thumbs-down ratings')),
-            (('무료 루프 우선 완성', 'Fun free loop first'),
-             ('무료 플레이만으로 완주·성장 재미가 완결되어야 유지율 확보',
-              'Complete, rewarding free gameplay builds retention first')),
-            (('납득되는 가치 제안', 'Fair value offers'),
-             ('꾸미기·시간 단축·소셜 VIP처럼 선택적 만족을 주는 상품 설계',
-              'Design optional cosmetics, time-savers, and social VIP perks')),
+            (('구매 전 확인', 'Check before purchase'), ('가격·효과·사용 기간의 명확한 안내', 'Show the price, effect, and duration clearly')),
+            (('무료로 완주', 'Finish without paying'), ('결제 없이 같은 목표에 도전 가능한지 확인', 'Check that non-payers can attempt the same goal')),
+            (('강요 없는 선택', 'A meaningful choice'), ('거절 후에도 계속 플레이 가능한 흐름', 'Keep the game playable after declining')),
         ),
-        '[맥락] 마지막으로 억지 과금(Pay-to-Win)은 초반 이탈과 평점 하락을 부르므로, 무료 플레이만으로도 충분히 재미있는 코어 루프를 먼저 완성하고 시간 단축·꾸미기·편의성처럼 플레이어가 납득할 수 있는 가치 제안을 설계하는 것이 장기 매출의 핵심입니다.\n\n16:50~16:55 · 발표 가이드. "재미 → 유지(Retention) → 수익화(Monetization)" 순서를 강조한다. 초반 이탈이 늘면 다음 교시에서 볼 홈 추천 알고리즘 노출까지 함께 떨어지므로, 건강한 수익화가 곧 성장 전략임을 짚고 3교시 분석·운영·홍보로 연결한다.\n\n16:55~17:00 · 휴식.\n\n이미지 출처: 자체 제작 도식 · Pay-to-Win 함정과 건강한 가치 제안 루프 비교\n참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md',
-        image=artwork(
-            's04-16-ethical-monetization.jpg',
-            ('Pay-to-Win 강제 과금 함정과 무료 코어 루프 기반 건강한 가치 제안 모델을 비교한 도식',
-             'Comparison diagram of Pay-to-Win trap versus a healthy optional-value monetization loop'),
-            ('수업 설계 · 건강한 수익화 설계 기준',
-             'Course design · Sustainable monetization principles'),
+        teach('팔 수 있는 상품을 고르는 일과 필요하지 않은 구매를 유도하지 않는 일은 함께 설계해야 한다.',
+              '16:52~16:55', '두 카드에서 같은 스프링가 어떻게 다르게 소개되는지 살펴본다. 어떤 조건이 플레이에 불편을 주는지 한 가지씩 말하고, 무료 계정이 마지막 발판까지 갈 수 있는지 확인하는 방법을 질문한다. 투명한 안내는 Roblox 공식 지침, 무료 완주 보장은 이 수업의 자체 기준이다. 그 뒤 5분 휴식.',
+              images=('수업용 대비 도식 · 아래 공식 Monetization 지침을 타워 사례로 각색',), design=True),
+        image=dict(
+            kind='scenario-pair',
+            items=[
+                dict(label=('바꿀 설계', 'Needs revision'), title=('도전 중 반복 노출', 'Repeated interruptions'),
+                     scenario=('넘어질 때마다 결제 창 · 스프링 지속 기간 미안내', 'A prompt after each fall, with no duration for the spring pass')),
+                dict(label=('권장 수업 예시', 'Course example'), title=('선택해서 쓰는 스프링', 'An optional spring'),
+                     scenario=('스프링 영구 사용권 · 닫아도 도전 계속', 'Permanent spring access; closing the prompt keeps the run going')),
+            ],
+            caption=('타워 수업 예시 · 실제 판매 화면 아님', 'Tower class examples · Not a live shop'),
         ),
+        sources=['R-MONETIZATION-GUIDELINES', 'R-MONETIZATION-PASSES'],
+        review='공식 지침의 투명한 상품 제시와 불필요한 구매 압박을 수업 사례로 연결했다. 사례 카드와 무료 완주 기준은 교육 설계다.',
     ),
 ]
+
 
 THIRD_HOUR = [
     dict(
         chapter(3, TOPICS[2], [
-            ('Creator Dashboard Analytics 4대 축과 지표 기반 진단',
-             'Four Analytics pillars and metric-driven diagnosis'),
-            ('Version History·무중단 업데이트·Events 기반 라이브 운영',
-             'Version History, seamless migration, and Events LiveOps'),
-            ('홈 추천 알고리즘·16:9 썸네일·Ads Manager 홍보와 2단계 연결',
-             'Home recommendations, 16:9 thumbnails, Ads Manager, and Phase 2'),
+            ('유입·재방문·결제·오류를 읽는 방법', 'Read acquisition, return, sales, and error data'),
+            ('지표로 개선점 찾기와 새 버전 운영', 'Choose improvements and manage updates'),
+            ('이벤트·추천·홍보·친구 초대', 'Events, discovery, promotion, and invites'),
         ]),
-        note='17:00~17:02 · 3교시 도입. 게임을 공개한 뒤 실제로 성장시키는 분석·운영(LiveOps)·홍보 전략을 Creator Dashboard 기준으로 정리하고, 2단계 팀 프로젝트로 연결한다.',
+        note=teach('공개 후에는 수치에서 문제 후보를 찾고, 작은 변경을 반영한 뒤 다시 확인하는 순서가 필요하다.',
+                   '17:00~17:02', '완주가 어려웠다는 친구의 한마디에서 시작한다. 지표로 어느 구간을 의심할 수 있는지, 코드가 아니라 운영 도구로 할 일은 무엇인지 연결한다.', design=True),
     ),
     lecture_slide(
         'live-growth-loop',
-        ('라이브 게임의 4대 성장 축', 'Four Live-Ops Growth Pillars'),
-        ('획득 · 유지 · 수익화 · 안정성 순환으로 관리하는 성장',
-         'Managing growth via Acquisition, Retention, Monetization, Errors'),
-        points(
-            (('출시는 시작점', 'Launch is day one'),
-             ('게임 공개 이후 데이터 관찰과 패치 반복으로 완성도 상승',
-              'Improve post-launch quality through data and patch cycles')),
-            (('성장 4대 축', 'Four growth pillars'),
-             ('획득(유입) → 유지(재방문) → 수익화(매출) → 안정성(오류)',
-              'Acquisition → Retention → Monetization → Stability loop')),
-            (('데이터 기반 순환', 'Data-driven loop'),
-             ('추측 대신 대시보드 지표로 가설·업데이트·재측정 반복',
-              'Replace guesswork with dashboard metrics and iteration')),
+        ('공개 후 운영 질문', 'Questions After Release'),
+        ('게임 하나를 고른 뒤 확인할 네 가지 질문', 'Four questions to ask after selecting a game'),
+        comparison(
+            (('질문', 'Question'), ('볼 곳', 'Where to look')),
+            (('어디서 왔나?', 'Where did players come from?'), ('유입 · Acquisition', 'Acquisition')),
+            (('다시 왔나?', 'Did they return?'), ('재방문 · Retention', 'Retention')),
+            (('무엇을 구매했나?', 'What sold?'), ('수익화 · Monetization', 'Monetization')),
+            (('업데이트 후 문제가 있나?', 'Did errors follow the update?'), ('오류 보고서 · Error Report', 'Error Report')),
         ),
-        '[맥락] 게임은 공개가 끝이 아니라 라이브 서비스의 시작이며, 출시 이후의 성장은 획득(Acquisition) → 유지(Retention) → 수익화(Monetization) → 안정성(Error Report)의 네 가지 축이 순환하는 구조로 관리합니다.\n\n17:02~17:08 · 발표 가이드. 흔히 게임을 올리면 끝이라고 생각하지만, 인기 로블록스 게임은 대부분 출시 후 데이터와 피드백을 보며 2주~1개월 단위로 다듬어 성장한다. 4대 축의 순서를 먼저 머릿속 지도로 그려 준다.\n\n이미지 출처: 자체 제작 도식 · 라이브 게임 4대 성장 축(획득·유지·수익화·안정성) 순환 구조',
-        image=artwork(
-            's04-17-live-growth-loop.jpg',
-            ('획득, 유지, 수익화, 안정성 4대 축이 순환하는 라이브 게임 성장 구조 도식',
-             'Diagram of the four live game growth pillars: Acquisition, Retention, Monetization, Stability'),
-            ('Creator Dashboard · 라이브 게임 4대 성장 축',
-             'Creator Dashboard · Four live-ops growth pillars'),
-        ),
-        sources=['R-ANALYTICS-DASHBOARD', 'R-ANALYTICS-ERROR-REPORT'],
-        review='Creator Dashboard Analytics의 Acquisition·Retention·Monetization과 Error Report 모니터링 구조를 공식 문서에서 확인했다.',
+        teach('지표 이름을 외우기 전에 답하고 싶은 운영 질문을 정하면 어떤 메뉴가 필요한지 알 수 있다.',
+              '17:02~17:06', 'Analytics Home의 게임 목록에서 프로젝트를 고르는 모습을 보여 준다. 화면은 Roblox 문서에 있는 예시다. 유입·재방문·결제는 이용 행동, Error Report는 실행 오류와 경고에 대한 도구다. 이 네 줄을 대시보드의 공식 탭 분류나 필수 지표 목록으로 소개하지 않는다.',
+              images=(GUIDE_ASSET + 'analytics/overview/watchlist.png (게임 목록 발췌)',)),
+        image=shots(snap('analytics-home', ('먼저 확인할 게임 선택', 'Choose a game to examine'),
+                         ('Analytics Home 게임 목록의 공식 예시', 'Official Analytics Home watchlist example'))),
+        sources=['R-ANALYTICS-HOME', 'R-ANALYTICS-DASHBOARD', 'R-ANALYTICS-ACQUISITION',
+                 'R-ANALYTICS-RETENTION', 'R-ANALYTICS-SALES-METRICS', 'R-ANALYTICS-ERROR-REPORT'],
+        review='공식 도구의 기능을 네 가지 수업 질문으로 묶었다. Monetization은 수익화 개요와 판매 데이터를 구분해 볼 수 있는 영역이다.',
     ),
     lecture_slide(
         'analytics-kpis',
-        ('대시보드 핵심 지표 읽기', 'Reading Dashboard Analytics'),
-        ('qPTR · D1/D7 · ARPPU · Error Report와 개방 기준',
-         'qPTR, D1/D7, ARPPU, Error Report, and 10-DAU rule'),
+        ('핵심 지표 읽기', 'Read Key Dashboard Metrics'),
+        ('집계 기간과 비교 대상부터 확인하는 지표 읽기', 'Start with the date range and the group being compared'),
         points(
-            (('획득 · 유지 지표', 'Acquisition & Retention'),
-             ('유입 경로·qPTR(클릭 후 플레이) · D1/D7 리텐션·초반 이탈률',
-              'Traffic sources, qPTR, D1/D7 retention, and bounce rate')),
-            (('수익화 · 오류 추적', 'Monetization & Errors'),
-             ('결제 전환율·ARPPU · Error Report의 버전·OS별 Luau 오류',
-              'Conversion, ARPPU, and Luau errors by version and OS')),
-            (('대시보드 개방 기준', 'Eligibility threshold'),
-             ('전체 KPI는 7일 연속 10 DAU · 10 플레이 시간 달성 시 개방',
-              'Full KPIs unlock after 10+ DAU and 10+ hours for 7 days')),
+            (('유입', 'Acquisition'), ('홈·검색 등 경로별 플레이 시작 비교', 'Compare plays from Home, Search, and other sources')),
+            (('재방문', 'Retention'), ('첫 플레이 다음 날 돌아온 신규 이용자 비율', 'Share of new players who return the next day')),
+            (('결제 전환', 'Payer conversion'), ('집계 대상 중 결제한 이용자의 비율', 'Share of the measured players who made a purchase')),
+            (('오류', 'Errors'), ('같은 기간에 늘어난 오류와 영향받은 장소 확인', 'Find error spikes and affected places in the same period')),
         ),
-        '[맥락] Creator Dashboard의 Analytics에서는 유입 경로와 클릭 후 진입률(qPTR), 1일·7일 재방문율(D1/D7 Retention)과 초반 이탈률(Bounce Rate), 결제 전환율·ARPPU, 그리고 서버·클라이언트 Luau 오류를 추적하는 Error Report까지 한눈에 확인할 수 있으며, 전체 KPI 대시보드는 7일 연속 10 DAU·10 플레이 시간 기준을 충족하면 개방됩니다.\n\n17:08~17:15 · 발표 가이드. 처음 게임을 올렸을 때 Analytics 탭이 비어 있어도 오류가 아니다. 개인정보 보호와 통계 신뢰도를 위해 7일 연속 10 DAU·10시간 조건이 있으며, Error Report는 출시 직후부터 바로 패치 버그를 잡는 데 쓸 수 있다.\n\n이미지 출처: 자체 제작 도식 · Creator Dashboard Analytics 4대 탭 핵심 지표와 개방 기준',
-        image=artwork(
-            's04-18-analytics-kpis.jpg',
-            ('Acquisition, Retention, Monetization, Error Report 4대 탭의 핵심 KPI와 10 DAU 7일 개방 기준 도식',
-             'Diagram of the four Analytics tabs and the 10-DAU 7-day eligibility threshold'),
-            ('Creator Dashboard · Analytics 4대 탭 핵심 지표',
-             'Creator Dashboard · Four Analytics KPI tabs'),
+        teach('숫자는 누구를 어떤 기간에 집계했는지 파악한 다음 비교해야 한다.',
+              '17:06~17:12', '왼쪽 차트는 공식 재방문 예시다. 100명이 처음 플레이하고 다음 날 24명이 돌아왔다면 1일 재방문율은 24%다. 이 숫자는 설명용이며 화면 속 수치나 수업 결과가 아니다. Error Report에서는 같은 기간과 장소를 고른 뒤 경고와 오류를 구분한다. 전체 KPI의 공식 자격은 일일 활성 사용자 10명 초과와 플레이 시간 10시간을 7일 연속 충족하는 것이고, 소유자는 이메일 인증·2단계 인증 및 활성화를 확인한다. 조건을 충족하지 않은 신작은 공식 예시로 읽기 실습을 한다.',
+              images=(GUIDE_ASSET + 'analytics/retention/AnalyticsRetentionChart.png (상단 그래프 발췌)', GUIDE_ASSET + 'analytics/error-report/error-report-table.png')),
+        image=shots(
+            snap('retention', ('재방문 그래프 · 시작일 기준', 'Retention chart · First play date'), ('처음 플레이한 날짜별 재방문 그래프 공식 예시', 'Official retention chart grouped by initial play date')),
+            snap('error-table', ('오류 목록 · 기간과 장소 확인', 'Error list · Check date and place'), ('Creator Dashboard에 기록된 오류 및 경고 목록의 공식 예시', 'Official Creator Dashboard list of errors and warnings')),
+            mode='stacked',
         ),
-        sources=['R-ANALYTICS-DASHBOARD', 'R-ANALYTICS-ERROR-REPORT'],
-        review='Analytics 4대 카테고리, 10 DAU·10시간 7일 연속 개방 기준 및 Error Report 필터 기능을 공식 원문에서 확인했다.',
+        sources=['R-ANALYTICS-DASHBOARD', 'R-ANALYTICS-ACQUISITION', 'R-ANALYTICS-RETENTION',
+                 'R-ANALYTICS-SALES-METRICS', 'R-ANALYTICS-ERROR-REPORT'],
+        review='공식 재방문 집계 단위, 결제 전환, 오류 필터를 대조했다. 전체 KPI 활성화 요건과 예시 계산은 강사 노트에 기록했다.',
+    ),
+    lecture_slide(
+        'funnel-event-code',
+        ('퍼널 이벤트 붙이기', 'Add Funnel Events'),
+        ('입장 → 첫 체크포인트 → 완주를 서버에서 기록', 'Log join, first checkpoint, and finish on the server'),
+        points(
+            (('스크립트 위치', 'Where it goes'), ('ServerScriptService → Script', 'ServerScriptService → Script')),
+            (('기록 함수', 'Logging call'), ('플레이어 · 단계 번호 · 단계 이름', 'Player, step number, step name')),
+            (('연결할 부품', 'Parts to watch'), ('3일차 TowerCheckpoints의 CP1·Finish', 'CP1 and Finish in Day 3 TowerCheckpoints')),
+            (('반복 접촉 차단', 'Stop repeats'), ('Attribute로 접속당 한 번만 전송', 'An Attribute sends once per visit')),
+        ),
+        teach('단계를 통과하는 순간 서버에서 AnalyticsService를 호출해야 대시보드의 퍼널에 데이터가 쌓인다.',
+              '17:12~17:17', 'Explorer에서 ServerScriptService에 Script를 추가하고 이름을 TowerFunnel로 바꾼 뒤 코드를 붙여 넣는다. 부품 이름이 3일차와 다르면 CP1과 Finish를 자기 이름으로 바꾼다. LogOnboardingFunnelStepEvent는 처음 시작하는 과정처럼 이용자당 한 번 보는 퍼널용이며 단계 번호는 1부터 순서대로 붙인다. 뒤 단계를 기록하면 건너뛴 앞 단계도 통과한 것으로 집계된다. 상점처럼 반복되는 과정은 LogFunnelStepEvent를 사용한다. 클라이언트와 Studio에서는 이벤트가 전송되지 않으므로 다음 장에서 게시 후 확인한다.', design=True),
+        code=dict(kind='code', language='luau', width=58,
+                  label=('ServerScriptService → TowerFunnel', 'ServerScriptService → TowerFunnel'),
+                  text=(TOWER_FUNNEL, TOWER_FUNNEL.replace('접속당 한 번', 'once per visit')),
+                  emphasis=('LogOnboardingFunnelStepEvent', 'CP1', 'Finish')),
+        sources=['R-ANALYTICS-FUNNEL', 'R-ANALYTICS-FUNNEL-API'],
+        review='공식 Funnel events의 서버 전용·일회성 퍼널 호출과 API 서명을 대조했다. 모의 서비스로 세 단계가 한 번씩만 기록되는 것을 확인했다. 게시 게임의 실제 수집은 검증하지 않았다.',
+    ),
+    lecture_slide(
+        'funnel-event-check',
+        ('이벤트 수집 확인', 'Check Event Collection'),
+        ('게시한 게임에서 플레이한 뒤 대시보드 확인', 'Play the published game, then check the dashboard'),
+        points(
+            (('게시', 'Publish'), ('File → Publish · Studio Play는 미전송', 'File → Publish; Studio Play sends nothing')),
+            (('실제 접속', 'Play live'), ('Roblox에서 입장 → CP1 → 완주', 'Join in Roblox, reach CP1, then finish')),
+            (('바로 확인', 'Check now'), ('Analytics → Funnel → View Events', 'Analytics → Funnel → View Events')),
+            (('그래프 확인', 'Check the chart'), ('퍼널 그래프는 보통 24시간 뒤 표시', 'The funnel chart usually takes 24 hours')),
+        ),
+        teach('퍼널 그래프는 늦게 나타나므로 당일에는 View Events의 최근 이벤트 목록으로 연결을 확인한다.',
+              '17:17~17:19', '게시한 게임을 Roblox 앱에서 열어 첫 체크포인트를 밟고 완주한다. 대시보드에서 게임을 고르고 Analytics의 Funnel 페이지 위쪽 View Events를 누른 뒤 새로고침한다. 이벤트가 없으면 게시 여부, 스크립트 위치, 부품 이름, Error Report를 차례로 확인한다. 그림은 Economy 페이지의 공식 예시라 목록의 이벤트 종류가 다르며, Funnel 페이지에서도 같은 View Events 버튼을 쓴다. Funnel 페이지는 게임이 퍼널 이벤트를 보내기 시작한 뒤 열리므로 수업 전에 시연용 게임에서 한 번 보내 둔다.',
+              images=(GUIDE_ASSET + 'analytics/event-types/Event-Tracking.png',)),
+        image=shots(snap('s04-funnel-view-events.jpg', ('View Events의 최근 이벤트 목록', 'Recent events in View Events'),
+                         ('이벤트 종류와 사용자 ID가 나열된 View Events 공식 예시', 'Official View Events list with event types and user IDs'), existing=True)),
+        sources=['R-ANALYTICS-EVENT-CHECK', 'R-ANALYTICS-FUNNEL'],
+        review='공식 Validate your event tracking의 View Events 경로와 24시간 지연, Studio 미전송 조건을 대조했다. 수업 게임으로 확인한 화면은 아니다.',
     ),
     lecture_slide(
         'metric-diagnosis',
-        ('지표 하락 시 진단과 처방', 'Metric-Driven Diagnosis'),
-        ('병목 지표별 원인 파악과 우선 개선 과제 도출 기준',
-         'Pinpointing bottlenecks and prioritizing game fixes'),
+        ('지표로 개선점 찾기', 'Use Metrics to Choose an Improvement'),
+        ('이용자가 많이 떠난 단계에서 한 번에 한 가지 변경', 'Change one thing at the step where many players leave'),
         points(
-            (('qPTR 낮음 · 초반 이탈 높음', 'Low qPTR · High bounce'),
-             ('qPTR은 썸네일·제목 개선 · 초반 이탈은 첫 1분 온보딩 단순화',
-              'Fix thumbnail/title for qPTR · simplify first 60s for bounce')),
-            (('D1·D7 리텐션 낮음', 'Low D1/D7 retention'),
-             ('업그레이드 목표·일일 보상·신규 층 등 재방문 이유 강화',
-              'Strengthen upgrade goals, daily rewards, and new stages')),
-            (('Error Report 급증', 'Error Report spike'),
-             ('최신 Place Version 필터로 원인 추적 · 즉시 핫픽스·롤백',
-              'Filter by latest Place Version · hotfix or roll back fast')),
+            (('단계 나누기', 'Define the steps'), ('수업 타워: 입장 → 첫 발판 → 완주', 'Class tower: join → first platform → finish')),
+            (('원인 가설 세우기', 'Form a hypothesis'), ('첫 발판 도달이 적다면 길 안내를 현장에서 확인', 'If few reach the first platform, check the route markers in play')),
+            (('변경 효과 비교', 'Compare after one change'), ('안내 표지 하나 변경 · 비슷한 조건에서 다시 비교', 'Change one sign, then compare under similar conditions')),
         ),
-        '[맥락] 데이터는 숫자를 보는 데서 그치지 않고 행동으로 이어져야 하므로, qPTR이 낮으면 썸네일과 제목을, 초반 이탈률이 높으면 첫 1분 온보딩과 초반 난이도를, D1·D7이 낮으면 보상·목표 루프를, 오류가 급증하면 최신 패치를 즉시 점검하는 진단 기준을 적용합니다.\n\n17:15~17:22 · 발표 가이드. "사람이 안 들어온다"를 막연히 고민하지 않고, 썸네일(클릭) → 첫 1분(온보딩) → 다음 날(보상 루프) → 오류(안정성) 중 어디가 막혔는지 숫자로 좁히는 습관이 프로 크리에이터와 초심자의 차이다.\n\n이미지 출처: 자체 제작 도식 · 4대 핵심 지표 하락 시 원인 진단 및 우선 처방 매트릭스\n참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md',
-        image=artwork(
-            's04-19-metric-diagnosis.jpg',
-            ('qPTR 하락, 초반 이탈 증가, D1/D7 하락, Error 급증 4가지 증상별 우선 개선 처방을 연결한 진단표 도식',
-             'Diagnostic playbook mapping four dropping KPI symptoms to prioritized game fixes'),
-            ('수업 설계 · 지표별 병목 진단과 개선 처방전',
-             'Course design · KPI diagnosis and action playbook'),
-        ),
+        teach('퍼널에서 많이 이탈하는 지점은 조사 시작점이며 그것만으로 원인을 확정할 수 없다.',
+              '17:19~17:23', '공식 식물 게임에서 농장 입장과 씨앗 심기 사이에 이용자가 많이 줄어든 두 줄을 찾는다. 타워에서는 첫 발판을 찾기 어렵다는 가설을 세운 뒤 직접 관찰한다. 첫 발판 간격이 문제인지, 가는 방향을 모르는 것인지 분리해 본다. 시연 데이터는 실제 게임의 결과가 아니다. 타워의 세 단계 데이터는 앞의 두 장에서 붙인 이벤트로 모은다.',
+              images=(GUIDE_ASSET + 'analytics/event-types/Plant-Game-Funnel.png (단계와 이탈률 발췌)',), design=True),
+        image=shots(snap('funnel', ('공식 예시 · 농장 입장 → 씨앗 심기', 'Official example · Enter farm → plant seed'),
+                         ('농장 입장과 씨앗 심기 사이에 이탈이 생긴 공식 퍼널 화면', 'Official funnel showing drop-off from entering the farm to planting a seed'))),
+        layout='visual',
+        sources=['R-ANALYTICS-FUNNEL', 'R-ANALYTICS-RETENTION'],
+        review='공식 Plant Game 차트를 이탈 위치 읽기에 사용했다. 타워의 단계·가설·변경 대조는 교육 설계다.',
     ),
     lecture_slide(
         'safe-updates-migration',
-        ('안전 업데이트와 무중단 전환', 'Safe Updates & Migration'),
-        ('Version History와 무중단 서버 전환(Migrate)',
-         'Version History and seamless Migrate to Latest Update'),
+        ('새 버전과 서버 재시작', 'New Versions and Server Restarts'),
+        ('버전 게시와 접속 중인 서버를 교체하는 동작의 구분', 'Publishing a version is separate from replacing running servers'),
         points(
-            (('Version History 버전 관리', 'Version History'),
-             ('게시할 때마다 버전 이력 보관 · 치명적 오류 시 즉시 복구',
-              'Records every published version · instant rollback on bugs')),
-            (('Migrate to Latest Update', 'Migrate to Latest Update'),
-             ('구 서버 강제 종료 대신 백그라운드에서 신규 서버 준비',
-              'Spins up new servers in background instead of hard kicks')),
-            (('동시접속(CCU) 이탈 최소화', 'Preserve live CCU'),
-             ('접속 중인 플레이어를 최신 버전으로 부드럽게 자동 이동',
-              'Transfers active players smoothly to the updated version')),
+            (('버전 기록 확인', 'Check version history'), ('Studio → Window → Version History에서 게시 확인', 'Studio → Window → Version History to confirm publish')),
+            (('구버전만 재시작', 'Target outdated servers'), ('대시보드 → Configurations → Server management', 'Dashboard → Configurations → Server management')),
+            (('영향·결과 점검', 'Check impact and results'), ('장소·대상 서버 확인 후 새 버전에서 변경점 확인', 'Confirm affected places and servers, then test the new version')),
         ),
-        '[맥락] 개선 사항을 반영할 때는 Version History로 이전 버전을 안전하게 기록하면서 새 버전을 게시하고, 기존 서버를 강제로 끊어 플레이어를 튕겨내는 대신 Migrate to Latest Update를 활용해 접속 중인 이용자를 최신 버전 서버로 부드럽게 전환합니다.\n\n17:22~17:28 · 발표 가이드. 동시접속자가 있을 때 "Shutdown All Servers"를 누르면 플레이어가 튕겨 나가 다시 안 돌아올 수 있다. Migrate to Latest Update를 쓰면 트래픽 손실 없이 안전하게 새 패치를 적용할 수 있음을 짚는다.\n\n이미지 출처: 자체 제작 도식 · Version History 버전 관리 및 Migrate to Latest Update 무중단 전환 흐름',
-        image=artwork(
-            's04-20-safe-updates.jpg',
-            ('Version History 기록, 백그라운드 신규 서버 준비, Migrate to Latest Update 무중단 플레이어 전환 3단계 도식',
-             'Three-step diagram of Version History, background server spin-up, and Migrate to Latest Update'),
-            ('Creator Dashboard · Version History와 무중단 전환',
-             'Creator Dashboard · Version History and migration'),
+        teach('새 버전이 올라갔다고 기존 서버가 즉시 바뀌지는 않으므로 게시 확인과 서버 전환을 분리한다.',
+              '17:23~17:27', 'Studio에서 File > Publish to Roblox로 게시한 버전 기록을 확인하고, 대시보드에서는 장소 선택 → Restart Servers → Restart only servers with outdated versions를 확인한다. 필요하면 Delay server restart를 사용할 수 있지만 이용자가 일시적으로 끊길 수 있다. 재시작하지 않으면 기존 서버는 플레이어가 나갈 때까지 구버전을 계속 제공할 수 있다. 바로 이전 버전을 복원해도 자동으로 게시되는 것은 아니다. 두 캡처는 다른 공식 예시이며, 수업은 확인 창까지 시연하고 실제 운영 서버의 재시작을 요구하지 않는다.',
+              images=(GUIDE_ASSET + 'studio/general/Version-History.png (상단 발췌)',
+                      'https://devforum.roblox.com/t/introducing-server-management/3941907 (Roblox 발표의 Confirm Server Restart 화면 발췌)')),
+        image=shots(
+            snap('version-history', ('Studio 게시 버전 기록', 'Studio version history'), ('Studio Version History에서 Published 항목이 보이는 예시', 'Official Studio Version History with published entries')),
+            snap('restart', ('대시보드 재시작 확인 창', 'Dashboard restart confirmation'), ('구버전만 재시작 및 지연 항목이 포함된 공식 확인 창 예시', 'Official confirmation with outdated-only and delay options')),
+            mode='stacked',
         ),
         sources=['R-PUBLISH-VERSION', 'R-PUBLISH-UPDATES'],
-        review='Version History 버전 보관·복구와 Migrate to Latest Update 무중단 서버 전환 방식을 공식 문서에서 확인했다.',
+        review='현행 Server management 가이드에 맞췄다. Studio 기록과 운영 재시작의 차이를 가르치며, 무중단을 보장하지 않는다.',
     ),
     lecture_slide(
         'events-community-liveops',
-        ('이벤트와 커뮤니티 운영', 'Events & Community LiveOps'),
-        ('Events & Updates 알림과 그룹 피드백 기반 재방문 유도',
-         'Driving returns with Events notifications and Groups'),
+        ('이벤트와 업데이트 공지', 'Events and Update Announcements'),
+        ('열리는 시간을 미리 알리는 이벤트와 변경 소식의 차이', 'A scheduled event is different from an announcement about changes'),
         points(
-            (('Events & Updates 일정 등록', 'Events & Updates'),
-             ('Engagement 메뉴에 업데이트·시즌 이벤트와 전용 썸네일 등록',
-              'Schedule updates and seasonal events with custom thumbnails')),
-            (('Notify Me 복귀 알림', 'Notify Me alerts'),
-             ('알림을 신청한 플레이어에게 시작 시점 푸시로 재방문 유도',
-              'Notifies opted-in players at launch to drive return spikes')),
-            (('그룹 커뮤니티 피드백 루프', 'Groups feedback loop'),
-             ('공지·투표·버그 제보 수렴 · 그룹원 전용 혜택으로 충성도 강화',
-              'Gather feedback via Groups and reward members in-game')),
+            (('이벤트 만들기', 'Create an event'), ('Engagement → Events & Updates → Create Event or Update', 'Engagement → Events & Updates → Create Event or Update')),
+            (('일정과 장소', 'Set time and place'), ('타워 경주 일정·입장 장소·공개 범위 지정', 'Set the tower race schedule, place, and visibility')),
+            (('커뮤니티 일정', 'Community schedule'), ('그룹 관리자가 만든 이벤트는 그룹 Events에서 확인', 'See events created by a group admin on the group Events tab')),
+            (('업데이트 공지', 'Announce an update'), ('예: 수정된 발판 위치를 알림 구독자에게 안내', 'Example: tell opted-in players about moved platforms')),
         ),
-        '[맥락] 정기적인 업데이트와 시즌 이벤트는 Creator Dashboard의 Events & Updates에 일정과 전용 썸네일을 등록해 Notify Me 알림으로 복귀를 이끌고, 그룹 커뮤니티에서 플레이어 피드백과 버그 제보를 수렴하는 라이브 운영(LiveOps) 루프로 이어 갑니다.\n\n17:28~17:34 · 발표 가이드. 주말 2배 코인 이벤트나 신규 타워 층 추가처럼 작은 업데이트라도 Events에 미리 등록해 두면 "Notify Me"를 누른 플레이어들이 시작 시점에 한꺼번에 들어와 동시접속과 추천 신호를 함께 끌어올린다.\n\n이미지 출처: 자체 제작 도식 · Events & Updates Notify Me 알림과 Roblox Groups 피드백 루프',
-        image=artwork(
-            's04-21-events-liveops.jpg',
-            ('Events & Updates 일정 등록과 Notify Me 복귀 알림, Roblox Groups 커뮤니티 피드백 루프를 나타낸 도식',
-             'Diagram of Events & Updates Notify Me return loop paired with Roblox Groups community feedback'),
-            ('Creator Dashboard · Events & Updates와 커뮤니티',
-             'Creator Dashboard · Events & Updates and Groups'),
+        teach('플레이어가 특정 시간에 참여할 일정과 이미 바뀐 내용을 알려 주는 공지를 구분한다.',
+              '17:27~17:31', '공식 캡처의 예정 이벤트에서 Notify Me를 찾아 본다. 이 버튼을 누른 사람에게 이벤트가 시작될 때 Roblox 알림이 간다. 이미 시작했다면 Join Event가 표시될 수 있다. 수업 예시인 주말 타워 경주는 가상의 시연이며 Create로 실제 공개하지 않는다. 업데이트 소식은 별도 옵션으로, 이용자가 알림을 구독했을 때 전달된다.',
+              images=(GUIDE_ASSET + 'creator-dashboard/Creations-Events-Example.png', GUIDE_ASSET + 'promotion/experience-events/Experience-Page-Promotion.png')),
+        image=shots(
+            snap('event-card', ('제작자가 등록한 이벤트 카드', 'Published event card'), ('공식 가이드의 이벤트 카드 예시', 'Official event listing example')),
+            snap('event-notify', ('플레이어의 알림 신청·참여', 'Player view: notify or join'), ('게임 상세 페이지에 예정 이벤트의 Notify Me와 진행 중 이벤트의 Join Event 표시', 'Game page showing Notify Me for an upcoming event and Join Event for a live event')),
         ),
         sources=['R-EXPERIENCE-EVENTS'],
-        review='Creator Dashboard의 Engagement > Events & Updates 일정 등록, 전용 썸네일, Notify Me 알림 기능을 공식 문서에서 확인했다.',
+        review='이벤트와 공지 알림의 대상을 구분하고, 날짜·장소·공개 범위는 이벤트 설정으로 한정했다.',
     ),
     lecture_slide(
         'home-discovery-thumbnails',
-        ('홈 추천과 썸네일 개인화', 'Home Discovery & Thumbnails'),
-        ('2단계 추천 알고리즘 · 핵심 신호와 16:9 다중 썸네일',
-         'Two-stage Home ranking and 16:9 Thumbnail Personalization'),
+        ('홈 추천과 썸네일', 'Home Recommendations and Thumbnails'),
+        ('홈 추천용 이미지와 상세 페이지용 이미지의 구분', 'Separate Home recommendation images from game detail images'),
         points(
-            (('2단계 추천 · Retrieval → Ranking', 'Two-stage RFY'),
-             ('취향 기반 후보 추출 후 오가닉 홈 지표로 개인화 순위 결정',
-              'Retrieves candidates, then ranks by organic Home signals')),
-            (('6대 핵심 추천 신호', 'Six ranking signals'),
-             ('qPTR · 낮은 초반 이탈 · 7일 방문 일수 · 플레이 시간 · Co-Play · 결제',
-              'qPTR, low bounce, 7d play days, playtime, Co-Play, spend')),
-            (('16:9 썸네일 개인화', 'Thumbnail Personalization'),
-             ('다중 16:9 썸네일 자동 최적화 · 낚시 썸네일은 이탈로 역효과',
-              'Auto-tests multiple 16:9 thumbnails · clickbait hurts rank')),
+            (('추천의 순서', 'How recommendation works'), ('플레이할 만한 후보 선정 → 이용자별 순위 결정', 'Select candidate games, then rank them for each player')),
+            (('홈용 이미지 준비', 'Prepare Home images'), ('Thumbnails → Home Page에서 16:9 이미지 선택', 'Thumbnails → Home Page for 16:9 images')),
+            (('개인화와 확인', 'Personalization'), ('활성 이미지 2장 이상 · 홈 유입에서 결과 확인', 'At least two active images; review Home traffic results')),
         ),
-        '[맥락] 무료 오가닉 성장의 핵심인 홈 추천(Recommended for You)은 후보 추출(Retrieval)과 개인화 순위(Ranking)의 2단계로 동작하며 qPTR·초반 이탈·7일 방문 일수·친구 동시 플레이(Co-Play)를 중시하므로, 여러 장의 16:9 커스텀 썸네일을 올려 Thumbnail Personalization 자동 최적화를 활용하되 초반 이탈을 부르는 낚시 썸네일은 피해야 합니다.\n\n17:34~17:42 · 발표 가이드. 외부 광고나 링크 유입은 홈 추천 랭킹 점수에 직접 섞이지 않는다. 홈 추천에서 살아남으려면 "클릭하게 만드는 솔직한 16:9 썸네일 + 들어왔을 때 바로 재밌는 초반 1분 + 친구와 같이하고 싶은 구조"가 핵심이다.\n\n이미지 출처: 자체 제작 도식 · Home Recommendations 2단계 알고리즘과 6대 신호·썸네일 개인화',
-        image=artwork(
-            's04-22-home-discovery.jpg',
-            ('Retrieval과 Ranking 2단계 홈 추천 알고리즘, 6대 핵심 신호, 16:9 다중 썸네일 개인화 도식',
-             'Diagram of two-stage Home Recommendations, six ranking signals, and 16:9 Thumbnail Personalization'),
-            ('Roblox 공식 추천 구조 · 홈 추천과 썸네일 개인화',
-             'Roblox discovery · Home ranking and thumbnails'),
-        ),
-        sources=['R-HOME-DISCOVERY'],
-        review='Home Recommendations 2단계(Retrieval·Ranking), 오가닉 홈 지표 분리, 6대 신호, 16:9 커스텀 썸네일 필수 및 Thumbnail Personalization을 공식 문서에서 확인했다.',
+        teach('추천 노출을 약속할 수는 없지만 실제 플레이를 잘 보여 주는 커스텀 이미지를 준비할 수 있다.',
+              '17:31~17:35', '기본 썸네일만 쓰는 게임은 홈 추천 노출 대상이 되지 않는다고 공식 문서는 안내한다. 업로드만 하면 추천이 반드시 늘어나는 것은 아니다. 시작 장소의 Home Page 탭에서 활성 이미지를 두 장 이상 설정하고, 세팅 뒤 해당 탭의 Thumbnail Performance 지표를 본다. 22장에서 다룬 Experience Detail Page 탭과 화면 위치가 다르다. 타워의 첫 발판과 정상 도전 장면처럼 실제 서로 다른 플레이 장면을 후보로 고른다.',
+              images=(GUIDE_ASSET + 'publishing/experience-metadata/Thumbnail-Home-Page-Tab.png (설정 위치 발췌)',)),
+        image=shots(snap('thumbnail-home', ('홈용으로 활성화할 이미지 선택', 'Choose active Home thumbnails'),
+                         ('Creator Dashboard의 Home Page 탭과 썸네일 설정 목록이 보이는 공식 예시', 'Official Creator Dashboard Home Page tab with thumbnail settings'))),
+        layout='visual',
+        sources=['R-HOME-DISCOVERY', 'R-PUBLISH-THUMBNAILS'],
+        review='공식 추천의 후보 선정과 순위 결정, 별도 홈용 이미지, 활성 이미지 두 장 이상 조건을 대조했다. 노출이나 결과 개선을 보장하지 않는다.',
     ),
     lecture_slide(
         'ads-manager-external',
-        ('Ads Manager와 외부 홍보', 'Ads Manager & External Growth'),
-        ('16:9 스폰서 광고 자동 최적화와 숏폼·커뮤니티 유입',
-         '16:9 Sponsored ads optimization and social channels'),
+        ('광고와 외부 홍보', 'Ads Manager and External Promotion'),
+        ('유료 광고 결과와 외부 공유 유입의 구분', 'Separate paid campaign results from traffic from shared links'),
         points(
-            (('16:9 스폰서 광고 · 3대 목표', '16:9 Sponsored ads'),
-             ('Maximize Plays · Acquire New Users · Drive Retention 선택',
-              'Choose Maximize Plays, Acquire New Users, or Retention')),
-            (('최대 10개 썸네일 · Launch Data', 'Auto-opt & Launch Data'),
-             ('고효율 썸네일 자동 배분 · 광고별 맞춤 온보딩 연동 지원',
-              'Auto-allocates up to 10 thumbnails · Launch Data onboarding')),
-            (('외부 SNS · 커뮤니티 병행', 'External channels'),
-             ('YouTube Shorts·TikTok 숏폼 클립과 Discord 팬 커뮤니티 구축',
-              'Pair YouTube Shorts, TikTok clips, and Discord community')),
+            (('유료 광고', 'Paid campaigns'), ('Ads Manager에서 목표·예산·16:9 소재 설정', 'Set a goal, budget, and 16:9 creative in Ads Manager')),
+            (('결과 읽기', 'Read results'), ('기간을 맞춰 광고 유입 횟수와 플레이당 비용 비교', 'Compare ad-driven plays and cost per play over the same dates')),
+            (('외부 공유', 'External sharing'), ('게임 링크 공유 · Roblox 소셜 링크의 자격 확인', 'Share the game URL; check Roblox social link eligibility')),
         ),
-        '[맥락] 초기 유입을 가속할 때는 Roblox Ads Manager에서 16:9 스폰서 광고의 캠페인 목표(Maximize Plays · Acquire New Users · Drive Retention)와 최대 10개 썸네일 자동 최적화·Launch Data를 활용하고, YouTube·TikTok 숏폼과 Discord 커뮤니티 같은 외부 채널을 병행해 브랜드 팬층을 넓힙니다.\n\n17:42~17:49 · 발표 가이드. 광고는 "완성된 게임의 연료"이지 "재미없는 게임의 치료제"가 아니다. D1 리텐션과 초반 이탈률을 먼저 안정시킨 뒤 소액으로 Ads Manager 썸네일을 테스트하고, 숏폼 영상과 Discord로 팬을 모으는 순서를 강조한다.\n\n이미지 출처: 자체 제작 도식 · Roblox Ads Manager 16:9 스폰서 광고와 외부 홍보 채널 비교',
-        image=artwork(
-            's04-23-ads-manager.jpg',
-            ('Roblox Ads Manager의 16:9 스폰서 광고 3대 목표·자동 최적화·Launch Data와 YouTube·TikTok·Discord 외부 유입 도식',
-             'Diagram of Roblox Ads Manager 16:9 Sponsored campaigns alongside YouTube, TikTok, and Discord growth'),
-            ('Roblox Ads Manager · 스폰서 광고와 외부 홍보',
-             'Roblox Ads Manager · Sponsored ads and social'),
-        ),
-        sources=['R-ADS-MANAGER'],
-        review='Ads Manager의 16:9 스폰서 광고, 3대 캠페인 목표, 최대 10개 썸네일 자동 최적화, Launch Data 기능을 공식 문서에서 확인했다.',
+        teach('광고에 돈을 쓰는 방법과 링크를 공유하는 방법은 다르며, 광고 결과가 홈 추천 순위를 보장하지 않는다.',
+              '17:35~17:40', '캠페인 표에서 Plays와 CPP를 찾는다. CPP는 전체 광고비를 광고로 시작된 플레이로 나눈 값이다. 현행 광고 목표는 문서의 Plays, 제한 제공 Earnings, Qualify for Kids and Select를 참고한다. 이름이나 성과를 외우기보다 목표에 맞는 지표 하나를 고른다. 소셜 링크는 연령 확인 16세 이상·지역 등 조건이 적용되므로 게임 안에 외부 링크를 직접 넣지 않는다. 광고비 결제 없이 예시 리포트 읽기로 실습한다.',
+              images=(GUIDE_ASSET + 'promotion/ads-manager/AdsManagerReportingTable.png',)),
+        image=shots(snap('ad-table', ('광고 리포트 · Plays와 플레이당 비용(CPP)', 'Ad report · Plays and cost per play (CPP)'),
+                         ('공식 Ads Manager 리포트의 캠페인별 행과 성과 열', 'Official Ads Manager report showing campaigns and performance columns'))),
+        layout='visual',
+        sources=['R-ADS-MANAGER', 'R-ANALYTICS-ACQUISITION', 'R-SOCIAL-LINKS-HELP', 'R-HOME-DISCOVERY', 'R-PUBLISH-DETAIL-LINK'],
+        review='현행 Ads Manager 목표·리포트, 광고와 자연 추천의 관계, Roblox 소셜 링크 표시 조건을 공식 원문과 대조했다. 집행 실습이 아니다.',
     ),
     lecture_slide(
-        'phase1-wrapup-phase2',
-        ('1단계 마무리와 2단계 연결', 'Phase 1 Wrap-Up & Phase 2'),
-        ('MyTowerDay4 성과 점검과 2단계 팀 프로젝트 역할 공유',
-         'Reviewing MyTowerDay4 and sharing Phase 2 team roles'),
+        'friend-invite-button',
+        ('친구 초대 버튼', 'Friend Invite Button'),
+        ('버튼을 눌러 Roblox 초대 창 열기', 'Open the Roblox invite prompt from a button'),
         points(
-            (('4일간의 완성 여정', 'Four-day milestone'),
-             ('Obby → 기믹·HUD → 루프·상점·연출 → 저장·게시·운영 완주',
-              'Obby → Gimmicks/HUD → Loop/Shop/Feel → Publish/Ops')),
-            (('2단계 4팀 제작 진입', 'Phase 2 · Four teams'),
-             ('월드·아트 / 스크립팅 / UI·QA·운영 중 희망 역할 선택·공유',
-              'Choose a role: World & Art, Scripting, or UI · QA · LiveOps')),
-            (('인계 준비와 마무리', 'Handoff & wrap-up'),
-             ('MyTowerDay4 링크·로컬 사본 점검 후 1단계 기술교육 종료',
-              'Confirm MyTowerDay4 link and backup to wrap up Phase 1')),
+            (('버튼 만들기', 'Make a button'), ('StarterGui → ScreenGui → TextButton', 'StarterGui → ScreenGui → TextButton')),
+            (('스크립트 넣기', 'Add the script'), ('버튼 안에 LocalScript 추가', 'Add a LocalScript inside the button')),
+            (('게시 후 확인', 'Publish and check'), ('게임에서 클릭 → 초대 창 확인', 'Click in game and check the prompt')),
         ),
-        '[맥락] 마지막으로 4일간 완성한 MyTowerDay4.rbxl의 출시·운영 설계를 돌아보고, 각자의 2단계 팀 프로젝트 희망 역할(월드·아트 / 스크립팅 / UI·운영·홍보)을 공유하며 1단계 기술교육을 마무리합니다.\n\n17:49~17:55 · 발표 가이드. 4일 전 빈 Baseplate에서 시작해 이제는 영구 저장·멀티플레이·대시보드 운영까지 아는 크리에이터로 성장했음을 격려한다. 각자의 희망 역할과 2단계에서 만들고 싶은 게임 아이디어를 공유하고 퇴실을 준비한다.\n\n17:55~18:00 · 정리 및 퇴실.\n\n이미지 출처: 자체 제작 도식 · 1단계 4일 완성 로드맵과 2단계 4팀 프로젝트 역할 연결\n참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md',
-        image=artwork(
-            's04-24-phase2-handoff.jpg',
-            ('1단계 4일차 완성 여정(Day 1~4)에서 2단계 4팀 프로젝트 3대 역할로 이어지는 로드맵 도식',
-             'Roadmap diagram from Phase 1 four-day progression into Phase 2 four-team production roles'),
-            ('수업 설계 · 1단계 완료와 2단계 팀 프로젝트 연결',
-             'Course design · Phase 1 wrap-up and Phase 2 roles'),
-        ),
+        teach('초대할 수 있는지 먼저 확인한 뒤 초대 창을 열면 플레이어가 게임 안에서 친구를 부를 수 있다.',
+              '17:40~17:45', 'Explorer에서 StarterGui에 ScreenGui를 넣고 그 안에 TextButton을 만든다. 버튼 글자는 친구 초대로 바꾸고 화면에서 잘 보이는 곳에 둔다. 버튼에 LocalScript를 추가해 코드를 붙여 넣는다. 플랫폼이나 계정에 따라 초대를 보낼 수 없을 수 있으므로 CanSendGameInviteAsync를 pcall로 감싼다. 게시한 게임에 접속해 초대 창이 열리는지 확인한다.'),
+        code=dict(kind='code', language='luau', width=52,
+                  label=('TextButton → LocalScript', 'TextButton → LocalScript'),
+                  text=(INVITE_BUTTON, INVITE_BUTTON),
+                  emphasis=('CanSendGameInviteAsync', 'PromptGameInvite')),
+        sources=['R-INVITE-PROMPT'],
+        review='공식 Player invite prompts의 확인 후 호출 순서를 따른 LocalScript다. 문법 컴파일만 확인했으며 초대 창은 실행 검증하지 않았다.',
+    ),
+    lecture_slide(
+        'friend-referral-reward',
+        ('친구 초대 보상', 'Friend Referral Reward'),
+        ('ServerScriptService에 Script 추가 · 두 사람에게 코인 10', 'Add a server Script · 10 coins for both players'),
+        dict(kind='code', language='luau', width=80,
+             label=('ServerScriptService → ReferralReward', 'ServerScriptService → ReferralReward'),
+             text=(REFERRAL_REWARD, REFERRAL_REWARD_EN),
+             emphasis=('ReferredByPlayerId', 'DataLoaded', 'UpdateAsync')),
+        teach('초대로 들어온 사람의 입장 정보에서 초대자를 확인하면 두 사람에게 보상을 한 번 지급할 수 있다.',
+              '17:45~17:52', '3일차 코인과 4일차 DataStoreServer를 그대로 쓴다. 저장 데이터를 불러오기 전에 코인을 더하면 덮어써지므로 DataLoaded를 기다린다. 코인 10과 계정당 1회는 이 수업의 설계다. 이 예제는 초대한 사람이 같은 서버에 있을 때만 두 사람에게 지급한다. 다른 서버에 있거나 나간 경우까지 지급하려면 대기 보상을 저장하는 추가 설계가 필요하다. 지급 기록을 남긴 직후 퇴장하면 보상이 누락될 수 있는 단순 예제다. 부계정 악용도 고려한다. 대시보드 Engagement → Referral Rewards의 Add Reward Details에서 배너를 작성하고 Publish하되 실제 구현과 같은 내용을 적는다. 확인은 게시한 게임에서 다른 계정이 초대를 받아 입장해야 한다.', design=True),
+        sources=['R-REFERRAL', 'R-DATASTORE-UPDATEASYNC'],
+        review='공식 Friend referral system의 ReferredByPlayerId, 중복 지급 방지, 보상 배너와 UpdateAsync를 대조했다. 모의 서비스로 첫 지급·재지급 차단·초대 없음·초대자 부재·저장 오류를 확인했다. 실제 초대 입장은 검증하지 않았다.',
     ),
 ]
 

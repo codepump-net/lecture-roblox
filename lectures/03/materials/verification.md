@@ -161,9 +161,9 @@ ParticleEmitter는 2D 이미지 파티클을 방출하는 시각 효과 객체�
 [공식 문서](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter.md)
 
 ## R-PLACE-FILE · Place files
-확인일: 2026-12-01 / 확인 범위: 로컬 사본 내보내기 / .rbxl 형식
+확인일: 2026-12-11 / 확인 범위: 도입부: 클라우드 저장·게시 / 로컬 사본 내보내기 / .rbxl 형식
 
-File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
+File 메뉴에서 Roblox에 저장하거나 게시하면 장소 데이터가 Roblox 서버에 업로드된다. File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다.
 
 [공식 문서](https://create.roblox.com/docs/projects/place-files.md)
 

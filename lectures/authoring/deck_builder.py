@@ -45,8 +45,15 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             assert language in ('html', 'css', 'javascript', 'jsx', 'typescript', 'tsx', 'json', 'bash', 'lua', 'luau', 'text')
             width = item.get('width', 64)
             assert 32 <= width <= 80
+            attrs = f' data-wd-code="{language}" data-wd-code-width="{width}"'
+            emphasis = item.get('emphasis', ())
+            if emphasis:
+                assert language == 'luau', key
+                assert all(isinstance(term, str) and term.strip() and '\n' not in term
+                           and all(term in value for value in item['text']) for term in emphasis), key
+                attrs += f' data-wd-code-emphasis="{html.escape(json.dumps(emphasis), quote=True)}"'
             return (tr(key + '_label', item['label'], cls='wd-lesson-code-label') +
-                    tr(key + '_code', item['text'], 'pre', 'wd-code', f' data-wd-code="{language}" data-wd-code-width="{width}"'))
+                    tr(key + '_code', item['text'], 'pre', 'wd-code', attrs))
         if kind == 'table':
             head = ''.join(tr(f'{key}_h{i}', cell, 'th', attrs=' scope="col"') for i, cell in enumerate(item['head']))
             rows = []
@@ -67,6 +74,39 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             name_tag = tr(key + '_name', item['name'], 'strong', 'wd-profile-name')
             sub_tag = tr(key + '_sub', item['sub'], 'span', 'wd-profile-sub') if item.get('sub') else ''
             return f'<div class="wd-profile">{img_tag}<div class="wd-profile-meta">{name_tag}{sub_tag}</div></div>'
+        if kind == 'screenshot-grid':
+            assert 1 <= len(item['items']) <= 4, key
+            mode = item.get('mode', 'standard')
+            assert mode in ('standard', 'detail', 'stacked', 'compact'), key
+            tiles = []
+            for i, shot in enumerate(item['items']):
+                assert (root / shot['src']).is_file(), shot['src']
+                src = html.escape(shot['src'], quote=True)
+                alt_key = f'{key}_{i}_alt'
+                messages['ko'][alt_key], messages['en'][alt_key] = shot['alt']
+                alt = html.escape(shot['alt'][0], quote=True)
+                label = tr(f'{key}_{i}_caption', shot['caption'], 'span')
+                tiles.append(
+                    f'<a class="wd-shot-tile" href="{src}" target="_blank" rel="noopener noreferrer">'
+                    f'<span class="wd-shot-title"><b>{i + 1:02}</b> {label}</span>'
+                    f'<span class="wd-shot-media"><img src="{src}" alt="{alt}" data-wd-i18n-alt="{alt_key}"></span></a>'
+                )
+            caption = tr(key + '_caption', item['caption'], 'figcaption')
+            figure_class = 'wd-shot-grid' if mode == 'standard' else f'wd-shot-grid wd-shot-grid--{mode}'
+            tiles_class = 'wd-shot-tiles' if len(tiles) > 1 else 'wd-shot-tiles wd-shot-tiles--single'
+            return f'<figure class="{figure_class}"><div class="{tiles_class}">' + ''.join(tiles) + '</div>' + caption + '</figure>'
+        if kind == 'scenario-pair':
+            assert len(item['items']) == 2, key
+            cards = []
+            for i, card in enumerate(item['items']):
+                card_key = f'{key}_{i}'
+                cards.append(
+                    '<div class="wd-scenario-card">' +
+                    tr(card_key + '_label', card['label'], 'span', 'wd-scenario-label') +
+                    tr(card_key + '_title', card['title'], 'strong') +
+                    tr(card_key + '_scenario', card['scenario'], 'p') + '</div>'
+                )
+            return '<figure class="wd-scenario-pair">' + ''.join(cards) + tr(key + '_caption', item['caption'], 'figcaption') + '</figure>'
         if kind == 'figure':
             src = html.escape(item['src'], quote=True)
             assert (root / item['src']).is_file(), item['src']

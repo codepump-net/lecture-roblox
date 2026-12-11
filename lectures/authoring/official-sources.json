@@ -142,9 +142,9 @@
   "R-PLACE-FILE": {
     "title": "Place files",
     "url": "https://create.roblox.com/docs/projects/place-files.md",
-    "checked_on": "2026-12-01",
-    "section": "로컬 사본 내보내기 / .rbxl 형식",
-    "finding": "File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다."
+    "checked_on": "2026-12-11",
+    "section": "도입부: 클라우드 저장·게시 / 로컬 사본 내보내기 / .rbxl 형식",
+    "finding": "File 메뉴에서 Roblox에 저장하거나 게시하면 장소 데이터가 Roblox 서버에 업로드된다. File 메뉴의 Save to File 또는 Download a Copy로 로컬 사본을 만들 수 있다. .rbxl은 바이너리 장소 파일이다."
   },
   "R-OBBY-DUPLICATE": {
     "title": "Explorer window",
@@ -366,9 +366,9 @@
   "R-CLIENT-SERVER": {
     "title": "Client-server runtime",
     "url": "https://create.roblox.com/docs/projects/client-server.md",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-09",
     "section": "Server / Client / Replication",
-    "finding": "서버는 게임 상태의 최종 권한을 갖고 접속한 클라이언트와 상태를 동기화한다. 클라이언트는 3D 월드를 그리며 자신의 UI와 스크립트를 실행한다. 수업에서는 완주 판정과 보상을 서버에서 처리하는 이유에 적용한다."
+    "finding": "Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다."
   },
   "R-SCRIPT-LOCATIONS": {
     "title": "Script types and locations",
@@ -436,9 +436,9 @@
   "R-STUDIO-MULTICLIENT": {
     "title": "Studio testing modes",
     "url": "https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-11",
     "section": "Multi-client simulation",
-    "finding": "Server & Clients에서 클라이언트 수를 고르고 Play를 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. End Session은 서버와 모든 클라이언트를 닫는다. 그림은 같은 절의 Mezzanine-Testing-Mode-Server-Clients.png에서 조작부를 발췌했다."
+    "finding": "실행 조작은 Studio 상단 왼쪽(mezzanine)에 있다. 드롭다운에서 Server & Clients를 고르고 클라이언트 수(최대 8)를 정한 뒤 Play 또는 F7을 누르면 서버 한 개와 지정한 클라이언트 세션이 실행된다. 아무 세션에서나 End Session을 누르면 서버와 모든 클라이언트가 닫힌다. 그림은 Mezzanine-Testing-Controls, -Mode-Server-Clients, -End-Session.png의 왼쪽 조작부를 발췌했다."
   },
   "R-MULTICLIENT-PLAYERLIST": {
     "title": "Leaderboards",
@@ -464,58 +464,65 @@
   "R-PUBLISH-CREATE": {
     "title": "Create and publish games and places",
     "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games",
-    "checked_on": "2026-12-02",
-    "section": "Publish games / Game name / Game description",
-    "finding": "첫 File → Publish에서 Game details의 이름·장르·설명을 작성하고 Save로 클라우드에 저장한다. 새 게임의 플레이는 처음에는 기본 권한 범위로 제한된다. 절에 실린 Games-Details.png에서 입력 필드를 발췌했다."
+    "checked_on": "2026-12-11",
+    "section": "Publish games / Game details",
+    "finding": "첫 File → Publish에서 이름·장르·설명 등을 입력하고 Save하면 클라우드에 게시된다. 새 게임의 기본 접근 범위는 제작자·Edit 권한 및 해당 그룹 역할이며, 공개는 다른 절차다. 공식 Games-Details.png와 Publish.png는 게시 입력 화면 참고용이다."
   },
   "R-PUBLISH-AUDIENCE": {
     "title": "Create and publish games and places",
     "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-11",
     "section": "Release games / Target audience",
-    "finding": "Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access로 접근 대상을 설정한다. Playtest와 Public의 대상, 연령·지역 제한이 실제 접근에 함께 적용된다."
+    "finding": "Creator Dashboard에서 게임을 선택하고 Publish settings → Manage Audience → Manage access에서 접근 범위를 설정한 뒤 Save Changes를 누른다. Playtest의 Early testers 범위는 항상 적용되며, Playtesters를 켜면 Playtest 권한이 있는 계정도 들어갈 수 있다. Public은 별도이며 연령·지역 제한이 적용될 수 있다."
   },
   "R-PUBLISH-REQUIREMENTS": {
     "title": "Create and publish games and places",
     "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-11",
     "section": "Release requirements",
     "finding": "16세 이상 및 Trusted Friends 공개에는 정상 상태의 생성 2일 이상 계정, 연령 확인과 콘텐츠 관련 응답이 필요하다. 전 연령 공개에는 추가 인증·2단계 인증·구독 또는 수수료 선택·평가·전체 설문 요건이 적용된다. 첫 공개, 공개된 게임의 업데이트 및 대상 변경에 적용되는 공개 요건만 설명에 쓴다."
   },
   "R-PUBLISH-RATINGS": {
     "title": "Content ratings",
     "url": "https://create.roblox.com/docs/production/promotion/content-ratings#generate-ratings",
-    "checked_on": "2026-12-02",
-    "section": "Generate ratings",
-    "finding": "Creator Dashboard의 Publish settings → Content ratings에서 콘텐츠 설문과 등급을 확인한다. 답변은 플레이어가 실제로 볼 수 있는 가장 높은 수준의 콘텐츠를 기준으로 작성한다. 전체 문답 소요 시간은 게임에 따라 15분에서 1시간으로 안내된다."
+    "checked_on": "2026-12-11",
+    "section": "International Age Rating Coalition / Generate ratings / Questionnaire categories",
+    "finding": "Publish settings → Content ratings에서 안내에 따라 설문과 Preview를 확인한다. 게임에서 만날 수 있는 가장 높은 콘텐츠 수준을 기준으로 답하고, Roblox 등급과 IARC 지역 등급을 나누어 읽는다. Roblox Kids·Select의 검토자 사전 입력·수락 경로와 최초 16세 이상 공개 질문은 별도로 취급한다."
   },
   "R-PUBLISH-PLAYTEST": {
     "title": "Create and publish games and places",
     "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-11",
     "section": "Invite early testers / Target audience의 Playtest",
     "finding": "Studio에서 File → Invite early testers로 플랫폼 조건에 맞는 친구를 테스트에 초대할 수 있다. 친구 관계, 연령 확인, 콘텐츠 제한이 적용될 수 있다. 일반 공개 요건과 별도로 준비된 테스트 계정의 접근 범위를 확인한다."
   },
   "R-PUBLISH-DETAIL-LINK": {
     "title": "Configure games and places",
     "url": "https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link",
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-11",
     "section": "Copy landing page link: Creator Dashboard",
     "finding": "게시 후 Creator Dashboard 게임 타일의 ⋯ → Copy URL로 상세 페이지 주소를 얻는다. 상세 페이지에 Play 버튼이 있으며 계정의 실제 플레이 가능 범위는 게임의 접근 설정을 따른다."
+  },
+  "R-PUBLISH-START-PLACE": {
+    "title": "Configure games and places — Identify the start place",
+    "url": "https://create.roblox.com/docs/projects/configure-games#allow-copying",
+    "checked_on": "2026-12-11",
+    "section": "Allow copying, steps 1–4: start place marker",
+    "finding": "Creator Dashboard에서 게임을 고른 뒤 Configurations → Places로 들어가면 별 아이콘이 있는 장소가 시작 장소다. 수업에서는 게시 대상을 식별하는 데만 이 절을 사용하며 복사 권한은 변경하지 않는다."
   },
   "R-PUBLISH-VERSION": {
     "title": "Version History",
     "url": "https://create.roblox.com/docs/projects/version-history",
-    "checked_on": "2026-12-02",
-    "section": "Create a save with version notes / Publish with version notes",
-    "finding": "클라우드 저장은 Save to Roblox with Notes에서 이름을 붙여 저장할 수 있다. 업데이트 게시에서는 File → Publish 뒤 Publish를 선택해 버전 이름을 입력한다. Version History는 저장 버전과 게시 버전을 표시한다."
+    "checked_on": "2026-12-11",
+    "section": "Version History / Publish with version notes / Through the Creator Dashboard",
+    "finding": "이전 버전 복원은 자동 게시가 아니며, 공개 버전을 바꾸려면 별도 게시가 필요하다. Version History는 장소의 저장·게시 버전을 구분해 볼 수 있으며 시간 범위나 게시 여부로 필터링할 수 있다. Studio의 File → Publish에서 게시 버전 이름을 입력하며, Creator Dashboard에서는 Creations에서 게임을 선택한 뒤 Configurations → Places → 해당 장소 → Version History로 기록을 연다."
   },
   "R-PUBLISH-UPDATES": {
-    "title": "Update games",
+    "title": "Release game updates",
     "url": "https://create.roblox.com/docs/projects/update-games",
-    "checked_on": "2026-12-02",
-    "section": "소개 / Restart servers",
-    "finding": "새 버전을 게시해도 이전 버전의 서버와 접속자가 즉시 교체되지 않는다. 수업에서는 버전 내역을 먼저 확인하고 접근 가능한 새 버전의 세션에서 변경점을 점검한다."
+    "checked_on": "2026-12-11",
+    "section": "Introduction / Restart servers / Notifications on servers",
+    "finding": "새 버전을 게시해도 현재 이용자가 즉시 옮겨지지 않는다. Configurations → Server management → Restart Servers에서 장소를 선택하고 구버전만 재시작하거나 재시작을 늦출 수 있다. 대상 이용자는 최신 버전 서버로 이동하지만 일시 재접속 가능성이 있어 무중단을 보장하지 않는다. 15장에서는 게시 확인에만 쓴다."
   },
   "R-IR-OVERVIEW": {
     "title": "Roblox Investor Relations Overview",
@@ -790,13 +797,6 @@
     "section": "Creating the Rojo Project / Building Your Place / Live-Syncing into Studio",
     "finding": "rojo init으로 default.project.json과 src/ 폴더 기반 새 프로젝트를 생성하고, rojo serve(기본 localhost:34872) 실행 후 Roblox Studio의 Rojo 플러그인에서 Connect를 누르면 로컬 파일이 Studio와 실시간 동기화된다."
   },
-  "R-CLIENT-SERVER": {
-    "title": "Client-server runtime",
-    "url": "https://create.roblox.com/docs/projects/client-server.md",
-    "checked_on": "2026-12-09",
-    "section": "Server / Client / Replication",
-    "finding": "Roblox 게임은 기본 멀티플레이 클라이언트–서버 모델로 동작한다. 서버가 게임 상태의 최종 권한을 가지며 복제(Replication)로 모든 클라이언트를 동기화하고, 클라이언트는 3D 월드 렌더링·로컬 UI·입력과 로컬 스크립트를 실행한다."
-  },
   "R-LUAU-OVERVIEW": {
     "title": "Luau",
     "url": "https://create.roblox.com/docs/luau.md",
@@ -961,65 +961,65 @@
   "R-MONETIZATION-PASSES": {
     "title": "Passes",
     "url": "https://create.roblox.com/docs/production/monetization/passes",
-    "checked_on": "2026-12-09",
-    "section": "Overview / Create a Pass / MarketplaceService Integration",
-    "finding": "Pass(Game Pass)는 1회 구매로 영구 혜택(VIP, 특수 능력 등)을 제공하는 상품이며, 경험 내 직접 판매 시 크리에이터가 결제 Robux의 70%를 받는다. MarketplaceService의 PromptGamePassPurchase와 UserOwnsGamePassAsync로 연동한다."
+    "checked_on": "2026-12-11",
+    "section": "Create a pass / Get the pass ID / Sell a pass / Assign pass privileges",
+    "finding": "패스는 한 번 구매하는 혜택이다. 대시보드의 Copy Asset ID 화면, 구매 창 호출과 서버 혜택 지급 예제가 있다. 지속 소유와 무료 체험 등 구매 창 종료의 의미는 구분한다. 일반 수익 분배는 별도 문서를 따른다."
   },
   "R-MONETIZATION-PRODUCTS": {
     "title": "Developer Products",
     "url": "https://create.roblox.com/docs/production/monetization/developer-products",
-    "checked_on": "2026-12-09",
-    "section": "Overview / Create a Developer Product / ProcessReceipt",
-    "finding": "Developer Product는 코인 팩·스테이지 스킵처럼 여러 번 반복 구매할 수 있는 소비형 상품이며, 직접 판매 시 크리에이터가 70%를 받는다. 구매 완료는 서버 측 MarketplaceService.ProcessReceipt 콜백으로 검증·지급한다."
+    "checked_on": "2026-12-11",
+    "section": "Create a developer product / Get the developer product ID / Handle a developer product purchase",
+    "finding": "개발자 상품은 반복 구매할 수 있다. 상품 ID 복사와 실제 구매 창 예시, 서버 ProcessReceipt 샘플이 있다. PromptProductPurchaseFinished를 실제 구매 처리로 쓰지 않는다. 공식 코드와 수업 프로젝트 실행 검증은 별개다."
   },
   "R-CREATOR-REWARDS": {
     "title": "Creator Rewards",
-    "url": "https://create.roblox.com/docs/production/monetization/creator-rewards",
-    "checked_on": "2026-12-09",
-    "section": "Overview / Daily Engagement Rewards / Audience Expansion Rewards",
-    "finding": "2025년 7월 24일부로 구 Engagement-Based Payouts(EBP)를 대체한 공식 보상 프로그램이다. 활성 지출 이용자의 10분 이상 플레이에 따른 Daily Engagement Rewards와 신규·복귀 이용자 유입에 따른 Audience Expansion Rewards로 Robux를 자동 지급한다."
+    "url": "https://create.roblox.com/docs/creator-rewards",
+    "checked_on": "2026-12-11",
+    "section": "Daily Engagement Rewards / Audience Expansion Rewards / Access reward data",
+    "finding": "일일 참여 보상과 신규·복귀 유입 보상은 서로 다른 조건을 따른다. 10분 플레이만으로 지급을 보장하지 않는다. 경험별 Creator Rewards와 공유 링크 통계를 확인하는 공식 화면이 있다."
   },
   "R-DEVEX-PROGRAM": {
-    "title": "Developer Exchange (DevEx)",
-    "url": "https://create.roblox.com/docs/production/monetization/devex",
-    "checked_on": "2026-12-09",
-    "section": "Overview / Eligibility Requirements",
-    "finding": "Passes·Developer Products·Creator Rewards·Subscriptions 등으로 누적된 적격 Robux를 자격 요건 충족 시 현금으로 정산할 수 있는 Roblox 공식 프로그램이다."
+    "title": "Developer Exchange (DevEx) Overview, How to Submit, Requirements",
+    "url": "https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements",
+    "checked_on": "2026-12-11",
+    "section": "Overview / DevEx Eligibility Requirements",
+    "finding": "DevEx는 자격을 충족한 크리에이터가 적격 Earned Robux를 실제 통화로 교환하는 프로그램이다. 신청 자격과 심사를 구분한다. 수업에서 환율이나 수익을 약속하지 않는다."
   },
   "R-ANALYTICS-DASHBOARD": {
     "title": "Analytics dashboard",
     "url": "https://create.roblox.com/docs/production/analytics/analytics-dashboard",
-    "checked_on": "2026-12-09",
-    "section": "Acquisition / Retention / Monetization / Eligibility",
-    "finding": "Creator Dashboard Analytics는 Acquisition(유입 경로·전환), Retention(D1/D7/D30·세션 시간), Monetization(매출·전환율·ARPPU) 지표를 제공하며, 전체 KPI 대시보드는 7일 연속 10 DAU와 10 플레이 시간 기준을 충족할 때 개방된다."
+    "checked_on": "2026-12-11",
+    "section": "Set up analytics dashboard / Explore / Benchmarking",
+    "finding": "전체 KPI 접근 자격은 공식 문서의 일일 활성 사용자 10명 초과와 플레이 시간 10시간 기준을 7일 연속 충족하는 게임이다. 오너 계정의 이메일 인증·2단계 인증과 활성화 절차도 필요하다. Explore와 재방문 비교 그래프가 있으며, 자체 수업 데이터의 수집·확인과는 별개다."
   },
   "R-ANALYTICS-ERROR-REPORT": {
     "title": "Error Report",
     "url": "https://create.roblox.com/docs/production/analytics/error-report",
-    "checked_on": "2026-12-09",
-    "section": "Monitoring / Server and Client Luau Errors",
-    "finding": "Error Report는 라이브 경험에서 발생하는 서버·클라이언트 Luau 오류와 경고를 실시간으로 집계하며, 날짜·장소 버전·심각도·플랫폼·OS별로 필터링해 패치 전후 안정성을 진단할 수 있다."
+    "checked_on": "2026-12-11",
+    "section": "Monitor errors and warnings / View the stack trace",
+    "finding": "오류·경고의 시계열 그래프와 오류 목록 화면을 제공한다. 기간·장소·심각도·플랫폼·OS 등으로 좁히고 스택 추적을 열어 문제를 살필 수 있다. Error Report를 Analytics의 공식 네 번째 KPI 탭이라고 설명하지 않는다."
   },
   "R-EXPERIENCE-EVENTS": {
     "title": "Experience Events & Updates",
     "url": "https://create.roblox.com/docs/production/promotion/experience-events",
-    "checked_on": "2026-12-09",
-    "section": "Engagement > Events & Updates / Notifications",
-    "finding": "Creator Dashboard의 Engagement > Events & Updates에서 기간 한정 이벤트와 업데이트 일정을 전용 썸네일과 함께 등록할 수 있으며, 플레이어가 Notify Me 알림을 신청해 시작 시점에 재방문하도록 유도한다."
+    "checked_on": "2026-12-11",
+    "section": "Create events / Experience detail page / Group page / Stream/push notifications / Announce experience updates",
+    "finding": "Engagement → Events & Updates에 이벤트 목록 화면이 있다. 플레이어는 예정 이벤트에 Notify Me를 선택할 수 있다. 알림을 신청한 사람의 동작과 별도 업데이트 공지 경로를 구분한다. 입장 이벤트 ID를 읽는 GetJoinData 예제는 선택 자료다. 그룹에서 만든 이벤트는 그룹 Events 탭에서도 확인 가능하다."
   },
   "R-HOME-DISCOVERY": {
     "title": "Discovery & Home Recommendations",
-    "url": "https://create.roblox.com/docs/production/promotion/discovery",
-    "checked_on": "2026-12-09",
-    "section": "Two-Stage Recommendation / Ranking Signals / Thumbnail Personalization",
-    "finding": "홈 추천(Recommended for You)은 후보 추출(Retrieval)과 개인화 순위(Ranking) 2단계로 동작하며 qPTR·초반 이탈률·7일 방문 일수·플레이 시간·Co-Play·결제 신호를 반영한다. 홈 추천 노출에는 16:9 커스텀 썸네일이 필수이며 다중 썸네일 등록 시 Thumbnail Personalization으로 자동 최적화된다."
+    "url": "https://create.roblox.com/docs/discovery",
+    "checked_on": "2026-12-11",
+    "section": "How recommendation works / Key signals / Issues that limit exposure",
+    "finding": "홈 추천은 후보 선택과 순위 결정으로 나뉜다. 공식 도식과 행동 신호 표가 있다. 홈 추천 노출에 커스텀 썸네일이 필요하며 기본 썸네일만으로는 대상이 되지 않는다. 화면 비율과 개인화 조작은 별도 Thumbnails 가이드를 따른다."
   },
   "R-ADS-MANAGER": {
     "title": "Ads Manager & Sponsored Experiences",
     "url": "https://create.roblox.com/docs/production/promotion/ads-manager",
-    "checked_on": "2026-12-09",
-    "section": "Sponsored Experiences / Campaign Objectives / Automated Thumbnail Optimization / Launch Data",
-    "finding": "Roblox Ads Manager는 16:9 고효율 스폰서 광고를 운영하며 Maximize Plays·Acquire New Users·Drive Retention 캠페인 목표, 캠페인당 최대 10개 썸네일 자동 최적화, 유입 맞춤 온보딩용 Launch Data를 지원한다."
+    "checked_on": "2026-12-11",
+    "section": "Ad campaign components / Create an ad campaign / Advanced join options / Reporting table",
+    "finding": "현재 목표는 Plays, 제한된 Earnings, Qualify for Kids and Select다. 광고 소재는 16:9로 표시되며 캠페인당 최대 열 개가 균등 배포된다고 안내한다. 공식 리포트 화면과 선택 LaunchData 예제가 있다. 실제 캠페인은 만들거나 집행하지 않았다."
   },
   "R-REMOTE-FUNCTION": {
     "title": "Remote events and callbacks — RemoteFunction",
@@ -1048,5 +1048,173 @@
     "checked_on": "2026-12-10",
     "section": "EasingStyle curves (Easing-Styles-In.png)",
     "finding": "TweenInfo의 EasingStyle은 Linear, Sine, Quad, Cubic, Quart, Quint, Exponential, Circular, Back, Bounce, Elastic 등 보간 속도 곡선을 결정하며, 공식 문서의 Easing-Styles-In.png 차트로 각 곡선 특성을 확인할 수 있다."
+  },
+  "R-ORDERED-DATASTORE": {
+    "title": "OrderedDataStore",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore",
+    "checked_on": "2026-12-11",
+    "section": "Description / OrderedDataStore Basics / GetSortedAsync",
+    "finding": "OrderedDataStore는 GlobalDataStore 계열이며 저장 값은 정수여야 한다. 버전 관리와 메타데이터를 지원하지 않는다. GetSortedAsync는 정렬된 항목을 DataStorePages로 반환하며, 첫 인수가 false이면 높은 값부터 정렬하고 두 번째 인수 100은 한 페이지에 담을 최대 항목 수다. 해당 페이지가 반드시 100건으로 채워지는 것은 아니다."
+  },
+  "R-DATASTORE-LIMITS": {
+    "title": "Data store error codes and limits",
+    "url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+    "checked_on": "2026-12-11",
+    "section": "Error codes — PageSizeGreater / PageSizeLesser",
+    "finding": "OrderedDataStore의 페이지 크기는 최소 1, 최대 100이다."
+  },
+  "R-PAGES-CURRENT": {
+    "title": "Pages — GetCurrentPage",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Pages#GetCurrentPage",
+    "checked_on": "2026-12-11",
+    "section": "GetCurrentPage",
+    "finding": "GetCurrentPage()는 현재 페이지의 항목 배열을 반환한다. 이 예제는 GetSortedAsync로 결과를 받은 직후 호출하므로 첫 페이지의 항목만 읽는다."
+  },
+  "R-PLAYER-USERNAME-LOOKUP": {
+    "title": "Players — GetNameFromUserIdAsync",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync",
+    "checked_on": "2026-12-11",
+    "section": "GetNameFromUserIdAsync",
+    "finding": "GetNameFromUserIdAsync는 사용자 ID에 대응하는 계정 사용자 이름을 문자열로 반환한다. 해당 ID의 계정이 없으면 오류가 나므로 필요하면 pcall로 감싸며, 결과를 캐시할 수 있다."
+  },
+  "R-PUBLISH-THUMBNAILS": {
+    "title": "Thumbnails",
+    "url": "https://create.roblox.com/docs/production/publishing/thumbnails",
+    "checked_on": "2026-12-11",
+    "section": "Manage thumbnails / Images / Home page personalization",
+    "finding": "대시보드의 Thumbnails 및 Home Page 화면이 포함된다. 올릴 이미지는 16:9이며 권장 해상도는 1920×1080이다. 개인화는 활성 썸네일이 두 개 이상일 때 시작한다."
+  },
+  "R-MONETIZATION-SALE-SHARE": {
+    "title": "How do I make money?",
+    "url": "https://create.roblox.com/docs/get-started/monetization",
+    "checked_on": "2026-12-11",
+    "section": "In-app purchases",
+    "finding": "반복 구매 상품과 일회 구매 패스를 구분하고, 인앱 상품 일반 수익 분배와 DevEx가 별개라고 안내한다. 다른 판매 채널·제휴·라이선스의 분배율로 확대하지 않는다."
+  },
+  "R-MONETIZATION-GUIDELINES": {
+    "title": "Monetization guidelines",
+    "url": "https://create.roblox.com/docs/production/monetization#guidelines",
+    "checked_on": "2026-12-11",
+    "section": "Guidelines / Presenting products",
+    "finding": "상품의 안내는 투명하고 정직해야 하며 이용자에게 구매 압박을 주는 표현을 구분한다. 타워 예시의 무료 완주와 꾸미기 상품 원칙은 수업 설계다."
+  },
+  "R-MARKETPLACE-RECEIPT": {
+    "title": "MarketplaceService",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService.md",
+    "checked_on": "2026-12-11",
+    "section": "ProcessReceipt / PromptProductPurchaseFinished / UserOwnsGamePassAsync",
+    "finding": "개발자 상품 지급은 서버 영수증 콜백에서 처리한다. 구매 창 종료는 성공 근거가 아니다. 재처리·서버 간 실행 가능성을 고려한 예제를 참고하되 수업용 코드는 아직 실행하지 않았다."
+  },
+  "R-ANALYTICS-FUNNEL": {
+    "title": "Funnel events",
+    "url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+    "checked_on": "2026-12-11",
+    "section": "Track one-time funnels / Use funnels to grow your game",
+    "finding": "단계별 이탈을 읽는 Plant Game 차트와 한 번만 일어나는 퍼널 이벤트 서버 예제가 있다. 실습 사례의 이탈 원인을 차트 한 장으로 단정하지 않는다."
+  },
+  "R-ANALYTICS-HOME": {
+    "title": "Analytics",
+    "url": "https://create.roblox.com/docs/production/analytics",
+    "checked_on": "2026-12-11",
+    "section": "Analytics Home / Monitor games / Grow your game with analytics",
+    "finding": "게임 목록과 통계 예시가 있다. 유입·재방문·결제·오류는 이 강의의 비교 질문이며 공식 대시보드 네 탭 명칭은 아니다."
+  },
+  "R-ANALYTICS-ACQUISITION": {
+    "title": "Acquisition",
+    "url": "https://create.roblox.com/docs/production/analytics/acquisition",
+    "checked_on": "2026-12-11",
+    "section": "Acquisition sources / Acquisition attribution",
+    "finding": "신규 이용자가 어느 경로에서 발견하고 플레이했는지 읽는다. 소스별 퍼널 캡처를 활용할 수 있다."
+  },
+  "R-ANALYTICS-RETENTION": {
+    "title": "Retention",
+    "url": "https://create.roblox.com/docs/production/analytics/retention",
+    "checked_on": "2026-12-11",
+    "section": "View retention metrics / Understand your new user cohorts / Improve day 1 retention",
+    "finding": "재방문 차트의 기준일은 최초 플레이 날짜다. 관측일이 충분히 지나지 않으면 7일·30일 자료가 비어 있을 수 있다. 공식 비교 그래프와 첫 이용 경험 개선 가이드를 읽었다."
+  },
+  "R-ANALYTICS-SALES-METRICS": {
+    "title": "Monetization analytics",
+    "url": "https://create.roblox.com/docs/production/analytics/monetization",
+    "checked_on": "2026-12-11",
+    "section": "View monetization metrics / Improve payer conversion rate / Improve average revenue per paying user",
+    "finding": "결제 전환율과 결제자당 평균 수익을 구분한다. 전체 유입 또는 모든 이용자를 분모로 둔 지표로 바꾸어 설명하지 않는다."
+  },
+  "R-SOCIAL-LINKS-HELP": {
+    "title": "Social Media Links for Experiences & Communities",
+    "url": "https://en.help.roblox.com/hc/en-us/articles/360000910966-Social-Media-Links-for-Experiences-Communities",
+    "checked_on": "2026-12-11",
+    "section": "Who’s Eligible / Where to Update",
+    "finding": "경험과 커뮤니티의 소셜 링크는 지정된 설정에서 관리한다. 연령 확인 16세 이상 및 지역 조건으로 노출되는 이용자가 제한된다. 게임 안에서 직접 공유하는 링크로 가르치지 않는다."
+  },
+  "R-STUDIO-COLLABORATION": {
+    "title": "Collaboration",
+    "url": "https://create.roblox.com/docs/projects/collaboration",
+    "checked_on": "2026-12-11",
+    "section": "Manage collaborators / Access a session / Collaborative scripting",
+    "finding": "공동 작업 세션과 협업자 권한 설정의 공식 화면이 있다. 수업의 팀 수와 담당 역할 배정은 공식 기능이나 Roblox 권장 조직 형태로 간주하지 않는다."
+  },
+  "R-DEVEX-EARNED-ROBUX": {
+    "title": "Earned Robux, Earned Robux Balance and DevEx Rates",
+    "url": "https://en.help.roblox.com/hc/en-us/articles/27984458742676-Earned-Robux-Earned-Robux-Balance-and-DevEx-Rates",
+    "checked_on": "2026-12-11",
+    "section": "What is Earned Robux?",
+    "finding": "직접 구매한 Robux와 기프트 카드 사용으로 받은 Robux는 DevEx에 적격하지 않다. 추정 Earned Robux 잔액과 실제 승인 결과는 구분한다. 환율은 수업에 제시하지 않는다."
+  },
+  "R-ADS-IMMERSIVE": {
+    "title": "Immersive ads",
+    "url": "https://create.roblox.com/docs/production/monetization/immersive-ads.md",
+    "checked_on": "2026-12-11",
+    "section": "Insert ad units / Billboards / Publisher eligibility",
+    "finding": "Block Part(8×4.5~32×18 studs)에 AdGui를 추가하고 Face를 지정하며 EnableVideoAds로 영상 광고를 허용한다. 송출에는 공개 게임, 13세 이상, 본인 인증·2단계 인증, 승인된 설문, 월 순 방문자 2,000명 등이 필요하며 송출은 보장되지 않는다."
+  },
+  "R-ADS-REWARDED": {
+    "title": "Rewarded video ads",
+    "url": "https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md",
+    "checked_on": "2026-12-11",
+    "section": "Implement rewarded video ads / Video ad setup / Eligibility requirements",
+    "finding": "보상은 개발자 상품이다. Monetization > Ads > Settings에서 Serving enabled를 켜고 클라이언트의 가용성 확인, 서버의 ShowRewardedVideoAdAsync, ProcessReceipt 지급으로 구현한다. 시청 강요·Robux·무작위 보상은 금지되며 월 순 방문자 2,000명 등의 자격이 있다."
+  },
+  "R-INVITE-PROMPT": {
+    "title": "Player invite prompts",
+    "url": "https://create.roblox.com/docs/production/promotion/invite-prompts.md",
+    "checked_on": "2026-12-11",
+    "section": "Prompt an invite",
+    "finding": "CanSendGameInviteAsync를 pcall로 확인한 뒤 PromptGameInvite로 초대 창을 연다."
+  },
+  "R-REFERRAL": {
+    "title": "Friend referral system",
+    "url": "https://create.roblox.com/docs/production/promotion/referral-system.md",
+    "checked_on": "2026-12-11",
+    "section": "Set up a referral event / Create a reward banner / Prevent referral system abuse",
+    "finding": "Player:GetJoinData().ReferredByPlayerId로 초대자를 확인한다. 일회 보상 기록을 권장하며 Engagement > Referral Rewards에서 보상 배너를 게시한다."
+  },
+  "R-DATASTORE-UPDATEASYNC": {
+    "title": "GlobalDataStore",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore.md",
+    "checked_on": "2026-12-11",
+    "section": "UpdateAsync",
+    "finding": "UpdateAsync는 쓰기 전에 현재 값을 읽어 변환 함수에 전달하므로 여러 서버의 갱신에 SetAsync보다 안전하다."
+  },
+  "R-ANALYTICS-FUNNEL-API": {
+    "title": "AnalyticsService",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService.md",
+    "checked_on": "2026-12-11",
+    "section": "LogOnboardingFunnelStepEvent",
+    "finding": "서명은 (player, step, stepName, customFields?)이며 단계는 1~100이고 건너뛴 중간 단계는 완료로 간주한다."
+  },
+  "R-ANALYTICS-EVENT-CHECK": {
+    "title": "Event types",
+    "url": "https://create.roblox.com/docs/production/analytics/event-types.md",
+    "checked_on": "2026-12-11",
+    "section": "Validate your event tracking",
+    "finding": "퍼널 차트는 보통 24시간 뒤 나타난다. Analytics의 Funnel 페이지에서 View Events를 누르면 거의 실시간의 최근 이벤트 목록을 보고 새로고침할 수 있다."
+  },
+  "R-PROXIMITY-PROMPT": {
+    "title": "Proximity prompts",
+    "url": "https://create.roblox.com/docs/ui/proximity-prompts.md",
+    "checked_on": "2026-12-11",
+    "section": "Create proximity prompts / Customize proximity prompts",
+    "finding": "ProximityPrompt를 Part·Model·Attachment의 자식으로 추가한다. ObjectText·ActionText·RequiresLineOfSight를 설정할 수 있고 사용자가 키를 누르면 Triggered가 발생한다."
   }
 }

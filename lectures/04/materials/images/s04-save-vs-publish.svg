@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" font-family="'Noto Sans KR', Arial, sans-serif">
+  <rect width="400" height="220" fill="#ffffff"/>
+  <rect x="10" y="10" width="380" height="95" rx="10" fill="#f2f5f3" stroke="#c9d6cf"/>
+  <text x="28" y="50" font-size="27" font-weight="700" fill="#17201c">Save to Roblox</text>
+  <text x="28" y="86" font-size="22" fill="#55635c">Cloud save · not live</text>
+  <rect x="10" y="115" width="380" height="95" rx="10" fill="#256747"/>
+  <text x="28" y="155" font-size="27" font-weight="700" fill="#ffffff">Publish to Roblox</text>
+  <text x="28" y="191" font-size="22" fill="#ffffff">New live version</text>
+</svg>
