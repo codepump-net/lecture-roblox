@@ -100,7 +100,7 @@
       "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals",
       "https://create.roblox.com/docs/reference/engine/classes/Players"
     ],
-    "review_note": "Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 GetDataStore, pcall, GetAsync, DataLoaded 설정 및 PlayerAdded 연결 발췌다."
+    "review_note": "Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 GetDataStore, pcall, GetAsync, 기록 복원, DataLoaded 설정 및 PlayerAdded 연결 발췌다. 실패 시 warn, 완료 print, 먼저 들어온 플레이어를 불러오는 반복문은 생략했다."
   },
   {
     "number": 8,
@@ -121,7 +121,7 @@
       "https://create.roblox.com/docs/reference/engine/classes/Players",
       "https://create.roblox.com/docs/reference/engine/classes/DataModel"
     ],
-    "review_note": "Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 DataLoaded 가드, payload 테이블 SetAsync, PlayerRemoving 및 game:BindToClose 연결 발췌다."
+    "review_note": "Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 DataLoaded 가드, payload 테이블 SetAsync, PlayerRemoving 및 game:BindToClose 연결 발췌다. 원본의 저장 완료 print와 저장 실패 warn은 생략했다."
   },
   {
     "number": 9,
@@ -150,33 +150,37 @@
     "source_ids": [
       "R-DATASTORE-BASICS",
       "R-STUDIO-OUTPUT",
-      "R-TEST-MODE"
+      "R-TEST-MODE",
+      "R-RECORDS-ATTRIBUTES"
     ],
     "sources": [
       "https://create.roblox.com/docs/cloud-services/data-stores",
       "https://create.roblox.com/docs/studio/output.md",
-      "https://create.roblox.com/docs/studio/testing-modes.md"
+      "https://create.roblox.com/docs/studio/testing-modes.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
     ],
-    "review_note": "Day4(132739577354671)에서 DataStoreServer와 UpgradeServer Attribute 연동을 실제 구현하고 Play 1 → Stop([DataStore] 저장 완료) → Play 2([DataStore] 불러오기 완료 · COINS 20 · JumpHeight=9)를 실측 검증했다."
+    "review_note": "Day4(132739577354671)에서 DataStoreServer와 UpgradeServer Attribute 연동을 실제 구현하고 Play 1 → Stop([DataStore] 저장 완료) → Play 2([DataStore] 불러오기 완료 · COINS 20 · JumpHeight=9)를 실측 검증했다. 완주 효과음은 Finished 속성 신호로 바꾼 뒤, Studio Play에서 저장된 Clears를 불러올 때 ClearSFX가 재생되지 않고 완주할 때 재생되는 것을 확인했다."
   },
   {
     "number": 11,
     "id": "global-top100-board",
     "kind": "content",
-    "title": "확장 · 전 세계 TOP 100",
+    "title": "확장 · 전 세계 TOP 10",
     "subtitle": "게임 전체의 완주 순위를 보여주는 로비 게시판",
     "status": "verified",
     "source_ids": [
       "R-DATASTORE-BASICS",
       "R-ORDERED-DATASTORE",
-      "R-UI-SURFACEGUI"
+      "R-UI-SURFACEGUI",
+      "R-RECORDS-ATTRIBUTES"
     ],
     "sources": [
       "https://create.roblox.com/docs/cloud-services/data-stores",
       "https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore",
-      "https://create.roblox.com/docs/ui/in-experience-containers.md"
+      "https://create.roblox.com/docs/ui/in-experience-containers.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
     ],
-    "review_note": "게임 범위 저장, 정수 기록의 정렬 조회, 3D 파트 표면의 UI 표시를 공식 문서 및 Day4 서버 소스와 대조했다. 기존 실행 캡처의 검증 범위는 기록 1건 표시다."
+    "review_note": "게임 범위 저장, 정수 기록의 정렬 조회, 3D 파트 표면의 UI 표시를 공식 문서 및 Day4 서버 소스와 대조했다. 2026-12-11 실행 캡처의 검증 범위는 기록 1건의 표시 이름·완주 횟수 표시다. Day4의 Studio Play에서 BoardGui를 Top10Board 안에 둔 뒤, 임시 저장소로 기록 21건 중 상위 10건이 높은 순으로 게시판 안에 모두 보이는 것, 완주 약 1초 뒤 갱신, 갱신 요청이 겹쳐도 행이 중복되지 않는 것을 확인했다. 게시판 위 마우스 휠 스크롤은 목록을 움직이지 않았고, 같은 입력으로 일반 화면 GUI는 스크롤됐다."
   },
   {
     "number": 12,
@@ -207,14 +211,16 @@
     "source_ids": [
       "R-DATASTORE-BASICS",
       "R-ORDERED-DATASTORE",
+      "R-RECORDS-ATTRIBUTES",
       "R-LUAU-PCALL"
     ],
     "sources": [
       "https://create.roblox.com/docs/cloud-services/data-stores",
       "https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
       "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals"
     ],
-    "review_note": "사용자 ID 키, SetAsync의 값 저장, OrderedDataStore 정수 요건, 보호 호출을 공식 문서와 대조했다. 코드는 Day4 syncPlayerRank의 핵심 줄이다. 예시 ID는 실제 실행 기록이 아니다."
+    "review_note": "사용자 ID 키, SetAsync의 값 저장, OrderedDataStore 정수 요건, 속성 읽기, 보호 호출을 공식 문서와 대조했다. 코드는 Day4 syncPlayerRank의 핵심 줄이다. DataLoaded가 true일 때 leaderstats가 있다는 것은 DataStoreServer의 실행 순서로 확인했다. 예시 ID는 실제 실행 기록이 아니다."
   },
   {
     "number": 14,
@@ -226,18 +232,20 @@
     "source_ids": [
       "R-ORDERED-DATASTORE",
       "R-PAGES-CURRENT",
-      "R-PLAYER-USERNAME-LOOKUP",
+      "R-USER-INFOS",
+      "R-DISPLAY-NAME",
       "R-UI-LABELS",
       "R-LUAU-PCALL"
     ],
     "sources": [
       "https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore",
       "https://create.roblox.com/docs/reference/engine/classes/Pages#GetCurrentPage",
-      "https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync",
+      "https://create.roblox.com/docs/reference/engine/classes/UserService#GetUserInfosByUserIdsAsync",
+      "https://create.roblox.com/docs/reference/engine/classes/Player#DisplayName",
       "https://create.roblox.com/docs/ui/labels.md",
       "https://create.roblox.com/docs/reference/engine/globals/LuaGlobals"
     ],
-    "review_note": "정렬과 첫 페이지 반환, 항목의 키·값, 사용자 ID로 계정 이름 조회 및 텍스트 표시를 공식 문서와 Day4 구현에 대조했다. 원본의 조회 구간과 addText 이름 표시 호출을 남긴 설명용 축약이며 가상 예시는 실제 실행 검증이 아니다."
+    "review_note": "정렬과 첫 페이지 반환, 항목의 키·값, 사용자 ID로 표시 이름 조회 및 텍스트 표시를 공식 문서와 Day4 구현에 대조했다. 원본의 조회·이름 찾기 구간과 addText 이름 표시 호출을 남긴 설명용 축약이며 가상 예시는 실제 실행 검증이 아니다. Day4 Studio Play에서 갱신 세 번을 겹쳐도 행이 중복되지 않았다."
   },
   {
     "number": 15,
@@ -271,7 +279,7 @@
       "https://create.roblox.com/docs/players/leaderboards.md",
       "https://create.roblox.com/docs/projects/client-server.md"
     ],
-    "review_note": "공식 Studio 문서에서 서버 한 개와 2인 클라이언트 실행·종료 절차를 확인했다. 개인 코인·완주가 섞이지 않아야 한다는 판정과 이미지 숫자는 수업 설계이며 실측 증거가 아니다."
+    "review_note": "공식 Studio 문서에서 서버 한 개와 2인 클라이언트 실행·종료 절차를 확인했다. 개인 코인·완주가 섞이지 않아야 한다는 판정과 이미지 숫자는 수업 설계이며 실측 증거가 아니다. 체크포인트 색 설명은 3일차 CheckpointServer와 4일차 materials/scripts의 CheckpointServer·HudClient 원본을 대조한 것이다. LocalScript가 클라이언트에서 실행된다는 점은 공식 문서로 확인했다. 클라이언트에서 바꾼 색이 다른 창에 보이지 않는다는 문장은 확인한 공식 문서에서 찾지 못했고 2인 시험으로 실행 검증하지 않았으므로 수업 전에 직접 확인한다."
   },
   {
     "number": 17,
@@ -471,25 +479,86 @@
   },
   {
     "number": 27,
-    "id": "spring-pass-jump",
+    "id": "spring-pass-prompt",
     "kind": "content",
-    "title": "구매 창과 스프링 점프",
-    "subtitle": "E를 누르면 구매 창 또는 높은 점프",
+    "title": "스프링 구매 창",
+    "subtitle": "패스가 없으면 E로 구매 창 열기",
     "status": "verified",
     "source_ids": [
       "R-MONETIZATION-PASSES",
       "R-PROXIMITY-PROMPT",
+      "R-PROXIMITY-PROMPT-CLASS",
       "R-CLIENT-SERVER-VALIDATION"
     ],
     "sources": [
       "https://create.roblox.com/docs/production/monetization/passes",
       "https://create.roblox.com/docs/ui/proximity-prompts.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md",
       "https://create.roblox.com/docs/scripting/security/client-server-boundary.md"
     ],
-    "review_note": "공식 구매 창 호출과 ProximityPrompt.Triggered를 대조했다. 수업 장소의 Play에서 임시 프롬프트와 같은 속도로 E 입력 후 약 25스터드 상승을 확인했다. Day4의 Server & Clients에서 미소유 플레이어의 구매 창, 테스트 구매, 이후 약 25스터드 점프를 확인했고 제작자 계정은 이미 소유로 조회되는 것을 확인했다."
+    "review_note": "공식 구매 창 호출과 ProximityPrompt.Triggered·기본 키 E를 대조했다. Day4의 Studio Play에서 미소유 상태를 임시로 만들어 E를 눌렀을 때 구매 창이 열리는 것을 확인했다(제작자 계정이라 이미 보유 문구 표시). 실제 미소유 계정의 테스트 구매는 이전 코드로만 확인했다."
   },
   {
     "number": 28,
+    "id": "spring-pass-equip",
+    "kind": "content",
+    "title": "팔에 끼우는 스프링",
+    "subtitle": "스프링 복사본을 팔 액세서리로 만들기",
+    "status": "verified",
+    "source_ids": [
+      "R-ACCESSORY",
+      "R-HUMANOID-ADDACCESSORY",
+      "R-ACCESSORY-POINTS",
+      "R-CLIENT-SERVER"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/Accessory.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+      "https://create.roblox.com/docs/avatar/rigid-accessories/specifications.md",
+      "https://create.roblox.com/docs/projects/client-server.md"
+    ],
+    "review_note": "공식 Accessory와 Humanoid:AddAccessory의 같은 이름 Attachment 결합, 어깨 부착점 이름, 서버 복제를 대조했다. Day4의 Studio Play에서 제작자 계정으로 스프링이 오른팔에 끼워지는 것을 화면으로 확인했다. 다른 플레이어 화면의 표시는 확인하지 않았다."
+  },
+  {
+    "number": 29,
+    "id": "spring-pass-hotbar",
+    "kind": "content",
+    "title": "핫바로 착용·해제",
+    "subtitle": "E로 핫바에 담고 숫자키로 켜고 끄기",
+    "status": "verified",
+    "source_ids": [
+      "R-TOOL-HOTBAR",
+      "R-HUMANOID-EQUIP",
+      "R-PROXIMITY-PROMPT-CLASS"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/Tool.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+      "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md"
+    ],
+    "review_note": "공식 Tool의 핫바 표시·RequiresHandle·Equipped·Unequipped와 Humanoid:EquipTool, ProximityPrompt.Triggered의 Player 전달을 대조했다. Day4의 Studio Play에서 E 착용, 숫자 1로 해제·재착용, E 재착용을 확인했고 핫바에 스프링 칸이 표시됐다."
+  },
+  {
+    "number": 30,
+    "id": "spring-pass-boost",
+    "kind": "content",
+    "title": "착용 중 최대 능력치",
+    "subtitle": "팔에 스프링이 있으면 점프·속도 최대",
+    "status": "verified",
+    "source_ids": [
+      "R-HUMANOID-MOVEMENT",
+      "R-CHILD-EVENTS",
+      "R-RECORDS-ATTRIBUTES"
+    ],
+    "sources": [
+      "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
+      "https://create.roblox.com/docs/reference/engine/classes/Instance.md"
+    ],
+    "review_note": "공식 JumpHeight·WalkSpeed, ChildAdded·ChildRemoved, Attribute 읽기를 대조했다. 최대치는 이 수업 GameConfig의 설계값이다. Day4의 Studio Play에서 E 착용 시 13·28, 숫자 1로 해제하면 산 단계 값, 착용 중 점프 강화를 사도 13·28 유지, 착용한 채 쓰러진 뒤 부활하면 산 단계 값으로 돌아오는 것을 확인했다."
+  },
+  {
+    "number": 31,
     "id": "immersive-ad-billboard",
     "kind": "content",
     "title": "게임 속 광고판",
@@ -504,7 +573,7 @@
     "review_note": "공식 Immersive ads의 Billboards 삽입 절차, 크기 범위, 게시자 자격을 대조했다. Studio 삽입과 실제 광고 송출은 실행 검증하지 않았다."
   },
   {
-    "number": 29,
+    "number": 32,
     "id": "rewarded-video-ad",
     "kind": "content",
     "title": "보상형 영상 광고",
@@ -519,7 +588,7 @@
     "review_note": "공식 Rewarded video ads의 설정 경로, API 흐름, ProcessReceipt 지급, 자격과 보상 제한을 대조했다. 광고 재생은 실행 검증하지 않았다."
   },
   {
-    "number": 30,
+    "number": 33,
     "id": "ethical-monetization",
     "kind": "content",
     "title": "공정한 판매 상품 설계",
@@ -536,7 +605,7 @@
     "review_note": "공식 지침의 투명한 상품 제시와 불필요한 구매 압박을 수업 사례로 연결했다. 사례 카드와 무료 완주 기준은 교육 설계다."
   },
   {
-    "number": 31,
+    "number": 34,
     "id": "chapter-03",
     "kind": "chapter",
     "title": "분석·운영·홍보와 2단계",
@@ -547,7 +616,7 @@
     "review_note": ""
   },
   {
-    "number": 32,
+    "number": 35,
     "id": "live-growth-loop",
     "kind": "content",
     "title": "공개 후 운영 질문",
@@ -572,7 +641,7 @@
     "review_note": "공식 도구의 기능을 네 가지 수업 질문으로 묶었다. Monetization은 수익화 개요와 판매 데이터를 구분해 볼 수 있는 영역이다."
   },
   {
-    "number": 33,
+    "number": 36,
     "id": "analytics-kpis",
     "kind": "content",
     "title": "핵심 지표 읽기",
@@ -595,7 +664,7 @@
     "review_note": "공식 재방문 집계 단위, 결제 전환, 오류 필터를 대조했다. 전체 KPI 활성화 요건과 예시 계산은 강사 노트에 기록했다."
   },
   {
-    "number": 34,
+    "number": 37,
     "id": "funnel-event-code",
     "kind": "content",
     "title": "퍼널 이벤트 붙이기",
@@ -612,7 +681,7 @@
     "review_note": "공식 Funnel events의 서버 전용·일회성 퍼널 호출과 API 서명을 대조했다. 모의 서비스로 세 단계가 한 번씩만 기록되는 것을 확인했다. 게시 게임의 실제 수집은 검증하지 않았다."
   },
   {
-    "number": 35,
+    "number": 38,
     "id": "funnel-event-check",
     "kind": "content",
     "title": "이벤트 수집 확인",
@@ -629,7 +698,7 @@
     "review_note": "공식 Validate your event tracking의 View Events 경로와 24시간 지연, Studio 미전송 조건을 대조했다. 수업 게임으로 확인한 화면은 아니다."
   },
   {
-    "number": 36,
+    "number": 39,
     "id": "metric-diagnosis",
     "kind": "content",
     "title": "지표로 개선점 찾기",
@@ -646,7 +715,7 @@
     "review_note": "공식 Plant Game 차트를 이탈 위치 읽기에 사용했다. 타워의 단계·가설·변경 대조는 교육 설계다."
   },
   {
-    "number": 37,
+    "number": 40,
     "id": "safe-updates-migration",
     "kind": "content",
     "title": "새 버전과 서버 재시작",
@@ -663,7 +732,7 @@
     "review_note": "현행 Server management 가이드에 맞췄다. Studio 기록과 운영 재시작의 차이를 가르치며, 무중단을 보장하지 않는다."
   },
   {
-    "number": 38,
+    "number": 41,
     "id": "events-community-liveops",
     "kind": "content",
     "title": "이벤트와 업데이트 공지",
@@ -678,7 +747,7 @@
     "review_note": "이벤트와 공지 알림의 대상을 구분하고, 날짜·장소·공개 범위는 이벤트 설정으로 한정했다."
   },
   {
-    "number": 39,
+    "number": 42,
     "id": "home-discovery-thumbnails",
     "kind": "content",
     "title": "홈 추천과 썸네일",
@@ -695,7 +764,7 @@
     "review_note": "공식 추천의 후보 선정과 순위 결정, 별도 홈용 이미지, 활성 이미지 두 장 이상 조건을 대조했다. 노출이나 결과 개선을 보장하지 않는다."
   },
   {
-    "number": 40,
+    "number": 43,
     "id": "ads-manager-external",
     "kind": "content",
     "title": "광고와 외부 홍보",
@@ -718,7 +787,7 @@
     "review_note": "현행 Ads Manager 목표·리포트, 광고와 자연 추천의 관계, Roblox 소셜 링크 표시 조건을 공식 원문과 대조했다. 집행 실습이 아니다."
   },
   {
-    "number": 41,
+    "number": 44,
     "id": "friend-invite-button",
     "kind": "content",
     "title": "친구 초대 버튼",
@@ -733,7 +802,7 @@
     "review_note": "공식 Player invite prompts의 확인 후 호출 순서를 따른 LocalScript다. 문법 컴파일만 확인했으며 초대 창은 실행 검증하지 않았다."
   },
   {
-    "number": 42,
+    "number": 45,
     "id": "friend-referral-reward",
     "kind": "content",
     "title": "친구 초대 보상",
@@ -747,6 +816,6 @@
       "https://create.roblox.com/docs/production/promotion/referral-system.md",
       "https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore.md"
     ],
-    "review_note": "공식 Friend referral system의 ReferredByPlayerId, 중복 지급 방지, 보상 배너와 UpdateAsync를 대조했다. 모의 서비스로 첫 지급·재지급 차단·초대 없음·초대자 부재·저장 오류를 확인했다. 실제 초대 입장은 검증하지 않았다."
+    "review_note": "공식 Friend referral system의 ReferredByPlayerId, 중복 지급 방지, 보상 배너와 UpdateAsync를 대조했다. 모의 서비스로 첫 지급·재지급 차단·초대자 부재·저장 오류를 확인했다. Day4 Studio Play에서 초대 없이 들어오면 ReferredByPlayerId가 nil이고 이전 코드는 GetPlayerByUserId(nil) 오류가 나는 것을 확인해 nil 확인 줄을 더했고, 고친 코드는 오류 없이 끝났다. 실제 초대 입장은 검증하지 않았다."
   }
 ]

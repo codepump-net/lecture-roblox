@@ -821,9 +821,9 @@
   "R-UI-SURFACEGUI": {
     "title": "In-game UI containers",
     "url": "https://create.roblox.com/docs/ui/in-experience-containers.md",
-    "checked_on": "2026-12-09",
-    "section": "Surface UI (Face, Size) / Billboard UI",
-    "finding": "SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다."
+    "checked_on": "2026-12-11",
+    "section": "Surface UI (Face, Size, Warning) / Billboard UI",
+    "finding": "SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다. SurfaceGui 안의 버튼 같은 대화형 UI는 플레이어의 PlayerGui 안에 있을 때만 입력을 받는다."
   },
   "R-UI-LABELS": {
     "title": "Text & image labels",
@@ -1054,7 +1054,7 @@
     "url": "https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore",
     "checked_on": "2026-12-11",
     "section": "Description / OrderedDataStore Basics / GetSortedAsync",
-    "finding": "OrderedDataStore는 GlobalDataStore 계열이며 저장 값은 정수여야 한다. 버전 관리와 메타데이터를 지원하지 않는다. GetSortedAsync는 정렬된 항목을 DataStorePages로 반환하며, 첫 인수가 false이면 높은 값부터 정렬하고 두 번째 인수 100은 한 페이지에 담을 최대 항목 수다. 해당 페이지가 반드시 100건으로 채워지는 것은 아니다."
+    "finding": "OrderedDataStore는 GlobalDataStore 계열이며 저장 값은 정수여야 한다. 버전 관리와 메타데이터를 지원하지 않는다. GetSortedAsync는 정렬된 항목을 DataStorePages로 반환하며, 첫 인수가 false이면 높은 값부터 정렬하고 두 번째 인수 pagesize는 한 페이지의 항목 수로 기본값은 50, 최대값은 100이다. 해당 페이지가 반드시 그 수만큼 채워지는 것은 아니다."
   },
   "R-DATASTORE-LIMITS": {
     "title": "Data store error codes and limits",
@@ -1070,12 +1070,19 @@
     "section": "GetCurrentPage",
     "finding": "GetCurrentPage()는 현재 페이지의 항목 배열을 반환한다. 이 예제는 GetSortedAsync로 결과를 받은 직후 호출하므로 첫 페이지의 항목만 읽는다."
   },
-  "R-PLAYER-USERNAME-LOOKUP": {
-    "title": "Players — GetNameFromUserIdAsync",
-    "url": "https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync",
+  "R-DISPLAY-NAME": {
+    "title": "Player — DisplayName",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Player#DisplayName",
     "checked_on": "2026-12-11",
-    "section": "GetNameFromUserIdAsync",
-    "finding": "GetNameFromUserIdAsync는 사용자 ID에 대응하는 계정 사용자 이름을 문자열로 반환한다. 해당 ID의 계정이 없으면 오류가 나므로 필요하면 pcall로 감싸며, 결과를 캐시할 수 있다."
+    "section": "DisplayName / Usage Notes",
+    "finding": "DisplayName은 다른 사람에게 보이는 이름이며 고유하지 않아 같은 서버의 두 플레이어가 같은 이름을 쓸 수 있다. 플레이어를 고유하게 식별할 때는 UserId를 사용한다."
+  },
+  "R-USER-INFOS": {
+    "title": "UserService — GetUserInfosByUserIdsAsync",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/UserService#GetUserInfosByUserIdsAsync",
+    "checked_on": "2026-12-11",
+    "section": "GetUserInfosByUserIdsAsync",
+    "finding": "GetUserInfosByUserIdsAsync는 사용자 ID 배열을 받아 사용자 정보 배열을 반환하며 순서가 입력과 다를 수 있어 Id로 대조한다. 유효하지 않은 ID는 결과에서 빠질 수 있다. 표시 이름이 없으면 DisplayName에 계정 이름이 들어가고, 이름은 바뀔 수 있다. 외부 웹 요청이라 대기하고 실패할 수 있으므로 pcall로 감싸며, 분당 250개 결과 제한이 있다."
   },
   "R-PUBLISH-THUMBNAILS": {
     "title": "Thumbnails",
@@ -1216,5 +1223,54 @@
     "checked_on": "2026-12-11",
     "section": "Create proximity prompts / Customize proximity prompts",
     "finding": "ProximityPrompt를 Part·Model·Attachment의 자식으로 추가한다. ObjectText·ActionText·RequiresLineOfSight를 설정할 수 있고 사용자가 키를 누르면 Triggered가 발생한다."
+  },
+  "R-PROXIMITY-PROMPT-CLASS": {
+    "title": "ProximityPrompt",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md",
+    "checked_on": "2026-12-11",
+    "section": "Property: KeyboardKeyCode / ActionText · Event: Triggered",
+    "finding": "KeyboardKeyCode의 기본값은 E다. ActionText는 사용자에게 보이는 행동 문구이며 Triggered는 프롬프트를 누른 Player를 전달한다."
+  },
+  "R-ACCESSORY": {
+    "title": "Accessory",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Accessory.md",
+    "checked_on": "2026-12-11",
+    "section": "Description",
+    "finding": "Accessory는 캐릭터가 착용하는 항목이며 Handle 안에 Attachment를 둔다. 캐릭터 신체의 Attachment와 이름이 같으면 서로 결합한다."
+  },
+  "R-HUMANOID-ADDACCESSORY": {
+    "title": "Humanoid",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "checked_on": "2026-12-11",
+    "section": "Method: Humanoid:AddAccessory",
+    "finding": "AddAccessory는 Handle의 Attachment와 이름이 같은 캐릭터 Attachment를 찾아 Handle을 그 부위에 연결하고 두 Attachment의 위치를 일치시킨다."
+  },
+  "R-ACCESSORY-POINTS": {
+    "title": "Rigid accessory specifications",
+    "url": "https://create.roblox.com/docs/avatar/rigid-accessories/specifications.md",
+    "checked_on": "2026-12-11",
+    "section": "Attachment points",
+    "finding": "Shoulder 액세서리가 쓸 수 있는 부착점에 RightShoulderAttachment가 있다."
+  },
+  "R-TOOL-HOTBAR": {
+    "title": "Tool",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Tool.md",
+    "checked_on": "2026-12-11",
+    "section": "Description / Property: RequiresHandle / Event: Equipped · Unequipped",
+    "finding": "Backpack의 도구는 화면 아래 아이콘으로 보이고 장착하면 캐릭터로 옮겨진다. RequiresHandle이 false면 Handle이 없어도 된다. Equipped는 장착할 때, Unequipped는 Backpack에 넣을 때 발생한다."
+  },
+  "R-HUMANOID-EQUIP": {
+    "title": "Humanoid",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "checked_on": "2026-12-11",
+    "section": "Method: Humanoid:EquipTool",
+    "finding": "EquipTool은 지정한 Tool을 장착시키며 먼저 장착 중인 도구를 모두 해제한다."
+  },
+  "R-CHILD-EVENTS": {
+    "title": "Instance",
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Instance.md",
+    "checked_on": "2026-12-11",
+    "section": "Event: ChildAdded / Event: ChildRemoved",
+    "finding": "ChildAdded는 객체가 이 Instance의 자식이 된 뒤, ChildRemoved는 자식이 빠진 뒤 발생한다."
   }
 }

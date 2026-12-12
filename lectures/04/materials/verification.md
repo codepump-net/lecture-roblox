@@ -13,11 +13,11 @@
 | 7 | DataStore 불러오기 코드 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals), [R-PLAYERS-LIFECYCLE](https://create.roblox.com/docs/reference/engine/classes/Players) |
 | 8 | DataStore 저장 코드 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals), [R-PLAYERS-LIFECYCLE](https://create.roblox.com/docs/reference/engine/classes/Players), [R-DATAMODEL-BINDTOCLOSE](https://create.roblox.com/docs/reference/engine/classes/DataModel) |
 | 9 | 강화 단계 속성 연동 | verified | [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-HUMANOID-MOVEMENT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) |
-| 10 | 실습 ② 저장 구현과 재접속 검증 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md) |
-| 11 | 확장 · 전 세계 TOP 100 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md) |
+| 10 | 실습 ② 저장 구현과 재접속 검증 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-STUDIO-OUTPUT](https://create.roblox.com/docs/studio/output.md), [R-TEST-MODE](https://create.roblox.com/docs/studio/testing-modes.md), [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
+| 11 | 확장 · 전 세계 TOP 10 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-UI-SURFACEGUI](https://create.roblox.com/docs/ui/in-experience-containers.md), [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
 | 12 | OrderedDataStore | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-DATASTORE-LIMITS](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits) |
-| 13 | 완주 기록의 순위 저장 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) |
-| 14 | 순위 조회와 게시판 표시 | verified | [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-PAGES-CURRENT](https://create.roblox.com/docs/reference/engine/classes/Pages#GetCurrentPage), [R-PLAYER-USERNAME-LOOKUP](https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) |
+| 13 | 완주 기록의 순위 저장 | verified | [R-DATASTORE-BASICS](https://create.roblox.com/docs/cloud-services/data-stores), [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) |
+| 14 | 순위 조회와 게시판 표시 | verified | [R-ORDERED-DATASTORE](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore), [R-PAGES-CURRENT](https://create.roblox.com/docs/reference/engine/classes/Pages#GetCurrentPage), [R-USER-INFOS](https://create.roblox.com/docs/reference/engine/classes/UserService#GetUserInfosByUserIdsAsync), [R-DISPLAY-NAME](https://create.roblox.com/docs/reference/engine/classes/Player#DisplayName), [R-UI-LABELS](https://create.roblox.com/docs/ui/labels.md), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) |
 | 15 | 2인 테스트 실행 방법 | verified | [R-STUDIO-MULTICLIENT](https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation) |
 | 16 | 2인 멀티플레이 검증 | verified | [R-STUDIO-MULTICLIENT](https://create.roblox.com/docs/studio/testing-modes.md#multi-client-simulation), [R-MULTICLIENT-PLAYERLIST](https://create.roblox.com/docs/players/leaderboards.md), [R-CLIENT-SERVER](https://create.roblox.com/docs/projects/client-server.md) |
 | 17 | 저장과 배포 | verified | [R-PLACE-FILE](https://create.roblox.com/docs/projects/place-files.md), [R-PUBLISH-CREATE](https://create.roblox.com/docs/production/publishing/publish-games-and-places#publish-games), [R-PUBLISH-START-PLACE](https://create.roblox.com/docs/projects/configure-games#allow-copying), [R-PUBLISH-VERSION](https://create.roblox.com/docs/projects/version-history), [R-PUBLISH-AUDIENCE](https://create.roblox.com/docs/production/publishing/publish-games-and-places#target-audience), [R-PUBLISH-PLAYTEST](https://create.roblox.com/docs/production/publishing/publish-games-and-places#invite-early-testers), [R-PUBLISH-DETAIL-LINK](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link), [R-PUBLISH-REQUIREMENTS](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-requirements), [R-PUBLISH-UPDATES](https://create.roblox.com/docs/projects/update-games) |
@@ -30,22 +30,39 @@
 | 24 | 크리에이터 보상과 DevEx | verified | [R-CREATOR-REWARDS](https://create.roblox.com/docs/creator-rewards), [R-DEVEX-PROGRAM](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements), [R-DEVEX-EARNED-ROBUX](https://en.help.roblox.com/hc/en-us/articles/27984458742676-Earned-Robux-Earned-Robux-Balance-and-DevEx-Rates) |
 | 25 | 스프링 패스 준비 | verified | [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes), [R-PROXIMITY-PROMPT](https://create.roblox.com/docs/ui/proximity-prompts.md) |
 | 26 | 패스 확인과 지급 | verified | [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes), [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-LUAU-PCALL](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) |
-| 27 | 구매 창과 스프링 점프 | verified | [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes), [R-PROXIMITY-PROMPT](https://create.roblox.com/docs/ui/proximity-prompts.md), [R-CLIENT-SERVER-VALIDATION](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) |
-| 28 | 게임 속 광고판 | verified | [R-ADS-IMMERSIVE](https://create.roblox.com/docs/production/monetization/immersive-ads.md) |
-| 29 | 보상형 영상 광고 | verified | [R-ADS-REWARDED](https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md) |
-| 30 | 공정한 판매 상품 설계 | verified | [R-MONETIZATION-GUIDELINES](https://create.roblox.com/docs/production/monetization#guidelines), [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes) |
-| 31 | 분석·운영·홍보와 2단계 | curriculum | — |
-| 32 | 공개 후 운영 질문 | verified | [R-ANALYTICS-HOME](https://create.roblox.com/docs/production/analytics), [R-ANALYTICS-DASHBOARD](https://create.roblox.com/docs/production/analytics/analytics-dashboard), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention), [R-ANALYTICS-SALES-METRICS](https://create.roblox.com/docs/production/analytics/monetization), [R-ANALYTICS-ERROR-REPORT](https://create.roblox.com/docs/production/analytics/error-report) |
-| 33 | 핵심 지표 읽기 | verified | [R-ANALYTICS-DASHBOARD](https://create.roblox.com/docs/production/analytics/analytics-dashboard), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention), [R-ANALYTICS-SALES-METRICS](https://create.roblox.com/docs/production/analytics/monetization), [R-ANALYTICS-ERROR-REPORT](https://create.roblox.com/docs/production/analytics/error-report) |
-| 34 | 퍼널 이벤트 붙이기 | verified | [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events), [R-ANALYTICS-FUNNEL-API](https://create.roblox.com/docs/reference/engine/classes/AnalyticsService.md) |
-| 35 | 이벤트 수집 확인 | verified | [R-ANALYTICS-EVENT-CHECK](https://create.roblox.com/docs/production/analytics/event-types.md), [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events) |
-| 36 | 지표로 개선점 찾기 | verified | [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention) |
-| 37 | 새 버전과 서버 재시작 | verified | [R-PUBLISH-VERSION](https://create.roblox.com/docs/projects/version-history), [R-PUBLISH-UPDATES](https://create.roblox.com/docs/projects/update-games) |
-| 38 | 이벤트와 업데이트 공지 | verified | [R-EXPERIENCE-EVENTS](https://create.roblox.com/docs/production/promotion/experience-events) |
-| 39 | 홈 추천과 썸네일 | verified | [R-HOME-DISCOVERY](https://create.roblox.com/docs/discovery), [R-PUBLISH-THUMBNAILS](https://create.roblox.com/docs/production/publishing/thumbnails) |
-| 40 | 광고와 외부 홍보 | verified | [R-ADS-MANAGER](https://create.roblox.com/docs/production/promotion/ads-manager), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-SOCIAL-LINKS-HELP](https://en.help.roblox.com/hc/en-us/articles/360000910966-Social-Media-Links-for-Experiences-Communities), [R-HOME-DISCOVERY](https://create.roblox.com/docs/discovery), [R-PUBLISH-DETAIL-LINK](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) |
-| 41 | 친구 초대 버튼 | verified | [R-INVITE-PROMPT](https://create.roblox.com/docs/production/promotion/invite-prompts.md) |
-| 42 | 친구 초대 보상 | verified | [R-REFERRAL](https://create.roblox.com/docs/production/promotion/referral-system.md), [R-DATASTORE-UPDATEASYNC](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore.md) |
+| 27 | 스프링 구매 창 | verified | [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes), [R-PROXIMITY-PROMPT](https://create.roblox.com/docs/ui/proximity-prompts.md), [R-PROXIMITY-PROMPT-CLASS](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md), [R-CLIENT-SERVER-VALIDATION](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) |
+| 28 | 팔에 끼우는 스프링 | verified | [R-ACCESSORY](https://create.roblox.com/docs/reference/engine/classes/Accessory.md), [R-HUMANOID-ADDACCESSORY](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-ACCESSORY-POINTS](https://create.roblox.com/docs/avatar/rigid-accessories/specifications.md), [R-CLIENT-SERVER](https://create.roblox.com/docs/projects/client-server.md) |
+| 29 | 핫바로 착용·해제 | verified | [R-TOOL-HOTBAR](https://create.roblox.com/docs/reference/engine/classes/Tool.md), [R-HUMANOID-EQUIP](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-PROXIMITY-PROMPT-CLASS](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) |
+| 30 | 착용 중 최대 능력치 | verified | [R-HUMANOID-MOVEMENT](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md), [R-CHILD-EVENTS](https://create.roblox.com/docs/reference/engine/classes/Instance.md), [R-RECORDS-ATTRIBUTES](https://create.roblox.com/docs/reference/engine/classes/Instance.md) |
+| 31 | 게임 속 광고판 | verified | [R-ADS-IMMERSIVE](https://create.roblox.com/docs/production/monetization/immersive-ads.md) |
+| 32 | 보상형 영상 광고 | verified | [R-ADS-REWARDED](https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md) |
+| 33 | 공정한 판매 상품 설계 | verified | [R-MONETIZATION-GUIDELINES](https://create.roblox.com/docs/production/monetization#guidelines), [R-MONETIZATION-PASSES](https://create.roblox.com/docs/production/monetization/passes) |
+| 34 | 분석·운영·홍보와 2단계 | curriculum | — |
+| 35 | 공개 후 운영 질문 | verified | [R-ANALYTICS-HOME](https://create.roblox.com/docs/production/analytics), [R-ANALYTICS-DASHBOARD](https://create.roblox.com/docs/production/analytics/analytics-dashboard), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention), [R-ANALYTICS-SALES-METRICS](https://create.roblox.com/docs/production/analytics/monetization), [R-ANALYTICS-ERROR-REPORT](https://create.roblox.com/docs/production/analytics/error-report) |
+| 36 | 핵심 지표 읽기 | verified | [R-ANALYTICS-DASHBOARD](https://create.roblox.com/docs/production/analytics/analytics-dashboard), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention), [R-ANALYTICS-SALES-METRICS](https://create.roblox.com/docs/production/analytics/monetization), [R-ANALYTICS-ERROR-REPORT](https://create.roblox.com/docs/production/analytics/error-report) |
+| 37 | 퍼널 이벤트 붙이기 | verified | [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events), [R-ANALYTICS-FUNNEL-API](https://create.roblox.com/docs/reference/engine/classes/AnalyticsService.md) |
+| 38 | 이벤트 수집 확인 | verified | [R-ANALYTICS-EVENT-CHECK](https://create.roblox.com/docs/production/analytics/event-types.md), [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events) |
+| 39 | 지표로 개선점 찾기 | verified | [R-ANALYTICS-FUNNEL](https://create.roblox.com/docs/production/analytics/funnel-events), [R-ANALYTICS-RETENTION](https://create.roblox.com/docs/production/analytics/retention) |
+| 40 | 새 버전과 서버 재시작 | verified | [R-PUBLISH-VERSION](https://create.roblox.com/docs/projects/version-history), [R-PUBLISH-UPDATES](https://create.roblox.com/docs/projects/update-games) |
+| 41 | 이벤트와 업데이트 공지 | verified | [R-EXPERIENCE-EVENTS](https://create.roblox.com/docs/production/promotion/experience-events) |
+| 42 | 홈 추천과 썸네일 | verified | [R-HOME-DISCOVERY](https://create.roblox.com/docs/discovery), [R-PUBLISH-THUMBNAILS](https://create.roblox.com/docs/production/publishing/thumbnails) |
+| 43 | 광고와 외부 홍보 | verified | [R-ADS-MANAGER](https://create.roblox.com/docs/production/promotion/ads-manager), [R-ANALYTICS-ACQUISITION](https://create.roblox.com/docs/production/analytics/acquisition), [R-SOCIAL-LINKS-HELP](https://en.help.roblox.com/hc/en-us/articles/360000910966-Social-Media-Links-for-Experiences-Communities), [R-HOME-DISCOVERY](https://create.roblox.com/docs/discovery), [R-PUBLISH-DETAIL-LINK](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) |
+| 44 | 친구 초대 버튼 | verified | [R-INVITE-PROMPT](https://create.roblox.com/docs/production/promotion/invite-prompts.md) |
+| 45 | 친구 초대 보상 | verified | [R-REFERRAL](https://create.roblox.com/docs/production/promotion/referral-system.md), [R-DATASTORE-UPDATEASYNC](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore.md) |
+
+## R-ACCESSORY · Accessory
+확인일: 2026-12-11 / 확인 범위: Description
+
+Accessory는 캐릭터가 착용하는 항목이며 Handle 안에 Attachment를 둔다. 캐릭터 신체의 Attachment와 이름이 같으면 서로 결합한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Accessory.md)
+
+## R-ACCESSORY-POINTS · Rigid accessory specifications
+확인일: 2026-12-11 / 확인 범위: Attachment points
+
+Shoulder 액세서리가 쓸 수 있는 부착점에 RightShoulderAttachment가 있다.
+
+[공식 문서](https://create.roblox.com/docs/avatar/rigid-accessories/specifications.md)
 
 ## R-ADS-IMMERSIVE · Immersive ads
 확인일: 2026-12-11 / 확인 범위: Insert ad units / Billboards / Publisher eligibility
@@ -131,6 +148,13 @@ Block Part(8×4.5~32×18 studs)에 AdGui를 추가하고 Face를 지정하며 En
 
 [공식 문서](https://create.roblox.com/docs/production/analytics/monetization)
 
+## R-CHILD-EVENTS · Instance
+확인일: 2026-12-11 / 확인 범위: Event: ChildAdded / Event: ChildRemoved
+
+ChildAdded는 객체가 이 Instance의 자식이 된 뒤, ChildRemoved는 자식이 빠진 뒤 발생한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Instance.md)
+
 ## R-CLIENT-SERVER · Client-server runtime
 확인일: 2026-12-09 / 확인 범위: Server / Client / Replication
 
@@ -194,6 +218,13 @@ DevEx는 자격을 충족한 크리에이터가 적격 Earned Robux를 실제 �
 
 [공식 문서](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements)
 
+## R-DISPLAY-NAME · Player — DisplayName
+확인일: 2026-12-11 / 확인 범위: DisplayName / Usage Notes
+
+DisplayName은 다른 사람에게 보이는 이름이며 고유하지 않아 같은 서버의 두 플레이어가 같은 이름을 쓸 수 있다. 플레이어를 고유하게 식별할 때는 UserId를 사용한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Player#DisplayName)
+
 ## R-EXPERIENCE-EVENTS · Experience Events & Updates
 확인일: 2026-12-11 / 확인 범위: Create events / Experience detail page / Group page / Stream/push notifications / Announce experience updates
 
@@ -207,6 +238,20 @@ Engagement → Events & Updates에 이벤트 목록 화면이 있다. 플레이�
 홈 추천은 후보 선택과 순위 결정으로 나뉜다. 공식 도식과 행동 신호 표가 있다. 홈 추천 노출에 커스텀 썸네일이 필요하며 기본 썸네일만으로는 대상이 되지 않는다. 화면 비율과 개인화 조작은 별도 Thumbnails 가이드를 따른다.
 
 [공식 문서](https://create.roblox.com/docs/discovery)
+
+## R-HUMANOID-ADDACCESSORY · Humanoid
+확인일: 2026-12-11 / 확인 범위: Method: Humanoid:AddAccessory
+
+AddAccessory는 Handle의 Attachment와 이름이 같은 캐릭터 Attachment를 찾아 Handle을 그 부위에 연결하고 두 Attachment의 위치를 일치시킨다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md)
+
+## R-HUMANOID-EQUIP · Humanoid
+확인일: 2026-12-11 / 확인 범위: Method: Humanoid:EquipTool
+
+EquipTool은 지정한 Tool을 장착시키며 먼저 장착 중인 도구를 모두 해제한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md)
 
 ## R-HUMANOID-MOVEMENT · Humanoid
 확인일: 2026-12-09 / 확인 범위: Properties: WalkSpeed / UseJumpPower / JumpHeight
@@ -267,7 +312,7 @@ pcall(f, ...)은 함수를 보호 모드에서 호출해 (성공 여부 boolean,
 ## R-ORDERED-DATASTORE · OrderedDataStore
 확인일: 2026-12-11 / 확인 범위: Description / OrderedDataStore Basics / GetSortedAsync
 
-OrderedDataStore는 GlobalDataStore 계열이며 저장 값은 정수여야 한다. 버전 관리와 메타데이터를 지원하지 않는다. GetSortedAsync는 정렬된 항목을 DataStorePages로 반환하며, 첫 인수가 false이면 높은 값부터 정렬하고 두 번째 인수 100은 한 페이지에 담을 최대 항목 수다. 해당 페이지가 반드시 100건으로 채워지는 것은 아니다.
+OrderedDataStore는 GlobalDataStore 계열이며 저장 값은 정수여야 한다. 버전 관리와 메타데이터를 지원하지 않는다. GetSortedAsync는 정렬된 항목을 DataStorePages로 반환하며, 첫 인수가 false이면 높은 값부터 정렬하고 두 번째 인수 pagesize는 한 페이지의 항목 수로 기본값은 50, 최대값은 100이다. 해당 페이지가 반드시 그 수만큼 채워지는 것은 아니다.
 
 [공식 문서](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore)
 
@@ -285,13 +330,6 @@ File 메뉴에서 Roblox에 저장하거나 게시하면 장소 데이터가 Rob
 
 [공식 문서](https://create.roblox.com/docs/projects/place-files.md)
 
-## R-PLAYER-USERNAME-LOOKUP · Players — GetNameFromUserIdAsync
-확인일: 2026-12-11 / 확인 범위: GetNameFromUserIdAsync
-
-GetNameFromUserIdAsync는 사용자 ID에 대응하는 계정 사용자 이름을 문자열로 반환한다. 해당 ID의 계정이 없으면 오류가 나므로 필요하면 pcall로 감싸며, 결과를 캐시할 수 있다.
-
-[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync)
-
 ## R-PLAYERS-LIFECYCLE · Players
 확인일: 2026-12-09 / 확인 범위: Events: PlayerAdded / PlayerRemoving · Player.UserId
 
@@ -305,6 +343,13 @@ Players.PlayerAdded는 플레이어 입장 시, Players.PlayerRemoving은 퇴장
 ProximityPrompt를 Part·Model·Attachment의 자식으로 추가한다. ObjectText·ActionText·RequiresLineOfSight를 설정할 수 있고 사용자가 키를 누르면 Triggered가 발생한다.
 
 [공식 문서](https://create.roblox.com/docs/ui/proximity-prompts.md)
+
+## R-PROXIMITY-PROMPT-CLASS · ProximityPrompt
+확인일: 2026-12-11 / 확인 범위: Property: KeyboardKeyCode / ActionText · Event: Triggered
+
+KeyboardKeyCode의 기본값은 E다. ActionText는 사용자에게 보이는 행동 문구이며 Triggered는 프롬프트를 누른 Player를 전달한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md)
 
 ## R-PUBLISH-AUDIENCE · Create and publish games and places
 확인일: 2026-12-11 / 확인 범위: Release games / Target audience
@@ -418,6 +463,13 @@ Test를 고른 뒤 Play를 누르면 아바타가 등장한다. Stop은 시뮬�
 
 [공식 문서](https://create.roblox.com/docs/studio/testing-modes.md)
 
+## R-TOOL-HOTBAR · Tool
+확인일: 2026-12-11 / 확인 범위: Description / Property: RequiresHandle / Event: Equipped · Unequipped
+
+Backpack의 도구는 화면 아래 아이콘으로 보이고 장착하면 캐릭터로 옮겨진다. RequiresHandle이 false면 Handle이 없어도 된다. Equipped는 장착할 때, Unequipped는 Backpack에 넣을 때 발생한다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/Tool.md)
+
 ## R-UI-LABELS · Text & image labels
 확인일: 2026-12-09 / 확인 범위: Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties
 
@@ -426,8 +478,15 @@ TextLabel은 스타일 가능한 텍스트를, ImageLabel은 업로드된 이미
 [공식 문서](https://create.roblox.com/docs/ui/labels.md)
 
 ## R-UI-SURFACEGUI · In-game UI containers
-확인일: 2026-12-09 / 확인 범위: Surface UI (Face, Size) / Billboard UI
+확인일: 2026-12-11 / 확인 범위: Surface UI (Face, Size, Warning) / Billboard UI
 
-SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다.
+SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다. SurfaceGui 안의 버튼 같은 대화형 UI는 플레이어의 PlayerGui 안에 있을 때만 입력을 받는다.
 
 [공식 문서](https://create.roblox.com/docs/ui/in-experience-containers.md)
+
+## R-USER-INFOS · UserService — GetUserInfosByUserIdsAsync
+확인일: 2026-12-11 / 확인 범위: GetUserInfosByUserIdsAsync
+
+GetUserInfosByUserIdsAsync는 사용자 ID 배열을 받아 사용자 정보 배열을 반환하며 순서가 입력과 다를 수 있어 Id로 대조한다. 유효하지 않은 ID는 결과에서 빠질 수 있다. 표시 이름이 없으면 DisplayName에 계정 이름이 들어가고, 이름은 바뀔 수 있다. 외부 웹 요청이라 대기하고 실패할 수 있으므로 pcall로 감싸며, 분당 250개 결과 제한이 있다.
+
+[공식 문서](https://create.roblox.com/docs/reference/engine/classes/UserService#GetUserInfosByUserIdsAsync)

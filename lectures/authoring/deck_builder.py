@@ -21,6 +21,11 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
     def relative(target):
         return Path(os.path.relpath(target, root)).as_posix()
 
+    # Logo at the top right of every slide, cover and chapter slides included.
+    logo = repository / 'lectures/shared/images/triplen-games-logo.png'
+    assert logo.is_file(), logo
+    brand_logo = f'<img class="lecture-brand-logo" src="{relative(logo)}" alt="TripleN Games">'
+
     def tr(key, values, tag='p', cls='', attrs=''):
         assert len(values) == 2 and all(isinstance(v, str) and v.strip() for v in values), key
         messages['ko'][key], messages['en'][key] = values
@@ -153,8 +158,9 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
                 tr('cover_eyebrow', ('경희대 미래기술학교 · 로블록스 크리에이터 양성 기술교육', 'Kyung Hee Future Technology School · Roblox Creator Training'), cls='wd-lesson-cover__eyebrow') +
                 tr('cover_title', title, 'h1', 'wd-lesson-title') +
                 tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
+                tr('cover_instructor', ('강사 오현석(Jeff@nnngames5)', 'Instructor Hyunseok Oh (Jeff@nnngames5)'), cls='wd-lesson-cover__instructor') +
                 '</div>' + ''.join(cover_schedule) +
-                f'<p class="wd-lesson-source">LECTURE {week:02}</p></section>']
+                f'<p class="wd-lesson-source">LECTURE {week:02}</p>{brand_logo}</section>']
     slide_map = [dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0], status='curriculum', sources=[])]
     ids = {'cover'}
     chapter = 0
@@ -210,7 +216,7 @@ def build(root, week, title, subtitle, slides, *, date, topics, check=False, rea
             evidence = registry[source_id]
             note += f"\n{source_id} · {evidence['checked_on']} · {evidence['section']}\n{evidence['finding']}"
         parts.append('<aside hidden class="wd-lesson-notes">' + html.escape(note + '\n[Sources]\n' + '\n'.join(sources) + '\n[/Sources]') + '</aside>')
-        sections.append('\n'.join(parts + ['</section>']))
+        sections.append('\n'.join(parts + [brand_logo, '</section>']))
         slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=(slide.get('lead') or ('', ''))[0], status=status, source_ids=source_ids, sources=sources, review_note=slide.get('review_note', '')))
 
     page_title = (f'{week:02} | {title[0]}', f'{week:02} | {title[1]}')

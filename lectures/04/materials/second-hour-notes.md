@@ -96,7 +96,7 @@
 
 [맥락] 스프링 모델에 ProximityPrompt를 달면 가까이 온 플레이어가 키 하나로 구매 흐름을 시작할 수 있다.
 
-16:34~16:36 · 발표 가이드. 대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 점프로 적고 RequiresLineOfSight는 끈다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.
+16:34~16:36 · 발표 가이드. 대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 착용으로 적고 RequiresLineOfSight는 끈다. E는 ProximityPrompt의 기본 키이며 패스가 없으면 구매 창, 있으면 착용에 쓴다. 착용할 때 스프링을 복사하므로 Spring은 Model이 아닌 MeshPart나 Part 하나로 둔다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.
 
 이미지 출처: 수업 장소 Day4의 Play 화면 materials/images/s04-spring-place.jpg / https://prod.docsiteassets.roblox.com/assets/creator-dashboard/Options-Button-Pass.png · 확인 2026-12-11
 
@@ -117,18 +117,53 @@
 - [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
 - [R-LUAU-PCALL · Lua Globals — pcall](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) *(확인일: 2026-12-09 · pcall)*
 
-## [27장](../index.html#/27) · 구매 창과 스프링 점프
+## [27장](../index.html#/27) · 스프링 구매 창
 
-[맥락] 같은 프롬프트가 패스가 없으면 구매 창을 열고 있으면 점프시키므로 구매 전후의 차이가 바로 보인다.
+[맥락] 패스가 없는 플레이어가 E를 누르면 구매 창이 열려 스프링이 구매 입구가 된다.
 
-16:40~16:44 · 발표 가이드. StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringJump로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 바로 점프한다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급하므로 E를 다시 눌러 점프를 보여 준다. 끝나면 End Session을 누른다. 캐릭터의 물리는 클라이언트가 계산하므로 점프는 LocalScript에서 처리한다. 속도 100은 수업에서 정한 값이며 바꿔 보게 한다. 코인이나 저장 데이터처럼 조작되면 안 되는 혜택은 서버에서 지급해야 한다.
+16:40~16:41 · 발표 가이드. StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringShop으로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 구매 창이 뜨지 않는다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급한다. 다음 두 장의 착용 스크립트까지 넣었다면 E를 다시 눌러 팔에 끼우는 것을 보여 준다.
 
 ### 참고 자료
 - [R-MONETIZATION-PASSES · Passes](https://create.roblox.com/docs/production/monetization/passes) *(확인일: 2026-12-11 · Create a pass / Get the pass ID / Sell a pass / Assign pass privileges)*
 - [R-PROXIMITY-PROMPT · Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts.md) *(확인일: 2026-12-11 · Create proximity prompts / Customize proximity prompts)*
+- [R-PROXIMITY-PROMPT-CLASS · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-11 · Property: KeyboardKeyCode / ActionText · Event: Triggered)*
 - [R-CLIENT-SERVER-VALIDATION · Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary.md) *(확인일: 2026-12-02 · Validating remote inputs / Context/permission validation)*
 
-## [28장](../index.html#/28) · 게임 속 광고판
+## [28장](../index.html#/28) · 팔에 끼우는 스프링
+
+[맥락] 스프링 복사본을 액세서리로 만들면 손에 드는 대신 팔에 끼울 수 있다.
+
+16:41~16:42 · 발표 가이드. ServerScriptService에 Script를 추가해 SpringEquip으로 이름 짓는다. 이 장의 코드는 앞부분이며 다음 장의 코드를 같은 Script 아래에 이어 붙인다. Handle 안의 Attachment와 캐릭터의 Attachment 이름이 같으면 그 부위에 결합한다. 팔의 부착점을 그대로 복사하면 스프링이 팔을 감싼다. 크기 1.4 × 1.1 × 1.4는 수업에서 정한 값이며 아바타 비율에 따라 Roblox가 함께 키울 수 있으니 어색하면 조절한다. 다른 플레이어에게도 보이도록 서버에서 만든다.
+
+### 참고 자료
+- [R-ACCESSORY · Accessory](https://create.roblox.com/docs/reference/engine/classes/Accessory.md) *(확인일: 2026-12-11 · Description)*
+- [R-HUMANOID-ADDACCESSORY · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-11 · Method: Humanoid:AddAccessory)*
+- [R-ACCESSORY-POINTS · Rigid accessory specifications](https://create.roblox.com/docs/avatar/rigid-accessories/specifications.md) *(확인일: 2026-12-11 · Attachment points)*
+- [R-CLIENT-SERVER · Client-server runtime](https://create.roblox.com/docs/projects/client-server.md) *(확인일: 2026-12-09 · Server / Client / Replication)*
+
+## [29장](../index.html#/29) · 핫바로 착용·해제
+
+[맥락] 착용 아이템을 핫바의 도구로 두면 플레이어가 원할 때 끼고 뺄 수 있다.
+
+16:42~16:43 · 발표 가이드. 앞 장 코드 아래에 이어 붙인다. RequiresHandle을 끄면 손에는 아무것도 들지 않고 핫바 칸만 생긴다. RequiresHandle을 켠 채 Handle이 없으면 Equipped와 Unequipped가 발생하지 않는다. 스프링에서 E를 누르면 핫바에 담기며 바로 착용하고, 핫바의 칸을 누르거나 숫자 1을 누를 때마다 해제와 착용이 바뀐다. 패스가 없으면 핫바에 담기지 않는다. 부활하면 Backpack이 비므로 E를 다시 눌러 받는다.
+
+### 참고 자료
+- [R-TOOL-HOTBAR · Tool](https://create.roblox.com/docs/reference/engine/classes/Tool.md) *(확인일: 2026-12-11 · Description / Property: RequiresHandle / Event: Equipped · Unequipped)*
+- [R-HUMANOID-EQUIP · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-11 · Method: Humanoid:EquipTool)*
+- [R-PROXIMITY-PROMPT-CLASS · ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md) *(확인일: 2026-12-11 · Property: KeyboardKeyCode / ActionText · Event: Triggered)*
+
+## [30장](../index.html#/30) · 착용 중 최대 능력치
+
+[맥락] 팔에 스프링을 끼운 동안만 최대 능력치를 주면 착용과 해제의 차이를 바로 느낄 수 있다.
+
+16:43~16:44 · 발표 가이드. 새 Script를 만들지 않고 1교시에 고친 UpgradeServer를 연다. applyStats에 ArmSpring 확인 네 줄을 더하고, CharacterAdded 안에 ChildAdded·ChildRemoved 두 줄을 더한다. 팔에 ArmSpring이 있으면 3일차 GameConfig 표의 마지막 값인 점프 13, 속도 28을 쓴다. 캐릭터에 무엇이 붙거나 빠질 때마다 다시 계산하므로 착용·해제가 바로 반영되고, 착용 중에 강화를 사도 최대치가 유지된다. 점프와 속도를 이 스크립트 한 곳에서만 정하므로 다른 스크립트와 값을 서로 덮어쓰지 않는다. 이 값은 코인 강화로도 도달할 수 있으므로 공정한 상품 설계 장에서 이어 이야기한다.
+
+### 참고 자료
+- [R-HUMANOID-MOVEMENT · Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid.md) *(확인일: 2026-12-09 · Properties: WalkSpeed / UseJumpPower / JumpHeight)*
+- [R-CHILD-EVENTS · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-11 · Event: ChildAdded / Event: ChildRemoved)*
+- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
+
+## [31장](../index.html#/31) · 게임 속 광고판
 
 [맥락] 게임 안의 판에 AdGui를 넣으면 광고 자리가 되지만, 자격을 갖춘 게임에만 광고가 송출된다.
 
@@ -139,7 +174,7 @@
 ### 참고 자료
 - [R-ADS-IMMERSIVE · Immersive ads](https://create.roblox.com/docs/production/monetization/immersive-ads.md) *(확인일: 2026-12-11 · Insert ad units / Billboards / Publisher eligibility)*
 
-## [29장](../index.html#/29) · 보상형 영상 광고
+## [32장](../index.html#/32) · 보상형 영상 광고
 
 [맥락] 이용자가 버튼을 눌러 영상을 끝까지 보면 약속한 개발자 상품을 지급하고 게임은 광고 수익을 얻는다.
 
@@ -150,7 +185,7 @@
 ### 참고 자료
 - [R-ADS-REWARDED · Rewarded video ads](https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md) *(확인일: 2026-12-11 · Implement rewarded video ads / Video ad setup / Eligibility requirements)*
 
-## [30장](../index.html#/30) · 공정한 판매 상품 설계
+## [33장](../index.html#/33) · 공정한 판매 상품 설계
 
 [맥락] 팔 수 있는 상품을 고르는 일과 필요하지 않은 구매를 유도하지 않는 일은 함께 설계해야 한다.
 

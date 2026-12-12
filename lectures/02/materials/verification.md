@@ -292,9 +292,9 @@ ScreenGui는 플레이어 화면에 2D GuiObject(Frame·Label·Button)를 표시
 [공식 문서](https://create.roblox.com/docs/ui/on-screen-containers.md)
 
 ## R-UI-SURFACEGUI · In-game UI containers
-확인일: 2026-12-09 / 확인 범위: Surface UI (Face, Size) / Billboard UI
+확인일: 2026-12-11 / 확인 범위: Surface UI (Face, Size, Warning) / Billboard UI
 
-SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다.
+SurfaceGui는 3D BasePart의 지정 면(Face)에 UI를 평면 표시하고, BillboardGui는 3D 공간에서 항상 카메라를 바라보는 UI를 표시한다. SurfaceGui 안의 버튼 같은 대화형 UI는 플레이어의 PlayerGui 안에 있을 때만 입력을 받는다.
 
 [공식 문서](https://create.roblox.com/docs/ui/in-experience-containers.md)
 

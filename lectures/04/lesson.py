@@ -105,7 +105,7 @@ FIRST_HOUR = [
              ('불러오기 성공 시에만 true 기록 · 실패 시 덮어쓰기 차단',
               'Set DataLoaded true only on success to guard future saves')),
         ),
-        '[맥락] DataStoreServer의 불러오기 함수(loadData)는 PlayerAdded 시점에 Player_UserId 키로 GetAsync를 호출해 코인·클리어·강화 단계를 복원하고, 성공 시에만 DataLoaded 속성을 true로 기록합니다.\n\n15:29~15:33 · 코드 해설 ① 불러오기. 가장 먼저 ★ pcall을 강조한다. 클라우드 통신은 언제든 일시적 오류가 날 수 있으므로 반드시 pcall(function() ... end)로 감싸야 게임 전체가 멈추지 않는다. pcall이 성공(ok)하고 기존 데이터(data)가 있으면 leaderstats와 속성(JumpLv·SpeedLv)에 복원하며, 마지막 줄의 DataLoaded = true가 핵심 안전장치다.',
+        '[맥락] DataStoreServer의 불러오기 함수(loadData)는 PlayerAdded 시점에 Player_UserId 키로 GetAsync를 호출해 코인·클리어·강화 단계를 복원하고, 성공 시에만 DataLoaded 속성을 true로 기록합니다.\n\n15:29~15:33 · 코드 해설 ① 불러오기. 가장 먼저 ★ pcall을 강조한다. 클라우드 통신은 언제든 일시적 오류가 날 수 있으므로 반드시 pcall(function() ... end)로 감싸야 게임 전체가 멈추지 않는다. pcall이 실패하면 원본은 warn으로 Output에 남기고 DataLoaded를 켜지 않은 채 끝난다. 성공하고 기존 데이터(data)가 있으면 leaderstats와 속성(JumpLv·SpeedLv)에 복원하고, 처음 온 플레이어는 0에서 시작한다. 마지막 줄의 DataLoaded = true가 핵심 안전장치다. 원본은 이 스크립트보다 먼저 들어온 플레이어도 Players:GetPlayers()와 task.spawn으로 같은 함수에 넘겨 불러온다. 전체 원본은 lectures/04/materials/scripts/DataStoreServer.server.lua다.',
         code=dict(
             kind='code',
             language='luau',
@@ -115,33 +115,43 @@ FIRST_HOUR = [
                 '''local store = DataStoreService:GetDataStore("MyTowerData_v1")
 
 local function loadData(player)
+    local leaderstats = player:WaitForChild("leaderstats")
     -- ★ 핵심: pcall로 감싸 오류 시 스크립트 중단 방지
     local ok, data = pcall(function()
         return store:GetAsync("Player_" .. player.UserId)
     end)
-    if ok then
-        if data then applyLoaded(player, data) end
-        player:SetAttribute("DataLoaded", true)
+    if not ok then return end -- 실패: DataLoaded 없이 종료
+    if data then -- 저장된 기록이 있으면 복원
+        leaderstats.Coins.Value = data.Coins or 0
+        leaderstats.Clears.Value = data.Clears or 0
+        player:SetAttribute("JumpLv", data.JumpLv or 0)
+        player:SetAttribute("SpeedLv", data.SpeedLv or 0)
     end
+    player:SetAttribute("DataLoaded", true)
 end
 Players.PlayerAdded:Connect(loadData)''',
                 '''local store = DataStoreService:GetDataStore("MyTowerData_v1")
 
 local function loadData(player)
+    local leaderstats = player:WaitForChild("leaderstats")
     -- ★ Core: wrap with pcall to prevent crashes on error
     local ok, data = pcall(function()
         return store:GetAsync("Player_" .. player.UserId)
     end)
-    if ok then
-        if data then applyLoaded(player, data) end
-        player:SetAttribute("DataLoaded", true)
+    if not ok then return end -- failed: no DataLoaded
+    if data then -- restore saved stats
+        leaderstats.Coins.Value = data.Coins or 0
+        leaderstats.Clears.Value = data.Clears or 0
+        player:SetAttribute("JumpLv", data.JumpLv or 0)
+        player:SetAttribute("SpeedLv", data.SpeedLv or 0)
     end
+    player:SetAttribute("DataLoaded", true)
 end
 Players.PlayerAdded:Connect(loadData)''',
             ),
         ),
         sources=['R-DATASTORE-BASICS', 'R-LUAU-PCALL', 'R-PLAYERS-LIFECYCLE'],
-        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 GetDataStore, pcall, GetAsync, DataLoaded 설정 및 PlayerAdded 연결 발췌다.',
+        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 GetDataStore, pcall, GetAsync, 기록 복원, DataLoaded 설정 및 PlayerAdded 연결 발췌다. 실패 시 warn, 완료 print, 먼저 들어온 플레이어를 불러오는 반복문은 생략했다.',
     ),
     lecture_slide(
         'datastore-save-code',
@@ -159,7 +169,7 @@ Players.PlayerAdded:Connect(loadData)''',
              ('PlayerRemoving과 game:BindToClose 두 곳에 saveData 연결',
               'Connect saveData to both PlayerRemoving and BindToClose')),
         ),
-        '[맥락] DataStoreServer의 저장 함수(saveData)는 DataLoaded가 true인 플레이어의 코인·클리어·강화 단계를 하나의 payload 테이블로 묶어 pcall 안에서 SetAsync로 기록하며, PlayerRemoving과 game:BindToClose 두 이벤트에 연결해 저장 누락을 막습니다.\n\n15:33~15:37 · 코드 해설 ② 저장하기. 첫 줄의 if not DataLoaded then return end가 왜 중요한지 짚고, 저장(SetAsync) 역시 반드시 ★ pcall로 감싸야 함을 다시 강조한다. 일반 퇴장은 PlayerRemoving, 서버 종료나 Studio Stop은 BindToClose가 챙겨 준다.',
+        '[맥락] DataStoreServer의 저장 함수(saveData)는 DataLoaded가 true인 플레이어의 코인·클리어·강화 단계를 하나의 payload 테이블로 묶어 pcall 안에서 SetAsync로 기록하며, PlayerRemoving과 game:BindToClose 두 이벤트에 연결해 저장 누락을 막습니다.\n\n15:33~15:37 · 코드 해설 ② 저장하기. 첫 줄의 if not DataLoaded then return end가 왜 중요한지 짚고, 저장(SetAsync) 역시 반드시 ★ pcall로 감싸야 함을 다시 강조한다. 일반 퇴장은 PlayerRemoving, 서버 종료나 Studio Stop은 BindToClose가 챙겨 준다. 원본은 pcall의 결과를 ok, err로 받아 Output에 [DataStore] 저장 완료 또는 저장 실패를 남기며, 10장 실습에서 이 로그를 확인한다.',
         code=dict(
             kind='code',
             language='luau',
@@ -203,7 +213,7 @@ end)''',
             ),
         ),
         sources=['R-DATASTORE-BASICS', 'R-LUAU-PCALL', 'R-PLAYERS-LIFECYCLE', 'R-DATAMODEL-BINDTOCLOSE'],
-        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 DataLoaded 가드, payload 테이블 SetAsync, PlayerRemoving 및 game:BindToClose 연결 발췌다.',
+        review='Day4(132739577354671)에 실제 구현·검증한 DataStoreServer의 DataLoaded 가드, payload 테이블 SetAsync, PlayerRemoving 및 game:BindToClose 연결 발췌다. 원본의 저장 완료 print와 저장 실패 warn은 생략했다.',
     ),
     lecture_slide(
         'upgrade-attribute-sync',
@@ -232,10 +242,12 @@ end)''',
     return player:GetAttribute(kind .. "Lv") or 0
 end
 
--- DataStore가 속성을 복원하면 즉시 능력 재적용
-player:GetAttributeChangedSignal("JumpLv"):Connect(function()
-    applyStats(player, player.Character)
-end)
+-- PlayerAdded 안: 속성이 바뀌면 즉시 능력 재적용
+local function refresh()
+    applyStats(player)
+end
+player:GetAttributeChangedSignal("JumpLv"):Connect(refresh)
+player:GetAttributeChangedSignal("SpeedLv"):Connect(refresh)
 
 -- 상점 구매 성공 시 Attribute 갱신
 player:SetAttribute(kind .. "Lv", lv + 1)''',
@@ -243,10 +255,12 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
     return player:GetAttribute(kind .. "Lv") or 0
 end
 
--- Re-apply stats whenever DataStore restores Attributes
-player:GetAttributeChangedSignal("JumpLv"):Connect(function()
-    applyStats(player, player.Character)
-end)
+-- Inside PlayerAdded: re-apply when Attributes change
+local function refresh()
+    applyStats(player)
+end
+player:GetAttributeChangedSignal("JumpLv"):Connect(refresh)
+player:GetAttributeChangedSignal("SpeedLv"):Connect(refresh)
 
 -- Update Attribute on shop purchase
 player:SetAttribute(kind .. "Lv", lv + 1)''',
@@ -270,8 +284,10 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
             (('3단계 · 2차 실행 복원', 'Step 3 · Run 2 restore'),
              ('새 Play 입장 시 COINS 20과 점프 높이(9) 자동 복원 확인',
               'Start a fresh Play and confirm COINS 20 and JumpHeight 9 restore')),
+            (('4단계 · 접속 효과음', 'Step 4 · Join sound'),
+             ('접속 때는 조용 · 완주 때만 ClearSFX', 'Silent on join; ClearSFX only on finish')),
         ),
-        '[맥락] ServerScriptService에 DataStoreServer를 추가하고 UpgradeServer와 JumpLv·SpeedLv 속성을 연동한 뒤, Play에서 코인을 얻고 점프를 강화한 다음 Stop과 재실행을 거쳐 데이터와 점프 높이가 그대로 복원되는지 실제 화면과 Output 로그로 검증합니다.\n\n15:29~15:42 · 실습 가이드. 왼쪽 스크린샷은 실제 Day4(132739577354671) 장소에서 Coins=20·Clears=3·JumpLv=1 저장 후 재접속해 스폰 지점에서 COINS 20과 JumpHeight=9가 자동 복원된 화면이다. Output에서 [DataStore] 저장 완료 → [DataStore] 불러오기 완료 순서를 함께 확인한다.\n\n이미지 출처: 실제 Roblox Studio 실행 캡처 · Day4(132739577354671) DataStore 재접속 복원 화면',
+        '[맥락] ServerScriptService에 DataStoreServer를 추가하고 UpgradeServer와 JumpLv·SpeedLv 속성을 연동한 뒤, Play에서 코인을 얻고 점프를 강화한 다음 Stop과 재실행을 거쳐 데이터와 점프 높이가 그대로 복원되는지 실제 화면과 Output 로그로 검증합니다.\n\n15:29~15:42 · 실습 가이드. 왼쪽 스크린샷은 실제 Day4(132739577354671) 장소에서 Coins=20·Clears=3·JumpLv=1 저장 후 재접속해 스폰 지점에서 COINS 20과 JumpHeight=9가 자동 복원된 화면이다. Output에서 [DataStore] 저장 완료 → [DataStore] 불러오기 완료 순서를 함께 확인한다. 3일차 HudClient는 Clears 값이 바뀌면 완주 효과음을 내므로, 저장값을 불러오는 접속 순간에도 소리가 난다. FinishServer의 stats.Clears.Value += 1 아래에 player:SetAttribute("Finished", (player:GetAttribute("Finished") or 0) + 1)를 넣고, HudClient의 clears.Changed:Connect를 player:GetAttributeChangedSignal("Finished"):Connect로 바꾸고, 더 쓰지 않는 local clears 줄은 지운다. Finished는 저장하지 않는 값이라 완주할 때만 소리가 난다. 4일차에 새로 만들거나 고친 스크립트의 전체 원본은 lectures/04/materials/scripts에 있다(DataStoreServer · UpgradeServer · FinishServer · HudClient · CheckpointServer).\n\n이미지 출처: 실제 Roblox Studio 실행 캡처 · Day4(132739577354671) DataStore 재접속 복원 화면',
         image=artwork(
             's04-rejoin-verified.jpg',
             ('Day4 타워 스폰 패드 위에서 재접속 직후 좌측 상단 HUD에 COINS 20이 자동 복원된 실제 Roblox Studio 실행 화면',
@@ -279,12 +295,12 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
             ('실제 실행 화면 · 재접속 직후 COINS 20 자동 복원',
              'Live Studio test · COINS 20 restored on rejoin'),
         ),
-        sources=['R-DATASTORE-BASICS', 'R-STUDIO-OUTPUT', 'R-TEST-MODE'],
-        review='Day4(132739577354671)에서 DataStoreServer와 UpgradeServer Attribute 연동을 실제 구현하고 Play 1 → Stop([DataStore] 저장 완료) → Play 2([DataStore] 불러오기 완료 · COINS 20 · JumpHeight=9)를 실측 검증했다.',
+        sources=['R-DATASTORE-BASICS', 'R-STUDIO-OUTPUT', 'R-TEST-MODE', 'R-RECORDS-ATTRIBUTES'],
+        review='Day4(132739577354671)에서 DataStoreServer와 UpgradeServer Attribute 연동을 실제 구현하고 Play 1 → Stop([DataStore] 저장 완료) → Play 2([DataStore] 불러오기 완료 · COINS 20 · JumpHeight=9)를 실측 검증했다. 완주 효과음은 Finished 속성 신호로 바꾼 뒤, Studio Play에서 저장된 Clears를 불러올 때 ClearSFX가 재생되지 않고 완주할 때 재생되는 것을 확인했다.',
     ),
     lecture_slide(
         'global-top100-board',
-        ('확장 · 전 세계 TOP 100', 'Bonus: Global TOP 100'),
+        ('확장 · 전 세계 TOP 10', 'Bonus: Global TOP 10'),
         ('게임 전체의 완주 순위를 보여주는 로비 게시판',
          'A lobby board for game-wide rankings'),
         points(
@@ -292,32 +308,38 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
              ('OrderedDataStore에 완주 횟수만 별도 저장',
               'Store only clear counts in OrderedDataStore, separate from player saves')),
             (('상위 기록 조회', 'Read top records'),
-             ('서버에서 완주 횟수가 높은 순으로 최대 100명 조회',
-              'The server reads up to 100 records, highest clear counts first')),
+             ('서버에서 완주 횟수가 높은 순으로 10명 조회',
+              'The server reads the top 10 records by clear count')),
             (('로비 게시판에 표시', 'Show the lobby board'),
-             ('SurfaceGui에 순위·계정 이름·완주 횟수',
-              'SurfaceGui shows rank, username, and clears')),
+             ('SurfaceGui에 순위·표시 이름·완주 횟수',
+              'SurfaceGui shows rank, display name, and clears')),
+            (('완주 직후 갱신', 'Update on finish'),
+             ('Finished 신호를 받아 바로 다시 그리기',
+              'Redraw as soon as Finished fires')),
         ),
         (
             '[맥락] 앞에서 개인 기록을 다시 불러왔다면, 이번에는 여러 플레이어의 완주 횟수를 순위표로 비교합니다.\n\n'
-            '15:42~15:43 · 결과 시연. 왼쪽의 1위·완주 4회를 먼저 가리킨다. '
+            '15:42~15:43 · 결과 시연. 왼쪽의 1위·완주 5회를 먼저 가리킨다. '
             '앞 장의 저장소는 내 코인·완주·강화를 되돌려주는 곳이고, 별도의 OrderedDataStore는 '
             '사용자 ID마다 완주 횟수 하나만 보관해 여러 플레이어의 기록을 비교하는 곳이다. '
             'SurfaceGui는 결과를 로비에 놓인 3D 게시판의 한 면에 보여준다. '
-            '캡처는 기록 한 건 표시의 근거다. 여러 명의 정렬, 100개 행의 스크롤, 현재 Studio의 UI 연결은 이 화면으로 검증하지 않았다. '
-            '“완주 8회 기록이 추가되면 4회 기록은 몇 위가 될까요?”라고 묻고 후속 장에서 순서가 어떻게 결정되는지 보여준다.\n\n'
-            '이미지 출처: Day4(132739577354671) 기존 Roblox Studio 플레이 테스트 캡처 · 로비 Top100Board'
+            '캡처는 기록 한 건 표시의 근거다. 여러 기록의 정렬은 임시 저장소의 기록 21건으로 확인했다. '
+            'Workspace에 둔 SurfaceGui는 스크롤 입력을 받지 않으므로 게시판에 10줄이 모두 들어가도록 상위 10명만 조회한다. '
+            '게시판 GUI는 Workspace의 Top10Board 안에 이름이 BoardGui인 SurfaceGui로 둔다. 서버 스크립트가 이 경로를 찾으므로 StarterGui에 두면 게시판이 비어 있게 된다. '
+            '10장의 Finished 신호를 받으면 바로 다시 그리고, 그 밖에는 서버가 켜질 때, 입장해 기록을 불러왔을 때, 60초마다 갱신한다. '
+            '“완주 8회 기록이 추가되면 5회 기록은 몇 위가 될까요?”라고 묻고 후속 장에서 순서가 어떻게 결정되는지 보여준다.\n\n'
+            '이미지 출처: Day4(132739577354671) 2026-12-11 Roblox Studio 플레이 테스트 캡처 · 로비 Top10Board'
         ),
         image=artwork(
-            's04-top100-board.jpg',
-            ('Day4 타워 로비의 3D TOP 100 게시판에 1위와 완주 4회가 표시된 Studio 실행 화면',
-             'Earlier Studio run showing a rank 1 entry with 4 clears on the Day 4 lobby board'),
-            ('실제 실행 화면 · TOP 100 게시판 1위 · 완주 4회',
-             'Live Studio test · Rank 1 with 4 clears on the TOP 100 board'),
+            's04-top10-board.jpg',
+            ('Day4 타워 로비의 3D TOP 10 게시판에 1위의 표시 이름과 완주 5회가 표시된 Studio 실행 화면',
+             'Studio run showing a rank 1 display name with 5 clears on the Day 4 lobby board'),
+            ('실제 실행 화면 · TOP 10 게시판 1위 · 완주 5회',
+             'Live Studio test · Rank 1 with 5 clears on the TOP 10 board'),
         ),
         layout='visual',
-        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-UI-SURFACEGUI'],
-        review='게임 범위 저장, 정수 기록의 정렬 조회, 3D 파트 표면의 UI 표시를 공식 문서 및 Day4 서버 소스와 대조했다. 기존 실행 캡처의 검증 범위는 기록 1건 표시다.',
+        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-UI-SURFACEGUI', 'R-RECORDS-ATTRIBUTES'],
+        review='게임 범위 저장, 정수 기록의 정렬 조회, 3D 파트 표면의 UI 표시를 공식 문서 및 Day4 서버 소스와 대조했다. 2026-12-11 실행 캡처의 검증 범위는 기록 1건의 표시 이름·완주 횟수 표시다. Day4의 Studio Play에서 BoardGui를 Top10Board 안에 둔 뒤, 임시 저장소로 기록 21건 중 상위 10건이 높은 순으로 게시판 안에 모두 보이는 것, 완주 약 1초 뒤 갱신, 갱신 요청이 겹쳐도 행이 중복되지 않는 것을 확인했다. 게시판 위 마우스 휠 스크롤은 목록을 움직이지 않았고, 같은 입력으로 일반 화면 GUI는 스크롤됐다.',
     ),
     lecture_slide(
         'ordered-datastore-compare',
@@ -353,12 +375,12 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
         ('내 완주 4회를 순위 저장소에 기록',
          'Saving 4 clears to the ranking store'),
         points(
-            (('플레이어 기록 확인', 'Player stats check'),
-             ('leaderstats 폴더 탐색 · 없으면 함수 종료',
-              'Find leaderstats, return if missing')),
+            (('불러오기 확인', 'Data loaded check'),
+             ('DataLoaded 전이면 함수 종료',
+              'Return until DataLoaded is true')),
             (('완주 횟수 읽기', 'Clear count'),
-             ('stats.Clears.Value · 누적값 예시 4회',
-              'stats.Clears.Value · total of 4 here')),
+             ('leaderstats.Clears.Value · 예시 4회',
+              'leaderstats.Clears.Value · 4 here')),
             (('저장 키 생성', 'Storage key'),
              ('tostring(player.UserId) · 예시 "1234"',
               'tostring(player.UserId) · e.g. "1234"')),
@@ -374,11 +396,12 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
             'DataStoreServer는 입장 시 개인 기록에서 이전 Clears를 복원한다. '
             'GlobalLeaderboardServer의 syncPlayerRank는 그 시점의 누적값을 별도 OrderedDataStore에 반영한다. '
             '같은 ID에 이미 3이 있으면 현재 누적값 4로 바뀐다. 3과 4를 더하지 않는다.\n\n'
-            'syncPlayerRank는 player를 받아 leaderstats 폴더를 찾고, 폴더가 없으면 바로 끝난다. '
-            'stats.Clears.Value가 누적 완주 횟수이고, tostring(player.UserId)가 저장 키다. '
+            'syncPlayerRank는 player를 받아 DataLoaded 속성을 먼저 확인하고, 개인 기록을 아직 불러오지 못했으면 바로 끝난다. '
+            'DataStoreServer는 leaderstats 폴더를 기다린 뒤에 DataLoaded를 true로 두므로 폴더를 다시 검사하지 않는다. '
+            'player.leaderstats.Clears.Value가 누적 완주 횟수이고, tostring(player.UserId)가 저장 키다. '
             'rankStore는 함수 밖에서 선언한 OrderedDataStore이며 SetAsync가 키에 횟수를 기록한다. '
             'key는 설명을 위해 원본의 SetAsync 첫 번째 인수에서 분리했다. '
-            '원본은 개인 기록 로드 완료와 양수 여부를 확인하고, SetAsync 실패 시 경고한다. '
+            '원본은 테스트 계정이 아닌지(UserId 1 이상), 완주 횟수가 1 이상인지도 확인하고, SetAsync 실패 시 경고한다. '
             '화면 코드는 저장 흐름의 핵심 줄만 담은 것이다.'
         ),
         code=dict(
@@ -386,21 +409,21 @@ player:SetAttribute(kind .. "Lv", lv + 1)''',
             language='luau',
             width=42,
             label=('ServerScriptService / GlobalLeaderboardServer',) * 2,
-            emphasis=('stats.Clears.Value', 'player.UserId', 'SetAsync(key, clears)'),
+            emphasis=('"DataLoaded"', 'Clears.Value', 'player.UserId', 'SetAsync(key, clears)'),
             text=('''local function syncPlayerRank(player)
-  local stats = player:FindFirstChild(
-    "leaderstats"
-  )
-  if not stats then return end
-  local clears = stats.Clears.Value
+  if not player:GetAttribute(
+    "DataLoaded"
+  ) then return end
+  local clears =
+    player.leaderstats.Clears.Value
   local key = tostring(player.UserId)
   pcall(function()
     rankStore:SetAsync(key, clears)
   end)
 end''',) * 2,
         ),
-        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-LUAU-PCALL'],
-        review='사용자 ID 키, SetAsync의 값 저장, OrderedDataStore 정수 요건, 보호 호출을 공식 문서와 대조했다. 코드는 Day4 syncPlayerRank의 핵심 줄이다. 예시 ID는 실제 실행 기록이 아니다.',
+        sources=['R-DATASTORE-BASICS', 'R-ORDERED-DATASTORE', 'R-RECORDS-ATTRIBUTES', 'R-LUAU-PCALL'],
+        review='사용자 ID 키, SetAsync의 값 저장, OrderedDataStore 정수 요건, 속성 읽기, 보호 호출을 공식 문서와 대조했다. 코드는 Day4 syncPlayerRank의 핵심 줄이다. DataLoaded가 true일 때 leaderstats가 있다는 것은 DataStoreServer의 실행 순서로 확인했다. 예시 ID는 실제 실행 기록이 아니다.',
     ),
     lecture_slide(
         'top100-query-explained',
@@ -409,15 +432,15 @@ end''',) * 2,
          'From the saved count of 4 to one board row'),
         points(
             (('높은 순 조회', 'Highest first'),
-             ('GetSortedAsync(false, 100) · 최대 100건',
-              'GetSortedAsync(false, 100) · up to 100')),
+             ('GetSortedAsync(false, 10) · 상위 10건',
+              'GetSortedAsync(false, 10) · top 10')),
             (('첫 페이지 목록', 'First page'),
              ('GetCurrentPage() · 조회 결과를 배열로 반환',
               'GetCurrentPage() returns an array')),
             (('기록 한 건', 'One record'),
-             ('rank 순위 · userId 사용자 · score 완주 횟수',
-              'rank, userId, and score (clear count)')),
-            (('계정 이름 표시', 'Username label'),
+             ('rank 순위 · entry.key ID · entry.value 횟수',
+              'rank, entry.key (ID), entry.value (clears)')),
+            (('표시 이름 보여주기', 'Display name label'),
              ('ID로 찾은 이름을 흰색·왼쪽 정렬로 배치',
               'Name from ID, white and left-aligned')),
         ),
@@ -426,46 +449,46 @@ end''',) * 2,
             '각 기록의 ID와 완주 횟수가 게시판의 이름과 숫자가 됩니다.\n\n'
             '15:46~15:48 · 조회와 표시 해설. 13장에서 저장한 가상의 “1234 → 4”를 그대로 가져온다. '
             '비교용으로 2회 기록 하나가 더 있다고 가정하면, 첫 페이지에는 4회·2회 순으로 들어간다. '
-            'GetSortedAsync의 false는 높은 값부터, 100은 한 페이지 최대 건수다. '
+            'GetSortedAsync의 false는 높은 값부터, 10은 한 페이지에 받을 건수다. 한 페이지는 최대 100건까지 받을 수 있지만 게시판에 보이는 10줄만 받는다. '
             'GetCurrentPage는 조회 직후 첫 페이지에 든 기록 목록을 꺼낸다. '
             'ipairs의 첫 번째 값은 목록의 순번이므로 첫 기록의 rank는 1이다. '
-            'entry.key는 저장한 ID, entry.value는 완주 횟수다. getPlayerName은 ID로 계정 이름을 찾는 실제 함수다. '
+            'entry.key는 저장한 ID, entry.value는 완주 횟수다. getPlayerName은 ID로 표시 이름(DisplayName)을 찾는 실제 함수다. UserService의 GetUserInfosByUserIdsAsync를 쓰며, 표시 이름을 따로 정하지 않은 사용자는 계정 이름이 그대로 나온다. 표시 이름은 서로 겹칠 수 있고 바뀔 수 있으므로 기록의 키로는 사용자 ID를 쓴다. '
             '예시 이름 PlayerA는 가상 값이며, 순위·이름·횟수는 기존 게시판처럼 한 줄에 표시된다. '
             '“8회 기록이 추가되면 4회는 몇 위가 될까요?”라고 묻는다. 답은 2위다.\n\n'
-            '같은 파일의 39행 refreshBoard를 찾는다. 원본 40~42행에서 syncPlayerRank로 먼저 기록을 반영한 뒤, '
-            '44~57행에서 상위 목록을 조회하고 58~86행에서 행을 만든다. '
-            'addText는 70~81행에서 정의된다. 84행은 순위, 85행은 계정 이름, 86행은 완주 횟수의 TextLabel을 배치한다. '
-            '화면에는 원본의 85행 호출을 줄바꿈해 남겼다. 조회 보호 호출, 기존 행 정리, 행 생성, addText 정의, '
-            '순위·완주 횟수 표시 호출은 축약에서 생략했다. 화면 코드는 핵심 줄만 발췌한 것이며 그대로 실행하는 코드는 아니다. '
-            '보이는 줄 번호는 확인한 Studio 원본 기준이다. '
-            '실시간 시연을 할 때는 스크립트가 찾는 BoardGui 경로와 실제 UI 연결을 별도 테스트 게임에서 확인한다.'
+            '같은 파일의 57행 drawBoard를 찾는다. 58~64행에서 상위 목록을 pcall로 조회하고 실패하면 경고만 남기며, 65행에서 첫 페이지를 꺼낸다. '
+            '69~72행에서 이름을 먼저 모두 찾고, 74~76행에서 기존 행을 지운 뒤 78~90행에서 행을 만든다. '
+            'addText는 43~54행에서 정의된다. 87행은 순위, 88행은 표시 이름, 89행은 완주 횟수의 TextLabel을 배치한다. '
+            '이름 찾기처럼 기다리는 일을 먼저 끝내고 지우기와 그리기는 한 번에 하므로, 갱신이 겹쳐도 행이 두 번 생기지 않는다. '
+            '화면에는 원본의 88행 호출을 줄바꿈해 남겼다. 조회 보호 호출, 기존 행 정리, 행 생성, 순위·완주 횟수 표시 호출은 축약에서 생략했다. '
+            '화면 코드는 핵심 줄만 발췌한 것이며 그대로 실행하는 코드는 아니다. 보이는 줄 번호는 lectures/04/materials/scripts의 원본 기준이다.'
         ),
         code=dict(
             kind='code',
             language='luau',
             width=42,
             label=('ServerScriptService / GlobalLeaderboardServer',) * 2,
-            emphasis=('GetSortedAsync(false, 100)', 'GetCurrentPage()', 'addText(', 'getPlayerName(userId)'),
-            text=('''local function refreshBoard()
+            emphasis=('GetSortedAsync(false, 10)', 'GetCurrentPage()', 'getPlayerName(', 'names[rank]'),
+            text=('''local function drawBoard()
   local pages =
-    rankStore:GetSortedAsync(false, 100)
-  local entries =
-    pages:GetCurrentPage()
+    rankStore:GetSortedAsync(false, 10)
+  local entries = pages:GetCurrentPage()
+
+  local names = {}
+  for rank, entry in ipairs(entries) do
+    names[rank] =
+      getPlayerName(tonumber(entry.key))
+  end
 
   for rank, entry in ipairs(entries) do
-    local userId = tonumber(entry.key)
-    local score = entry.value
-    addText(
-      getPlayerName(userId),
+    addText(row, names[rank],
       0.22, 0.52,
       Enum.TextXAlignment.Left,
-      Color3.fromRGB(255, 255, 255)
-    )
+      Color3.fromRGB(255, 255, 255))
   end
 end''',) * 2,
         ),
-        sources=['R-ORDERED-DATASTORE', 'R-PAGES-CURRENT', 'R-PLAYER-USERNAME-LOOKUP', 'R-UI-LABELS', 'R-LUAU-PCALL'],
-        review='정렬과 첫 페이지 반환, 항목의 키·값, 사용자 ID로 계정 이름 조회 및 텍스트 표시를 공식 문서와 Day4 구현에 대조했다. 원본의 조회 구간과 addText 이름 표시 호출을 남긴 설명용 축약이며 가상 예시는 실제 실행 검증이 아니다.',
+        sources=['R-ORDERED-DATASTORE', 'R-PAGES-CURRENT', 'R-USER-INFOS', 'R-DISPLAY-NAME', 'R-UI-LABELS', 'R-LUAU-PCALL'],
+        review='정렬과 첫 페이지 반환, 항목의 키·값, 사용자 ID로 표시 이름 조회 및 텍스트 표시를 공식 문서와 Day4 구현에 대조했다. 원본의 조회·이름 찾기 구간과 addText 이름 표시 호출을 남긴 설명용 축약이며 가상 예시는 실제 실행 검증이 아니다. Day4 Studio Play에서 갱신 세 번을 겹쳐도 행이 중복되지 않았다.',
     ),
     lecture_slide(
         'two-client-run',
@@ -525,6 +548,9 @@ end''',) * 2,
             (('기록이 섞였는지 확인', 'Check for mixed records'),
              ('대기한 쪽도 바뀌면 보상 코드 점검 완료',
               'If the waiting player’s stats change too, reward code checked')),
+            (('체크포인트 색 비교', 'Compare checkpoint colors'),
+             ('HudClient가 각자 화면에서 색칠 · 두 창의 색 비교',
+              'HudClient paints per screen · compare both windows')),
         ),
         (
             '[맥락] 두 플레이어를 같은 테스트 서버에 넣고 한 사람만 완주시키면 '
@@ -535,6 +561,14 @@ end''',) * 2,
             '둘째의 기록이 꼭 0이어야 하는 것은 아니며 자기 시작값 그대로면 된다. '
             '첫째의 기록이 안 바뀌면 완주 판정을, 둘째까지 바뀌면 보상을 받은 플레이어를 점검한다. '
             '공용 순위표가 두 화면에서 함께 갱신되는 것은 개인 기록이 섞인 것이 아니다. '
+            '체크포인트 색도 두 창에서 비교한다. 3일차 CheckpointServer는 서버에서 색을 바꿨기 때문에 '
+            '한 사람이 밟은 체크포인트가 다른 사람 화면에서도 초록색이 되고, 누군가 완주하면 모두의 색이 빨간색으로 돌아갔다. '
+            '4일차에는 CheckpointServer에서 RED·GREEN, resetColors, cp.Color = GREEN, '
+            'Stage가 0이 될 때 resetColors를 부르는 연결을 지우고 Stage 기록과 부활 위치 이동만 남긴다. '
+            'HudClient에는 GameConfig와 TowerCheckpoints를 읽는 줄, RED·GREEN, paintCheckpoints 함수를 더하고 '
+            '시작할 때와 stage.Changed 안에서 부른다. paintCheckpoints는 내 Stage 이하인 CP만 초록색, 나머지는 빨간색으로 칠한다. '
+            '첫째가 CP1을 밟은 뒤 첫째 창에서만 CP1이 초록색인지, 완주한 뒤 첫째 창의 색만 빨간색으로 돌아가는지 본다. '
+            '전체 원본은 lectures/04/materials/scripts의 CheckpointServer.server.lua와 HudClient.client.lua다. '
             '비교가 끝나면 End Session으로 서버와 두 창을 종료한다. 이 시험은 같은 서버의 개인 기록을 보는 것이며, '
             '별도 서버 간 순위 공유나 재접속 저장을 검증하는 것은 아니다.\n\n'
             '이미지 출처: 자체 제작 한글 비교표 · 두 플레이어의 수업용 예시 값'
@@ -545,7 +579,7 @@ end''',) * 2,
              'Example: player one’s coins go from 0 to 10 and clears from 0 to 1; both of player two’s stats stay at 0'),
         ),
         sources=['R-STUDIO-MULTICLIENT', 'R-MULTICLIENT-PLAYERLIST', 'R-CLIENT-SERVER'],
-        review='공식 Studio 문서에서 서버 한 개와 2인 클라이언트 실행·종료 절차를 확인했다. 개인 코인·완주가 섞이지 않아야 한다는 판정과 이미지 숫자는 수업 설계이며 실측 증거가 아니다.',
+        review='공식 Studio 문서에서 서버 한 개와 2인 클라이언트 실행·종료 절차를 확인했다. 개인 코인·완주가 섞이지 않아야 한다는 판정과 이미지 숫자는 수업 설계이며 실측 증거가 아니다. 체크포인트 색 설명은 3일차 CheckpointServer와 4일차 materials/scripts의 CheckpointServer·HudClient 원본을 대조한 것이다. LocalScript가 클라이언트에서 실행된다는 점은 공식 문서로 확인했다. 클라이언트에서 바꾼 색이 다른 창에 보이지 않는다는 문장은 확인한 공식 문서에서 찾지 못했고 2인 시험으로 실행 검증하지 않았으므로 수업 전에 직접 확인한다.',
     ),
     lecture_slide(
         'publish-dashboard-ready',
@@ -634,7 +668,25 @@ end''',) * 2,
 GUIDE_ASSET = 'https://prod.docsiteassets.roblox.com/assets/'
 DESIGN_NOTE = 'docs/phase-1/session-04-multiplayer-publishing/README.md'
 SPRING_PASS = (Path(__file__).parent / 'materials/scripts/SpringPass.server.lua').read_text().strip()
-SPRING_JUMP = (Path(__file__).parent / 'materials/scripts/SpringJump.client.lua').read_text().strip()
+SPRING_SHOP = (Path(__file__).parent / 'materials/scripts/SpringShop.client.lua').read_text().strip()
+SPRING_EQUIP = (Path(__file__).parent / 'materials/scripts/SpringEquip.server.lua').read_text().strip()
+# One Script, shown on two slides: wearing the accessory, then the hotbar.
+SPRING_WEAR, SPRING_HOTBAR = SPRING_EQUIP.split('\n\nlocal function makeTool')
+SPRING_HOTBAR = 'local function makeTool' + SPRING_HOTBAR
+UPGRADE_SERVER = (Path(__file__).parent / 'materials/scripts/UpgradeServer.server.lua').read_text().strip()
+
+
+def lua_block(text, start, end, dedent=0):
+    # Copy real Studio lines (tab-indented) from `start` up to `end` for a slide.
+    begin = text.index(start)
+    block = text[begin:text.index(end, begin)].rstrip()
+    lines = [line[dedent:] if line.startswith('\t' * dedent) else line for line in block.split('\n')]
+    return '\n'.join(lines).replace('\t', '    ')
+
+
+# The spring lines live in UpgradeServer: applyStats, then the CharacterAdded hook.
+SPRING_BOOST = (lua_block(UPGRADE_SERVER, 'local function applyStats', '\n\nPlayers.PlayerAdded')
+                + '\n\n' + lua_block(UPGRADE_SERVER, 'player.CharacterAdded', '\n\t-- DataStore', dedent=1))
 
 
 def snap(name, title, alt, *, existing=False):
@@ -659,6 +711,7 @@ def teach(context, time, guide, *, images=(), design=False):
 INVITE_BUTTON = (Path(__file__).parent / 'materials/scripts/InviteButton.client.lua').read_text().strip()
 REFERRAL_REWARD = (Path(__file__).parent / 'materials/scripts/ReferralReward.server.lua').read_text().strip()
 REFERRAL_REWARD_EN = (REFERRAL_REWARD.replace('초대한 사람', 'who invited')
+                      .replace('초대 없이 들어옴', 'joined without an invite')
                       .replace('같은 서버에 있는지 확인', 'must be in this server')
                       .replace('계정당 한 번', 'once per account'))
 TOWER_FUNNEL = (Path(__file__).parent / 'materials/scripts/TowerFunnel.server.lua').read_text().strip()
@@ -757,7 +810,7 @@ SECOND_HOUR = [
         ('한 번 구매하는 혜택과 반복 구매하는 소모품', 'A one-time perk versus a repeatable consumable'),
         comparison(
             (('종류', 'Type'), ('타워 설계 예시', 'Tower example'), ('재구매', 'Buy again?')),
-            (('패스', 'Pass'), ('높이 뛰는 스프링 사용권', 'Access to a high-jump spring'), ('한 번', 'Once')),
+            (('패스', 'Pass'), ('팔에 끼우는 스프링 사용권', 'Access to a wearable arm spring'), ('한 번', 'Once')),
             (('개발자 상품', 'Developer product'), ('스크린샷용 폭죽 1회권', 'One firework for a screenshot'), ('반복 가능', 'Repeatable')),
         ),
         teach('같은 유료 구매처럼 보여도 혜택을 계속 사용할지, 쓸 때마다 새로 살지에 따라 상품이 달라진다.',
@@ -797,7 +850,7 @@ SECOND_HOUR = [
             (('프롬프트 달기', 'Add the prompt'), ('Spring의 + → ProximityPrompt', 'Spring + → ProximityPrompt')),
         ),
         teach('스프링 모델에 ProximityPrompt를 달면 가까이 온 플레이어가 키 하나로 구매 흐름을 시작할 수 있다.',
-              '16:34~16:36', '대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 점프로 적고 RequiresLineOfSight는 끈다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.',
+              '16:34~16:36', '대시보드에서 패스를 만들고 번호를 복사해 둔다. Studio에서는 Workspace의 Spring을 선택해 Properties의 Anchored를 켠다. 켜지 않으면 스프링이 밀리거나 넘어질 수 있다. Explorer에서 Spring의 +를 눌러 ProximityPrompt를 넣고 이름은 바꾸지 않는다. ObjectText는 스프링, ActionText는 착용으로 적고 RequiresLineOfSight는 끈다. E는 ProximityPrompt의 기본 키이며 패스가 없으면 구매 창, 있으면 착용에 쓴다. 착용할 때 스프링을 복사하므로 Spring은 Model이 아닌 MeshPart나 Part 하나로 둔다. Toolbox에서 모델을 새로 가져오는 학생은 안에 모르는 Script가 있으면 지운 뒤 사용한다. 패스 가격과 판매 여부는 시연 전에 확인한다.',
               images=('수업 장소 Day4의 Play 화면 materials/images/s04-spring-place.jpg', GUIDE_ASSET + 'creator-dashboard/Options-Button-Pass.png'), design=True),
         image=shots(
             snap('s04-spring-place.jpg', ('수업 타워의 스프링', 'The spring in the class tower'), ('타워 바닥에 놓인 스프링 모델과 아바타', 'Spring model on the tower floor next to an avatar'), existing=True),
@@ -827,23 +880,88 @@ SECOND_HOUR = [
         review='공식 Passes의 서버 소유 확인·구매 완료 처리와 무료 체험 주의를 대조했다. 모의 서비스로 소유·미소유·구매·취소·조회 오류를 확인했고, Day4의 Server & Clients 테스트 구매에서 HasSpring 지급을 확인했다. 게시 게임의 실제 결제는 검증하지 않았다.',
     ),
     lecture_slide(
-        'spring-pass-jump',
-        ('구매 창과 스프링 점프', 'Purchase Prompt and Jump'),
-        ('E를 누르면 구매 창 또는 높은 점프', 'Press E to buy, or to jump high'),
+        'spring-pass-prompt',
+        ('스프링 구매 창', 'Spring Purchase Prompt'),
+        ('패스가 없으면 E로 구매 창 열기', 'Without the pass, E opens the purchase'),
         points(
             (('스크립트 위치', 'Where it goes'), ('StarterPlayerScripts → LocalScript', 'StarterPlayerScripts → LocalScript')),
             (('패스가 없을 때', 'Without the pass'), ('E → 게임 패스 구매 창', 'E opens the pass purchase prompt')),
-            (('패스가 있을 때', 'With the pass'), ('E → 위로 약 25스터드 점프', 'E launches about 25 studs up')),
-            (('구매 시험', 'Test the purchase'), ('Server & Clients 1명 · E → Buy → OK → E', 'Server & Clients, 1 player: E, Buy, OK, E')),
+            (('패스가 있을 때', 'With the pass'), ('구매 창 없이 착용 · 다음 두 장', 'Equips instead; see next slides')),
         ),
-        teach('같은 프롬프트가 패스가 없으면 구매 창을 열고 있으면 점프시키므로 구매 전후의 차이가 바로 보인다.',
-              '16:40~16:44', 'StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringJump로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 바로 점프한다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급하므로 E를 다시 눌러 점프를 보여 준다. 끝나면 End Session을 누른다. 캐릭터의 물리는 클라이언트가 계산하므로 점프는 LocalScript에서 처리한다. 속도 100은 수업에서 정한 값이며 바꿔 보게 한다. 코인이나 저장 데이터처럼 조작되면 안 되는 혜택은 서버에서 지급해야 한다.'),
+        teach('패스가 없는 플레이어가 E를 누르면 구매 창이 열려 스프링이 구매 입구가 된다.',
+              '16:40~16:41', 'StarterPlayer의 StarterPlayerScripts에 LocalScript를 추가해 SpringShop으로 이름 짓고 같은 PASS_ID를 넣는다. 패스를 만든 제작자 계정은 이미 소유한 것으로 조회되어 일반 Play에서는 구매 창이 뜨지 않는다. 구매 흐름은 15장의 Server & Clients를 인원 1로 실행해 테스트 플레이어 창에서 보여 준다. 스프링에 다가가 E를 누르고, 창의 This is a test purchase 안내를 확인한 뒤 Buy를 누른다. Purchase completed에서 OK를 눌러 창을 닫으면 서버가 지급한다. 다음 두 장의 착용 스크립트까지 넣었다면 E를 다시 눌러 팔에 끼우는 것을 보여 준다.'),
         code=dict(kind='code', language='luau', width=60,
-                  label=('StarterPlayerScripts → SpringJump', 'StarterPlayerScripts → SpringJump'),
-                  text=(SPRING_JUMP, SPRING_JUMP.replace('내 패스 번호', 'your pass ID')),
-                  emphasis=('Triggered', 'HasSpring', 'AssemblyLinearVelocity', 'PromptGamePassPurchase')),
-        sources=['R-MONETIZATION-PASSES', 'R-PROXIMITY-PROMPT', 'R-CLIENT-SERVER-VALIDATION'],
-        review='공식 구매 창 호출과 ProximityPrompt.Triggered를 대조했다. 수업 장소의 Play에서 임시 프롬프트와 같은 속도로 E 입력 후 약 25스터드 상승을 확인했다. Day4의 Server & Clients에서 미소유 플레이어의 구매 창, 테스트 구매, 이후 약 25스터드 점프를 확인했고 제작자 계정은 이미 소유로 조회되는 것을 확인했다.',
+                  label=('StarterPlayerScripts → SpringShop', 'StarterPlayerScripts → SpringShop'),
+                  text=(SPRING_SHOP, SPRING_SHOP.replace('내 패스 번호', 'your pass ID')),
+                  emphasis=('Triggered', 'HasSpring', 'PromptGamePassPurchase')),
+        sources=['R-MONETIZATION-PASSES', 'R-PROXIMITY-PROMPT', 'R-PROXIMITY-PROMPT-CLASS', 'R-CLIENT-SERVER-VALIDATION'],
+        review='공식 구매 창 호출과 ProximityPrompt.Triggered·기본 키 E를 대조했다. Day4의 Studio Play에서 미소유 상태를 임시로 만들어 E를 눌렀을 때 구매 창이 열리는 것을 확인했다(제작자 계정이라 이미 보유 문구 표시). 실제 미소유 계정의 테스트 구매는 이전 코드로만 확인했다.',
+    ),
+    lecture_slide(
+        'spring-pass-equip',
+        ('팔에 끼우는 스프링', 'Wear the Spring on the Arm'),
+        ('스프링 복사본을 팔 액세서리로 만들기', 'Turn a copy of the spring into an accessory'),
+        points(
+            (('스크립트 위치', 'Where it goes'), ('ServerScriptService → Script', 'ServerScriptService → Script')),
+            (('액세서리 만들기', 'Build it'), ('스프링 복사본 → Accessory의 Handle', 'A copy of the spring as the Handle')),
+            (('팔에 맞추기', 'Aim at the arm'), ('RightShoulderAttachment 복사', 'Copy RightShoulderAttachment')),
+            (('착용하기', 'Put it on'), ('AddAccessory → 오른팔에 결합', 'AddAccessory joins it to the arm')),
+        ),
+        teach('스프링 복사본을 액세서리로 만들면 손에 드는 대신 팔에 끼울 수 있다.',
+              '16:41~16:42', 'ServerScriptService에 Script를 추가해 SpringEquip으로 이름 짓는다. 이 장의 코드는 앞부분이며 다음 장의 코드를 같은 Script 아래에 이어 붙인다. Handle 안의 Attachment와 캐릭터의 Attachment 이름이 같으면 그 부위에 결합한다. 팔의 부착점을 그대로 복사하면 스프링이 팔을 감싼다. 크기 1.4 × 1.1 × 1.4는 수업에서 정한 값이며 아바타 비율에 따라 Roblox가 함께 키울 수 있으니 어색하면 조절한다. 다른 플레이어에게도 보이도록 서버에서 만든다.'),
+        code=dict(kind='code', language='luau', width=60,
+                  label=('ServerScriptService → SpringEquip ①', 'ServerScriptService → SpringEquip 1'),
+                  text=(SPRING_WEAR, SPRING_WEAR.replace('팔에 액세서리 끼우기', 'put the accessory on')
+                        .replace('복사본의 프롬프트 제거', 'drop the copied prompt')
+                        .replace('팔 둘레에 맞춤', 'fit around the arm')
+                        .replace('같은 이름끼리 결합', 'matching names join')),
+                  emphasis=('Handle', 'RightShoulderAttachment', 'AddAccessory')),
+        sources=['R-ACCESSORY', 'R-HUMANOID-ADDACCESSORY', 'R-ACCESSORY-POINTS', 'R-CLIENT-SERVER'],
+        review='공식 Accessory와 Humanoid:AddAccessory의 같은 이름 Attachment 결합, 어깨 부착점 이름, 서버 복제를 대조했다. Day4의 Studio Play에서 제작자 계정으로 스프링이 오른팔에 끼워지는 것을 화면으로 확인했다. 다른 플레이어 화면의 표시는 확인하지 않았다.',
+    ),
+    lecture_slide(
+        'spring-pass-hotbar',
+        ('핫바로 착용·해제', 'Equip from the Hotbar'),
+        ('E로 핫바에 담고 숫자키로 켜고 끄기', 'E adds it; a number key toggles it'),
+        points(
+            (('이어 붙이기', 'Append'), ('같은 SpringEquip 아래에 입력', 'Type it below in SpringEquip')),
+            (('핫바 칸', 'Hotbar slot'), ('손잡이 없는 Tool → Backpack', 'A Tool with no handle in Backpack')),
+            (('착용·해제', 'On and off'), ('Equipped 생성 · Unequipped 삭제', 'Equipped adds; Unequipped removes')),
+            (('확인 순서', 'Check'), ('E → 1(해제) → 1(착용)', 'E, then 1 (off), then 1 (on)')),
+        ),
+        teach('착용 아이템을 핫바의 도구로 두면 플레이어가 원할 때 끼고 뺄 수 있다.',
+              '16:42~16:43', '앞 장 코드 아래에 이어 붙인다. RequiresHandle을 끄면 손에는 아무것도 들지 않고 핫바 칸만 생긴다. RequiresHandle을 켠 채 Handle이 없으면 Equipped와 Unequipped가 발생하지 않는다. 스프링에서 E를 누르면 핫바에 담기며 바로 착용하고, 핫바의 칸을 누르거나 숫자 1을 누를 때마다 해제와 착용이 바뀐다. 패스가 없으면 핫바에 담기지 않는다. 부활하면 Backpack이 비므로 E를 다시 눌러 받는다.'),
+        code=dict(kind='code', language='luau', width=60,
+                  label=('ServerScriptService → SpringEquip ②', 'ServerScriptService → SpringEquip 2'),
+                  text=(SPRING_HOTBAR, SPRING_HOTBAR.replace('핫바 칸 만들기', 'make the hotbar slot')
+                        .replace('손에는 들지 않음', 'nothing in the hand')
+                        .replace('-- 착용', '-- on').replace('-- 미착용', '-- off')
+                        .replace('"스프링"', '"Spring"')),
+                  emphasis=('RequiresHandle', 'Equipped', 'Unequipped', 'EquipTool')),
+        sources=['R-TOOL-HOTBAR', 'R-HUMANOID-EQUIP', 'R-PROXIMITY-PROMPT-CLASS'],
+        review='공식 Tool의 핫바 표시·RequiresHandle·Equipped·Unequipped와 Humanoid:EquipTool, ProximityPrompt.Triggered의 Player 전달을 대조했다. Day4의 Studio Play에서 E 착용, 숫자 1로 해제·재착용, E 재착용을 확인했고 핫바에 스프링 칸이 표시됐다.',
+    ),
+    lecture_slide(
+        'spring-pass-boost',
+        ('착용 중 최대 능력치', 'Max Stats While Worn'),
+        ('팔에 스프링이 있으면 점프·속도 최대', 'Top jump and speed with the spring on'),
+        points(
+            (('고칠 곳', 'Where it goes'), ('ServerScriptService → UpgradeServer', 'ServerScriptService → UpgradeServer')),
+            (('착용 중', 'While worn'), ('점프 높이 13 · 이동 속도 28', 'Jump height 13, walk speed 28')),
+            (('해제하면', 'Taken off'), ('상점에서 산 단계로 복귀', 'Back to the bought levels')),
+            (('다시 계산', 'Recalculate'), ('끼우거나 뺄 때 · 강화할 때', 'On wear, removal, or upgrade')),
+        ),
+        teach('팔에 스프링을 끼운 동안만 최대 능력치를 주면 착용과 해제의 차이를 바로 느낄 수 있다.',
+              '16:43~16:44', '새 Script를 만들지 않고 1교시에 고친 UpgradeServer를 연다. applyStats에 ArmSpring 확인 네 줄을 더하고, CharacterAdded 안에 ChildAdded·ChildRemoved 두 줄을 더한다. 팔에 ArmSpring이 있으면 3일차 GameConfig 표의 마지막 값인 점프 13, 속도 28을 쓴다. 캐릭터에 무엇이 붙거나 빠질 때마다 다시 계산하므로 착용·해제가 바로 반영되고, 착용 중에 강화를 사도 최대치가 유지된다. 점프와 속도를 이 스크립트 한 곳에서만 정하므로 다른 스크립트와 값을 서로 덮어쓰지 않는다. 이 값은 코인 강화로도 도달할 수 있으므로 공정한 상품 설계 장에서 이어 이야기한다.'),
+        code=dict(kind='code', language='luau', width=60,
+                  label=('ServerScriptService → UpgradeServer · 스프링 부분', 'ServerScriptService → UpgradeServer · spring lines'),
+                  text=(SPRING_BOOST, SPRING_BOOST.replace('표의 몇 번째 값', 'index in the table')
+                        .replace('착용 중: 최고 값', 'worn: top value')
+                        .replace('스프링을 끼우거나', 'spring put on')
+                        .replace('빼면 다시 계산', 'or off: recalculate')),
+                  emphasis=('ArmSpring', 'JumpHeight', 'WalkSpeed', 'ChildAdded', 'ChildRemoved')),
+        sources=['R-HUMANOID-MOVEMENT', 'R-CHILD-EVENTS', 'R-RECORDS-ATTRIBUTES'],
+        review='공식 JumpHeight·WalkSpeed, ChildAdded·ChildRemoved, Attribute 읽기를 대조했다. 최대치는 이 수업 GameConfig의 설계값이다. Day4의 Studio Play에서 E 착용 시 13·28, 숫자 1로 해제하면 산 단계 값, 착용 중 점프 강화를 사도 13·28 유지, 착용한 채 쓰러진 뒤 부활하면 산 단계 값으로 돌아오는 것을 확인했다.',
     ),
     lecture_slide(
         'immersive-ad-billboard',
@@ -1122,7 +1240,7 @@ THIRD_HOUR = [
         teach('초대로 들어온 사람의 입장 정보에서 초대자를 확인하면 두 사람에게 보상을 한 번 지급할 수 있다.',
               '17:45~17:52', '3일차 코인과 4일차 DataStoreServer를 그대로 쓴다. 저장 데이터를 불러오기 전에 코인을 더하면 덮어써지므로 DataLoaded를 기다린다. 코인 10과 계정당 1회는 이 수업의 설계다. 이 예제는 초대한 사람이 같은 서버에 있을 때만 두 사람에게 지급한다. 다른 서버에 있거나 나간 경우까지 지급하려면 대기 보상을 저장하는 추가 설계가 필요하다. 지급 기록을 남긴 직후 퇴장하면 보상이 누락될 수 있는 단순 예제다. 부계정 악용도 고려한다. 대시보드 Engagement → Referral Rewards의 Add Reward Details에서 배너를 작성하고 Publish하되 실제 구현과 같은 내용을 적는다. 확인은 게시한 게임에서 다른 계정이 초대를 받아 입장해야 한다.', design=True),
         sources=['R-REFERRAL', 'R-DATASTORE-UPDATEASYNC'],
-        review='공식 Friend referral system의 ReferredByPlayerId, 중복 지급 방지, 보상 배너와 UpdateAsync를 대조했다. 모의 서비스로 첫 지급·재지급 차단·초대 없음·초대자 부재·저장 오류를 확인했다. 실제 초대 입장은 검증하지 않았다.',
+        review='공식 Friend referral system의 ReferredByPlayerId, 중복 지급 방지, 보상 배너와 UpdateAsync를 대조했다. 모의 서비스로 첫 지급·재지급 차단·초대자 부재·저장 오류를 확인했다. Day4 Studio Play에서 초대 없이 들어오면 ReferredByPlayerId가 nil이고 이전 코드는 GetPlayerByUserId(nil) 오류가 나는 것을 확인해 nil 확인 줄을 더했고, 고친 코드는 오류 없이 끝났다. 실제 초대 입장은 검증하지 않았다.',
     ),
 ]
 

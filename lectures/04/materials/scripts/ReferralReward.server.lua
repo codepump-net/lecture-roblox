@@ -6,6 +6,7 @@ local function addCoins(p, amount)
 end
 Players.PlayerAdded:Connect(function(player)
     local id = player:GetJoinData().ReferredByPlayerId -- 초대한 사람
+    if not id then return end -- 초대 없이 들어옴
     local inviter = Players:GetPlayerByUserId(id) -- 같은 서버에 있는지 확인
     if not inviter then return end
     local first = false

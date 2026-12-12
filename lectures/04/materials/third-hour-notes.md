@@ -2,7 +2,7 @@
 
 17:00~18:00 · 대시보드 분석 · 운영(LiveOps) · 홍보와 2단계 연결 · [강의 슬라이드](../index.html)
 
-## [31장](../index.html#/31) · 분석·운영·홍보와 2단계
+## [34장](../index.html#/34) · 분석·운영·홍보와 2단계
 
 [맥락] 공개 후에는 수치에서 문제 후보를 찾고, 작은 변경을 반영한 뒤 다시 확인하는 순서가 필요하다.
 
@@ -10,7 +10,7 @@
 
 참고 문서(수업 설계): docs/phase-1/session-04-multiplayer-publishing/README.md
 
-## [32장](../index.html#/32) · 공개 후 운영 질문
+## [35장](../index.html#/35) · 공개 후 운영 질문
 
 [맥락] 지표 이름을 외우기 전에 답하고 싶은 운영 질문을 정하면 어떤 메뉴가 필요한지 알 수 있다.
 
@@ -26,7 +26,7 @@
 - [R-ANALYTICS-SALES-METRICS · Monetization analytics](https://create.roblox.com/docs/production/analytics/monetization) *(확인일: 2026-12-11 · View monetization metrics / Improve payer conversion rate / Improve average revenue per paying user)*
 - [R-ANALYTICS-ERROR-REPORT · Error Report](https://create.roblox.com/docs/production/analytics/error-report) *(확인일: 2026-12-11 · Monitor errors and warnings / View the stack trace)*
 
-## [33장](../index.html#/33) · 핵심 지표 읽기
+## [36장](../index.html#/36) · 핵심 지표 읽기
 
 [맥락] 숫자는 누구를 어떤 기간에 집계했는지 파악한 다음 비교해야 한다.
 
@@ -41,7 +41,7 @@
 - [R-ANALYTICS-SALES-METRICS · Monetization analytics](https://create.roblox.com/docs/production/analytics/monetization) *(확인일: 2026-12-11 · View monetization metrics / Improve payer conversion rate / Improve average revenue per paying user)*
 - [R-ANALYTICS-ERROR-REPORT · Error Report](https://create.roblox.com/docs/production/analytics/error-report) *(확인일: 2026-12-11 · Monitor errors and warnings / View the stack trace)*
 
-## [34장](../index.html#/34) · 퍼널 이벤트 붙이기
+## [37장](../index.html#/37) · 퍼널 이벤트 붙이기
 
 [맥락] 단계를 통과하는 순간 서버에서 AnalyticsService를 호출해야 대시보드의 퍼널에 데이터가 쌓인다.
 
@@ -53,7 +53,7 @@
 - [R-ANALYTICS-FUNNEL · Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) *(확인일: 2026-12-11 · Track one-time funnels / Use funnels to grow your game)*
 - [R-ANALYTICS-FUNNEL-API · AnalyticsService](https://create.roblox.com/docs/reference/engine/classes/AnalyticsService.md) *(확인일: 2026-12-11 · LogOnboardingFunnelStepEvent)*
 
-## [35장](../index.html#/35) · 이벤트 수집 확인
+## [38장](../index.html#/38) · 이벤트 수집 확인
 
 [맥락] 퍼널 그래프는 늦게 나타나므로 당일에는 View Events의 최근 이벤트 목록으로 연결을 확인한다.
 
@@ -65,7 +65,7 @@
 - [R-ANALYTICS-EVENT-CHECK · Event types](https://create.roblox.com/docs/production/analytics/event-types.md) *(확인일: 2026-12-11 · Validate your event tracking)*
 - [R-ANALYTICS-FUNNEL · Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) *(확인일: 2026-12-11 · Track one-time funnels / Use funnels to grow your game)*
 
-## [36장](../index.html#/36) · 지표로 개선점 찾기
+## [39장](../index.html#/39) · 지표로 개선점 찾기
 
 [맥락] 퍼널에서 많이 이탈하는 지점은 조사 시작점이며 그것만으로 원인을 확정할 수 없다.
 
@@ -79,7 +79,7 @@
 - [R-ANALYTICS-FUNNEL · Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) *(확인일: 2026-12-11 · Track one-time funnels / Use funnels to grow your game)*
 - [R-ANALYTICS-RETENTION · Retention](https://create.roblox.com/docs/production/analytics/retention) *(확인일: 2026-12-11 · View retention metrics / Understand your new user cohorts / Improve day 1 retention)*
 
-## [37장](../index.html#/37) · 새 버전과 서버 재시작
+## [40장](../index.html#/40) · 새 버전과 서버 재시작
 
 [맥락] 새 버전이 올라갔다고 기존 서버가 즉시 바뀌지는 않으므로 게시 확인과 서버 전환을 분리한다.
 
@@ -91,7 +91,7 @@
 - [R-PUBLISH-VERSION · Version History](https://create.roblox.com/docs/projects/version-history) *(확인일: 2026-12-11 · Version History / Publish with version notes / Through the Creator Dashboard)*
 - [R-PUBLISH-UPDATES · Release game updates](https://create.roblox.com/docs/projects/update-games) *(확인일: 2026-12-11 · Introduction / Restart servers / Notifications on servers)*
 
-## [38장](../index.html#/38) · 이벤트와 업데이트 공지
+## [41장](../index.html#/41) · 이벤트와 업데이트 공지
 
 [맥락] 플레이어가 특정 시간에 참여할 일정과 이미 바뀐 내용을 알려 주는 공지를 구분한다.
 
@@ -102,7 +102,7 @@
 ### 참고 자료
 - [R-EXPERIENCE-EVENTS · Experience Events & Updates](https://create.roblox.com/docs/production/promotion/experience-events) *(확인일: 2026-12-11 · Create events / Experience detail page / Group page / Stream/push notifications / Announce experience updates)*
 
-## [39장](../index.html#/39) · 홈 추천과 썸네일
+## [42장](../index.html#/42) · 홈 추천과 썸네일
 
 [맥락] 추천 노출을 약속할 수는 없지만 실제 플레이를 잘 보여 주는 커스텀 이미지를 준비할 수 있다.
 
@@ -114,7 +114,7 @@
 - [R-HOME-DISCOVERY · Discovery & Home Recommendations](https://create.roblox.com/docs/discovery) *(확인일: 2026-12-11 · How recommendation works / Key signals / Issues that limit exposure)*
 - [R-PUBLISH-THUMBNAILS · Thumbnails](https://create.roblox.com/docs/production/publishing/thumbnails) *(확인일: 2026-12-11 · Manage thumbnails / Images / Home page personalization)*
 
-## [40장](../index.html#/40) · 광고와 외부 홍보
+## [43장](../index.html#/43) · 광고와 외부 홍보
 
 [맥락] 광고에 돈을 쓰는 방법과 링크를 공유하는 방법은 다르며, 광고 결과가 홈 추천 순위를 보장하지 않는다.
 
@@ -129,7 +129,7 @@
 - [R-HOME-DISCOVERY · Discovery & Home Recommendations](https://create.roblox.com/docs/discovery) *(확인일: 2026-12-11 · How recommendation works / Key signals / Issues that limit exposure)*
 - [R-PUBLISH-DETAIL-LINK · Configure games and places](https://create.roblox.com/docs/projects/configure-games#copy-landing-page-link) *(확인일: 2026-12-11 · Copy landing page link: Creator Dashboard)*
 
-## [41장](../index.html#/41) · 친구 초대 버튼
+## [44장](../index.html#/44) · 친구 초대 버튼
 
 [맥락] 초대할 수 있는지 먼저 확인한 뒤 초대 창을 열면 플레이어가 게임 안에서 친구를 부를 수 있다.
 
@@ -138,7 +138,7 @@
 ### 참고 자료
 - [R-INVITE-PROMPT · Player invite prompts](https://create.roblox.com/docs/production/promotion/invite-prompts.md) *(확인일: 2026-12-11 · Prompt an invite)*
 
-## [42장](../index.html#/42) · 친구 초대 보상
+## [45장](../index.html#/45) · 친구 초대 보상
 
 [맥락] 초대로 들어온 사람의 입장 정보에서 초대자를 확인하면 두 사람에게 보상을 한 번 지급할 수 있다.
 

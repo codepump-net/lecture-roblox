@@ -56,7 +56,7 @@
 
 [맥락] DataStoreServer의 불러오기 함수(loadData)는 PlayerAdded 시점에 Player_UserId 키로 GetAsync를 호출해 코인·클리어·강화 단계를 복원하고, 성공 시에만 DataLoaded 속성을 true로 기록합니다.
 
-15:29~15:33 · 코드 해설 ① 불러오기. 가장 먼저 ★ pcall을 강조한다. 클라우드 통신은 언제든 일시적 오류가 날 수 있으므로 반드시 pcall(function() ... end)로 감싸야 게임 전체가 멈추지 않는다. pcall이 성공(ok)하고 기존 데이터(data)가 있으면 leaderstats와 속성(JumpLv·SpeedLv)에 복원하며, 마지막 줄의 DataLoaded = true가 핵심 안전장치다.
+15:29~15:33 · 코드 해설 ① 불러오기. 가장 먼저 ★ pcall을 강조한다. 클라우드 통신은 언제든 일시적 오류가 날 수 있으므로 반드시 pcall(function() ... end)로 감싸야 게임 전체가 멈추지 않는다. pcall이 실패하면 원본은 warn으로 Output에 남기고 DataLoaded를 켜지 않은 채 끝난다. 성공하고 기존 데이터(data)가 있으면 leaderstats와 속성(JumpLv·SpeedLv)에 복원하고, 처음 온 플레이어는 0에서 시작한다. 마지막 줄의 DataLoaded = true가 핵심 안전장치다. 원본은 이 스크립트보다 먼저 들어온 플레이어도 Players:GetPlayers()와 task.spawn으로 같은 함수에 넘겨 불러온다. 전체 원본은 lectures/04/materials/scripts/DataStoreServer.server.lua다.
 
 ### 참고 자료
 - [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
@@ -67,7 +67,7 @@
 
 [맥락] DataStoreServer의 저장 함수(saveData)는 DataLoaded가 true인 플레이어의 코인·클리어·강화 단계를 하나의 payload 테이블로 묶어 pcall 안에서 SetAsync로 기록하며, PlayerRemoving과 game:BindToClose 두 이벤트에 연결해 저장 누락을 막습니다.
 
-15:33~15:37 · 코드 해설 ② 저장하기. 첫 줄의 if not DataLoaded then return end가 왜 중요한지 짚고, 저장(SetAsync) 역시 반드시 ★ pcall로 감싸야 함을 다시 강조한다. 일반 퇴장은 PlayerRemoving, 서버 종료나 Studio Stop은 BindToClose가 챙겨 준다.
+15:33~15:37 · 코드 해설 ② 저장하기. 첫 줄의 if not DataLoaded then return end가 왜 중요한지 짚고, 저장(SetAsync) 역시 반드시 ★ pcall로 감싸야 함을 다시 강조한다. 일반 퇴장은 PlayerRemoving, 서버 종료나 Studio Stop은 BindToClose가 챙겨 준다. 원본은 pcall의 결과를 ok, err로 받아 Output에 [DataStore] 저장 완료 또는 저장 실패를 남기며, 10장 실습에서 이 로그를 확인한다.
 
 ### 참고 자료
 - [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
@@ -89,7 +89,7 @@
 
 [맥락] ServerScriptService에 DataStoreServer를 추가하고 UpgradeServer와 JumpLv·SpeedLv 속성을 연동한 뒤, Play에서 코인을 얻고 점프를 강화한 다음 Stop과 재실행을 거쳐 데이터와 점프 높이가 그대로 복원되는지 실제 화면과 Output 로그로 검증합니다.
 
-15:29~15:42 · 실습 가이드. 왼쪽 스크린샷은 실제 Day4(132739577354671) 장소에서 Coins=20·Clears=3·JumpLv=1 저장 후 재접속해 스폰 지점에서 COINS 20과 JumpHeight=9가 자동 복원된 화면이다. Output에서 [DataStore] 저장 완료 → [DataStore] 불러오기 완료 순서를 함께 확인한다.
+15:29~15:42 · 실습 가이드. 왼쪽 스크린샷은 실제 Day4(132739577354671) 장소에서 Coins=20·Clears=3·JumpLv=1 저장 후 재접속해 스폰 지점에서 COINS 20과 JumpHeight=9가 자동 복원된 화면이다. Output에서 [DataStore] 저장 완료 → [DataStore] 불러오기 완료 순서를 함께 확인한다. 3일차 HudClient는 Clears 값이 바뀌면 완주 효과음을 내므로, 저장값을 불러오는 접속 순간에도 소리가 난다. FinishServer의 stats.Clears.Value += 1 아래에 player:SetAttribute("Finished", (player:GetAttribute("Finished") or 0) + 1)를 넣고, HudClient의 clears.Changed:Connect를 player:GetAttributeChangedSignal("Finished"):Connect로 바꾸고, 더 쓰지 않는 local clears 줄은 지운다. Finished는 저장하지 않는 값이라 완주할 때만 소리가 난다. 4일차에 새로 만들거나 고친 스크립트의 전체 원본은 lectures/04/materials/scripts에 있다(DataStoreServer · UpgradeServer · FinishServer · HudClient · CheckpointServer).
 
 이미지 출처: 실제 Roblox Studio 실행 캡처 · Day4(132739577354671) DataStore 재접속 복원 화면
 
@@ -97,19 +97,21 @@
 - [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
 - [R-STUDIO-OUTPUT · Output window](https://create.roblox.com/docs/studio/output.md) *(확인일: 2026-12-02 · 소개 / Toolbar)*
 - [R-TEST-MODE · Studio testing modes](https://create.roblox.com/docs/studio/testing-modes.md) *(확인일: 2026-12-01 · Playtesting: Test, Play, Stop / Toggle client/server: Client Mode)*
+- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
 
-## [11장](../index.html#/11) · 확장 · 전 세계 TOP 100
+## [11장](../index.html#/11) · 확장 · 전 세계 TOP 10
 
 [맥락] 앞에서 개인 기록을 다시 불러왔다면, 이번에는 여러 플레이어의 완주 횟수를 순위표로 비교합니다.
 
-15:42~15:43 · 결과 시연. 왼쪽의 1위·완주 4회를 먼저 가리킨다. 앞 장의 저장소는 내 코인·완주·강화를 되돌려주는 곳이고, 별도의 OrderedDataStore는 사용자 ID마다 완주 횟수 하나만 보관해 여러 플레이어의 기록을 비교하는 곳이다. SurfaceGui는 결과를 로비에 놓인 3D 게시판의 한 면에 보여준다. 캡처는 기록 한 건 표시의 근거다. 여러 명의 정렬, 100개 행의 스크롤, 현재 Studio의 UI 연결은 이 화면으로 검증하지 않았다. “완주 8회 기록이 추가되면 4회 기록은 몇 위가 될까요?”라고 묻고 후속 장에서 순서가 어떻게 결정되는지 보여준다.
+15:42~15:43 · 결과 시연. 왼쪽의 1위·완주 5회를 먼저 가리킨다. 앞 장의 저장소는 내 코인·완주·강화를 되돌려주는 곳이고, 별도의 OrderedDataStore는 사용자 ID마다 완주 횟수 하나만 보관해 여러 플레이어의 기록을 비교하는 곳이다. SurfaceGui는 결과를 로비에 놓인 3D 게시판의 한 면에 보여준다. 캡처는 기록 한 건 표시의 근거다. 여러 기록의 정렬은 임시 저장소의 기록 21건으로 확인했다. Workspace에 둔 SurfaceGui는 스크롤 입력을 받지 않으므로 게시판에 10줄이 모두 들어가도록 상위 10명만 조회한다. 게시판 GUI는 Workspace의 Top10Board 안에 이름이 BoardGui인 SurfaceGui로 둔다. 서버 스크립트가 이 경로를 찾으므로 StarterGui에 두면 게시판이 비어 있게 된다. 10장의 Finished 신호를 받으면 바로 다시 그리고, 그 밖에는 서버가 켜질 때, 입장해 기록을 불러왔을 때, 60초마다 갱신한다. “완주 8회 기록이 추가되면 5회 기록은 몇 위가 될까요?”라고 묻고 후속 장에서 순서가 어떻게 결정되는지 보여준다.
 
-이미지 출처: Day4(132739577354671) 기존 Roblox Studio 플레이 테스트 캡처 · 로비 Top100Board
+이미지 출처: Day4(132739577354671) 2026-12-11 Roblox Studio 플레이 테스트 캡처 · 로비 Top10Board
 
 ### 참고 자료
 - [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
 - [R-ORDERED-DATASTORE · OrderedDataStore](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore) *(확인일: 2026-12-11 · Description / OrderedDataStore Basics / GetSortedAsync)*
-- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
+- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-11 · Surface UI (Face, Size, Warning) / Billboard UI)*
+- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
 
 ## [12장](../index.html#/12) · OrderedDataStore
 
@@ -128,25 +130,27 @@
 
 15:44~15:46 · 저장 해설. 11장의 완주 4회를 출발점으로 잡고 ID는 수업용 가상 값 "1234"로 둔다. LeaderstatsSetup은 Clears를 만들고, FinishServer는 완주를 확인할 때 이를 1씩 늘린다. DataStoreServer는 입장 시 개인 기록에서 이전 Clears를 복원한다. GlobalLeaderboardServer의 syncPlayerRank는 그 시점의 누적값을 별도 OrderedDataStore에 반영한다. 같은 ID에 이미 3이 있으면 현재 누적값 4로 바뀐다. 3과 4를 더하지 않는다.
 
-syncPlayerRank는 player를 받아 leaderstats 폴더를 찾고, 폴더가 없으면 바로 끝난다. stats.Clears.Value가 누적 완주 횟수이고, tostring(player.UserId)가 저장 키다. rankStore는 함수 밖에서 선언한 OrderedDataStore이며 SetAsync가 키에 횟수를 기록한다. key는 설명을 위해 원본의 SetAsync 첫 번째 인수에서 분리했다. 원본은 개인 기록 로드 완료와 양수 여부를 확인하고, SetAsync 실패 시 경고한다. 화면 코드는 저장 흐름의 핵심 줄만 담은 것이다.
+syncPlayerRank는 player를 받아 DataLoaded 속성을 먼저 확인하고, 개인 기록을 아직 불러오지 못했으면 바로 끝난다. DataStoreServer는 leaderstats 폴더를 기다린 뒤에 DataLoaded를 true로 두므로 폴더를 다시 검사하지 않는다. player.leaderstats.Clears.Value가 누적 완주 횟수이고, tostring(player.UserId)가 저장 키다. rankStore는 함수 밖에서 선언한 OrderedDataStore이며 SetAsync가 키에 횟수를 기록한다. key는 설명을 위해 원본의 SetAsync 첫 번째 인수에서 분리했다. 원본은 테스트 계정이 아닌지(UserId 1 이상), 완주 횟수가 1 이상인지도 확인하고, SetAsync 실패 시 경고한다. 화면 코드는 저장 흐름의 핵심 줄만 담은 것이다.
 
 ### 참고 자료
 - [R-DATASTORE-BASICS · Data Stores](https://create.roblox.com/docs/cloud-services/data-stores) *(확인일: 2026-12-09 · Enable Studio Access / Accessing a Data Store / Reading and Writing Data / Best Practices)*
 - [R-ORDERED-DATASTORE · OrderedDataStore](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore) *(확인일: 2026-12-11 · Description / OrderedDataStore Basics / GetSortedAsync)*
+- [R-RECORDS-ATTRIBUTES · Instance](https://create.roblox.com/docs/reference/engine/classes/Instance.md) *(확인일: 2026-12-02 · Methods: Instance:GetAttribute / Instance:SetAttribute)*
 - [R-LUAU-PCALL · Lua Globals — pcall](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) *(확인일: 2026-12-09 · pcall)*
 
 ## [14장](../index.html#/14) · 순위 조회와 게시판 표시
 
 [맥락] 순위 저장소에서 받은 목록의 순서가 등수가 되고, 각 기록의 ID와 완주 횟수가 게시판의 이름과 숫자가 됩니다.
 
-15:46~15:48 · 조회와 표시 해설. 13장에서 저장한 가상의 “1234 → 4”를 그대로 가져온다. 비교용으로 2회 기록 하나가 더 있다고 가정하면, 첫 페이지에는 4회·2회 순으로 들어간다. GetSortedAsync의 false는 높은 값부터, 100은 한 페이지 최대 건수다. GetCurrentPage는 조회 직후 첫 페이지에 든 기록 목록을 꺼낸다. ipairs의 첫 번째 값은 목록의 순번이므로 첫 기록의 rank는 1이다. entry.key는 저장한 ID, entry.value는 완주 횟수다. getPlayerName은 ID로 계정 이름을 찾는 실제 함수다. 예시 이름 PlayerA는 가상 값이며, 순위·이름·횟수는 기존 게시판처럼 한 줄에 표시된다. “8회 기록이 추가되면 4회는 몇 위가 될까요?”라고 묻는다. 답은 2위다.
+15:46~15:48 · 조회와 표시 해설. 13장에서 저장한 가상의 “1234 → 4”를 그대로 가져온다. 비교용으로 2회 기록 하나가 더 있다고 가정하면, 첫 페이지에는 4회·2회 순으로 들어간다. GetSortedAsync의 false는 높은 값부터, 10은 한 페이지에 받을 건수다. 한 페이지는 최대 100건까지 받을 수 있지만 게시판에 보이는 10줄만 받는다. GetCurrentPage는 조회 직후 첫 페이지에 든 기록 목록을 꺼낸다. ipairs의 첫 번째 값은 목록의 순번이므로 첫 기록의 rank는 1이다. entry.key는 저장한 ID, entry.value는 완주 횟수다. getPlayerName은 ID로 표시 이름(DisplayName)을 찾는 실제 함수다. UserService의 GetUserInfosByUserIdsAsync를 쓰며, 표시 이름을 따로 정하지 않은 사용자는 계정 이름이 그대로 나온다. 표시 이름은 서로 겹칠 수 있고 바뀔 수 있으므로 기록의 키로는 사용자 ID를 쓴다. 예시 이름 PlayerA는 가상 값이며, 순위·이름·횟수는 기존 게시판처럼 한 줄에 표시된다. “8회 기록이 추가되면 4회는 몇 위가 될까요?”라고 묻는다. 답은 2위다.
 
-같은 파일의 39행 refreshBoard를 찾는다. 원본 40~42행에서 syncPlayerRank로 먼저 기록을 반영한 뒤, 44~57행에서 상위 목록을 조회하고 58~86행에서 행을 만든다. addText는 70~81행에서 정의된다. 84행은 순위, 85행은 계정 이름, 86행은 완주 횟수의 TextLabel을 배치한다. 화면에는 원본의 85행 호출을 줄바꿈해 남겼다. 조회 보호 호출, 기존 행 정리, 행 생성, addText 정의, 순위·완주 횟수 표시 호출은 축약에서 생략했다. 화면 코드는 핵심 줄만 발췌한 것이며 그대로 실행하는 코드는 아니다. 보이는 줄 번호는 확인한 Studio 원본 기준이다. 실시간 시연을 할 때는 스크립트가 찾는 BoardGui 경로와 실제 UI 연결을 별도 테스트 게임에서 확인한다.
+같은 파일의 57행 drawBoard를 찾는다. 58~64행에서 상위 목록을 pcall로 조회하고 실패하면 경고만 남기며, 65행에서 첫 페이지를 꺼낸다. 69~72행에서 이름을 먼저 모두 찾고, 74~76행에서 기존 행을 지운 뒤 78~90행에서 행을 만든다. addText는 43~54행에서 정의된다. 87행은 순위, 88행은 표시 이름, 89행은 완주 횟수의 TextLabel을 배치한다. 이름 찾기처럼 기다리는 일을 먼저 끝내고 지우기와 그리기는 한 번에 하므로, 갱신이 겹쳐도 행이 두 번 생기지 않는다. 화면에는 원본의 88행 호출을 줄바꿈해 남겼다. 조회 보호 호출, 기존 행 정리, 행 생성, 순위·완주 횟수 표시 호출은 축약에서 생략했다. 화면 코드는 핵심 줄만 발췌한 것이며 그대로 실행하는 코드는 아니다. 보이는 줄 번호는 lectures/04/materials/scripts의 원본 기준이다.
 
 ### 참고 자료
 - [R-ORDERED-DATASTORE · OrderedDataStore](https://create.roblox.com/docs/reference/engine/classes/OrderedDataStore) *(확인일: 2026-12-11 · Description / OrderedDataStore Basics / GetSortedAsync)*
 - [R-PAGES-CURRENT · Pages — GetCurrentPage](https://create.roblox.com/docs/reference/engine/classes/Pages#GetCurrentPage) *(확인일: 2026-12-11 · GetCurrentPage)*
-- [R-PLAYER-USERNAME-LOOKUP · Players — GetNameFromUserIdAsync](https://create.roblox.com/docs/reference/engine/classes/Players#GetNameFromUserIdAsync) *(확인일: 2026-12-11 · GetNameFromUserIdAsync)*
+- [R-USER-INFOS · UserService — GetUserInfosByUserIdsAsync](https://create.roblox.com/docs/reference/engine/classes/UserService#GetUserInfosByUserIdsAsync) *(확인일: 2026-12-11 · GetUserInfosByUserIdsAsync)*
+- [R-DISPLAY-NAME · Player — DisplayName](https://create.roblox.com/docs/reference/engine/classes/Player#DisplayName) *(확인일: 2026-12-11 · DisplayName / Usage Notes)*
 - [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
 - [R-LUAU-PCALL · Lua Globals — pcall](https://create.roblox.com/docs/reference/engine/globals/LuaGlobals) *(확인일: 2026-12-09 · pcall)*
 
@@ -168,7 +172,7 @@ https://prod.docsiteassets.roblox.com/assets/studio/general/Mezzanine-Testing-En
 
 [맥락] 두 플레이어를 같은 테스트 서버에 넣고 한 사람만 완주시키면 보상과 완주 기록이 그 사람에게만 적용되는지 확인할 수 있습니다.
 
-15:49~15:51 · 발표 가이드. 앞 장에서 시작한 2인 시험을 그대로 이어 간다. 두 창에서 시작 시점의 코인과 완주 횟수를 읽고, 첫 번째 플레이어 창에서만 코스를 완주한다. 두 창의 같은 항목을 다시 비교한다. 왼쪽의 0·10·1은 설명용 숫자다. 둘째의 기록이 꼭 0이어야 하는 것은 아니며 자기 시작값 그대로면 된다. 첫째의 기록이 안 바뀌면 완주 판정을, 둘째까지 바뀌면 보상을 받은 플레이어를 점검한다. 공용 순위표가 두 화면에서 함께 갱신되는 것은 개인 기록이 섞인 것이 아니다. 비교가 끝나면 End Session으로 서버와 두 창을 종료한다. 이 시험은 같은 서버의 개인 기록을 보는 것이며, 별도 서버 간 순위 공유나 재접속 저장을 검증하는 것은 아니다.
+15:49~15:51 · 발표 가이드. 앞 장에서 시작한 2인 시험을 그대로 이어 간다. 두 창에서 시작 시점의 코인과 완주 횟수를 읽고, 첫 번째 플레이어 창에서만 코스를 완주한다. 두 창의 같은 항목을 다시 비교한다. 왼쪽의 0·10·1은 설명용 숫자다. 둘째의 기록이 꼭 0이어야 하는 것은 아니며 자기 시작값 그대로면 된다. 첫째의 기록이 안 바뀌면 완주 판정을, 둘째까지 바뀌면 보상을 받은 플레이어를 점검한다. 공용 순위표가 두 화면에서 함께 갱신되는 것은 개인 기록이 섞인 것이 아니다. 체크포인트 색도 두 창에서 비교한다. 3일차 CheckpointServer는 서버에서 색을 바꿨기 때문에 한 사람이 밟은 체크포인트가 다른 사람 화면에서도 초록색이 되고, 누군가 완주하면 모두의 색이 빨간색으로 돌아갔다. 4일차에는 CheckpointServer에서 RED·GREEN, resetColors, cp.Color = GREEN, Stage가 0이 될 때 resetColors를 부르는 연결을 지우고 Stage 기록과 부활 위치 이동만 남긴다. HudClient에는 GameConfig와 TowerCheckpoints를 읽는 줄, RED·GREEN, paintCheckpoints 함수를 더하고 시작할 때와 stage.Changed 안에서 부른다. paintCheckpoints는 내 Stage 이하인 CP만 초록색, 나머지는 빨간색으로 칠한다. 첫째가 CP1을 밟은 뒤 첫째 창에서만 CP1이 초록색인지, 완주한 뒤 첫째 창의 색만 빨간색으로 돌아가는지 본다. 전체 원본은 lectures/04/materials/scripts의 CheckpointServer.server.lua와 HudClient.client.lua다. 비교가 끝나면 End Session으로 서버와 두 창을 종료한다. 이 시험은 같은 서버의 개인 기록을 보는 것이며, 별도 서버 간 순위 공유나 재접속 저장을 검증하는 것은 아니다.
 
 이미지 출처: 자체 제작 한글 비교표 · 두 플레이어의 수업용 예시 값
 

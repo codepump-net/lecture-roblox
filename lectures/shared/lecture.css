@@ -187,6 +187,12 @@
   margin-block: auto;
 }
 
+.wd-lesson-slide .wd-lesson-cover__instructor {
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 .cover-schedule {
   border-top: 1px solid var(--wd-line);
   padding-top: .8rem;
@@ -243,3 +249,16 @@
 }
 /* Save-and-publish slide: four wide screenshots must fit above the bottom margin. */
 [data-wd-slide="publish-dashboard-ready"] .wd-shot-grid--detail .wd-shot-media { height: 9.2rem; }
+
+/* Brand logo at the top right of every slide. */
+.wd-lesson-slide > .lecture-brand-logo {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  width: auto;
+  height: 1.35rem;
+  pointer-events: none;
+}
+@media screen and (max-width: 767px) {
+  .wd-lesson-slide > .lecture-brand-logo { top: .4rem; right: .4rem; height: 1.05rem; }
+}

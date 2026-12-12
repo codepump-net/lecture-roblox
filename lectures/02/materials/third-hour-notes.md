@@ -84,7 +84,7 @@
 
 ### 참고 자료
 - [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
-- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
+- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-11 · Surface UI (Face, Size, Warning) / Billboard UI)*
 
 ## [37장](../index.html#/37) · Decal과 Texture 적용
 
@@ -135,7 +135,7 @@
 
 ### 참고 자료
 - [R-TEXTURES-DECALS · Textures and decals](https://create.roblox.com/docs/parts/textures-decals.md) *(확인일: 2026-12-09 · 개요 / Create textures or decals (Face, ColorMapContent, Color3, Transparency) / Scale textures (StudsPerTileU/V))*
-- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-09 · Surface UI (Face, Size) / Billboard UI)*
+- [R-UI-SURFACEGUI · In-game UI containers](https://create.roblox.com/docs/ui/in-experience-containers.md) *(확인일: 2026-12-11 · Surface UI (Face, Size, Warning) / Billboard UI)*
 - [R-UI-SCREENGUI · On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers.md) *(확인일: 2026-12-09 · 개요 / StarterGui to PlayerGui / Enabled / Access player UI)*
 - [R-UI-LABELS · Text & image labels](https://create.roblox.com/docs/ui/labels.md) *(확인일: 2026-12-09 · Create labels on the screen / Create labels on part faces / Adjust ImageLabel properties)*
 - [R-UI-BUTTONS · Text & image buttons](https://create.roblox.com/docs/ui/buttons.md) *(확인일: 2026-12-09 · Buttons on the screen / Button appearance (FontFace, Text, TextSize, TextColor3, Image) / Script buttons (Activated))*
